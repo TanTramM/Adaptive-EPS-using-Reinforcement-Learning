@@ -3,7 +3,8 @@
 
 Citations are bracket groups that start with a digit: [3], [3,6], [12, tr. 161], [1, mục III.D; 9, mục 1], [14, tr. 73-74, PT (3.19)-(3.21)].
 Only the reference numbers at the start of each ';'-separated item are changed (also the second number of [3,6]); page, section and equation
-locators stay. Citations are looked for from the line 'CHƯƠNG 1.' up to the line 'TÀI LIỆU THAM KHẢO', except in equation lines '(n.m) ...' and
+locators stay. Citations are looked for from the line 'CHƯƠNG 1.' up to the line 'TÀI LIỆU THAM KHẢO', and again from the end of the reference list up to the line '@@END'
+(appendices and biography; added 2026-11-20 after Appendix C kept a stale [29], [30]), except in equation lines '(n.m) ...' and
 LaTeX lines '[ ... ]'. The reference list is rewritten in the new order. A reference never cited keeps the next free numbers at the end of the list and is reported.
 
 A copy of the file is kept in Documents/Thesis/draft/luanvan_backup_before_renumber.txt (overwritten at every call). With --dry-run nothing is written.
@@ -39,6 +40,9 @@ def main(dry):
         if m:
             refs[int(m.group(1))] = lines[k2]
         k2 += 1
+    # lines to scan: the body (CHƯƠNG 1 .. TÀI LIỆU THAM KHẢO) and the back matter after the list (appendices, biography) up to '@@END'
+    k3 = next((i for i, l in enumerate(lines) if l.startswith('@@END')), len(lines))
+    scan = list(range(k0, k1)) + list(range(k2, k3))
     order = []                                  # old numbers in order of first appearance
 
     def ids_of(inner):
@@ -48,7 +52,7 @@ def main(dry):
                 for n in re.findall(r'\d+', m.group(2)):
                     yield int(n)
 
-    for i in range(k0, k1):
+    for i in scan:
         if SKIP.match(lines[i]):
             continue
         for j, part in non_math(lines[i]):
@@ -76,7 +80,7 @@ def main(dry):
 
     out = list(lines)
     n_groups = 0
-    for i in range(k0, k1):
+    for i in scan:
         if SKIP.match(lines[i]):
             continue
         pieces = []

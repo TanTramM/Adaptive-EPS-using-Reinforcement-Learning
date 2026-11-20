@@ -28,3 +28,7 @@ tools/jobs/ram_log.csv
 # Plant_VDB: tin hieu mo phong sinh lai duoc (make_plant_baseline.m, compare_vdb_*.m), 229 MB, khong commit
 Result/PRSM/Plant_VDB/baseline/*.mat
 Result/PRSM/Plant_VDB/*.mat
+
+# raw measurement datasets (GB, download from source; see Chapter 6 refs)
+References/Dataset_JKK/
+References/Dataset_KIT/

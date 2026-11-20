@@ -8,7 +8,7 @@
 %   Add_3B_Ts_static_Map.png : steady-state T_s with the Map at 60 km/h for three friction coefficients, against T_ref
 %   Add_3C_LeadLag.png       : response of the selected lead-lag compensator to a step and to a sine of period 0.5 s
 %   Add_4A_Flow.png          : flow chart of the parameter selection procedure of Chapter 4
-%   Add_5A_Bars.png          : E_RMS and S of the three controllers on the three sequences, mean and standard deviation over five seeds
+%   Add_5A_Bars.png          : E_RMS and S of the three controllers on the three sequences, mean over five seeds (no error bars, 2026-11-14)
 %   Add_5B_EpsSteady.png     : signed deviation eps_w in the 11 windows of STEADY, mean over five seeds
 %   Add_5C_SlipStair.png     : SLIP friction staircase (48-68 s), T_s, T_ref and T_a of the three controllers, seed 99999
 %   Add_5D_Reverse.png       : share of time with reverse assist, three controllers, three sequences, five seeds
@@ -158,14 +158,14 @@ end
 %% 4A: flow chart of the selection procedure
 if want('4A')
     steps = lab.flow; n = numel(steps);
-    fig = figure('Visible', 'off', 'Position', [100 100 620 640], 'Color', 'w');
+    fig = figure('Visible', 'off', 'Position', [100 100 520 505], 'Color', 'w');
     ax = axes(fig, 'Position', [0 0 1 1]); hold(ax, 'on'); axis(ax, 'off');
     xlim(ax, [0 1]); ylim(ax, [0 n + 0.5]);
     bw = 0.97; bh = 0.62;
     for k = 1:n
         yc = n + 0.5 - k;
         rectangle(ax, 'Position', [(1 - bw) / 2, yc - bh / 2, bw, bh], 'Curvature', 0.15, 'LineWidth', 1.2, 'EdgeColor', co(1, :), 'FaceColor', [0.95 0.97 1]);
-        text(ax, 0.5, yc, sprintf('%d. %s', k, steps{k}), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle', 'FontSize', 8.5);
+        text(ax, 0.5, yc, wrapstep(sprintf('%d. %s', k, steps{k}), 56), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle', 'FontSize', 10.5);
         if k < n
             plot(ax, [0.5 0.5], [yc - bh / 2, yc - 1 + bh / 2 + 0.04], 'k-', 'LineWidth', 1.1);
             patch(ax, 0.5 + [-0.012 0.012 0], (yc - 1 + bh / 2) + [0.05 0.05 0], 'k');
@@ -196,7 +196,7 @@ if want('5A')
     for p = 1:2
         m = zeros(3); s = zeros(3);
         for k = 1:3, for c = 1:3, x = getv(c, cases{k}, 'whole case', cols{p}); m(k, c) = mean(x); s(k, c) = std(x); end, end
-        ax = nexttile(tl); groupbars(ax, m, s, colr);
+        ax = nexttile(tl); groupbars(ax, m, s, colr, false);      % no error bars: the standard deviations are in Table 5.2
         set(ax, 'XTick', 1:3, 'XTickLabel', cases); ylabel(ax, yl{p}); grid(ax, 'on'); box(ax, 'on');
         if p == 1, legend(ax, ctrls, 'Location', 'northwest'); end
     end
@@ -281,11 +281,32 @@ function y = sect(u, ti, to, dt)
     end
 end
 
-function groupbars(ax, m, s, colr)
+function groupbars(ax, m, s, colr, showErr)
+    % grouped bars of the mean m (rows = groups, columns = controllers); showErr (default true) adds the sample standard deviation s
+    if nargin < 5, showErr = true; end
     hb = bar(ax, m, 'grouped', 'EdgeColor', 'none'); hold(ax, 'on');
     for c = 1:numel(hb)
         hb(c).FaceColor = colr{c};
-        xe = hb(c).XEndPoints;
-        errorbar(ax, xe, m(:, c), s(:, c), 'k', 'LineStyle', 'none', 'CapSize', 3, 'HandleVisibility', 'off');
+        if showErr
+            xe = hb(c).XEndPoints;
+            errorbar(ax, xe, m(:, c), s(:, c), 'k', 'LineStyle', 'none', 'CapSize', 3, 'HandleVisibility', 'off');
+        end
     end
+end
+
+function c = wrapstep(str, maxlen)
+% Break a label into lines of at most about maxlen characters, only at blanks (so TeX sub/superscripts such as e_{rel} stay whole).
+words = strsplit(str, ' ');
+c = {}; cur = '';
+for k = 1:numel(words)
+    if isempty(cur)
+        cur = words{k};
+    elseif numel(cur) + 1 + numel(words{k}) <= maxlen
+        cur = [cur ' ' words{k}]; %#ok<AGROW>
+    else
+        c{end + 1} = cur; %#ok<AGROW>
+        cur = words{k};
+    end
+end
+c{end + 1} = cur;
 end

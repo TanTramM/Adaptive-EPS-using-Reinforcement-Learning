@@ -1,0 +1,15 @@
+{
+  "_note": "Tham so nguoi lai theo luc tay (phuong an C, Documents/Shared/KeHoach_NguoiLai.txt muc 2): J_h theta1_ddot = T_h - C_h theta1_dot - K_h theta1 - T_s. Chi dung cho phan minh hoa, khong dung de cham diem cac bo.",
+  "default": "H_relaxed",
+  "sets": {
+    "W": { "J_h": 0.044, "C_h": 0.25, "K_h": 0,
+           "desc": "Chi vo-lang, khong co tay (K_h = 0)",
+           "ref": "[1] Lee, Kim, Kim 2018, PT (14) trang 3: J1 = 0.044 kg.m2, C1 = 0.25 N.m.s/rad" },
+    "H_relaxed": { "J_h": 0.130, "C_h": 0.35, "K_h": 4.17,
+           "desc": "Vo-lang + tay tha long (bo chinh, D0(a))",
+           "ref": "Pick va Cole 2007 (Proc. IMechE D 221(12):1475-1486), trich gian tiep qua Mehrabi 2014 (luan an TS Waterloo) Bang 4.4 trang 81: J 0.130 kg.m2 (gom vo-lang), B 0.35 N.m.s/rad, K 4.17 N.m/rad" },
+    "H_tense": { "J_h": 0.130, "C_h": 1.08, "K_h": 78.63,
+           "desc": "Vo-lang + tay gong",
+           "ref": "Pick va Cole 2007 qua Mehrabi 2014 Bang 4.4 trang 81: J 0.130, B 1.08, K 78.63" }
+  }
+}

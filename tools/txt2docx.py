@@ -18,6 +18,13 @@ Text conventions (one logical item per line, no hard wrapping):
   "  [Hình n: caption | path/to/image.png]"   figure with the image inserted (path relative to the repo root, optional "@9.0" after the path = width in cm;
                              if the file is missing a placeholder is used and a warning printed)
   any other non-empty line   body paragraph (justified)
+  inline <b>..</b> and <i>..</i>   bold and italic runs (reference entries, list of publications, front matter)
+  --thesis layout directives (lines '@@...', front matter and back matter): @@SECTION cover|plain|front|body (cover: no page number;
+  plain: new page without page number; front: lower-roman numbers from i; other: decimal), @@BORDER (thin frame around the pages of the
+  current section, the cover), @@C13 / @@CB14 (centred, bold), @@L13 / @@L13b (left aligned, bold; a line starting with '- ', or 'n. ' hangs),
+  @@I (italic line, indented), @@R (right aligned), @@SP n (blank lines), @@TWOCOL a / b || c / d (borderless two columns, lines of a
+  column separated by ' / ', each centred), @@KV left || right (borderless two columns, left aligned, narrow first column),
+  @@H heading of an unnumbered front page (listed in the table of contents), @@TOC/@@LOF/@@LOT, @@TAB (bordered table), @@TITLE
 
 LaTeX subset supported: \\frac \\dfrac \\tfrac, _ ^, \\dot \\ddot \\hat, \\sqrt, Greek letters,
 \\sin \\tan \\tanh \\arctan \\max \\min \\text{}, \\mathcal, \\left \\right \\big \\Big, bmatrix,
@@ -321,8 +328,25 @@ def set_cell_width(cell, cm):
 INLINE = re.compile(r'\$(.+?)\$')
 
 
+TAGS = re.compile(r'(</?[ib]>)')
+
+
 def add_rich(p, text, size=13, bold=False, italic=False):
-    """Add text to paragraph p; parts written as $latex$ become inline Word equations."""
+    """Add text to paragraph p; parts written as $latex$ become inline Word equations; <b>..</b> and <i>..</i> switch bold and italic on
+    (used for reference entries, the list of publications and the layout directives of the front matter)."""
+    if TAGS.search(text):
+        b_, i_ = bold, italic
+        for part in TAGS.split(text):
+            if part == '<b>': b_ = True
+            elif part == '</b>': b_ = bold
+            elif part == '<i>': i_ = True
+            elif part == '</i>': i_ = italic
+            elif part: add_rich_plain(p, part, size, b_, i_)
+        return
+    add_rich_plain(p, text, size, bold, italic)
+
+
+def add_rich_plain(p, text, size=13, bold=False, italic=False):
     pos = 0
     for mm in INLINE.finditer(text):
         if mm.start() > pos:
@@ -464,6 +488,8 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             pf_.tab_stops.add_tab_stop(Cm(text_width), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
         fh = doc.styles['FrontHeading'].paragraph_format
         fh.page_break_before = True; fh.space_before = Pt(0); fh.space_after = Pt(18); fh.keep_with_next = True
+        ol_ = OxmlElement('w:outlineLvl'); ol_.set(qn('w:val'), '0')
+        doc.styles['FrontHeading'].element.get_or_add_pPr().append(ol_)
         for k, l in enumerate(lines):
             mf_ = figcap.match(l)
             if mf_:
@@ -541,7 +567,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             pf_.space_after = Pt(4); pf_.line_spacing = 1.15
             pf_.tab_stops.add_tab_stop(Cm(2.4))
             pf_.tab_stops.add_tab_stop(Cm(text_width), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-            add_rich(p, '%s %s\t%s\t' % (kind_, num_, title_), 13)
+            add_rich(p, '<b>%s %s</b>\t%s\t' % (kind_, num_, title_), 13)
             add_field(p, 'PAGEREF %s \\h' % bm_, '0')
 
     seps = [i for i, l in enumerate(lines) if re.match(r'^\s*={20,}\s*$', l)]
@@ -563,10 +589,41 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                     sec.footer.is_linked_to_previous = False                       # the cover: no page number
                 else:
                     sec = doc.add_section(WD_SECTION.NEW_PAGE)
+                    for pb_ in sec._sectPr.findall(qn('w:pgBorders')):       # the frame of the cover is not inherited
+                        sec._sectPr.remove(pb_)
                     sec.footer.is_linked_to_previous = False
-                    add_page_number_footer(sec)
-                    set_section_numbering(sec, 'lowerRoman' if arg.strip() == 'front' else 'decimal', 1)
+                    if arg.strip() != 'plain':
+                        add_page_number_footer(sec)
+                        set_section_numbering(sec, 'lowerRoman' if arg.strip() == 'front' else 'decimal', 1)
                 n_sections[0] += 1
+            elif cmd == 'BORDER':
+                pb_ = OxmlElement('w:pgBorders'); pb_.set(qn('w:offsetFrom'), 'page')
+                for side_ in ('top', 'left', 'bottom', 'right'):
+                    b_ = OxmlElement('w:' + side_)
+                    b_.set(qn('w:val'), 'single'); b_.set(qn('w:sz'), '6'); b_.set(qn('w:space'), '24'); b_.set(qn('w:color'), '7F7F7F')
+                    pb_.append(b_)
+                sec._sectPr.find(qn('w:pgMar')).addnext(pb_)
+            elif cmd == 'L':
+                size = int(num_) if num_ else 13
+                pl = doc.add_paragraph(); pl.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                pl.paragraph_format.space_after = Pt(3); pl.paragraph_format.line_spacing = 1.1
+                if re.match(r'^(- |• |\d+\. )', arg):
+                    pl.paragraph_format.left_indent = Cm(1.0); pl.paragraph_format.first_line_indent = Cm(-0.6)
+                add_rich(pl, arg, size, bold=(bold_ == 'b'))
+            elif cmd in ('TWOCOL', 'KV'):
+                a_, _, b2_ = arg.partition(' || ')
+                size_tc = int(num_) if num_ else 13
+                tw_ = doc.add_table(rows=1, cols=2); tw_.autofit = False
+                w1_ = text_width * 0.47 if cmd == 'TWOCOL' else 3.8
+                for cell_, txt_, wd_ in zip(tw_.rows[0].cells, (a_, b2_), (w1_, text_width - w1_)):
+                    cell_.width = Cm(wd_)
+                    for k_, part_ in enumerate(txt_.split(' / ') if cmd == 'TWOCOL' else [txt_]):
+                        pc_ = cell_.paragraphs[0] if k_ == 0 else cell_.add_paragraph()
+                        pc_.alignment = WD_ALIGN_PARAGRAPH.CENTER if cmd == 'TWOCOL' else WD_ALIGN_PARAGRAPH.LEFT
+                        pc_.paragraph_format.space_after = Pt(0 if cmd == 'TWOCOL' else 3)
+                        add_rich(pc_, part_.strip(), size_tc)
+                if cmd == 'TWOCOL':
+                    doc.add_paragraph().paragraph_format.space_after = Pt(0)
             elif cmd == 'W':
                 pending_w[0] = [float(x) for x in arg.split()]
             elif cmd == 'PAGEBREAK':
@@ -587,7 +644,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                 size = int(num_) if num_ else 18
                 pc = doc.add_paragraph(); pc.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 pc.paragraph_format.space_before = Pt(12); pc.paragraph_format.space_after = Pt(12)
-                add_rich(pc, title_text, size, bold=True)
+                add_rich(pc, re.sub(r'(?<=\w)-(?=\w)', '\u2011', title_text), size, bold=True)      # non-breaking hyphens: no line break inside 'MÔ-MEN'
             elif cmd == 'H':
                 ph = doc.add_paragraph(style='FrontHeading')
                 add_rich(ph, arg, 14, bold=True)
@@ -621,6 +678,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             mc = t_h1.match(s)
             if mc:
                 hh = doc.add_heading('', level=1); hh.paragraph_format.page_break_before = True
+                hh.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 add_rich(hh, s, 16, bold=True); i += 1; continue
             m3 = t_h3.match(s)
             if m3 and len(s) < 150:

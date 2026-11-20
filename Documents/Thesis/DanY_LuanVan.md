@@ -1,4 +1,4 @@
-# DÀN Ý LUẬN VĂN THẠC SĨ: TRỢ LỰC LÁI ĐIỆN CỘT LÁI VỚI NHÁNH PHẢN HỒI MÔ-MEN GHÉP SONG SONG BẢN ĐỒ TRỢ LỰC
+# DÀN Ý LUẬN VĂN THẠC SĨ: ĐIỀU KHIỂN TRỢ LỰC LÁI ĐIỆN CỘT LÁI THEO MÔ-MEN LÁI MỤC TIÊU KHI HỆ SỐ BÁM MẶT ĐƯỜNG THAY ĐỔI
 
 Bản 1, 2026-11-12. HV: Trần Minh Tân. GVHD: TS. Phùng Thanh Huy. Tên trên là tên làm việc, chưa phải tên đề tài (xem mục 1, điểm 1).
 

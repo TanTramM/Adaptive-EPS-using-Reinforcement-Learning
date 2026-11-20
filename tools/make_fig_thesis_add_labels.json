@@ -10,8 +10,8 @@
   "ref": "T_{ref}",
   "true_val": "giá trị thật",
   "meas_val": "giá trị đo",
-  "nomap": "(a) không trợ lực, T_s = T_r",
-  "withmap": "(b) có Map, nghiệm của T_s + M(v,T_s) = T_r",
+  "nomap": "Không trợ lực, T_s = T_r",
+  "withmap": "Có Map, nghiệm của T_s + M(v,T_s) = T_r",
   "mu_fmt": "\\mu = %.2f",
   "Tareq": "T_{a,req} tại a_{y,lim}",
   "Tamax": "T_{a,max} = T_{a,req} + T_f",
@@ -42,6 +42,6 @@
     "Đánh giá lại trên năm seed chung 99990-99994: R, S trung bình và e_{rel,max}",
     "Dựng mặt Pareto safe và full; phép thử chấp nhận: độ lợi motor \\times2, trễ 1 ms",
     "Chọn J = R{\\cdot}S nhỏ nhất trên mặt full (safe nếu full rỗng), hòa trong 3 %",
-    "Cố định tham số (Bảng 4.4); chấm trên STEADY, SLIP, WEAVE với seed 99995-99999 (Chương 5)"
+    "Cố định tham số (Bảng 4.3); chấm trên STEADY, SLIP, WEAVE với seed 99995-99999 (Chương 5)"
   ]
 }
