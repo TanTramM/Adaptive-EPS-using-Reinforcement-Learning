@@ -1,0 +1,26 @@
+P1 evaluation on the test files (locked parameters)
+Identified: C_alpha_f 68473, C_alpha_r 83684 N/rad per axle, delta0 -0.0175 deg, K_us 2.06 deg/g
+
+        <strong>band</strong>         <strong>seconds</strong>    <strong>NRMSE_ay_model_pct</strong>    <strong>NRMSE_ay_linear_pct</strong>    <strong>NRMSE_ay_kinematic_pct</strong>    <strong>NRMSE_yaw_model_pct</strong>    <strong>NRMSE_yaw_linear_pct</strong>    <strong>NRMSE_yaw_kinematic_pct</strong>
+    <strong>_____________</strong>    <strong>_______</strong>    <strong>__________________</strong>    <strong>___________________</strong>    <strong>______________________</strong>    <strong>___________________</strong>    <strong>____________________</strong>    <strong>_______________________</strong>
+
+    {'<0.1 g'   }    5681.9           61.863                61.867                   150.19                  48.526                  48.525                    121.7         
+    {'0.1-0.2 g'}     219.4           25.643                25.713                   139.53                  18.199                   18.15                   52.105         
+    {'0.2-0.3 g'}      27.5           11.085                 11.33                   58.139                  14.155                   14.03                   25.675         
+    {'>0.3 g'   }     10.55           8.1992                8.4336                   35.874                  8.2802                  8.1235                    18.64         
+
+
+Band 0.1-0.2 g, bootstrap 95% CI over segments: NRMSE ay model 18.6-34.0 %, kinematic 93.7-170.9 %, ratio 0.13-0.30
+
+ISO-style quasi-steady check:
+           <strong>band</strong>            <strong>points</strong>    <strong>pass_pct</strong>
+    <strong>___________________</strong>    <strong>______</strong>    <strong>________</strong>
+
+    {'<0.1 g'         }     5476      99.744 
+    {'0.1-0.2 g'      }      193         100 
+    {'0.2-0.3 g'      }       17         100 
+    {'>0.3 g'         }        3         100 
+    {'all |ay|<=0.3 g'}     5688      99.754 
+
+
+Thresholds: T1 (NRMSE ay 0.1-0.2 g <= 15%): FAIL | T2 (<= 0.5 x kinematic): PASS | T3 (K_us in 1-4 deg/g): PASS | T4 (ISO-style >= 90%, |ay|<=0.3 g): PASS

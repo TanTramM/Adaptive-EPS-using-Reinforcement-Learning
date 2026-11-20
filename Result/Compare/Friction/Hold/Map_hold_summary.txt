@@ -1,0 +1,5 @@
+Map, 30 km/h, 0.30 g, mu 0.8: signed relative deviation of the mean T_s from T_ref in 1 s windows after the end of the ramp [%]
+h (s after ramp end, window [h, h+1])         0      1      2      3      4      5      6      7      8      9     10     11     12     13
+nom_ideal                   58.26  25.39  11.11   5.91   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73
+Tf0_ideal                    5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73   5.73
+nom_s99990                  59.15  26.05  11.98   6.39   5.86   5.90   5.89   6.02   5.96   6.02   5.96   6.02   5.97   5.99
