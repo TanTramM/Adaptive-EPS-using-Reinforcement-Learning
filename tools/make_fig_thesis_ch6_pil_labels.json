@@ -1,0 +1,14 @@
+{
+  "t_xlabel": "Thời gian (s)",
+  "Ta_ylabel": "T_a (N{\\cdot}m)",
+  "dTa_ylabel": "T_a của PIL trừ MIL (N{\\cdot}m)",
+  "legend_mil": "MIL",
+  "legend_pil": "PIL",
+  "legend_mu": "vùng \\mu < 0.8",
+  "panel_Ta": "(a) T_a, cả chuỗi",
+  "panel_dTa": "(b) T_a của PIL trừ T_a của MIL",
+  "dE_ylabel": "\\DeltaE_{RMS} so với MIL (%)",
+  "dS_ylabel": "\\DeltaS so với MIL (%)",
+  "legend_delay": "MIL thêm trễ 1 ms",
+  "legend_pil_bar": "PIL (STM32F411)"
+}

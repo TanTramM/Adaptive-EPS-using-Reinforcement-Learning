@@ -1,0 +1,21 @@
+Consistency of the measured channels inside the way-B mask (no low-pass filter), 2026-11-27.
+
+=== diag_golf_b_channels.m
+file | slope ay/vr (0.1-0.4 g) | corr | best lag ay vs vr [ms, + = ay late] | straight: median delta0 [deg], mean ay-vr [m/s2] | Kus from vr, Kus from ay [deg/g] (rough quasi-steady regression, dynamics ignored) | exact zeros of yaw among scored samples
+Dr001_2022-03-08_62A_M7A.mat   | 0.821 | 0.979 |     -6 | +0.0562, +0.248 | 0.84, 1.00 | 8899
+Dr002_2022-03-08_M6A.mat       | 0.769 | 0.991 |     94 | +0.0586, +0.255 | 0.95, 1.21 | 360
+Dr003_2022-05-09_M6A.mat       | 0.824 | 0.995 |    109 | -0.0295, +0.188 | 1.63, 1.96 | 438
+Dr002_2022-03-08_62A_M7A.mat   | 0.816 | 0.976 |     30 | +0.0502, +0.236 | 0.81, 0.94 | 6805
+Dr003_2022-05-09_62A_M7A.mat   | 0.784 | 0.972 |     33 | -0.0148, +0.218 | 1.36, 1.67 | 7732
+
+S0 training files, same objective as identify_cum23 but ONE channel only:
+S0 fit on a_y only: Caf 63321 Car 80539 delta0 -0.0653 deg K_us 2.40 deg/g
+S0 fit on yaw only: Caf 51441 Car 50011 delta0 0.0414 deg K_us 1.31 deg/g
+
+=== diag_golf_b_offset.m  (a_y = slope * v r + offset)
+file | |v r| 0.1-0.4 g: fit with offset | all scored samples: fit with offset | left turns: samples, slope through origin | right turns: samples, slope through origin
+Dr001_2022-03-08_62A_M7A.mat   | 0.832 vr +0.077 | 0.815 vr +0.212 | 1167 0.891 | 1824 0.783
+Dr002_2022-03-08_M6A.mat       | 0.784 vr +0.089 | 0.788 vr +0.163 |  575 0.835 |  939 0.740
+Dr003_2022-05-09_M6A.mat       | 0.826 vr +0.028 | 0.826 vr +0.084 |  903 0.843 | 1074 0.811
+Dr002_2022-03-08_62A_M7A.mat   | 0.829 vr +0.108 | 0.777 vr +0.201 |  855 0.890 | 1304 0.771
+Dr003_2022-05-09_62A_M7A.mat   | 0.785 vr +0.006 | 0.779 vr +0.171 |  936 0.788 | 1399 0.783

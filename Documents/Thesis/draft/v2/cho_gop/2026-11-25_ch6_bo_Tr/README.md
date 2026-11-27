@@ -1,0 +1,16 @@
+# Bản sửa chờ gộp: Chương 6 bỏ phần T_r (2026-11-25)
+
+Người dùng muốn Chương 6 mới ở dạng file lẻ (`Documents/Thesis/Verification/chuong6_xacthuc.txt/.docx/.pdf`), CHƯA gộp vào luận văn. Luận văn tổng (`draft/v2/`, `luanvan.*`) giữ bản trước ngày 25/11 (còn phần T_r).
+
+Khi người dùng bảo gộp:
+1. Chép `ch1.txt`, `ch6.txt`, `ch7.txt`, `appC.txt` vào `Documents/Thesis/draft/v2/` và `build_thesis_v2.py` vào `tools/` (kiểm trước: nếu các file đó đã được sửa thêm sau 25/11 thì ghép tay phần khác nhau, đừng chép đè).
+2. Chép `Hinh_6_3_TanXa.png` vào `Documents/Thesis/figures/`; xóa `Hinh_6_3_Tr_canhtay.png`, `Hinh_6_4_Tr_thoigian.png`, `Hinh_6_5_TanXa.png` khỏi đó.
+3. `bash tools/rebuild_thesis_v2.sh`, rồi `txt2docx.py --thesis`, rồi `python -I -X utf8 tools/docx2pdf_word.py <docx> <pdf> --fields --save-docx`.
+
+Các sửa kèm theo: ch1 (1.6 "mục 6.1"; 1.8 bố cục thêm "chạy ba bộ điều khiển trên vi điều khiển"), ch7 (nội dung thứ năm, giới hạn thứ tư, hướng thứ nhất: bỏ T_r, thêm câu về mức ±20 %), appC (bỏ run_kit_tr, test_tr_thesis), build_thesis_v2.py (bỏ ký hiệu M_w, thêm viết tắt PIL).
+
+Cập nhật 2026-11-25 (Lượt 22): `ch6.txt` ở đây là NGUỒN của bản lẻ (viết lại 6.1: vùng góc nhỏ, tính không đủ lái, Bảng 6.3 mới); bản lẻ sinh từ file này bằng cách đổi số tài liệu bản nháp sang số luận văn (16→17, 17→18, 27→31, 29→28, 30→27, 31→29, 32→30). `ch7.txt` đã sửa câu kết luận về IONIQ 5 cho khớp.
+
+Cập nhật 2026-11-25 (Lượt 23, viết lại 6.1): hình mới nằm trong thư mục này: `Hinh_6_1_Golf.png`, `Hinh_6_2_TiSo.png`, `Hinh_6_3_KIT.png` (bỏ `Hinh_6_3_TanXa.png`); `ch6.txt` trỏ thẳng tới các hình ở đây. Khi gộp, chép ba hình sang `Documents/Thesis/figures/` (đổi tên không trùng các hình 6.x cũ) và sửa đường dẫn trong `ch6.txt`. `ch7.txt` đã đồng bộ với 6.1 mới (nội dung thứ năm, giới hạn thứ tư).
+
+Cập nhật 2026-11-26 (khung VERIFY_P2, người dùng bảo "viết lại toàn bộ chương verification, ngắn gọn"): `ch6.txt` viết lại GỌN cả 6.1 và 6.2 (bản cũ ở Desktop/Adaptive-EPS_backup_2026-11-26_chuong6_truoc_viet_gon/). 6.1: bỏ Hình 6.3 cũ (đoạn chạy IONIQ 5) và các câu đổi I_z, độ cứng, độ trễ lốp (nên không còn dẫn [17] Pacejka và [27] VDB theo số bản nháp); 6.2 PIL: Bảng 6.4, 6.5, Hình 6.3 ảnh board `Figures/STM32_PIL.jpg`, Hình 6.4 `Documents/Thesis/figures/Hinh_6_5_PIL_SLIP.png` (sinh bởi tools/make_fig_thesis_ch6_pil.m). Phương trình vẫn (6.1)-(6.4), nên ch7 dẫn (6.4) vẫn đúng. Khi gộp: chép thêm hai hình này vào figures/ và sửa đường dẫn; sửa ch1 mục 1.6 ("chưa có thử nghiệm phần cứng") và ch7 mục 7.2 cho khớp 6.2. Bản lẻ sinh bằng bản sao của make_ch6_standalone.py (chỉ đổi ngày trong dòng ghi chú).

@@ -159,6 +159,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 - **Gợi ý câu trả lời:** giới hạn chung cho cả ba bộ nên không đổi thứ hạng; độ lớn thì có đổi.
 
 ### B10. Độ bền ±20 % so với mức khác biệt giữa các xe thật mà Chương 6 cho thấy
+- **CẬP NHẬT 2026-11-25 (áp dụng cho bản lẻ `Verification/chuong6_xacthuc.*`, chưa gộp vào luận văn):** phần T_r đã bỏ khỏi Chương 6, nên bản mới không còn con số "ba lần". Mục 6.1.5 và 7.2 nay ghi: mức ±20 % của e_c, t_0 ở mục 5.6 chỉ đo độ nhạy quanh số đã chọn, không bao trùm khác biệt cánh tay đòn giữa các xe. Biến thể "xe có T_r gấp ba" vẫn là việc có thể làm nếu muốn trả lời câu hỏi này bằng số.
 - **Số liệu Chương 6:** hệ số không đủ lái của Golf là 2.06 độ/g, so với 0.99 của xe luận văn. Cánh tay đòn mô-men phản hồi của IONIQ 5 gấp khoảng ba lần số của Chương 2.
 - **Vấn đề:** mục 5.6 chỉ đổi ±20 %. Sai lệch ở cửa sổ giữ cua của Map tỉ lệ với ΔT_r (PT 3.8), và T_a,max cũng tính từ T_r, nên độ lớn các kết quả Chương 5 chắc chắn đổi khi đổi xe.
 - **Câu phản biện sẽ hỏi:** "các con số 4.24, 3.51, 6.54 lần có ý nghĩa gì với xe thật?"
@@ -188,6 +189,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 - **Sửa:** ghi thành giới hạn ở 7.2.
 
 ### B15. Chương 6 (xác thực): các điểm phản biện vẫn có thể hỏi
+- **CẬP NHẬT 2026-11-25 (bản lẻ `Verification/chuong6_xacthuc.*`, chưa gộp):** các điểm về T_r (đường thẳng hai tham số, khoảng tin cậy năm đoạn, đơn vị độ dốc 0.577 m, tỉ số 0.175 m) không còn áp dụng vì phần T_r đã bỏ. Câu "sai số dải trên 6 m/s² do lốp bão hòa sớm" đã sửa: ở dải đó mô hình động học sai ít hơn (1.25 so với 1.39 m/s²). Số mô hình tuyến tính trong bảng mốc đã sửa theo csv (IONIQ 5: 18.6 %, yaw 14.0 %; Golf yaw 18.1 %).
 Phần lớn đã được viết thật trong chương. Cần chuẩn bị trả lời các điểm sau:
 
 1. **Thứ tự chương.** Xác thực đối tượng nằm sau chương kết quả dùng đối tượng đó. Gợi ý trả lời: xác thực không đổi thiết kế hay kết quả; nó cho biết phạm vi tin cậy của phương trình.

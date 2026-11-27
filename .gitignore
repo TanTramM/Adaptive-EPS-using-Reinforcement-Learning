@@ -29,6 +29,13 @@ tools/jobs/ram_log.csv
 Result/PRSM/Plant_VDB/baseline/*.mat
 Result/PRSM/Plant_VDB/*.mat
 
+# PIL sub-project: MEX, temp models, STM32CubeIDE build output
+PIL/build/
+PIL/f411/Debug/
+PIL/f411/Release/
+# firmware of the board owner (backup before flashing), not ours
+PIL/docs/backup/
+
 # raw measurement datasets (GB, download from source; see Chapter 6 refs)
 References/Dataset_JKK/
 References/Dataset_KIT/

@@ -2,7 +2,7 @@
 
 Tạo 2026-11-17, viết lại 2026-11-17 theo quyết định của người dùng: chỉ làm HAI phần (bản cũ chín phần P1-P9 sao lưu ở `C:/Users/Admin/Desktop/Adaptive-EPS_backup_2026-11-17_KeHoach_KiemChung_truoc_2_phan/`).
 - **PHẦN 1: dùng số đo xe thật (JKK, xe Golf) để kiểm chứng plant (Cụm 2+3).** Chạy xong lần đầu 2026-11-17.
-- **PHẦN 2: chạy bộ điều khiển trên vi điều khiển STM32F411 (PIL) để kiểm độ nhạy khi chạy thực.** Chưa bắt đầu.
+- **PHẦN 2: chạy bộ điều khiển trên vi điều khiển STM32F411 (PIL) để kiểm độ nhạy khi chạy thực.** Đã tách thành dự án con `PIL/` (kế hoạch `PIL/docs/KeHoach_PIL.md`); chưa chạy.
 - **PHẦN 3: viết kết quả vào luận văn.** Sau khi đóng băng 29/11.
 
 Theo dõi tiến độ và kết quả: `TheoDoi_KiemChung.md` (cùng thư mục). Nguồn gốc: handoff 17/11 (`Downloads/HANDOFF_KiemChung_2026-11-17.md`) và các lượt làm việc cùng ngày (nhật ký `Tracking/historychat_vdb_tire.md` Lượt 112-117, `Tracking/historychat_verify_p1.md`).
@@ -13,7 +13,7 @@ Theo dõi tiến độ và kết quả: `TheoDoi_KiemChung.md` (cùng thư mục
 
 Khi người dùng nói "làm Phần N":
 1. Đọc mục 0-3 của file này, rồi đọc Phần N. Đọc `TheoDoi_KiemChung.md` (bảng tiến độ, giao thức đã đặt trước, kết quả). Đọc `Tracking/CLAUDE.md` (quy tắc chung của repo).
-2. Nhật ký riêng của phần: `Tracking/historychat_verify_p1.md` (Phần 1), `Tracking/historychat_verify_p2.md` (Phần 2, tạo khi bắt đầu), theo mẫu ba phần của `Tracking/CLAUDE.md` (TRẠNG THÁI HIỆN TẠI, BẢN NÉN, NHẬT KÝ NGUYÊN VĂN). Mỗi lượt hỏi-đáp thêm một mục "Lượt N" vào CHÍNH nhật ký của phần mình.
+2. Nhật ký riêng của phần: `Tracking/historychat_verify_p1.md` (Phần 1), `Tracking/historychat_verify_p2.md` (Phần 2; việc làm Phần 2 đọc `PIL/docs/KeHoach_PIL.md`, không đọc file này), theo mẫu ba phần của `Tracking/CLAUDE.md` (TRẠNG THÁI HIỆN TẠI, BẢN NÉN, NHẬT KÝ NGUYÊN VĂN). Mỗi lượt hỏi-đáp thêm một mục "Lượt N" vào CHÍNH nhật ký của phần mình.
 3. **Bước đầu của mọi phần là đặt giao thức trước khi chạy:** chia tập dữ liệu, thông số giả định, chỉ tiêu đánh giá, ngưỡng; ghi vào `TheoDoi_KiemChung.md` TRƯỚC khi chạy. Không đổi sau khi thấy kết quả; nếu buộc phải đổi thì ghi số cũ, số mới, lý do, ngày vào mục "Lịch sử thay đổi giao thức".
 4. Câu hỏi của người dùng KHÔNG phải lệnh làm. Chỉ tải dữ liệu, viết code, chạy mô phỏng khi người dùng bảo rõ.
 5. Xong một bước: sửa dòng trạng thái CỦA PHẦN ĐÓ trong `TheoDoi_KiemChung.md` và báo người dùng (kèm đường dẫn hình, bảng).
@@ -67,7 +67,7 @@ Khi người dùng nói "làm Phần N":
 
 ## 3. QUY ƯỚC CHUNG
 
-- **Code:** MATLAB đặt ở `Model/validation/<Ten>/script/` (Phần 1: `RealData`, Phần 2: `PIL`). `setup_paths.m` KHÔNG thêm thư mục này vào path; trước khi chạy gọi `addpath('<repo>/Model/validation/<Ten>/script')`. Đầu script: `scriptDir = fileparts(mfilename('fullpath')); modelDir = fileparts(fileparts(fileparts(scriptDir)));` (3 lần `fileparts` từ `Model/validation/<Ten>/script/` ra `Model/`; repo = `fileparts(modelDir)`).
+- **Code:** MATLAB đặt ở `Model/validation/<Ten>/script/` (Phần 1: `RealData`; Phần 2 không nằm ở đây mà ở `PIL/` gốc repo). `setup_paths.m` KHÔNG thêm thư mục này vào path; trước khi chạy gọi `addpath('<repo>/Model/validation/<Ten>/script')`. Đầu script: `scriptDir = fileparts(mfilename('fullpath')); modelDir = fileparts(fileparts(fileparts(scriptDir)));` (3 lần `fileparts` từ `Model/validation/<Ten>/script/` ra `Model/`; repo = `fileparts(modelDir)`).
 - **Không sửa model gốc** (`Model/original/...`) và `params.json`. Cần biến thể thì chép sang thư mục của phần, hoặc dựng harness tham chiếu tới model gốc.
 - **Kết quả:** `Result/Verification/<Ten>/`. Tên file kết quả: `<Ten>_<nội dung>_<xe hoặc bộ>.<đuôi>`.
 - **Dữ liệu tải về:** `References/Dataset_JKK/` (JKK Dataset 03, 1.6 GB gồm kho mã hlb-main, KHÔNG commit). Ghi URL, ngày tải, giấy phép (JKK chưa ghi giấy phép: cần email xin phép nhóm tác giả).
@@ -171,6 +171,9 @@ Mục mới thay 5.7 (VDB): "Kiểm chứng đối tượng với số đo xe th
 
 ## 1.10 Phần 1c: kiểm mô-men phản hồi mặt đường T_r bằng lực thanh giằng lái (bộ KIT)
 
+**KHÔNG ĐƯA VÀO LUẬN VĂN (người dùng chốt 2026-11-25): e_c, t_0 là số chọn cho xe đại diện nên so với xe khác chỉ khớp lại được hai số đó, không xác thực được số đã chọn; mục 6.5 cũ, Bảng 6.4, Hình 6.3, 6.4 bỏ khỏi Chương 6 mới (bản lẻ `Documents/Thesis/Verification/chuong6_xacthuc.txt/.docx/.pdf` (10 trang), CHƯA gộp vào luận văn; luanvan.* và draft/v2 giữ bản trước 25/11 (còn T_r); bản sửa chờ gộp ở `draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/` (có README cách gộp)). Code và kết quả giữ nguyên để tra.**
+
+
 **Trạng thái:** kế hoạch viết 2026-11-18 (người dùng chốt làm, "làm 4 trước"); ĐÃ CHẠY 2026-11-18, kết quả ở `TheoDoi_KiemChung.md` mục 13; các chỗ lệch kế hoạch ở mục 12.4 và 1.10.11 dưới đây (bước 1-5 xong; bước 5: tiểu mục 5.7.5 trong bản thử muc_5_7_kiemchung_thu, 2026-11-19). Nhật ký: `Tracking/historychat_verify_p1.md`. Code `Model/validation/RealData/script/`, kết quả `Result/Verification/RealData/` (tên file bắt đầu `KIT_Tr_`).
 
 **1.10.1 Vì sao làm.** Phần 1 và 1b mới kiểm hai đầu ra của Cụm 2 và Cụm 3 là a_y và yaw rate. Đầu ra thứ ba của Cụm 2 là mô-men phản hồi mặt đường T_r (Cum2_Pacejka.txt, Mục 3, PT (12)-(14)): đây là kênh DUY NHẤT đưa cảm giác mặt đường về cột lái, và là gốc của hiện tượng trợ lực thừa trong luận văn. Khi μ giảm, vết khí nén e_p (pneumatic trail: khoảng cách từ điểm đặt lực bên tới tâm vết tiếp xúc, tức cánh tay đòn tạo mô-men tự lật) co lại sớm hơn, nên vô-lăng nhẹ đi trước khi lực bên đạt đỉnh. Phản biện dễ hỏi "bộ điều khiển bám mô-men vô-lăng, mà phần tạo mô-men phản hồi chưa kiểm". Bộ KIT đo lực ở thanh giằng lái trái và phải (`F_trl_N`, `F_trr_N`, cảm biến biến dạng, 1 kHz). Lực này nằm SAU motor trợ lực và cột lái, gần bánh xe, nên phản ánh trực tiếp phản lực mặt đường mà T_r mô tả. `parameter.m` cho tỉ số `i_Ftr_to_Mw = 0.175` (lực thanh giằng ra mô-men quanh trụ lái của bánh).
@@ -243,62 +246,22 @@ Mục mới thay 5.7 (VDB): "Kiểm chứng đối tượng với số đo xe th
 
 ---
 
-# PHẦN 2. CHẠY BỘ ĐIỀU KHIỂN TRÊN STM32F411 (PIL) ĐỂ KIỂM ĐỘ NHẠY KHI CHẠY THỰC
+# PHẦN 2. CHẠY BỘ ĐIỀU KHIỂN TRÊN STM32F411 (PIL): ĐÃ TÁCH RA DỰ ÁN CON `PIL/`
 
-**Trạng thái:** chưa bắt đầu. Nhật ký: `Tracking/historychat_verify_p2.md` (tạo khi bắt đầu). Code `Model/validation/PIL/`, kết quả `Result/Verification/PIL/`.
+**Trạng thái:** có kế hoạch 2026-11-24, chưa chạy. Từ 2026-11-24 Phần 2 KHÔNG còn viết ở file này: toàn bộ (mục tiêu, cách làm, giao diện, gói việc, ngưỡng, lịch, rủi ro, đưa vào luận văn) nằm ở `PIL/docs/KeHoach_PIL.md`, code và kết quả ở `PIL/` (xem `PIL/README.md`). Nội dung gốc trước khi tách giữ ở mục 8 của file đó. Nhật ký: `Tracking/historychat_verify_p2.md`. Theo dõi kết quả: `TheoDoi_KiemChung.md` mục 7.
 
-## 2.1 Mục tiêu và lý do
-Chạy code C sinh tự động của Map, PID, MapPID trên STM32F411 trong chế độ PIL (processor-in-the-loop: bộ điều khiển chạy trên chip, plant vẫn chạy trong Simulink, trao đổi qua cổng nối tiếp mỗi bước 1 ms). Trả lời: đưa bộ điều khiển xuống phần cứng thật thì (a) code sinh tự động có đúng thiết kế không, (b) số thực đơn (FPU của F411 chỉ hỗ trợ single) có làm đổi kết quả và thứ hạng không, (c) thời gian tính có đủ nhanh cho chu kỳ 1 ms không, (d) nếu thêm trễ tính toán đúng bằng thời gian đo được thì kết quả đổi bao nhiêu. Hội đồng hay hỏi "bộ điều khiển có chạy được trên ECU thật không". PIL KHÔNG kiểm plant, cảm biến thật, động cơ thật, CAN, người lái (hướng phát triển: HIL).
-
-## 2.2 Cần gì
-- Board STM32F411 đã có (CHƯA rõ Nucleo-F411RE hay Black Pill STM32F411CEU6; hỏi người dùng). Nucleo-F411RE: có ST-LINK sẵn, kênh PIL qua USART2 (cổng COM ảo). Black Pill: cần thêm ST-LINK V2 (SWD) và bộ chuyển USB-UART trên USART1 (PA9/PA10); tự tạo file `.ioc` trong STM32CubeMX (clock 100 MHz).
-- MATLAB R2023a trên PC đã có license `RTW_Embedded_Coder`, MATLAB Coder, Simulink Coder (kiểm lại bằng `license('test','RTW_Embedded_Coder')`).
-- Gói "Embedded Coder Support Package for STMicroelectronics STM32 Processors" bản cho R2023a (https://www.mathworks.com/matlabcentral/fileexchange/43093 ; hỗ trợ dòng F4xx, có PIL kèm đo thời gian thực thi). Từ R2026a gói được thay bằng STM32 Microcontroller Blockset, không ảnh hưởng R2023a.
-- STM32CubeMX đúng phiên bản trình cài gói yêu cầu, STM32CubeProgrammer, driver ST-LINK.
-- Model bộ điều khiển: `Model/original/Controllers/{Map,PID,MapPID}/<Ctrl>.mdl` (rời rạc 1 ms, double); vòng kín `Model_<Ctrl>.mdl`.
-
-## 2.3 Các bước
-0. **Đặt giao thức trước khi chạy** (ngưỡng ở 2.5, các ca chạy, seed 99999) và ghi vào `TheoDoi_KiemChung.md`. Hỏi người dùng loại board.
-1. Cài gói, CubeMX, CubeProgrammer, driver; chạy ví dụ PIL của gói để chắc chuỗi công cụ chạy. Ghi phiên bản từng công cụ.
-2. Chép bộ điều khiển sang `Model/validation/PIL/` (KHÔNG sửa model gốc): đổi thành Model Reference (vào T_s,m, v_m, a_y,m và các cổng bộ đó dùng; ra T_a,cmd); bỏ From/Goto qua biên và ToWorkspace bên trong; fixed-step 1 ms; tạo biến thể single.
-3. Chuỗi chạy cho từng bộ: MIL double (mô phỏng mô hình) → MIL single → SIL (code C chạy trên máy tính) → PIL. Lần đầu chạy cửa sổ ngắn (10 s) để đo tốc độ PIL; ca 140 s có 140 000 bước, ước 10-30 phút mỗi lần; chậm thì tăng baud (ví dụ 921 600) hoặc chỉ chạy các cửa sổ chấm của STEADY, SLIP, WEAVE.
-4. Đo: sai lệch SIL so PIL; sai lệch double so single (E_RMS, S, thứ hạng); thời gian thực thi trung bình và lớn nhất mỗi bước; % CPU; Flash, RAM.
-5. **Phép thử trễ:** thêm vào mô phỏng MIL một trễ đúng bằng thời gian thực thi lớn nhất đo được ở bước 4 (làm tròn lên bội của 1 ms nếu cần), chạy lại ba ca, so E_RMS, S, thứ hạng.
-6. Ảnh và video board đang chạy (cho phần trực quan).
-
-## 2.4 Đầu ra
-`Result/Verification/PIL/`: `PIL_<Ctrl>_cmp.png` (T_a,cmd MIL và PIL chồng nhau), `PIL_exectime.png`, `PIL_metrics.csv`, `PIL_delay.csv`, ảnh và video board, ghi phiên bản công cụ.
-
-## 2.5 Ngưỡng đề xuất (CHỜ CHỐT, đặt trước khi chạy)
-- SIL so PIL: sai lệch T_a,cmd lớn nhất ≤ 1e-5 N·m.
-- Double so single: E_RMS và S lệch ≤ 0.5 %, thứ hạng không đổi.
-- Thời gian thực thi lớn nhất ≤ 500 µs (một nửa chu kỳ 1 ms).
-- Phép thử trễ: thứ hạng không đổi (báo mức thay đổi E_RMS, S).
-
-**Ngưỡng đã chốt:** (chưa)
-
-## 2.6 Rủi ro và cách khắc phục
-| Rủi ro | Khắc phục |
-|---|---|
-| Phiên bản CubeMX không khớp gói | cài đúng bản trình cài gói chỉ định; xem tài liệu gói bản R2023a |
-| Board là Black Pill, không có ST-LINK | mua ST-LINK V2 và USB-UART (rẻ); hoặc mua Nucleo-F411RE |
-| Khối không sinh code được (MATLAB Function dùng hàm không hỗ trợ, ToWorkspace, Goto qua biên) | sửa trong bản chép ở `Model/validation/PIL/` |
-| F411 chỉ có FPU số thực đơn, double chạy phần mềm rất chậm | dùng biến thể single (bước 2); báo double so single |
-| F411 100 MHz, ECU EPS thật 200-300 MHz | ghi thời gian đo được là cận trên |
-| PIL qua UART quá chậm | tăng baud; chạy cửa sổ chấm; chạy qua đêm |
-| Không có CAN | không làm CAN (đã chốt); trễ CAN ước 0.3-1 ms nằm trong phép thử trễ bước 5 |
-
-## 2.7 Đưa vào luận văn
-Mục mới "Chạy bộ điều khiển trên vi điều khiển" (chương 5): ảnh board, bảng thời gian thực thi, bảng double so single, kết quả phép thử trễ. Giới hạn ở chương 6: chưa HIL, chưa cảm biến và motor thật.
+**Câu hỏi của Phần 2:** đưa bộ điều khiển xuống phần cứng thật (số thực đơn, thời gian tính, trễ một chu kỳ) thì kết quả có đổi không. Cách làm: mã C viết tay của Map, PID, MapPID chạy trên STM32F411VET6, plant giữ trong Simulink, trao đổi qua UART mỗi bước 1 ms (PIL, processor-in-the-loop). Lý do không dùng gói MathWorks: không cài thêm được gói hỗ trợ trên MATLAB hiện có.
 
 ---
 
 # PHẦN 3. VIẾT VÀO LUẬN VĂN (sau 29/11)
 
+**CẬP NHẬT 2026-11-25 (bản lẻ `Documents/Thesis/Verification/chuong6_xacthuc.txt/.docx/.pdf` (10 trang), CHƯA gộp vào luận văn; luanvan.* và draft/v2 giữ bản trước 25/11 (còn T_r); bản sửa chờ gộp ở `draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/` (có README cách gộp)):** Chương 6 mới có tên "Xác thực đối tượng và chạy bộ điều khiển trên vi điều khiển", gồm 6.1 (số đo xe thật: 6.1.1 cách kiểm, 6.1.2 hai bộ số đo, 6.1.3 IONIQ 5, 6.1.4 Golf, 6.1.5 nhận xét), 6.2 (PIL, đang để khung chờ kết quả của khung VERIFY_P2; kết quả PIL viết vào `draft/v2/ch6.txt` mục 6.2), 6.3 (kết luận chương). Bỏ hẳn phần T_r (mục 1.10). Đã xóa `muc_5_7_kiemchung_thu.docx/.pdf` (người dùng bảo; .txt còn, cả ba có trong git).
+
 **Đã làm bản đầu 2026-11-20:** Chương 6 (xác thực bằng số đo xe thật) và Chương 7 (kết luận) của `Documents/Thesis/luanvan.txt`, nguồn ở `Documents/Thesis/draft/v2/ch6.txt`, `ch7.txt`; mục VDB bỏ hẳn; bản thử `muc_5_7_kiemchung_thu.*` giữ để tra lại, KHÔNG còn là nguồn. Việc còn lại: sửa theo `Documents/Thesis/PhanBien_LuanVan.md` (bản phản biện đọc lại từ đầu ngày 2026-11-20; bản cũ PhanBien_GiaDinh.md đã bỏ).
 
 - Luận văn dựng từ các phần ở `Documents/Thesis/draft/v2/` (ch1..ch6, ch5a, ch5b, appC, luanvan_v1.txt), quy trình: `bash tools/rebuild_thesis_v2.sh`, rồi `python tools/txt2docx.py Documents/Thesis/luanvan.txt Documents/Thesis/luanvan.docx --thesis`, rồi `python tools/docx2pdf_word.py <docx> <pdf> --fields --save-docx`. KHÔNG sửa `luanvan.txt` trực tiếp.
-- Bỏ mục 5.7 VDB trong `ch5b.txt` (lưu bản cũ vào `draft/v2/bo_ra/`), thay bằng hai mục: kiểm chứng plant với số đo xe thật (1.7) và chạy trên vi điều khiển (2.7).
+- Bỏ mục 5.7 VDB trong `ch5b.txt` (lưu bản cũ vào `draft/v2/bo_ra/`), thay bằng hai mục: kiểm chứng plant với số đo xe thật (1.7) và chạy trên vi điều khiển (`PIL/docs/KeHoach_PIL.md` mục 8, 2.7).
 - Chương 6: giới hạn (vùng bám thấp, lốp bão hòa, cột lái không có số đo, giữ cứng vô-lăng, người lái thật, motor và cảm biến thật, hiệu năng tuyệt đối trên xe) và hướng phát triển (số đo EPS cột lái, kiểm thứ hạng trên nhiều xe, CarMaker, HIL).
 - Số liệu sinh từ csv bằng script, không gõ tay. Hình sao sang `Documents/Thesis/figures/` tên `Hinh_<chương>_<số>_<tên>.png`. Kiểm tham chiếu chéo sau khi dựng.
 - Khung lập luận Sargent và NHTSA (mục 2) viết ở đầu mục kiểm chứng.
@@ -326,4 +289,4 @@ Giữ để tham khảo khi có thời gian hoặc để nêu ở "hướng phá
 
 **Tài liệu:** NHTSA DOT HS 813 177 (2021) (https://rosap.ntl.bts.gov/view/dot/57509/dot_57509_DS1.pdf; Bảng 3-6 tr. 25, Bảng 4-1, ECDF); ISO 19364:2016 (không có bản gốc; dung sai qua NHTSA); Sargent 2013 (Journal of Simulation); Lee 2018 (cột lái, ở `References/`); Kuranowski 2019 (Technical Transactions 8/2019); Rajamani tr. 48 (thông số xe luận văn); Pacejka (Magic Formula). Mô hình xe đạp tuyến tính chỉ chính xác tới khoảng 0.6·a_y,max (căn cứ cho phát biểu phạm vi hợp lệ).
 
-**Phần cứng và phần mềm:** Embedded Coder Support Package for STM32 (https://www.mathworks.com/matlabcentral/fileexchange/43093); hướng dẫn PIL (https://www.mathworks.com/help/stm32b/ug/pil-execution-matlab-coder.html).
+**Phần cứng và phần mềm (Phần 2):** xem cuối `PIL/docs/KeHoach_PIL.md`.

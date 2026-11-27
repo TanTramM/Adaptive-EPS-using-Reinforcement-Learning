@@ -8,7 +8,7 @@ File theo dõi tiến độ và kết quả. Kế hoạch đầy đủ: `KeHoach
 |---|---|---|---|
 | Phần 1 | Kiểm chứng plant (Cụm 2+3) bằng số đo xe Golf (JKK) | CHẠY XONG (bước 1-8), đã bỏ ngưỡng, báo độ lệch dạng mô tả; còn việc ở mục 5 | xem mục 6; sai số a_y 0.02-0.03 g ở mọi dải |
 | Phần 1c | Kiểm mô-men phản hồi T_r bằng lực thanh giằng lái (KIT) | CHẠY XONG 2026-11-18 (mục 12-13) | NRMSE M_w 16.2 % (nhựa, đầu vào đo, 2 số khớp); mô hình luận văn thắng mốc hằng số ở T0, hòa ở T1; chưa kiểm chặn t_p = 0 và phụ thuộc μ |
-| Phần 2 | Chạy bộ điều khiển trên STM32F411 (PIL), kiểm độ nhạy khi chạy thực | chưa bắt đầu | chưa rõ board Nucleo hay Black Pill |
+| Phần 2 | Chạy bộ điều khiển trên STM32F411 (PIL), kiểm độ nhạy khi chạy thực | CHẠY XONG 2026-11-25 (mục 7); chưa đưa vào luận văn | PIL so MIL vòng kín: E_RMS lệch tối đa 0.083 %, thứ hạng không đổi; tính tối đa 13.2 µs trên 1 ms; còn ảnh, video board |
 | Phần 3 | Viết vào luận văn | XONG BẢN ĐẦU 2026-11-20: Chương 6 "Xác thực đối tượng bằng số đo trên xe thật", luanvan 100 trang | mục VDB đã bỏ; Phần 2 (STM32 PIL) chưa làm; còn sửa theo PhanBien_LuanVan.md |
 
 Không làm đợt này (xem phụ lục của kế hoạch): bảng dải thông số, điểm gãy thứ hạng, kiểm cột lái với số đo của Lee, Monte Carlo, quét motor và trễ.
@@ -26,6 +26,10 @@ Mốc: 29/11 đóng băng kết quả; 04/12 gửi thầy bản gần cuối; 11
 - Không sửa `params.json` và model gốc; không chỉnh tham số bộ điều khiển chốt 27/10.
 
 ## 3. Nhật ký ngắn (mới nhất ở trên)
+
+- 2026-11-25 (Phần 2): chạy xong PIL trên STM32F411 (chạy hở, vòng kín MIL, PIL, SIL, thử trễ), kết quả ở mục 7.
+
+- 2026-11-24 (Phần 2): không cài được gói STM32 của MathWorks; chuyển sang PIL tự làm. Kiểm máy: ST-LINK/V2 nhận (PID 3748), không có cổng COM ảo; có license Embedded Coder; MEX dùng MSVC 2022. Viết kế hoạch (cùng ngày chuyển vào dự án con `PIL/` ở gốc repo theo yêu cầu người dùng: `PIL/docs/KeHoach_PIL.md`, kết quả ở `PIL/results/`): bốn chế độ (MIL, SIL-d, SIL-s, PIL), giao diện C và gói tin UART, bốn gói việc PIL_C, PIL_FW, PIL_SIM (song song) và PIL_RUN (sau); ngưỡng chờ chốt.
 
 - 2026-11-20 (Phần 3): ghép phần kiểm chứng thành Chương 6, kết luận thành Chương 7, bỏ mục VDB, đồng bộ Ch1, Ch2, Ch3, Ch5, Phụ lục C, tóm tắt, ký hiệu, tài liệu [1]-[32]; dựng luanvan.txt, docx, pdf (100 trang). Chi tiết `Tracking/historychat_verify_p1.md` Lượt 13.
 - 2026-11-19 (Phần 1c): viết tiểu mục 5.7.5 "Mô-men phản hồi mặt đường" vào bản thử muc_5_7_kiemchung_thu (PT (5.7)-(5.9), Bảng 5.9, Hình 5.11 cánh tay đòn theo độ trượt chuẩn hóa chỉ trên lần chạy kiểm tra, có đường số của luận văn; Hình 5.12 mô-men theo thời gian); Nhận xét thành 5.7.6, Bảng 5.10, Hình 5.13. Word và PDF 11 trang, Word 0 lỗi.
@@ -156,14 +160,25 @@ Với cùng góc bánh plant luận văn cho a_y lớn hơn Golf khoảng 5 % �
 
 **Điều kết quả nói được (phát biểu đúng phạm vi):** với số đo Golf VII, mô hình xe đạp 2 bậc tự do với lốp Magic Formula (độ cứng nhận dạng, hình dạng C = 1.3, E = −1 của luận văn) tái tạo a_y và yaw rate ở mức NRMSE 26 % và 18 % trong dải 0.1-0.2 g (sai số tuyệt đối a_y 0.025 g), tốt hơn rõ rệt mô hình động học. Mô hình phi tuyến KHÔNG cho kết quả khác mô hình tuyến tính trong dải này (25.6 so với 25.7 %), nên dữ liệu chỉ kiểm cấu trúc xe đạp, chưa kiểm phần phi tuyến của Magic Formula. Dải 0.2-0.3 g chưa đủ dữ liệu. Không kiểm cột lái, mô-men phản hồi (e_c, t_0) và vùng bám thấp.
 
-## 7. PHẦN 2: giao thức (chưa đặt)
+## 7. PHẦN 2: PIL trên STM32F411 (CHẠY XONG 2026-11-25; mô tả, không ngưỡng)
 
-Chưa bắt đầu. Khi bắt đầu, khung làm Phần 2 đặt giao thức (các ca chạy, seed, ngưỡng ở mục 2.5 của kế hoạch) vào mục này TRƯỚC khi chạy, rồi ghi kết quả bên dưới.
+**Giao thức** (ghi trong `PIL/docs/KeHoach_PIL.md` mục 2.2, 5.4, 6): ba bộ Map, PID, MapPID tham số chốt 27/10; ba ca STEADY, SLIP, WEAVE của luận văn (bộ SSW, seed 99999, 100 s); MIL so PIL là phép so chính, SIL-d và SIL-s để chẩn đoán; chạy hở trên chip, vòng kín, thời gian tính, thử trễ thêm 1 ms; mốc chỉ tham khảo. Hai chỗ sửa cùng ngày, TRƯỚC lần chạy chính thức: (1) bản đầu ghi nhầm bộ ca mặc định (DREWS v3), sửa thành SSW; (2) giá trị T_a_lim truyền vào mã C là của bước trước (phương án A, để tránh vòng đại số trong Simulink, tương đương toán học với mô hình).
+
+**Môi trường:** board STM32F411E-Discovery (STM32F411VET6, 100 MHz, thạch anh 8 MHz), mã C viết tay (không phải mã sinh tự động), số thực đơn trên FPU, GCC 13.3 -O2 (có gộp nhân cộng), UART 921 600 baud qua CP2102; vòng kín chạy chờ từng bước, không thời gian thực.
+
+| Câu hỏi | Kết quả |
+|---|---|
+| (a) Mã C có đúng mô hình không | số thực kép trên máy tính so MIL, chạy hở: T_a lệch tối đa 4.8e-12 N·m |
+| (b) Số thực đơn và chip | chạy hở trên chip so MIL: tối đa 1.4e-3 (Map), 1.5e-5 (PID), 1.2e-3 N·m (MapPID); vòng kín PIL so MIL: E_RMS lệch tối đa 0.083 %, S 0.054 %; thứ hạng không đổi |
+| (c) Thời gian tính một bước | trung bình 8.1 / 4.6 / 12.3 µs (sửa từ 12.4 ngày 2026-11-25: trung bình của ba ca là 12.34), lớn nhất 8.9 / 5.0 / 13.2 µs (Map / PID / MapPID), tối đa 1.32 % của chu kỳ 1 ms; Flash 20 488 byte, RAM tĩnh 2 016 byte (cả ba bộ) |
+| (d) Trễ tính toán | thêm 1 ms (cận trên, gấp khoảng 76 lần thời gian đo): E_RMS tăng 0.02 đến 3.5 %, S đổi -1.4 đến +5.2 %; thứ hạng không đổi |
+
+Mốc MIL chạy lại trùng đúng số luận văn (lệch 0). Bảng E_RMS, S theo ca và các lưu ý (xung ngắn của T_a từng mẫu do bộ lượng tử cảm biến, hai bộ ngang nhau ở STEADY) ở `PIL/docs/KeHoach_PIL.md` mục 5.4; file nguồn `PIL/results/PIL_*_s99999.csv`; hình `PIL/results/PIL_*.png`. Phạm vi: PIL không kiểm plant, cảm biến và động cơ thật, CAN, người lái. Đã viết vào bản lẻ Chương 6 (`chuong6_xacthuc.txt`, mục 6.2, 2026-11-25; số và hình sinh bằng `tools/make_fig_thesis_ch6_pil.m`), chưa gộp vào luận văn. Còn lại: ảnh board cho Hình 6.4 (đang là khung trống), video; gộp vào luận văn khi được bảo.
 
 ## 8. Nhật ký chi tiết
 
 - Phần 1: `Tracking/historychat_verify_p1.md`. Code `Model/validation/RealData/script/`. Kết quả `Result/Verification/RealData/`.
-- Phần 2: `Tracking/historychat_verify_p2.md` (chưa tạo). Code `Model/validation/PIL/`. Kết quả `Result/Verification/PIL/`.
+- Phần 2: `Tracking/historychat_verify_p2.md`. Dự án con `PIL/` ở gốc repo: kế hoạch `PIL/docs/KeHoach_PIL.md`, code `PIL/c`, `PIL/matlab`, `PIL/f411`, kết quả `PIL/results/`.
 
 ## 9. PHẦN 1b: KIT (xe thứ hai, Hyundai IONIQ 5) - GIAO THỨC ĐẶT TRƯỚC KHI CHẠY (2026-11-18, trước khi chạy bất kỳ mô phỏng nào trên KIT)
 
@@ -264,6 +279,9 @@ Kế hoạch: `KeHoach_KiemChung.md` mục 1.10. Code: `Model/validation/RealDat
 
 ## 13. KẾT QUẢ PHẦN 1c (chạy 2026-11-18, `run_kit_tr.m`, `paired_kit_tr.m`); mô tả, không ngưỡng
 
+**KHÔNG ĐƯA VÀO LUẬN VĂN (người dùng chốt 2026-11-25): e_c, t_0 là số chọn cho xe đại diện nên so với xe khác chỉ khớp lại được hai số đó, không xác thực được số đã chọn; mục 6.5 cũ, Bảng 6.4, Hình 6.3, 6.4 bỏ khỏi Chương 6 mới (bản lẻ `Documents/Thesis/Verification/chuong6_xacthuc.txt/.docx/.pdf` (10 trang), CHƯA gộp vào luận văn; luanvan.* và draft/v2 giữ bản trước 25/11 (còn T_r); bản sửa chờ gộp ở `draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/` (có README cách gộp)). Code và kết quả giữ nguyên để tra.**
+
+
 Kết quả ở `Result/Verification/RealData/`: `KIT_Tr_metrics_kit.csv`, `KIT_Tr_bands_kit.csv`, `KIT_Tr_fit_kit.csv`, `KIT_Tr_data_kit.mat`, `Hinh_KiemChung_Tr_canhtay.png`, `Hinh_KiemChung_Tr_thoigian.png`.
 
 **13.1 Số khớp (nhóm khớp 418 s):** e_c = 0.060 m, t_0 = 0.086 m (tổng e_c + t_0 = 0.146 m); mốc K: e = 0.104 m; mốc L: a = 0.146 m, b = 0.577 m. Con số của luận văn (e_c 0.023, t_0 0.025, tổng 0.048 m) KHÔNG áp dụng cho IONIQ 5: cánh tay đòn đo lớn hơn gần ba lần; nguyên nhân không xác định được từ dữ liệu này (xe khác nhau về kích thước, khối lượng và kết cấu lái; luận văn chọn 0.048 m không có số đo). Báo cả hai.
@@ -294,3 +312,31 @@ Sai số tuyệt đối T0 nhựa của TH khớp: 108 N·m trên RMS đo 666 N�
 - Độ lớn của e_c và t_0 theo luận văn không áp dụng cho IONIQ 5 (mục 13.1); luận văn đã ghi độ lớn T_r chỉ đúng bậc độ lớn; phép kiểm này cho thấy ba lần chênh khi đổi xe.
 - Chưa kiểm: cột lái và mô-men vô-lăng T_s (KIT không đo), thang 0.175 (không kiểm độc lập), mô-men do hình học trụ lái ở góc lái lớn (đã lọc v ≥ 20 km/h).
 - Không sửa plant, không chạy lại bộ điều khiển (tham số chốt 27/10).
+
+## 14. IONIQ 5 LỌC THEO VÙNG GÓC NHỎ (chạy 2026-11-25, `run_kit_valid.m`; kết quả `KIT_metrics_valid10.csv`); mô tả, không ngưỡng
+
+Tiêu chí chốt trước khi chạy: chấm theo TỪNG MẪU có |delta| ≤ 10° và |beta| ≤ 10°, cả hai lấy từ số đo (beta = atan((v_y,s + 2.395 r)/v)); mô hình vẫn chạy cả đoạn. Tập "all" tái hiện đúng kết quả cũ (A0: a_y 18.46 %, 617 s). Max |delta| 33.7°, max |beta| 17.3°. Tập "delta_only" trùng hệt "valid": điều kiện beta không loại thêm mẫu nào.
+
+| Tập | Thời lượng | Luận văn (A0) a_y: e_RMS m/s², NRMSE | Tuyến tính | Động học | A0 yaw NRMSE |
+|---|---|---|---|---|---|
+| Toàn bộ | 617 s | 0.94, 18.5 % | 0.94, 18.6 % | 0.93, 18.4 % | 13.8 % |
+| Trong vùng ≤ 10° | 198 s (32 %) | 1.10, 26.8 % | 1.08, 26.4 % | 1.16, 28.3 % | 21.8 % |
+| Ngoài vùng | 419 s (68 %) | 0.85, 15.5 % | 0.87, 15.9 % | 0.80, 14.6 % | 12.3 % |
+
+Trong vùng, theo dải |v·r|: <1: 32.7 s, 46.2 %; 1-3: 49.6 s, 27.4 %; 3-6: 92.9 s (7 đoạn), 23.6 %; >6: 22.8 s (3 đoạn), 30.4 % (e_RMS 2.00 m/s²). Yêu cầu: SAI NHIỀU HƠN trong vùng hợp lệ. Giả thuyết CHƯA KIỂM: lọc theo từng mẫu chọn đúng những lúc góc lái đi qua giữa trong động tác nhanh (slalom), nơi tín hiệu đổi nhanh nhất nên lệch pha cho sai số tuyệt đối lớn nhất; tiêu chí theo cả đoạn/cửa sổ sẽ là tiêu chí đặt SAU khi thấy kết quả. Chưa đưa vào luận văn hay bản lẻ.
+
+**14.1 Chẩn đoán vì sao trong vùng ≤ 10° sai nhiều hơn (2026-11-25, `diag_kit_valid.m`, `diag_kit_understeer.m`; `KIT_diag_valid10.csv`, `KIT_diag_understeer.csv`; chỉ chẩn đoán, không phải kết quả luận văn).**
+- Loại: tốc độ đánh lái (trong vùng, đánh lái chậm < 10 độ/s chiếm 153/198 s và vẫn sai 1.14 m/s², 25.9 %); trễ thời gian (dịch tốt nhất 0.00 s trong vùng, −0.05 s ngoài vùng).
+- Nguyên nhân: sai số TỈ LỆ, tăng theo vận tốc. Hệ số số đo/mô hình A0: 0.99 (4-8 m/s), 0.92 (8-10), 0.83 (10-12), 0.77 (trên 12); mô hình động học giống hệt (1.00, 0.93, 0.85, 0.79). Bỏ hệ số này thì sai số trong vùng còn 0.65 m/s² (từ 1.10). Mẫu góc nhỏ là mẫu nhanh hơn (trung vị 10.3 so với 7.9 m/s): cùng vòng cua, xe nhanh cần ít góc lái hơn.
+- Thông số tác giả C_f = C_r = 234 008 với l_f > l_r cho K_us = −0.23 độ/g (hơi quá lái), trong khi xe thật không đủ lái: B0 (C_f 112 349, C_r 197 238, khớp trên trainB) cho K_us = 2.05 độ/g và hệ số 1.06, 1.03, 0.99, 1.00 ở bốn dải vận tốc. Chấm trên testB (tệp không dùng để khớp): trong vùng A0 0.96 m/s² (23.6 %) → B0 0.77 (18.8 %), động học 1.34 (32.9 %); ngoài vùng A0 0.54 (10.7 %), B0 0.56 (11.0 %), động học 0.68 (13.3 %).
+- Kết luận: sai số lớn hơn trong vùng góc nhỏ KHÔNG do giả thiết góc nhỏ mà do thông số độ cứng lốp của tác giả thiếu tính không đủ lái; sai số này tỉ lệ v² nên lộ ra ở mẫu nhanh, đúng là mẫu góc nhỏ. Trong vùng góc nhỏ ở testB, mô hình có lốp hơn hẳn mô hình động học (23.6 và 18.8 so với 32.9 %), tức vùng này có kiểm được độ cứng lốp. Phần còn lại (18.8 so với 11.0 %) một phần do mẫu số nhỏ hơn.
+
+**14.2 Đưa vào bản lẻ (2026-11-25):** mục 14 và 14.1 đã viết vào `chuong6_xacthuc.*` (6.1.1 tiêu chí vùng góc nhỏ; 6.1.3 Bảng 6.2 thêm hàng trong vùng, Bảng 6.3 tỉ số theo vận tốc, B0 trên testB; 6.1.5 Bảng 6.5 cột IONIQ trong vùng). Golf: hai tệp kiểm tra có góc bánh lớn nhất 9.04°, 100 % dưới 10° (không có số đo beta). Luận văn tổng chưa gộp.
+
+## 15. VIẾT LẠI 6.1 (2026-11-25, Lượt 23; `make_verification_ch6.m`, `diag_kit_lowspeed.m`; kết quả `KIT_ch6_regions.csv`, `KIT_ch6_ratio.csv`, `Hinh_KiemChung_TiSo.png`, `Hinh_KiemChung_KIT_NhanDang.png`)
+- Giải thích bằng Rajamani PT (3.23) tr. 56: a_y = v²δ/(L + K_us v²) (PT (6.4) của bản lẻ). Tỉ số a_y đo / A0 theo vận tốc (2 m/s): 1.044, 0.976, 0.922, 0.833, 0.795, 0.735; dự báo (L + K_A v²)/(L + K_B v²) với K_A = −0.23, K_B = 2.05 độ/g cách các điểm từ 8 m/s chừng 0.03 trở xuống; động học với tan(δ): 0.978, 0.952, 0.905, 0.839, 0.811, 0.758 (góc lái trung vị 18.8° ở 4-6 m/s; xấp xỉ góc nhỏ làm đoán thấp khoảng 7 % ở đó); B0 trên tệp kiểm tra: 1.100, 1.072, 1.041, 1.032, 1.005.
+- Tệp kiểm tra (6 đoạn), hiệu A0 − B0: trong vùng a_y 4.8 điểm [−9.7; 12.5], yaw 13.5 [6.0; 14.6]; ngoài vùng a_y −0.3 [−1.4; 1.5], yaw 1.5 [−0.8; 3.6]. Mười tệp, A0: toàn bộ 18.5 % [14.4; 22.5].
+- MF so với tuyến tính: mười tệp chênh ≤ 0.4 điểm; đỉnh trên 6 m/s² MF tốt hơn 3.8 điểm trên tệp kiểm tra, kém 0.5 điểm trên tệp nhận dạng: không nhất quán.
+- Golf: góc bánh ≤ 9.06°, beta mô hình ≤ 2.33° (trọn vùng góc nhỏ); vận tốc trung vị theo dải 28.1, 22.4, 16.0, 16.4 m/s.
+- Mục 5.6 đổi m (cùng I_z) hoặc C_alpha ±20 %: K_us của đối tượng 0.79-1.24 độ/g; hai xe đo khoảng 2 độ/g.
+

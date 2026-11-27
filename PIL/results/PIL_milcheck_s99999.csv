@@ -1,0 +1,10 @@
+Ctrl,Case,Windows,MaxAbsDiff_all_columns
+Map,STEADY,12,0
+Map,SLIP,13,0
+Map,WEAVE,9,0
+PID,STEADY,12,0
+PID,SLIP,13,0
+PID,WEAVE,9,0
+MapPID,STEADY,12,0
+MapPID,SLIP,13,0
+MapPID,WEAVE,9,0

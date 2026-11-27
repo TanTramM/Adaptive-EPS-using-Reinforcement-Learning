@@ -1,13 +1,15 @@
-function [p, delta0, info] = identify_cum23(train, p0)
+function [p, delta0, info] = identify_cum23(train, p0, nsub)
 %IDENTIFY_CUM23 Identify C_alpha_f, C_alpha_r (N/rad per axle) and the road-wheel angle offset delta0 of the Golf on the training segments.
 %
 %   [p, delta0, info] = identify_cum23(train, p0)
+%   [p, delta0, info] = identify_cum23(train, p0, nsub)      nsub = RK4 sub-steps per sample (default 1)
 %
 %   Objective (protocol, TheoDoi_KiemChung.md 4.3): sum of squared residuals of a_y and yaw rate, each divided by the RMS of the measured
 %   signal on the training set; the first 2 s of every segment and lost yaw samples are not scored; RK4 step 0.05 s (one step per sample).
 %   Bounds: C_alpha 30 000 to 400 000 N/rad, delta0 +-1 deg; start 120 000, 120 000, 0. Uses lsqnonlin (Optimization Toolbox).
 
 dt = 0.05;
+if nargin < 3 || isempty(nsub), nsub = 1; end
 [ay_rms, r_rms] = measured_rms(train);
 x0 = [p0.Caf, p0.Car, 0] ./ [1e5, 1e5, 1];                  % scaled: C_alpha in 1e5 N/rad, delta0 in deg
 lb = [0.3, 0.3, -1]; ub = [4, 4, 1];
@@ -22,7 +24,7 @@ info = struct('exitflag', flag, 'resnorm', resn, 'iterations', out.iterations, '
         res = zeros(2 * count(train), 1); k = 0;
         for i = 1:numel(train)
             s = train(i);
-            [g, a] = sim_cum23(s.delta - d0, s.v, dt, q);
+            [g, a] = sim_cum23(s.delta - d0, s.v, dt, q, nsub);
             j = (s.warm:numel(s.v))'; j = j(s.ok(j));
             n = numel(j);
             res(k+1:k+n) = (a(j) - s.ay(j)) / ay_rms;

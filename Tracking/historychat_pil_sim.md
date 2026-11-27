@@ -1,0 +1,35 @@
+# Nhật ký khung PIL_SIM (gói PIL_SIM: cầu nối MATLAB và model vòng kín PIL; mở 2026-11-25)
+
+## TRẠNG THÁI HIỆN TẠI
+
+- **Có đủ năm file của gói** (2026-11-25): `PIL/matlab/{pil_crc16.m, pil_serial.m, pil_step.m, build_pil_model.m, test_pil_bridge.m}`, model `PIL/models/Model_{Map,PID,MapPID}_PIL.mdl` (sinh bằng `build_pil_model`), số đo `PIL/results/PIL_bridge_cost_DRY10s_s99999.csv`. Chưa commit.
+- **`pil_serial` xong và chạy với board** (COM3): selftest PASS (CRC 0x29B1, khung 26 byte trùng khung do C dựng, giải khung trả lời, bắt CRC hỏng); 2000 bước mỗi bộ, vòng trung bình 2.1-2.7 ms (lớn nhất 6-20 ms) gồm đóng gói và CRC phía MATLAB. **PIL_RUN có thể bắt đầu chạy hở** dùng `pil_serial('open','COM3')`, `pil_serial('init',id)`, `r = pil_serial('step',k,u)` (r.T_a, r.cycles); cuối nhớ `pil_serial('close')` (có `onCleanup` dự phòng khi clear).
+- **Cầu nối đúng.** `test_pil_bridge` in `[PilBridge] TEST PASS` (DRY 5 s, seed 99999): phát lại đầu vào đã ghi qua `ctrl_sil_d` cho đúng T_a (0); Map khớp MIL 6.8e-13 N·m trước lần lật bộ lượng tử đầu tiên; PID và MapPID khớp bản MIL có cùng Unit Delay trên T_a_lim tới 2.3e-14 N·m.
+- **VẤN ĐỀ CẦN KHUNG ĐIỀU PHỐI QUYẾT (hợp đồng 4.2): vòng đại số của `T_a_lim`.** Khối gốc PID và MapPID chỉ dùng `T_a_lim` để cập nhật tích phân (Sum_aw -> Int_uI, Forward Euler, không truyền thẳng), còn `T_a_lim` là T_a đã chặn của CHÍNH bước đó (Actuator). `ctrl_step(in)` nhận `T_a_lim` và trả `T_a` trong một lời gọi nên khối MATLAB Function thành vòng đại số (Simulink báo "algebraic loop": Min_Ta, Max_Ta, PIL_ctrl, Delay_ctrl). Hiện cầu nối đi qua một Unit Delay (Ts_ctrl) trên `T_a_lim` (tham số `limDelay` của `build_pil_model`, mặc định true). Hệ quả: PID và MapPID ở PIL KHÔNG khớp MIL từng mẫu (DRY 5 s: lệch lớn nhất 0.54 N·m PID, 0.62 N·m MapPID ngay từ bước 1) và tiêu chí "SIL-d vòng kín khớp MIL cho ba bộ" chưa đạt cho hai bộ này. Hai cách sửa: **(A, chính xác, đề nghị)** đổi nghĩa tham số: lời gọi bước k nhận `T_a_lim` của bước k-1, `ctrl_step` hoàn tất việc cập nhật tích phân đang chờ rồi tính T_a(k) từ T_s, v, a_y của bước k (giữ nguyên chữ ký hàm và gói tin; chỉ sửa `ctrl_pid.c` và `ctrl_mappid.c`: lưu e, T_a của bước trước, tính dI = Ki e + Kaw (T_a_lim - T_a) ở lời gọi sau; PIL_FW không đổi). Khi đó bỏ Unit Delay mà thêm 1 bước trễ trong khối MATLAB Function (đưa T_a_lim(k-1) vào chỗ T_a_lim(k)): vòng đại số biến mất vì T_a(k) không còn phụ thuộc T_a_lim(k), và kết quả bằng MIL chính xác. **(B)** giữ Unit Delay: phản ánh vi điều khiển thật (giá trị chặn chỉ biết sau khi xuất T_a) nhưng MIL phải có cùng trễ mới so sánh được (đã có `PILdly_<Ctrl>` trong test).
+- **Số đo thời gian (10 s DRY, 10 001 bước, seed 99999, MATLAB R2023a; CSV trên):**
+
+| Bộ | chế độ | ms/bước (cả mô phỏng) | trong `pil_step` (us TB / lớn nhất) | ngoài `pil_step` (Simulink + khối khác, us) |
+|---|---|---|---|---|
+| Map | sil_d / sil_s / pil | 1.08 / 0.61 / 2.71 | 8 / 8 / 1946 (lớn nhất 8000) | 553 / 538 / 651 |
+| PID | sil_d / sil_s / pil | 0.85 / 0.88 / 2.97 | 8 / 9 / 2006 (6541) | 784 / 797 / 913 |
+| MapPID | sil_d / sil_s / pil | 0.93 / 0.84 / 2.92 | 8 / 8 / 1989 (5554) | 770 / 773 / 875 |
+
+  Chu kỳ DWT của `ctrl_step` trong lúc chạy vòng kín: Map TB 798 (lớn nhất 867), PID 406 (469), MapPID 1214 (1275), cùng cỡ với phép đo của PIL_FW. Chi phí Simulink gọi hàm ngoài mỗi bước ≈ phần "ngoài `pil_step`" trừ phần Simulink thuần của model gốc (chưa đo model gốc; chênh giữa sil và pil ở cột "ngoài" chỉ 0.1 ms); nên ước lượng **một ca 100 s (100 001 bước) ở chế độ pil ≈ 4.5-5 phút, chín ca ≈ 45 phút**; sil ≈ 1.5 phút một ca. 10 001 bước liên tục ở `pil` cho cả ba bộ không mất gói, không lỗi CRC, không thấy rò bộ nhớ (MATLAB tăng 2-120 MB ở lượt đầu rồi chỉ vài MB).
+- **Phát hiện cho PIL_RUN (quan trọng): so mẫu vòng kín giữa hai bản mã khác nhau 1e-13 vẫn lệch lớn.** Trong DRY 10 s: sil_d với sil_s lệch lớn nhất 0.44 (Map), 0.34 (PID), 0.71 N·m (MapPID); chip với sil_s 0.44 (Map), 1.9e-6 (PID), 0.74 (MapPID). Nguyên nhân: cảm biến lượng tử T_s theo bước 0.01 N·m; chênh lệch cỡ 1e-13 của trạng thái plant làm một ngưỡng lượng tử lật ở vài mẫu mỗi 5 s (Map so MIL: lật đầu tiên ở k = 2630, tới 10 lần trong 5 s), nên T_a lệch tạm thời cỡ 0.01 x độ dốc Map. Vì vậy cần so bằng chỉ tiêu (E_RMS, S, thứ hạng), không so từng mẫu sau lần lật đầu; so từng mẫu chỉ có nghĩa ở chạy hở. PID chip so sil_s chỉ 1.9e-6 vì cả hai cùng số thực đơn và cùng thứ tự phép tính nên không lật.
+- Treo: (1) quyết định A hay B cho `T_a_lim` (trên); (2) `pil_ping.m` của PIL_FW nên chuyển sang `pil_serial` (việc của PIL_FW); (3) chưa đo model gốc `Model_<Ctrl>` không có PIL để tách đúng chi phí gọi hàm ngoài; làm khi PIL_RUN cần; (4) cảnh báo "transport delay ... algebraic loop" từ `Delay_ctrl` là của model gốc, vô hại; (5) chưa commit.
+
+## BẢN NÉN
+
+Nén lần cuối: Lượt 0 (chưa nén).
+
+## NHẬT KÝ NGUYÊN VĂN
+
+### Lượt 1 (2026-11-25)
+
+- Đọc kế hoạch mục 0-4 và 5.3, `NoiDay.md`, nhật ký PIL_C (Lượt 1-2) và PIL_FW (Lượt 1-2). Chưa có nhật ký PIL_RUN. Điểm rút từ khung kia: PIL_C: so ở mẫu k.1 ms với seed 99999, `ctrl_sil_d('run')` nhanh; PIL_FW: không `flush` mỗi bước; khung điều phối: .NET SerialPort 1.72 ms so với `serialport` 15 ms.
+- **`pil_crc16.m`** (bảng 256 mục, selftest 0x29B1). **`pil_serial.m`**: .NET `System.IO.Ports.SerialPort` (`NET.addAssembly('System')`), lệnh `open, close, isopen, ping, init, step, pack, unpack, selftest`; biến `persistent` giữ cổng và `onCleanup`; chờ trả lời 0.5 s, gửi lại một lần có `DiscardInBuffer` trước, lần hai hỏng thì báo lỗi nêu k; đọc `sp.Read(buf, got, n-got)` vòng lặp. Chạy với COM3: PING báo 100 MHz; 3 x 2000 bước: Map 2.24 ms, PID 2.67 ms, MapPID 2.11 ms mỗi vòng. Báo người dùng pil_serial xong.
+- **`pil_step.m`**: chế độ `sil_d | sil_s | pil` (lệnh `mode, begin, step, run, log, end, close, getmode`); ghi mỗi bước T_a, u, chu kỳ DWT, thời điểm gọi, thời gian trong hàm.
+- **`build_pil_model.m(ctrl, overwrite, limDelay)`**: chép model gốc (save_system đổi tên), trong subsystem `Model_<Ctrl>/<Ctrl>` xóa mọi khối trừ cổng, thêm khối MATLAB Function `PIL_ctrl` (chart `ChartUpdate DISCRETE`, `SampleTime` = `<Ctrl>_Ts_ctrl` hoặc `Ts_ctrl` của PID) gọi `pil_step` bằng `coder.extrinsic`; `InitFcn = pil_step('begin', id)`, `StopFcn = pil_step('end')`. Mặc định `overwrite = true` (khác các `build_` của PRSM) vì đầu ra là bản sao sinh lại; không bao giờ ghi vào model gốc. Lỗi gặp: không có `delete_lines` (dùng `find_system ... 'FindAll'` rồi `delete_line`, bọc `try` vì nhánh biến mất theo thân); vòng đại số ở PID và MapPID (xem TRẠNG THÁI).
+- **`test_pil_bridge.m`**: ba phép so (phát lại, MIL, MIL có Unit Delay `PILdly_<Ctrl>` trong `PIL/build/`), PASS khi phát lại < 1e-9, so MIL có trễ < 1e-6, Map so MIL < 1e-6 trước lần lật đầu. Sai lầm trên đường: lần đầu đặt tiêu chí 1e-6 trên toàn dải, Map lệch 0.33 vì bộ lượng tử lật (xem TRẠNG THÁI), nên đổi sang tiêu chí "trước lần lật đầu".
+- Chạy board: `scratch/board_run.m` (scratch, không commit) cho ra bảng thời gian và CSV `PIL/results/PIL_bridge_cost_DRY10s_s99999.csv`.
+- Việc treo và quyết định cần người dùng: xem TRẠNG THÁI. Chưa commit.
