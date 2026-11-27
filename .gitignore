@@ -36,6 +36,6 @@ PIL/f411/Release/
 # firmware of the board owner (backup before flashing), not ours
 PIL/docs/backup/
 
-# raw measurement datasets (GB, download from source; see Chapter 6 refs)
+# raw measurement datasets (download from source; see Chapter 6 refs). JKK has no stated licence, so it is not redistributed here.
+# The extracted KIT dataset (CC BY-SA 4.0) is tracked, see References/Dataset_KIT/README.md
 References/Dataset_JKK/
-References/Dataset_KIT/

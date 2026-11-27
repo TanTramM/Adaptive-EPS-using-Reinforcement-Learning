@@ -77,3 +77,9 @@
 
 - Ghi việc chờ sửa vào TRẠNG THÁI HIỆN TẠI (mục đầu); chưa sửa chương.
 
+
+### Lượt 9 (2026-11-27) - Người dùng: "data set của 2 bộ đã push lên chưa, nếu chưa thì push lên (bản tải về và giải nén)"
+
+- Cả hai trước đó bị `.gitignore`. Repo GitHub đang CÔNG KHAI.
+- KIT (`References/Dataset_KIT/`, 49 tệp, 164 MB, lớn nhất 15 MB, md5 khớp manifest): CC BY-SA 4.0, đã thêm vào git kèm `README.md` ghi nguồn và `.gitattributes` (`* -text`); sửa `.gitignore`.
+- JKK (`References/Dataset_JKK/jkk_dataset_03/`, 58 MB): trang nguồn và trang tổng không ghi giấy phép cho jkk_dataset_03, nên CHƯA đẩy, chờ người dùng quyết. `hlb-main` (1.6 GB và zip 1.3 GB, mã GPL, không script nào dùng) không đẩy.

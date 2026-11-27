@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dataset xmlns="http://radar-service.eu/schemas/dataset-technical-metadata/v11">
+    <retentionPeriod>0</retentionPeriod>
+    <archiveDate>2026-04-30T06:09:22.826</archiveDate>
+    <archiveCreator>kitopen</archiveCreator>
+    <responsibleEmail>qz6282@partner.kit.edu</responsibleEmail>
+    <numberOfPendingNotificationMailsSent>0</numberOfPendingNotificationMailsSent>
+    <size>171687222</size>
+    <access>public</access>
+    <blocked>false</blocked>
+    <schema>
+        <key>RDDM</key>
+        <version>9.2</version>
+    </schema>
+</dataset>
