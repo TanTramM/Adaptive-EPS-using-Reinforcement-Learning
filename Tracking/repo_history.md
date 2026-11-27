@@ -10,11 +10,13 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 151 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 153 commit)
 
 
-### 2026-11-27 (PC 1)
+### 2026-11-27 (PC 3)
 
+- 11:39 2bf6242b [PC] Thesis chapter 6: rewrite of the opening and the Golf section (way B, unfiltered), new Figure 6.1, standalone docx and pdf
+- 10:48 23571c90 [PC] repo_history updated
 - 10:48 4936c9ba [PC] Thesis verification: PIL sub-project on STM32F411, Chapter 6 standalone, Golf VII rerun (way B, unfiltered), KIT diagnostics, tracking logs
 
 ### 2026-11-20 (PC 2)
@@ -284,3 +286,4 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - 2026-11-06 17:23 [PC] Doc muc 0 cua historychat_common.md va khoi TIEP TUC TU MAY KHAC o dau KeHoach_Plant_VDB.txt
 - 2026-11-20 17:39 [PC] luanvan.docx/pdf regenerated (101 pages); rebuild: bash tools/rebuild_thesis_v2.sh
 - 2026-11-27 10:48 [PC] 2026-11-27: PIL (PIL/, ket qua PIL/results), Chuong 6 ban le (Documents/Thesis/Verification/chuong6_xacthuc.*), chay lai Golf cach B (Result/Verification/RealData/GolfB, nhat ky Tracking/historychat_golf_b.md co muc Lam tiep tren may khac). Khong co trong git: References/Dataset_JKK, Dataset_KIT, PIL/docs/backup, scratch.
+- 2026-11-27 11:39 [PC] 2026-11-27: Chuong 6 ban le viet lai den het muc Golf (Documents/Thesis/Verification/chuong6_xacthuc.pdf). Viec cho sua: bo phan he so khong du lai (Tracking/historychat_golf_b.md).
