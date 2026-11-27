@@ -1,0 +1,112 @@
+============================================================================================================================================================================================
+ĐIỀU KHIỂN TRỢ LỰC LÁI ĐIỆN CỘT LÁI THEO MÔ-MEN LÁI MỤC TIÊU KHI HỆ SỐ BÁM MẶT ĐƯỜNG THAY ĐỔI
+============================================================================================================================================================================================
+
+@@SECTION cover
+@@BORDER
+@@SP 1
+@@C14 ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH
+@@CB14 TRƯỜNG ĐẠI HỌC BÁCH KHOA
+@@SP 4
+@@C14 TRẦN MINH TÂN
+@@SP 3
+@@TITLE16
+@@SP 2
+@@L13 Chuyên ngành: [điền theo quyết định giao đề tài]
+@@L13 Mã ngành: [điền theo quyết định giao đề tài]
+@@SP 1
+@@CB14 LUẬN VĂN THẠC SĨ
+@@SP 4
+@@C13 Thành phố HỒ CHÍ MINH, tháng 12 năm 2026
+
+@@SECTION plain
+@@C14 CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI
+@@C14 TRƯỜNG ĐẠI HỌC BÁCH KHOA – ĐHQG-HCM
+@@SP 1
+@@L13 Cán bộ hướng dẫn khoa học: <b>TS. Phùng Thanh Huy</b>
+@@C12 (Ghi rõ họ, tên, học hàm, học vị và chữ ký)
+@@SP 1
+@@L13 Cán bộ chấm nhận xét 1: [điền]
+@@C12 (Ghi rõ họ, tên, học hàm, học vị và chữ ký)
+@@SP 1
+@@L13 Cán bộ chấm nhận xét 2: [điền]
+@@C12 (Ghi rõ họ, tên, học hàm, học vị và chữ ký)
+@@SP 1
+@@L13 Luận văn thạc sĩ được bảo vệ tại Trường Đại học Bách Khoa – ĐHQG-HCM ngày [điền] tháng [điền] năm 2026.
+@@SP 1
+@@L13 Thành phần Hội đồng đánh giá Luận văn thạc sĩ gồm:
+@@L13 (Ghi rõ họ, tên, học hàm, học vị của Hội đồng chấm bảo vệ Luận văn thạc sĩ)
+@@L13 1. Chủ tịch: [điền]
+@@L13 2. Thư kí: [điền]
+@@L13 3. Phản biện 1: [điền]
+@@L13 4. Phản biện 2: [điền]
+@@L13 5. Ủy viên: [điền]
+@@SP 1
+@@L13 Xác nhận của Chủ tịch Hội đồng đánh giá Luận văn thạc sĩ và Trưởng khoa quản lý ngành sau khi luận văn đã được sửa chữa.
+@@SP 1
+@@TWOCOL <b>CHỦ TỊCH HỘI ĐỒNG</b> || <b>TRƯỞNG KHOA [điền tên khoa]</b>
+@@PAGEBREAK
+@@TWOCOL10 ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH / TRƯỜNG ĐẠI HỌC BÁCH KHOA / <b>KHOA [điền tên khoa]</b> || <b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b> / <b>Độc lập - Tự do - Hạnh phúc</b>
+@@SP 1
+@@CB16 NHIỆM VỤ LUẬN VĂN THẠC SĨ
+@@SP 1
+@@L12 Họ và tên học viên: TRẦN MINH TÂN          Mã số học viên: [điền]
+@@L12 Ngày, tháng, năm sinh: [điền]          Nơi sinh: [điền]
+@@L12 Ngành/Chuyên ngành: [điền theo quyết định giao đề tài]          Mã ngành: [điền]
+@@L12b I. TÊN ĐỀ TÀI:
+@@L12 ĐIỀU KHIỂN TRỢ LỰC LÁI ĐIỆN CỘT LÁI THEO MÔ-MEN LÁI MỤC TIÊU KHI HỆ SỐ BÁM MẶT ĐƯỜNG THAY ĐỔI
+@@L12 Tên tiếng Anh: CONTROL OF COLUMN-TYPE ELECTRIC POWER STEERING BASED ON A TARGET STEERING TORQUE UNDER VARYING ROAD FRICTION COEFFICIENT
+@@L12b II. NHIỆM VỤ VÀ NỘI DUNG:
+@@L12 - Tìm hiểu tổng quan về hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái, bộ điều khiển dùng bản đồ trợ lực và hiện tượng trợ lực thừa khi hệ số bám của mặt đường giảm.
+@@L12 - Phân tích các nghiên cứu về điều chỉnh bản đồ trợ lực theo mặt đường, điều khiển mờ và phản hồi mô-men.
+@@L12 - Xây dựng mô hình phi tuyến của cột lái, lốp và thân xe một vết cùng mô-men lái mục tiêu theo vận tốc và gia tốc ngang.
+@@L12 - Đề xuất cấu trúc MapPID, thiết kế ba bộ điều khiển Map, PID và MapPID theo cùng một quy tắc chọn tham số, đánh giá bằng mô phỏng và đối chiếu mô hình với số đo công khai của hai xe.
+@@L12b III. NGÀY GIAO NHIỆM VỤ: <b>[điền theo quyết định giao đề tài]</b>
+@@L12b IV. NGÀY HOÀN THÀNH NHIỆM VỤ: <b>[điền theo quyết định giao đề tài]</b>
+@@L12b V. CÁN BỘ HƯỚNG DẪN (ghi rõ học hàm, học vị, họ, tên): TS. Phùng Thanh Huy
+@@SP 1
+@@L12 <i>Nội dung và yêu cầu của LVThS đã được thông qua Hội đồng ngành.</i>
+@@R Tp. Hồ Chí Minh, ngày [điền] tháng [điền] năm 2026
+@@TWOCOL <b>CÁN BỘ HƯỚNG DẪN</b> / <i>(Ký và ghi rõ họ tên)</i> || <b>TRƯỞNG KHOA [điền tên khoa]</b> / <i>(Ký và ghi rõ họ tên)</i>
+
+@@SECTION front
+@@H LỜI CẢM ƠN
+
+Tôi xin bày tỏ lòng biết ơn sâu sắc đến TS. Phùng Thanh Huy, người đã trực tiếp hướng dẫn, định hướng đề tài và góp ý cho tôi trong suốt quá trình thực hiện luận văn.
+
+Tôi xin cảm ơn quý thầy cô Trường Đại học Bách khoa, Đại học Quốc gia Thành phố Hồ Chí Minh, đã giảng dạy và tạo điều kiện cho tôi học tập. Tôi cũng xin cảm ơn gia đình và bạn bè đã động viên tôi trong thời gian học tập và hoàn thành luận văn.
+
+@@R Học viên
+
+@@SP 3
+
+@@R Trần Minh Tân
+
+@@H TÓM TẮT LUẬN VĂN THẠC SĨ
+
+Trong hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái (C-EPS), bộ điều khiển thông thường dùng một bản đồ trợ lực để đổi mô-men thanh xoắn và vận tốc xe thành mô-men trợ lực. Bản đồ không có mô-men lái mục tiêu để bám, nên khi hệ số bám giữa lốp và mặt đường giảm, nó chỉ bù một phần lượng giảm của mô-men phản lực. Tăng độ dốc để bù nhiều hơn làm vòng điều khiển kém ổn định và khuếch đại nhiễu cảm biến, vì vậy độ dốc không thể tăng tùy ý và trên mặt đường trơn người lái nhận trợ lực thừa. Luận văn đề xuất MapPID, một nhánh PID mắc song song với bản đồ trợ lực và khâu bù sớm – trễ pha đã có. Nhánh PID bám mô-men lái mục tiêu tính từ vận tốc xe và gia tốc ngang, hai đại lượng đo được trên xe, nên không cần ước lượng hệ số bám và không phải sửa bản đồ. Luận văn lập một mô hình phi tuyến liên kết cột lái, lốp và thân xe một vết, thiết kế ba bộ điều khiển Map, PID và MapPID, chọn tham số của cả ba theo cùng một quy tắc trên mặt Pareto của sai số bám và độ ồn mô-men trợ lực, rồi đánh giá trên ba kịch bản mô phỏng độc lập với kịch bản hiệu chỉnh, dưới nhiễu cảm biến. Kết quả cho thấy MapPID giảm sai số bám của Map từ 3.5 đến 6.5 lần với cái giá là độ ồn mô-men trợ lực tăng; so với PID đứng một mình, MapPID cho độ ồn thấp hơn nhưng không bám tốt hơn một cách nhất quán. Thứ hạng của ba bộ gần như giữ nguyên khi tham số của xe lệch một mức vừa phải. Việc cài đặt ba bộ điều khiển trên vi điều khiển cũng đã được kiểm chứng. Phương trình lốp và thân xe của đối tượng được đối chiếu một phần với số đo công khai của hai xe, còn vùng lốp bão hòa, hệ số bám thấp và cột lái chưa được kiểm. Các kết luận về bộ điều khiển thuộc một xe mô phỏng với góc vô-lăng cho trước.
+
+@@H ABSTRACT
+
+In column-type electric power steering (C-EPS), a conventional controller converts the torsion-bar torque and the vehicle speed into an assist torque through an assist map. The map has no target steering torque to follow, so when the friction between tire and road falls, it compensates only part of the drop in the road reaction torque. A steeper map would compensate more, but it makes the control loop less stable and amplifies sensor noise, so the slope cannot be raised freely and the driver receives too much assist on slippery roads. This thesis proposes MapPID, a PID branch connected in parallel with the existing assist map and lead-lag compensator. The branch tracks a target steering torque computed from the vehicle speed and the lateral acceleration, which are both measured on the vehicle, so it needs no estimate of road friction and leaves the map unchanged. A nonlinear model of the steering column, the tires and a single-track vehicle body is built, three controllers (Map, PID and MapPID) are designed and their parameters are selected with one common rule on the Pareto front of tracking error and assist-torque noise, and they are evaluated in three simulation scenarios that are independent of the calibration scenario, under sensor noise. MapPID reduces the tracking error of Map by a factor of 3.5 to 6.5 at the cost of a higher assist-torque noise; compared with PID alone, it gives lower noise but does not track better in every case. The ranking of the three controllers is almost unchanged when the vehicle parameters are shifted by a moderate amount. The implementation of the three controllers on a microcontroller is also verified. The tire and body equations of the plant are compared in part with public measurements of two vehicles, while saturated tires, low friction and the steering column are not tested. The conclusions about the controllers apply to one simulated vehicle with a prescribed steering-wheel angle.
+
+@@H LỜI CAM ĐOAN
+
+Tôi cam đoan luận văn này là công trình nghiên cứu của riêng tôi, được thực hiện dưới sự hướng dẫn của TS. Phùng Thanh Huy. Các kết quả mô phỏng và số liệu trình bày trong luận văn là trung thực và do chính tôi thực hiện, trừ số đo của hai bộ dữ liệu công khai được trích dẫn ở Chương 5. Các công thức và thông số lấy từ tài liệu đã công bố được trích dẫn đầy đủ trong danh mục tài liệu tham khảo, và mọi giá trị do tôi tự chọn được ghi rõ là lựa chọn của luận văn. Một phần nội dung của luận văn có trong bản thảo bài báo do tôi và người hướng dẫn cùng viết (xem danh mục công trình khoa học ở cuối luận văn).
+
+Tôi xin hoàn toàn chịu trách nhiệm về lời cam đoan này.
+
+@@R TP. Hồ Chí Minh, ngày      tháng      năm 2026
+
+@@R Học viên
+
+@@SP 3
+
+@@R Trần Minh Tân
+
+@@TOC MỤC LỤC
+
+@@LOF DANH MỤC HÌNH ẢNH
+
+@@LOT DANH MỤC BẢNG BIỂU
+

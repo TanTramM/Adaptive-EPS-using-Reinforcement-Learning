@@ -1,0 +1,91 @@
+@@H DANH MỤC TỪ VIẾT TẮT
+
+@@TAB
+Viết tắt | Nghĩa
+ANFIS | Adaptive Neuro-Fuzzy Inference System, hệ suy diễn mờ nơ-ron thích nghi
+BP | Back Propagation, mạng truyền ngược
+C-EPS | Column-type Electric Power Steering, hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái
+CALIB | Tên kịch bản hiệu chỉnh dài 140 s dùng để chọn tham số
+CAN | Controller Area Network, mạng truyền tín hiệu giữa các bộ điều khiển trên xe
+DOB | Disturbance Observer, bộ quan sát nhiễu
+ECU | Electronic Control Unit, bộ điều khiển điện tử
+EPS | Electric Power Steering, hệ trợ lực lái điện
+ESC | Electronic Stability Control, hệ ổn định điện tử
+FHWA | Federal Highway Administration, Cục Đường cao tốc Liên bang Hoa Kỳ
+HIL | Hardware-in-the-Loop, thử có phần cứng trong vòng
+HILS | Hardware-In-the-Loop Simulation, mô phỏng có phần cứng trong vòng
+JKK | Trung tâm Nghiên cứu Công nghiệp Xe của Đại học Széchenyi István, nơi công bố bộ số đo của xe Golf
+JND | Just Noticeable Difference, ngưỡng phân biệt: độ chênh nhỏ nhất mà người lái nhận ra
+KIT | Viện Công nghệ Karlsruhe, nơi công bố bộ số đo của xe IONIQ 5
+LQG | Linear Quadratic Gaussian, điều khiển tuyến tính bậc hai kèm bộ ước lượng Gauss
+Map | Bộ điều khiển gồm bản đồ trợ lực và khâu bù sớm – trễ pha
+MapPID | Bộ điều khiển giữ nguyên Map và cộng thêm một nhánh PID song song
+NRMSE | Normalized Root Mean Square Error, sai số hiệu dụng chia cho giá trị hiệu dụng của số đo
+OBD-II | On-Board Diagnostics, cổng chẩn đoán chuẩn trên ô tô
+PCHIP | Đa thức Hermite bậc ba từng đoạn giữ đơn điệu
+PID | Proportional-Integral-Derivative, tỉ lệ - tích phân - vi phân
+PIL | Processor-In-the-Loop, chạy mã bộ điều khiển trên vi xử lý thật trong vòng mô phỏng
+RL | Reinforcement Learning, học tăng cường
+RMS | Root Mean Square, căn trung bình bình phương
+SLIP, STEADY, WEAVE | Tên ba kịch bản đánh giá dài 100 s: đổi vận tốc và hệ số bám, giữ cua ổn định, lái liên tục
+VDB | Vehicle Dynamics Blockset, thư viện động lực học xe của MathWorks cho MATLAB và Simulink
+
+@@H DANH MỤC KÝ HIỆU
+
+@@TAB
+Ký hiệu | Ý nghĩa | Đơn vị
+$\theta_1$ | Góc vô-lăng, đầu vào do người lái đặt | rad
+$\theta_2$ | Góc trục lái dưới | rad
+$K$ | Độ cứng thanh xoắn | N·m/rad
+$J_{col}$ | Quán tính cột lái quy đổi | kg·m²
+$C_{col}$ | Hệ số cản của cột lái | N·m·s/rad
+$T_f$ | Biên độ ma sát khô của cột lái | N·m
+$n_{st}$ | Tỉ số truyền từ trục lái dưới tới góc bánh xe trước | –
+$T_s$ | Mô-men thanh xoắn | N·m
+$T_a$ | Mô-men trợ lực của động cơ trợ lực | N·m
+$T_r$ | Mô-men phản lực mặt đường quy đổi về trục lái | N·m
+$T_{ref}$ | Mô-men lái mục tiêu | N·m
+$e_T$ | Sai số bám mô-men, $e_T=T_s-T_{ref}$ | N·m
+$T_{a,cmd}$ | Lệnh mô-men trợ lực của bộ điều khiển | N·m
+$T_{a,lim}$ | Lệnh đã bị chặn bởi giới hạn trợ lực, đưa vào động cơ trợ lực | N·m
+$T_{a,max}$ | Giới hạn mô-men trợ lực | N·m
+$T_{s,m}$, $v_m$, $a_{y,m}$ | Tín hiệu đo của $T_s$, $v$, $a_y$ (có nhiễu, lượng tử hóa, chu kỳ cập nhật) | như đại lượng gốc
+$v$ | Vận tốc dọc của xe | m/s
+$\mu$ | Hệ số bám giữa lốp và mặt đường | –
+$a_y$ | Gia tốc ngang của xe | m/s²
+$\beta$ | Góc trượt hông của thân xe | rad
+$\gamma$ | Tốc độ quay của xe quanh trục đứng | rad/s
+$\delta_f$ | Góc bẻ bánh trước | rad
+$\alpha_f$, $\alpha_r$ | Góc trượt của cầu trước, cầu sau | rad
+$m$ | Khối lượng xe | kg
+$I_z$ | Mô-men quán tính của xe quanh trục đứng | kg·m²
+$F_{yf}$, $F_{yr}$ | Lực ngang của cầu trước, cầu sau | N
+$C_{\alpha f}$, $C_{\alpha r}$ | Độ cứng góc trượt của cầu trước, cầu sau | N/rad
+$K_{max}$ | Độ dốc lớn nhất của bản đồ trợ lực | –
+$T_{s0}$ | Ngưỡng vùng chết của bản đồ trợ lực | N·m
+$M$ | Bản đồ trợ lực, mô-men trợ lực theo $v$ và $T_s$ | N·m
+$s_m$ | Độ dốc của bản đồ tại điểm làm việc | –
+$\bar{s}$ | Độ dốc trung bình của bản đồ giữa hai nghiệm | –
+$\Delta T_r$, $\Delta T_s$ | Thay đổi của $T_r$ và của $T_s$ khi hệ số bám đổi | N·m
+$\tau_{j,in}$, $\tau_{j,out}$ | Hằng số thời gian vào và ra của khâu bù $j$ ($j=1$ sớm pha, $j=2$ trễ pha) | s
+$g_{min}$ | Mức làm chậm cho phép của khâu trễ pha | –
+$u_{map}$ | Đầu ra của khâu bù, lệnh của nhánh Map | N·m
+$K_p$ | Hệ số tỉ lệ của PID | –
+$T_i$, $T_d$ | Thời gian tích phân và thời gian vi phân của PID | s
+$K_i$, $K_d$ | Hệ số tích phân $K_p/T_i$ và hệ số vi phân $K_pT_d$ | 1/s, s
+$N$ | Hệ số lọc của khâu vi phân, $\tau_f=T_d/N$ | –
+$\tau_f$ | Hằng số thời gian của bộ lọc khâu vi phân | s
+$T_t$, $K_{aw}$ | Hằng số thời gian chống bão hòa tích phân và nghịch đảo của nó, $K_{aw}=1/T_t$ | s, 1/s
+$u_P$, $u_I$, $u_D$ | Thành phần tỉ lệ, tích phân, vi phân của nhánh PID | N·m
+$u_{PID}$ | Lệnh của nhánh PID, $u_P+u_I+u_D$ | N·m
+$R$ | Chỉ tiêu sai số bám của một lần chạy CALIB, trung bình nhân của ba nhóm | %
+$S$ | Độ ồn của mô-men trợ lực, RMS của phần còn lại sau lọc thông thấp | N·m
+$\bar{R}$, $\bar{S}$ | Giá trị trung bình của $R$ và $S$ trên năm seed | %, N·m
+$J$ | Tích $\bar{R}\bar{S}$, tiêu chí chọn điểm cuối | %·N·m
+$e_{rel}$, $e_{rel,max}$ | Sai lệch tương đối trong cửa sổ giữ cua và lớn nhất trên các cửa sổ | %
+$E_{RMS}$ | Căn trung bình bình phương của $e_T$ trên khoảng 2 đến 100 s | N·m
+$\epsilon_w$ | Độ lệch tương đối có dấu của $T_s$ so với $T_{ref}$ trong cửa sổ $w$ | %
+$\Delta(A,B)$ | Chênh lệch tương đối của một chỉ tiêu giữa bộ A và bộ B | %
+$e_{RMS}$, NRMSE | Sai số hiệu dụng và sai số hiệu dụng chuẩn hóa của mô hình so với số đo (Chương 5) | như đại lượng đo, %
+$K_{us}$ | Hệ số không đủ lái của xe | độ/g
+$M_w$ | Mô-men quanh trụ lái ở phía bánh xe, tính từ lực thanh giằng lái (Chương 5) | N·m

@@ -1,0 +1,108 @@
+CHƯƠNG 1. TỔNG QUAN
+
+1.1. Hệ thống lái trợ lực điện trên ô tô
+
+Hệ thống lái phải đáp ứng hai yêu cầu trái ngược nhau: lái nhẹ khi đỗ xe và chạy chậm, nhưng khi chạy nhanh vẫn để người lái cảm nhận rõ phản lực từ mặt đường [1]. Hệ trợ lực giảm lực quay vô-lăng; ngày nay phần lớn xe du lịch dùng trợ lực lái điện (EPS, Electric Power Steering, hệ trợ lực dùng động cơ điện) thay cho hệ thủy lực [2]. EPS nhẹ hơn và dễ bảo dưỡng hơn vì không cần bơm, dầu và ống dẫn [4], và đặc tính trợ lực chỉnh được bằng phần mềm, có thể phối hợp với các hệ điều khiển điện khác trên xe [2]. Vì vậy bộ điều khiển trợ lực quyết định cảm giác lái, và đó là đối tượng mà luận văn quan tâm.
+
+Theo vị trí đặt động cơ, EPS có bốn kiểu phổ biến: động cơ gắn vào cột lái (column-assist), vào trục bánh răng (pinion-assist), trực tiếp vào thanh răng (rack-assist), và vào thanh răng qua một cụm bánh răng riêng (double pinion-assist) [3]. Kiểu cột lái có cụm trợ lực nằm trong khoang cabin nên không cần chống nước, phù hợp với xe nhỏ có lực thanh răng nhỏ [5]. Luận văn nghiên cứu kiểu này, gọi là C-EPS (Column-type EPS); Hình 1.1 là ảnh một cụm cột lái trợ lực điện tháo từ xe, với động cơ (hình trụ, bên phải ảnh) gắn vào cột lái qua hộp giảm tốc và vô-lăng ở bên trái.
+
+[Hình 1.1: Cụm cột lái trợ lực điện. Cụm tháo từ một xe, có thêm chú thích tiếng Việt. Ảnh gốc: Samf4u, Wikimedia Commons, giấy phép CC BY-SA 4.0 [6]. | Documents/Thesis/figures/Hinh_1_1_EPAS_column.jpg@12]
+
+Trong hệ C-EPS, bộ điều khiển điện tử (ECU, Electronic Control Unit) nhận mô-men thanh xoắn và vận tốc xe, rồi xác định mô-men trợ lực của động cơ dựa trên các đường đặc tính lập sẵn [3]. Cảm giác lái vì thế phụ thuộc chủ yếu vào cách ECU biến mô-men đo được thành mô-men trợ lực. Cấu tạo của hệ được trình bày ở mục 2.1.
+
+1.2. Hiện tượng trợ lực thừa trên mặt đường trơn
+
+1.2.1. Bản đồ trợ lực trong bộ điều khiển EPS
+
+Trong thực hành, ECU lưu một bản đồ trợ lực (assist map), tức bảng tra hai chiều cho mô-men trợ lực theo mô-men thanh xoắn đo được và vận tốc xe. Vì mô-men trợ lực phần lớn do bản đồ quyết định, hình dạng bản đồ là yếu tố ảnh hưởng nhiều nhất tới cảm giác lái [7]. Độ dốc của bản đồ lớn nhất khi xe đứng yên và giảm dần khi vận tốc tăng, bởi khi đỗ xe cần mô-men lớn nhất để quay bánh xe, còn khi chạy nhanh vô-lăng phải nặng hơn để xe ổn định [2]. Cảm giác lái do bản đồ tạo ra được chỉnh bằng thử nghiệm trên xe thật, và công việc chỉnh này tốn nhiều thời gian [8].
+
+Bản đồ không dùng riêng được: độ lợi lớn ở vận tốc thấp và tính phi tuyến của bản đồ có thể làm hệ lái mất ổn định, gây rung hoặc phân kỳ, nên bản đồ luôn đi kèm khâu bù ổn định. Lee và cộng sự [2] phân tích điều kiện ổn định và dùng khâu bù sớm – trễ pha (lead-lag, ghép một khâu sớm pha với một khâu trễ pha). Bộ điều khiển EPS thông thường vì thế gồm bản đồ trợ lực, logic ổn định, và các logic phụ để chỉnh đặc tính động như giảm chấn, quán tính và ma sát [7]. Trong luận văn, tên Map chỉ tổ hợp của bản đồ trợ lực và khâu bù sớm – trễ pha.
+
+1.2.2. Ảnh hưởng của mặt đường ướt và trơn đến cảm giác lái
+
+Mặt đường ướt không phải trường hợp hiếm: theo Cục Đường cao tốc Liên bang Hoa Kỳ (FHWA, Federal Highway Administration), hơn 77 % số vụ va chạm liên quan đến thời tiết xảy ra khi mưa hoặc mưa phùn [9]. Số liệu này không tách riêng vai trò của hệ thống lái; nó chỉ cho thấy cần xét hành vi của hệ thống lái trên mặt đường ướt.
+
+Khi hệ số bám giữa lốp và mặt đường giảm, người lái cảm nhận sự thay đổi qua mô-men ở vô-lăng. Mô-men tự lựa của lốp tăng theo góc trượt trong vùng tuyến tính rồi giảm mạnh khi vượt khỏi vùng đó; trên đường có hệ số bám thấp vùng này hẹp hơn nhiều nên bị vượt thường xuyên hơn, khiến lực lái giảm đáng kể và người lái mất cảm giác đường [10]. Nếu hệ trợ lực vẫn cho trợ lực như trên đường khô thì lực lái còn lại nhỏ bất thường, và người lái thiếu kinh nghiệm có thể bẻ lái nhiều hơn mức cần thiết trong khúc cua và có nguy cơ mất kiểm soát xe [10,11].
+
+1.2.3. Cơ chế phát sinh trợ lực thừa
+
+Bản đồ chỉ nhận mô-men thanh xoắn và vận tốc xe, không nhận thông tin về mặt đường [1,11]. Hơn nữa, đặc tính trợ lực truyền thống được thiết kế cho điều kiện đầy tải và hệ số bám cao, để bảo đảm lái nhẹ trong trường hợp cần mô-men lớn nhất [1]. Vì vậy ở mọi điều kiện nhẹ hơn, trong đó có mặt đường trơn, hệ cấp nhiều trợ lực hơn mức cần thiết; hiện tượng này gọi là trợ lực thừa (over-assist).
+
+Mô-men phản lực còn chịu ảnh hưởng của ma sát trong hệ lái [12], nên sai lệch giữa trợ lực của bản đồ và nhu cầu thực không chỉ do mặt đường. Bản đồ cũng chỉ bù được một phần thay đổi do hệ số bám: khi hệ số bám giảm làm mô-men phản lực giảm, bản đồ giảm trợ lực theo mô-men thanh xoắn nhưng người lái vẫn cảm nhận một phần của lượng thay đổi, và phần đó càng nhỏ khi bản đồ càng dốc (phân tích ở mục 3.3.4). Độ dốc lớn làm tăng độ lợi vòng, khuếch đại nhiễu cảm biến và thu hẹp dự trữ ổn định, tức khoảng còn lại trước khi vòng điều khiển mất ổn định [2,7], nên độ dốc của bản đồ không thể tăng tùy ý.
+
+1.2.4. Vấn đề nghiên cứu
+
+Luận văn đặt ra bài toán: giảm sai lệch mô-men ở vô-lăng khi điều kiện mặt đường thay đổi, mà vẫn giữ nguyên bản đồ và khâu bù đã được hiệu chỉnh trên đường khô, và không cần biết hệ số bám của mặt đường.
+
+1.3. Tình hình nghiên cứu
+
+Các nghiên cứu về vấn đề này đi theo ba hướng: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và thêm hoặc thay bằng một vòng phản hồi mô-men lái. Bảng 1.1 ở cuối mục tóm tắt chín công trình tiêu biểu; cột hạn chế gồm cả điều các tác giả tự nêu lẫn nhận xét của luận văn khi so với bài toán ở mục 1.2.
+
+1.3.1. Hiệu chỉnh trợ lực theo điều kiện mặt đường
+
+Li và Xia [13] lập đường đặc tính trợ lực cho từng loại điều kiện đường trên mô hình ADAMS/Car (phần mềm mô phỏng hệ nhiều vật) và chọn đường đặc tính theo thời gian thực nhờ nhận dạng điều kiện đường bằng mạng nơ-ron BP (Back Propagation, mạng truyền ngược); kết quả chỉ ở mức mô phỏng. Bảng mô-men vô-lăng lý tưởng theo vận tốc và gia tốc ngang của [13], trình bày ở mục 2.5, được luận văn dùng làm cơ sở xây dựng mô-men lái mục tiêu (mục 3.2.1). Li và cộng sự [1] thiết kế nhiều bản đồ theo tải trục trước và hệ số bám, đánh giá bằng đồng mô phỏng TruckSim (phần mềm mô phỏng động lực học xe tải) và Simulink, chưa có kiểm chứng thực nghiệm; cùng nhóm, [11] hiệu chỉnh trợ lực theo hệ số bám và cộng một dòng bù, nhưng dòng bù làm đáp ứng quá độ khi lái xấu đi.
+
+Fan và cộng sự [10] cấp dòng bù cho động cơ với hệ số bù do logic mờ tính từ hệ số ma sát lốp - đường ước lượng và từ vận tốc xe, giới hạn ở 25 % để không làm việc đánh lái nặng thêm quá mức. Điểm chung của các công trình này là cần thông tin mặt đường do một khâu nhận dạng hoặc ước lượng cung cấp, và vẫn dùng bản đồ làm phần chính của trợ lực, nên giới hạn về độ dốc của bản đồ không được giải quyết; mức bù ở [10] không gắn với một mô-men lái mục tiêu.
+
+1.3.2. Điều khiển mờ và mờ nơ-ron
+
+Saifia và cộng sự [14] biểu diễn phần phi tuyến của EPS bằng mô hình mờ Takagi-Sugeno và đưa ra điều kiện ổn định hóa, với lực ngang của lốp coi là tỉ lệ với góc trượt. Nguyen và cộng sự [15] dùng hệ suy diễn mờ nơ-ron thích nghi (ANFIS, Adaptive Neuro-Fuzzy Inference System) kết hợp điều khiển hướng trường cho động cơ, kiểm chứng bằng ba kịch bản mô phỏng; chính các tác giả nêu ANFIS đòi hỏi tính toán phức tạp, phụ thuộc việc hiệu chỉnh tập luật, và thay đổi hệ số bám có thể ảnh hưởng đến độ bền vững của hệ. Hai công trình nhắm tới ổn định hoặc bám sát trên mô hình hệ lái, chưa trực tiếp xét sai lệch mô-men do hệ số bám thay đổi trên mô hình lốp phi tuyến.
+
+1.3.3. Điều khiển phản hồi mô-men lái
+
+Zhao và cộng sự [4] dùng hai vòng: vòng ngoài là đường đặc tính lái cho mô-men trợ lực tham chiếu, vòng trong là bộ điều khiển PID (Proportional - Integral - Derivative, tỉ lệ - tích phân - vi phân) làm cho mô-men trợ lực thực bám mô-men tham chiếu đó; đại lượng được bám là mô-men do bản đồ yêu cầu, không phải mô-men mà người lái cần cảm nhận, và công trình không xét sự thay đổi của hệ số bám. Lee và cộng sự [8] bám trực tiếp mô-men lái mục tiêu lập từ dữ liệu thử xe có cảm giác lái được đánh giá cao, bằng bộ điều khiển trượt thích nghi; lực thanh răng danh định tính từ mô hình lốp tuyến tính, và kết quả được kiểm chứng bằng mô phỏng và HILS (Hardware-In-the-Loop Simulation, mô phỏng có phần cứng trong vòng). Lee và cộng sự [7] tách khối tạo cảm giác lái khỏi khối phản hồi mô-men; thử nghiệm trên xe thật ở trạng thái đỗ so sánh PID, bộ bù sớm – trễ pha và LQG (Linear Quadratic Gaussian, điều khiển tuyến tính bậc hai kèm bộ ước lượng Gauss), cùng kèm bộ quan sát nhiễu (DOB, Disturbance Observer), và bộ bù sớm – trễ pha cho sai số bám nhỏ nhất, trong khoảng 0.1 N·m. Điểm chung của [8] và [7] là thay bản đồ bằng bộ điều khiển phản hồi, nên phần trợ lực mà bản đồ đang cung cấp trên đường khô không còn được giữ lại.
+
+@@W 15 13 28 18 26
+Bảng 1.1: Các công trình liên quan và hạn chế đối với bài toán của luận văn
+Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối với bài toán
+Li và Xia (2012) [13] | Hiệu chỉnh trợ lực | Chọn đường đặc tính trợ lực theo mặt đường nhận dạng bằng mạng nơ-ron BP | Mô phỏng ADAMS/Car | Cần nhận dạng mặt đường; chỉ chọn trong các đường lập sẵn
+Li và cộng sự (2023) [1] | Hiệu chỉnh trợ lực | Nhiều bản đồ theo tải trục trước và hệ số bám, mô-men cản lái xác định bằng mạng nơ-ron BP | Đồng mô phỏng TruckSim và Simulink | Cần tải trục và hệ số bám; chưa có kiểm chứng thực nghiệm
+Fan và cộng sự (2014) [10] | Bù dòng động cơ | Hệ số bù từ hệ số ma sát ước lượng và vận tốc, tính bằng logic mờ, giới hạn 25 % | Mô phỏng Simulink; thử vật lý để kiểm chứng mô hình | Cần ước lượng hệ số ma sát; hệ số bù không gắn với mô-men lái mục tiêu
+Li và cộng sự (2020) [11] | Hiệu chỉnh trợ lực, bù dòng động cơ | Hệ số trợ lực theo mô-men cản lái; dòng bù theo hệ số bám | Đồng mô phỏng TruckSim và Simulink | Cần hệ số bám; dòng bù làm đáp ứng quá độ xấu đi
+Saifia và cộng sự (2015) [14] | Điều khiển mờ | Mô hình mờ Takagi-Sugeno của EPS, ổn định hóa khi dòng động cơ bị giới hạn | Mô phỏng | Lực ngang lốp tuyến tính theo góc trượt; tập trung ổn định hóa; bão hòa gây rung
+Nguyen và cộng sự (2025) [15] | Điều khiển mờ nơ-ron | ANFIS kết hợp điều khiển hướng trường | Mô phỏng ba kịch bản | Tác giả nêu độ phức tạp tính toán và ảnh hưởng của hệ số bám tới độ bền vững
+Zhao và cộng sự (2011) [4] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; hiệu chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu, không phải mô-men người lái cần cảm nhận; không xét hệ số bám
+Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HILS | Lực thanh răng danh định từ lốp tuyến tính; thay thế bản đồ
+Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Phản hồi mô-men lái mục tiêu lập từ lực thanh răng, thiết kế theo miền tần số, bộ quan sát nhiễu | Mô phỏng và thử trên xe ở trạng thái đỗ | Kiểm chứng ở xe đỗ; thay thế bản đồ
+
+1.4. Khoảng trống nghiên cứu
+
+Hướng thứ nhất giảm được trợ lực thừa nhưng cần thông tin mặt đường và vẫn bị giới hạn bởi độ dốc của bản đồ. Hướng thứ hai tập trung vào ổn định, chưa trực tiếp xử lý sai lệch mô-men do mặt đường. Hướng thứ ba có đại lượng mục tiêu rõ ràng và nhờ phản hồi có khả năng khử sai lệch xác lập, nhưng các công trình đã khảo sát hoặc bám mô-men do bản đồ yêu cầu [4], hoặc thay bản đồ và được thử với lốp đơn giản [8], đường khô hoặc xe đứng yên [7]. Trong các tài liệu đã khảo sát, luận văn chưa thấy một thiết kế đồng thời giữ lại bản đồ và khâu bù hiện có, thêm phản hồi theo mô-men lái mục tiêu, và được thử với lốp phi tuyến khi hệ số bám thay đổi.
+
+Để lấp khoảng trống này, luận văn phản hồi sai lệch giữa mô-men đo được và một mô-men lái mục tiêu tính từ vận tốc xe và gia tốc ngang theo bảng mô-men ưa thích của người lái [13], bảng có xu hướng khớp với số đo trên xe thật [18]. Hai đại lượng này đều đo được trên xe, nên cách làm không đòi hỏi ước lượng hệ số bám, trong khi bản đồ và khâu bù được giữ nguyên. Bộ điều khiển PID phù hợp với phản hồi này vì thành phần tích phân khử sai số mô-men xác lập mà không cần biết mặt đường, và PID đã được dùng cho phản hồi mô-men ở [4] và [7]. Điều khiển mờ [14,15] và các bộ điều khiển dựa mô hình không được chọn vì hai lý do. Chúng thay toàn bộ bộ điều khiển trợ lực, tức bỏ bản đồ đã hiệu chỉnh, trái với yêu cầu giữ nguyên bản đồ. Ngoài ra chính [15] nêu ANFIS tính toán phức tạp và phụ thuộc việc chỉnh tập luật, còn [14] thiết kế ổn định hóa chứ không bám mô-men lái mục tiêu.
+
+Tuy vậy, PID đứng một mình sẽ thay thế bản đồ nên mất phần trợ lực mà bản đồ đã cung cấp cho đường khô. Luận văn vì thế đề xuất MapPID, một nhánh PID mắc song song với bản đồ và khâu bù: bản đồ tiếp tục cấp phần trợ lực đó, nhánh PID chỉ phải sửa phần bản đồ để lại, chủ yếu là sai số xác lập khi hệ số bám thay đổi, với điều kiện vòng điều khiển ổn định và động cơ không bão hòa. Cách làm này giữ nguyên bản đồ và khâu bù đã được chỉnh bằng thử nghiệm trên xe thật [8]; với mỗi xe, cần chỉnh bốn tham số của nhánh PID và lập bảng mô-men lái mục tiêu khớp với bản đồ của xe (mục 3.5.3).
+
+1.5. Mục tiêu và đóng góp của luận văn
+
+Mục tiêu của luận văn là nghiên cứu cấu trúc MapPID, trong đó một nhánh PID được cắm thêm vào bản đồ trợ lực sẵn có, để giảm sai lệch giữa mô-men thanh xoắn và mô-men lái mục tiêu khi hệ số bám của mặt đường thay đổi, và đánh giá cấu trúc này so với Map và PID trong cùng điều kiện.
+
+Để đạt mục tiêu đó, luận văn xây dựng mô hình phi tuyến của cột lái, lốp và thân xe cùng mô-men lái mục tiêu; thiết kế ba bộ điều khiển Map, PID và MapPID; chọn tham số của ba bộ theo cùng một quy tắc trên mặt Pareto (tập các bộ tham số mà không bộ nào khác tốt hơn đồng thời ở cả hai chỉ tiêu) của sai số bám và độ ồn mô-men trợ lực; đánh giá ba bộ trên các kịch bản độc lập với kịch bản hiệu chỉnh, dưới nhiễu cảm biến; kiểm tra các kết luận khi tham số của xe lệch khỏi giá trị danh định; xác thực phương trình lốp và thân xe bằng số đo công khai của hai xe; và chạy mã của ba bộ điều khiển trên vi điều khiển trong vòng mô phỏng.
+
+Các đóng góp chính của luận văn gồm:
+
+@@L13 - Đề xuất MapPID, cấu trúc cắm thêm một nhánh PID song song với bản đồ trợ lực mà không sửa bản đồ, không cần ước lượng hệ số bám; với mỗi xe cần chỉnh bốn tham số của nhánh PID cùng một bảng mô-men lái mục tiêu khớp với bản đồ của xe (Chương 3).
+@@L13 - So sánh Map, PID và MapPID trên mô hình phi tuyến liên kết cột lái, lốp và thân xe, với tham số mỗi bộ chọn trên mặt Pareto theo cùng một quy tắc (Chương 3 và 4); MapPID giữ sai số bám thấp hơn Map nhiều lần, còn khác biệt với PID nhỏ hơn nhiều và phụ thuộc kịch bản.
+@@L13 - Kiểm tra độ bền vững của các kết luận khi tham số xe sai lệch (mục 4.8), phân tích nhánh bản đồ có góp phần vào khoảng cách giữa MapPID và PID khi lái liên tục hay không (mục 4.6), và xác thực một phần phương trình của đối tượng bằng số đo trên xe thật (mục 5.1).
+
+1.6. Đối tượng và phạm vi nghiên cứu
+
+1.6.1. Đối tượng nghiên cứu
+
+Đối tượng nghiên cứu là hệ C-EPS lắp trên một xe du lịch dạng sedan, cùng ba bộ điều khiển trợ lực Map, PID và MapPID. Thông số cột lái lấy từ Lee và cộng sự [2], thân xe từ Rajamani [16], lốp từ Pacejka [17], và các giá trị không tìm được nguồn do luận văn tự chọn; nguồn của từng thông số ghi ở mục 3.1.4. Bộ số này không thuộc một xe thực cụ thể, nên kết quả số gắn với nó; điều có thể chuyển sang xe khác là quy trình chọn tham số, trong đó mỗi xe cần chỉnh lại bốn tham số của nhánh PID và lập bảng mô-men lái mục tiêu khớp với bản đồ của xe đó.
+
+1.6.2. Phạm vi nghiên cứu
+
+Kết quả về bộ điều khiển thu được bằng mô phỏng trên máy tính; mã của bộ điều khiển được chạy thêm trên vi điều khiển trong vòng mô phỏng, còn thử nghiệm trên hệ lái thật hay trên xe thật chưa thực hiện. Phương trình của đối tượng chỉ được xác thực một phần bằng số đo công khai của hai xe khác (Chương 5). Góc vô-lăng được cho trước, không có mô hình người lái trong vòng điều khiển, nên mô-men thanh xoắn đáp ứng tự do với thay đổi của mặt đường và của bộ điều khiển. Chỉ xét chuyển động ngang và chuyển động quay quanh trục đứng của thân xe, với vận tốc dọc xem như không đổi trong các phương trình ngang. Cảm biến có nhiễu, lượng tử hóa và chu kỳ cập nhật, còn động cơ trợ lực được mô hình hóa bằng khâu quán tính bậc nhất. Hệ số bám của mặt đường là đầu vào của mô hình, nhưng bộ điều khiển không ước lượng nó. Giới hạn mô-men trợ lực $T_{a,max}$ được tính từ nhu cầu trên đường khô (mục 3.2.3), không đại diện cho năng lực của một động cơ thương mại.
+
+1.7. Phương pháp nghiên cứu
+
+Tham số của các bộ điều khiển được chọn trên một kịch bản hiệu chỉnh riêng, gọi là CALIB, dài 140 s. Mỗi bộ được quét tham số; kết quả của mỗi bộ là một mặt Pareto của hai chỉ tiêu: sai số bám (RMS, Root Mean Square, căn trung bình bình phương, của sai lệch mô-men so với mô-men lái mục tiêu, tính theo phần trăm mô-men lái mục tiêu) và độ ồn của mô-men trợ lực. Điểm cuối cùng được chọn trên mặt Pareto theo cùng một quy tắc cho cả ba bộ, với các điều kiện chung về ổn định và sai lệch giữ cua.
+
+Ba bộ điều khiển sau đó được đánh giá trên ba kịch bản độc lập với kịch bản hiệu chỉnh, mỗi kịch bản dài 100 s: giữ cua ổn định trên đường khô, đổi vận tốc và hệ số bám khi đang cua, và đánh lái liên tục. Mỗi kịch bản được chạy với năm chuỗi nhiễu cảm biến khác nhau, và số liệu báo cáo là trung bình kèm độ lệch chuẩn giữa các chuỗi nhiễu. Độ bền vững của kết quả được kiểm tra bằng cách thay đổi từng nhóm tham số của xe trong khoảng ±20 % quanh giá trị danh định.
+
+Cuối cùng, phương trình lốp và thân xe được xác thực bằng số đo công khai của hai xe: một xe có thông số công bố kèm số đo, và một xe chỉ có số đo, với độ cứng lốp nhận dạng trên một phần số đo rồi chấm trên phần còn lại. Mã C của ba bộ điều khiển được chạy trên vi điều khiển STM32F411 trong khi đối tượng chạy trong Simulink trên máy tính (PIL, Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng), để kiểm chứng việc cài đặt thuật toán, thời gian tính và sự trùng khớp với mô phỏng.
+
+1.8. Cấu trúc luận văn
+
+Luận văn gồm sáu chương. Chương 1 trình bày tổng quan về hệ thống lái trợ lực điện, hiện tượng trợ lực thừa, tình hình nghiên cứu, mục tiêu và phạm vi của luận văn. Chương 2 trình bày cơ sở lý thuyết từ các tài liệu đã công bố: động lực học cột lái, lốp và thân xe, mô-men lái mong muốn của người lái, bản đồ trợ lực và bộ điều khiển PID. Chương 3 trình bày mô hình hệ thống nghiên cứu, mô-men lái mục tiêu, ba bộ điều khiển và cấu trúc MapPID đề xuất. Chương 4 trình bày việc hiệu chỉnh tham số và đánh giá ba bộ điều khiển bằng mô phỏng, kể cả độ bền vững khi thông số xe thay đổi. Chương 5 trình bày thực nghiệm kiểm chứng: xác thực mô hình bằng số đo trên xe thật và chạy bộ điều khiển trên vi điều khiển. Chương 6 nêu kết luận, hạn chế và hướng phát triển.
