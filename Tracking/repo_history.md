@@ -10,11 +10,13 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 157 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 159 commit)
 
 
-### 2026-11-27 (PC 7)
+### 2026-11-27 (PC 9)
 
+- 12:33 d559b583 [PC] References: add jkk_dataset_03 (no stated licence, repository must stay private); GOLF_B log compressed
+- 12:30 d833d77c [PC] repo_history updated
 - 12:30 e64ea521 [PC] References: add the extracted KIT dataset (CC BY-SA 4.0, DOI 10.35097/44a91t97pmnha1k9) with attribution
 - 11:48 6c12f5a7 [PC] repo_history updated
 - 11:47 970f9619 [PC] Thesis v3: six-chapter restructure per advisor comments, front matter and chapters 1-3 (docx, pdf), thesis chat log
@@ -293,3 +295,4 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - 2026-11-27 11:39 [PC] 2026-11-27: Chuong 6 ban le viet lai den het muc Golf (Documents/Thesis/Verification/chuong6_xacthuc.pdf). Viec cho sua: bo phan he so khong du lai (Tracking/historychat_golf_b.md).
 - 2026-11-27 11:48 [PC] 2026-11-27: luan van ban sap xep lai 6 chuong, phan dau va Chuong 1-3 (Documents/Thesis/draft/v3/luanvan_v3_C1-C3.pdf, 52 trang); viec treo trong Tracking/historychat_thesis.md
 - 2026-11-27 12:30 [PC] 2026-11-27: them References/Dataset_KIT (ban giai nen, 164 MB, CC BY-SA 4.0) vao git. Dataset_JKK chua day (nguon khong ghi giay phep), tai tu https://jkk-research.github.io/dataset/jkk_dataset_03/ va giai nen vao References/Dataset_JKK/jkk_dataset_03/.
+- 2026-11-27 12:33 [PC] 2026-11-27: repo da chuyen RIENG TU; them References/Dataset_JKK/jkk_dataset_03 (58 MB, khong co giay phep dang lai: khong chuyen cong khai lai neu chua xoa khoi lich su).
