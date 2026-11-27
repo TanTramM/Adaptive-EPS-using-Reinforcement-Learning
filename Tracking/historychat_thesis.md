@@ -1,59 +1,33 @@
 # Nhật ký khung THESIS (chỉnh sửa nội dung luận văn theo góp ý của thầy)
 
-## TRẠNG THÁI HIỆN TẠI (2026-11-27, sau Lượt 17)
+## TRẠNG THÁI HIỆN TẠI (2026-11-27, sau Lượt 20)
 
-- Cấu trúc sáu chương theo mục lục đã duyệt (Lượt 10). Nguồn ở `Documents/Thesis/draft/v3/` (`front_head.txt`, `lists.txt`, `ch1.txt` đến `ch5.txt`, `README.md`), dựng bằng `tools/build_thesis_v3.py [N]` rồi `txt2docx.py --thesis` và `docx2pdf_word.py --fields --save-docx`. Đầu ra: `luanvan_v3_C1-C3.*` (bản đã gửi thầy, giữ nguyên), `luanvan_v3_C1-C4.*`, `luanvan_v3_C1-C5.*` (90 trang, mới nhất).
-- `Documents/Thesis/luanvan.pdf` NAY LÀ bản v3 mới nhất (C1-C5, người dùng bảo Lượt 16); bản bảy chương cũ sao lưu ở `Desktop/Adaptive-EPS_backup_2026-11-27_luanvan_v2_truoc_thay_v3/`. `luanvan.docx` CHƯA thay được vì đang mở trong Word. Đừng chạy `tools/rebuild_thesis_v2.sh` (sẽ dựng lại bản bảy chương và ghi đè luanvan.*). `luanvan.txt`, `draft/v2/` chưa đụng.
-- Chương 6, danh mục tài liệu, phụ lục, công trình, lý lịch CHƯA làm. Chương 4, 5 CHƯA commit (người dùng chưa bảo).
-- Mục lục đã duyệt phần còn lại: C6 KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN (6.1, 6.2 hạn chế, 6.3), phụ lục A-C. Nguồn gợi ý cho C6: `draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/ch7.txt` (khung GOLF_B đã đồng bộ với 6.1 mới).
+- **Luận văn v3 sáu chương đã VIẾT XONG TOÀN BỘ phần chữ** ở `Documents/Thesis/draft/v3/`: `front_head.txt`, `lists.txt`, `ch1.txt` đến `ch6.txt`, `pubs.txt` (danh mục công trình), `appA.txt`, `appB.txt` (sinh bằng `tools/make_thesis_v3_appendix.py`), `appC.txt`, `bio.txt` (lý lịch), `README.md` (bảng nguồn và bảng đổi số). `python -I -X utf8 tools/build_thesis_v3.py` (không tham số) ghép thành `luanvan_v3.txt` (1558 dòng, 31 tài liệu được trích, tài liệu nháp [27] VDB không còn dùng nên bỏ); có tham số N thì chỉ ghép phần đầu và N chương (`luanvan_v3_C1-CN.txt`).
+- **CHƯA LÀM (việc đầu tiên của lượt sau):** (1) sửa TÊN ĐỀ TÀI theo ý thầy (xem Lượt 19) vào `front_head.txt`; (2) dựng Word và PDF của bản hoàn chỉnh: `txt2docx.py luanvan_v3.txt luanvan_v3.docx --thesis`, rồi `docx2pdf_word.py ... --fields --save-docx` (cần Word), xem từng trang (phần cuối: Chương 6, danh mục công trình, tài liệu tham khảo, Phụ lục A-C, lý lịch chưa từng được dựng ra trang), sửa lỗi; (3) chép `luanvan_v3.pdf/docx` đè `Documents/Thesis/luanvan.pdf/docx`.
+- **Hiện trạng các file đầu ra:** `luanvan_v3_C1-C3.*` (bản đã gửi thầy, 52 trang), `C1-C4.*` (76 trang), `C1-C5.*` (90 trang, chưa có Chương 6). `Documents/Thesis/luanvan.pdf` đang là bản C1-C5 (đã chép Lượt 17); `luanvan.docx` vẫn là bản bảy chương cũ (ngày 21/11) vì Word khóa file trên laptop; bản bảy chương cũ sao lưu ở `Desktop/Adaptive-EPS_backup_2026-11-27_luanvan_v2_truoc_thay_v3/`. KHÔNG chạy `tools/rebuild_thesis_v2.sh` (dựng lại bản bảy chương và ghi đè luanvan.*). `luanvan.txt`, `draft/v2/` chưa đụng.
+- Đã push lên git ở Lượt 20: toàn bộ file của khung THESIS (draft/v3, hình, tools, luanvan.pdf mới) đã vào commit `c3e0736` do khung VERIFY_P2 chạy `sync_repo.sh` (nó gom cả file của khung này); commit `562170f` của khung này chỉ còn nhật ký.
 
 ### VIỆC TREO (nhắc lại để không quên)
 
-1. Sửa hình SAU KHI thầy xem (người dùng chốt Lượt 13): Hình 2.2 vẽ mũi tên F_yf ngược chiều khi alpha_f > 0 (phải hướng về phía bánh đang chỉ), cùng ảnh với `Figures/main/Fig_3_Tire_force.png` của bài báo; nhãn "Motor" còn trong Hình 1.1, 2.1, 3.5, 3.9, 3.10 (thuật ngữ mới là "động cơ").
-2. (XONG Lượt 17) Đề mục 5.1 là "Xác thực mô hình bằng dữ liệu đo trên xe thực".
-3. Chương 6 và phụ lục phải có các mục mà Chương 1 đến 5 đã dẫn: 6.2 (giới hạn: kích thích chu kỳ 0.67 s chưa có trong CALIB, mức ±20 % và các ngưỡng do luận văn chọn), 6.3 (hướng phát triển: phép thử đặt bảng bản đồ bằng không trong MapPID), Phụ lục C.3 (chi tiết lưới tìm kiếm); áp bảng thuật ngữ thống nhất trong README.
-4. (XONG Lượt 17) Chương 5 đã ghép từ hai bản lẻ; nếu hai khung GOLF_B, VERIFY_P2 sửa tiếp bản lẻ thì phải ghép tay lại vào `draft/v3/ch5.txt` (bảng nguồn trong README).
-5. Hình của Chương 4 còn nhãn cũ, sửa sau khi thầy xem cùng nhóm ở mục 1: "(a) cả chuỗi" trong Hình 4.4, 4.6, 4.8 (hình của Chương 5 đã sửa ở Lượt 17) (nhãn `panel_all` ở `tools/make_fig_thesis_ch5_labels.json`, đổi thành "cả kịch bản" rồi chạy lại `tools/make_fig_thesis_ch5.m`). Hình 4.2 đã vẽ lại ở Lượt 14.
-6. Câu mới ở mục 4.2.3 (ngưỡng e_rel ban đầu 5 % rồi nâng lên 10 %, tìm lại cả ba bộ) lấy từ CLAUDE.md và PhuongPhap_TimThamSo.txt mục 13; người dùng xác nhận đúng ý chưa.
-7. Phản biện giả định còn chạm Chương 1-3, người dùng chưa yêu cầu: B1, B2 (mục tiêu tính từ a_y đo; bảng xác lập dùng làm mục tiêu động), B3 (Map không bù ma sát; câu "kết quả về cấu trúc" ở phần hiệu chỉnh), B6 (xóa tín hiệu cảnh báo mất bám).
+1. Sửa hình SAU KHI thầy xem (người dùng chốt Lượt 13): Hình 2.2 vẽ mũi tên F_yf ngược chiều khi alpha_f > 0 (phải hướng về phía bánh đang chỉ), cùng ảnh với `Figures/main/Fig_3_Tire_force.png` của bài báo; nhãn "Motor" còn trong Hình 1.1, 2.1, 3.5, 3.9, 3.10 (thuật ngữ mới là "động cơ"); nhãn "(a) cả chuỗi" còn trong Hình 4.4, 4.6, 4.8 (nhãn `panel_all` ở `tools/make_fig_thesis_ch5_labels.json`, đổi thành "cả kịch bản" rồi chạy lại `tools/make_fig_thesis_ch5.m`). Hình 4.2, 5.3, 5.5 đã vẽ lại ở Lượt 14, 17.
+2. Câu mới ở mục 4.2.3 (ngưỡng e_rel ban đầu 5 % rồi nâng lên 10 %, tìm lại cả ba bộ) lấy từ CLAUDE.md và PhuongPhap_TimThamSo.txt mục 13; người dùng xác nhận đúng ý chưa.
+3. Các ô [điền] của người dùng: chuyên ngành, mã ngành, ngày giao và hoàn thành nhiệm vụ, ngày sinh, nơi sinh, địa chỉ, quá trình đào tạo trong lý lịch; công trình chưa công bố có đưa vào danh mục hay không (`pubs.txt` hiện có một bản thảo JSTT); họ TRẦN hay TRẦM theo giấy tờ.
+4. Phụ lục A, B lấy bảng từ `draft/v2/luanvan_v1.txt` (đã kiểm tay hai ô khớp Bảng 5.5 và số seed 99999, chưa đối chiếu hết từng ô với csv); Phụ lục C viết lại theo mã nguồn hiện tại, chưa chạy thử từng tên script.
+5. Nếu hai khung GOLF_B, VERIFY_P2 sửa tiếp bản lẻ (`cho_gop/.../ch6.txt`, `Verification/muc_6_2_pil.txt`) thì phải ghép tay lại vào `draft/v3/ch5.txt` (bảng nguồn trong README).
+6. Phản biện giả định còn chạm Chương 1-3, người dùng chưa yêu cầu: B1, B2 (mục tiêu tính từ a_y đo; bảng xác lập dùng làm mục tiêu động), B3 (Map không bù ma sát; câu "kết quả về cấu trúc" ở phần hiệu chỉnh), B6 (xóa tín hiệu cảnh báo mất bám).
+7. Trên PC: Python là `C:/Users/Admin/anaconda3/python.exe` (laptop dùng `C:/Users/ADMIN/anaconda3/python.exe`); Word cần để dựng PDF; đường sao lưu trong quy tắc là `C:/Users/Admin/Desktop/...`.
 
 ## BẢN NÉN
 
-Nén lần cuối: Lượt 8 (khung mới tạo ở Lượt 13, gộp luôn khi tạo).
+Nén lần cuối: Lượt 20. Bản đầy đủ trước khi nén: `Desktop/Adaptive-EPS_backup_2026-11-27_historychat_thesis/` (laptop).
 
 - Lượt 1-3: đọc repo, nhật ký, md luận văn; nhận góp ý của thầy (bỏ chữ "đặt vấn đề", "lí do chọn đề tài" ở đề mục, không bỏ nội dung; chuẩn hóa thuật ngữ; lý thuyết của người khác vào chương 2, phần của mình vào chương 3 và 4; 4+5 gộp thành mô phỏng, 6 thành thực nghiệm). Người dùng ở máy công ty không vào được GitHub: gửi file kết quả lên khung chat.
 - Lượt 4-8: phân tích, đề xuất thứ tự việc; yêu cầu tách rõ lý thuyết và phần mình làm, đề mục tự nhiên, chuyên nghiệp, không đặt câu hỏi, tham khảo luận văn thạc sĩ Bách khoa; bản 7 chương bị chê quá dài. Lỗi: lần đầu không search khi được gợi ý tham khảo luận văn mẫu.
+- Lượt 9-10: gom còn 6 chương; nguồn luận văn mẫu là `References/luanvan_mau.pptx` (34 ảnh một luận văn thạc sĩ Bách khoa TP.HCM bảo vệ 6/2026, vào git ở commit c2ea3562). Mục lục sáu chương đầy đủ do người dùng duyệt (tham khảo mục lục BK TP.HCM mẫu 2026, điện tử 2013, kỹ thuật lạnh 2017, BK Hà Nội 2010): C1 TỔNG QUAN; C2 CƠ SỞ LÝ THUYẾT; C3 MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MAPPID; C4 MÔ PHỎNG VÀ ĐÁNH GIÁ (4.1 thiết lập; 4.2 hiệu chỉnh tham số 4.2.1-4.2.5; 4.3 kịch bản và chỉ tiêu; 4.4-4.6 ba kịch bản; 4.7 tổng hợp; 4.8 độ bền vững 4.8.1-4.8.3; 4.9 kết luận); C5 THỰC NGHIỆM KIỂM CHỨNG (5.1.1-5.1.5 xác thực mô hình; 5.2.1-5.2.4 PIL; 5.3); C6 KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN (6.1, 6.2 hạn chế, 6.3); phụ lục A-C.
+- Lượt 11-13: viết phần đầu, Chương 1 đến 3 (52 trang) vào `draft/v3`, dựng bằng `tools/build_thesis_v3.py`; kiểm công thức gốc tại PDF (Lee 2018, Li 2023, Li và Xia, Pacejka, Rajamani, Åström); đổi đề mục 1.2.2 thành "Ảnh hưởng của mặt đường ướt và trơn đến cảm giác lái"; người dùng chốt: Tóm tắt và Abstract có đúng một câu "đã được kiểm chứng" trên vi điều khiển; hình sửa sau khi thầy xem; sửa B7 (không nói "giữ nguyên cảm giác lái", mỗi xe cần bốn tham số nhánh PID và bảng mô-men lái mục tiêu khớp bản đồ) và FHWA ("during rain or mist conditions"); Chương 3 nêu rõ phần của luận văn, sửa câu tỉ số truyền 16 "sát biên dưới" (thực tế thấp hơn 3 %), đổi ký hiệu e_p0 thành e_c + t_0, giải thích 0.0104 N·m gồm lượng tử hóa; commit chỉ file của khung (không dùng sync_repo.sh vì khung khác đang sửa dở). Bài học: heredoc qua Bash làm mất dấu gạch ngược, script có LaTeX viết bằng công cụ Write hoặc Edit; bảng viết tắt vỡ ở nguồn cũ do `build_thesis_v2.py` chèn "NRMSE |" thiếu khoảng trắng.
+- Lượt 14-15: viết `ch4.txt` (4.1-4.9, 24 trang, 12 phương trình, 11 hình, 9 bảng) từ ch4, ch5a, ch5b của v2; (4.2) viết lại không dùng ngoặc nhọn thoát; mục 4.2.3 thêm câu lịch sử ngưỡng 5 % lên 10 %; bỏ câu "độ lệch của Map là điều phép so sánh muốn cho thấy"; Hình 4.2 vẽ lại bằng `make_fig_thesis_add.m` (`sel='4A'`); `build_thesis_v3.py` nhận tham số N; bản `C1-C4.*` 76 trang; bản `C1-C3.*` không đụng; không ghi đè `luanvan.*` khi chưa được bảo.
 
 ## NHẬT KÝ NGUYÊN VĂN
-
-### Lượt 9 (2026-11-27) - Người dùng: "quá dài, gom 5 6 chương; trong ref đâu có luận văn mẫu, lấy đâu ra?"
-- Gom còn 6 chương. Kiểm nguồn: `References/luanvan_mau.pptx` (34 ảnh một luận văn thạc sĩ Bách khoa TP.HCM bảo vệ 6/2026), tạo trên máy này 2026-11-20, vào git ở commit c2ea3562.
-
-### Lượt 10 (2026-11-27) - Người dùng: viết đề mục từng chương, mục; tự nhiên, chuyên nghiệp; tìm thêm mục lục luận văn Bách khoa
-- Đưa mục lục sáu chương đầy đủ; tham khảo mục lục luận văn BK TP.HCM (mẫu 2026; điện tử 2013; kỹ thuật lạnh 2017) và BK Hà Nội (2010) từ trang chia sẻ. Người dùng duyệt ở lượt sau.
-
-### Lượt 11 (2026-11-27) - Người dùng: "làm, từ đầu tới hết chương 2 trước, phần còn lại không ghi vào docx và pdf"
-- Viết `draft/v3` (phần đầu, Chương 1, Chương 2), `tools/build_thesis_v3.py`; kiểm công thức gốc tại PDF (Lee 2018, Li 2023, Li và Xia, Pacejka, Rajamani, Åström). PDF 30 trang, Word 0 vấn đề. Chương 2 chỉ còn lý thuyết của người khác. Thêm PIL vào 1.5-1.8. Sửa bảng viết tắt vỡ (nguồn luanvan.* hiện tại cũng lỗi: `tools/build_thesis_v2.py` chèn dòng "NRMSE |" thiếu khoảng trắng) và chú thích hướng đo góc trượt.
-- Bài học: heredoc qua Bash làm mất dấu gạch ngược; script có LaTeX viết bằng công cụ Write.
-
-### Lượt 12 (2026-11-27) - Người dùng: đề mục 1.2.2 "Điều kiện mặt đường ướt và trơn trong khai thác" nghe kì
-- Đổi thành "Ảnh hưởng của mặt đường ướt và trơn đến cảm giác lái"; dựng lại, gửi file.
-
-### Lượt 13 (2026-11-27) - Người dùng quyết 5 điểm; "làm xong thì làm tiếp chương 3, xong thì push lên lại"
-- (1) Tóm tắt, Abstract: thêm đúng một câu "đã được kiểm chứng" trên vi điều khiển (người dùng: "chỉ nói được verify thôi"). (2) Hình: sửa sau khi thầy xem. (3) Đề mục 5.1: sửa khi làm Chương 5. (4) Sửa B7 (bỏ "giữ nguyên cảm giác lái", nói rõ mỗi xe cần bốn tham số của nhánh PID và bảng mô-men lái mục tiêu khớp bản đồ) và FHWA "khi mưa hoặc mưa phùn" (đã kiểm trang FHWA: "during rain or mist conditions"). (5) Tạo nhật ký này, thêm một dòng vào Tracking/CLAUDE.md.
-- Viết `draft/v3/ch3.txt` (21 trang, 37 phương trình, 10 hình, 3 bảng): mô hình, mô-men lái mục tiêu, giới hạn, Map, PID, MapPID, so sánh; nêu rõ phần của luận văn. Sửa khi chuyển: câu tỉ số truyền 16 "sát biên dưới dải đo" sai (16 thấp hơn giá trị nhỏ nhất khoảng 3 %, phản biện C1); đổi ký hiệu e_p0 (cánh tay đòn tổng) thành e_c + t_0 để không trùng ký hiệu của tài liệu [1]; giải thích 0.0104 N·m gồm lượng tử hóa. PDF 52 trang, Word 0 vấn đề; đã xem từng trang chương 3.
-- Commit và push CHỈ file của khung này (draft/v3, build_thesis_v3.py, nhật ký, Tracking/CLAUDE.md), không dùng sync_repo.sh vì khung khác đang sửa dở Chương 6 (Verification, cho_gop, ba script trong tools/).
-
-### Lượt 14 (2026-11-27) - Người dùng: "tiếp tục làm chương 4, như theo dàn ý đã chốt"
-- Trả lời câu hỏi trước đó: bản v3 mới tới hết Chương 3, chưa có Chương 4 (đúng như nhật ký).
-- Viết `draft/v3/ch4.txt` (MÔ PHỎNG VÀ ĐÁNH GIÁ, 4.1 đến 4.9 đúng dàn ý Lượt 10, 24 trang, 12 phương trình, 11 hình, 9 bảng) từ ch4, ch5a, ch5b của v2; bảng nguồn và bảng đổi số nằm trong `draft/v3/README.md`. Số liệu giữ nguyên bản v2 (đã sinh từ csv), chỉ đổi số phương trình, hình, bảng, mục, tham chiếu sang Chương 3 và thuật ngữ thống nhất; đối chiếu nhanh `Documents/Thesis/figures/ch4_*.csv` và `ch5_numbers.csv` với Bảng 4.3, 4.4, 4.6.
-- Sửa khi chuyển: (4.2) viết lại không dùng `\{ \}` trong `\brack{}` (bản v2 cũng hiển thị sai "R = [∏] max(R_g,1)1/3"); mục 4.2.3 ghi thêm lịch sử ngưỡng 5 % lên 10 % (cần người dùng xác nhận); bỏ câu "độ lệch của Map là điều phép so sánh muốn cho thấy"; Hình 4.2 vẽ lại (nhãn trong `tools/make_fig_thesis_add_labels.json`, chạy `make_fig_thesis_add.m` với `sel='4A'`, chép ra `figures/Hinh_4_2_Flow.png`); `tools/build_thesis_v3.py` nhận tham số N (số chương), mặc định gồm Chương 4. Bảng 4.9 thêm `@@W` để không xuống dòng.
-- Dựng `luanvan_v3_C1-C4.docx/.pdf`: 76 trang, Word 0 vấn đề; đã xem từng trang Chương 4 (38-61), mục lục có đủ 4.1 đến 4.9 và các mục cấp 3. Bản `C1-C3` không đụng.
-- Bài học: heredoc Python qua Bash làm mất dấu gạch ngược (lần đầu sửa JSON nhãn hình không khớp chuỗi `\geq`); sửa file có LaTeX bằng công cụ Edit. Khung VERIFY_P2 (Lượt 33): chốt không lọc 3 Hz, Chương 5 sẽ bỏ câu lọc ở phần phương pháp.
-- Chưa commit: người dùng chưa bảo; khung khác đang sửa dở `Verification/`, `cho_gop/`, `historychat_golf_b.md`.
-
-### Lượt 15 (2026-11-27) - Người dùng: "gộp vô pdf và docx của luận văn chưa, nếu chưa thì làm đi"
-- Trả lời: Chương 4 đã nằm trong `luanvan_v3_C1-C4.docx/.pdf`; không ghi đè `Documents/Thesis/luanvan.*` (bản bảy chương v2) khi chưa được bảo; hỏi có thay không.
 
 ### Lượt 16 (2026-11-27) - Người dùng: "tôi muốn cập nhật thẳng luanvan.pdf luôn"
 - Sao lưu luanvan.pdf, luanvan.docx (bản ngày 21/11) ra `Desktop/Adaptive-EPS_backup_2026-11-27_luanvan_v2_truoc_thay_v3/`; chép bản C1-C4 đè luanvan.pdf. luanvan.docx báo "Device or resource busy" (đang mở trong Word), chưa thay.
@@ -66,3 +40,19 @@ Nén lần cuối: Lượt 8 (khung mới tạo ở Lượt 13, gộp luôn khi 
 - Kiểm toàn bản bằng script: mọi "mục", "Hình", "Bảng", số phương trình đều có đích, trừ mục 6.2, 6.3 (chờ Chương 6); số trong ngoặc còn lại là số của tài liệu ngoài ([16], [17]) hoặc số trong Bảng 5.2.
 - Dựng `luanvan_v3_C1-C5.*`: 90 trang, Word 0 vấn đề; đã xem từng trang Chương 5. Chép đè `Documents/Thesis/luanvan.pdf`; `luanvan.docx` vẫn bị Word khóa.
 - Chưa commit.
+
+### Lượt 18 (2026-11-27) - Người dùng: "sao chưa có chương kết luận? thêm vào và gen lại, thành một bài luận văn hoàn chỉnh"
+- Viết `draft/v3/ch6.txt` (KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN): 6.1 bảy nội dung (mô hình; ba bộ điều khiển; chọn tham số; đánh giá ba kịch bản; độ bền vững; xác thực với số đo hai xe; kiểm chứng trên vi điều khiển) và đoạn "Tóm lại"; 6.2 tám hạn chế (thêm hạn chế về mô hình góc nhỏ, và hạn chế thứ tám về phép chạy PIL kiểu chờ từng bước, một seed, một board, chưa phải HIL); 6.3 năm hướng phát triển (HIL và hệ lái thật; đưa người lái vào vòng; khép giả thuyết mục 4.6; nhánh PID thích nghi bằng RL; nhiều bộ tham số xe). Nguồn: `cho_gop/.../ch7.txt` (bản đã đồng bộ với 6.1 mới), đổi toàn bộ số mục, thuật ngữ, bỏ lý lẽ "đặt trước khi chạy".
+- Phần cuối: `pubs.txt`, `bio.txt` (chép từ v2, để [điền]); `appA.txt`, `appB.txt` sinh bằng `tools/make_thesis_v3_appendix.py` (bảng từ `draft/v2/luanvan_v1.txt` như `build_thesis_v2.py`, chữ và số mục theo v3; 68 cửa sổ CALIB, 17 biến thể); `appC.txt` viết lại (C.1 cấu trúc mã gồm Model/validation, PIL/; C.2 cách chạy lại gồm run_golf_b, run_kit_b, run_pil_all; C.3 chi tiết lưới tìm kiếm, đổi số phương trình (3.22), (3.23) và mục 4.2.4).
+- `tools/build_thesis_v3.py` viết lại: chế độ đầy đủ ghép front, ch1-ch6, pubs, danh mục tài liệu, appA-C, bio, `@@END` thành `luanvan_v3.txt`; danh mục tài liệu dựng lại theo thứ tự trích mới từ `luanvan_v1.txt` + `refs_ieee.txt` (số nháp 28 Sutton thành 31; số nháp 27 VDB không còn trích nên bỏ). Lỗi đã gặp: heredoc làm mất dấu gạch ngược trong code Python, viết lại file bằng công cụ Write và dùng hằng NL = chr(10).
+- Chưa dựng Word, PDF của bản đầy đủ và chưa xem từng trang phần cuối.
+
+### Lượt 19 (2026-11-27) - Người dùng và thầy chốt TÊN ĐỀ TÀI (nhiều tin nhắn)
+- Người dùng muốn tên gọn, đúng thuật ngữ ngành, không dùng "mô-men" trong tên ("T là torque"; tiếng Anh dùng torque, không dùng moment), không dùng "hiệu chỉnh bản đồ" (luận văn không sửa bản đồ). Tôi đưa nhiều phương án; thầy trả lời qua ảnh: bỏ "Nghiên cứu", bỏ "chiến lược" ở tiếng Việt, tiếng Anh giữ "strategy", "hệ số bám không rõ" nên dùng "điều kiện mặt đường".
+- TÊN CHỐT. Tiếng Việt: BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG ĐIỀU KIỆN MẶT ĐƯỜNG THAY ĐỔI. Tiếng Anh: AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS.
+- CHƯA SỬA vào file. Chỗ cần sửa trong `draft/v3/front_head.txt`: dòng 2 (tiêu đề đầu file, bìa lấy từ đây qua `@@TITLE16`), dòng 57 (tên tiếng Việt trên trang nhiệm vụ), dòng 58 (tên tiếng Anh). Hiện vẫn là tên cũ "ĐIỀU KHIỂN TRỢ LỰC LÁI ĐIỆN CỘT LÁI THEO MÔ-MEN LÁI MỤC TIÊU KHI HỆ SỐ BÁM MẶT ĐƯỜNG THAY ĐỔI". Sau khi sửa kiểm lại Tóm tắt, Abstract, Chương 1 xem có chỗ nào còn nhắc tên cũ hoặc "chiến lược"; tên phải khớp quyết định giao đề tài (hạn đơn điều chỉnh 27/11).
+
+### Lượt 20 (2026-11-27) - Người dùng: "cập nhật tiến độ vào file tracking, push hết những gì đã làm lên để tôi làm tiếp trên PC"
+- Nén nhật ký này (Lượt 9-15 vào bản nén; sao lưu bản đầy đủ ở Desktop laptop); hợp nhất TRẠNG THÁI HIỆN TẠI và VIỆC TREO.
+- Khi chuẩn bị commit thì thấy `git status` sạch: khung VERIFY_P2 vừa chạy `sync_repo.sh` (commit `c3e0736` rồi `5aada21`, thẻ [laptop], đã push) và đã gom cả file của khung này (draft/v3 đủ ch1-ch6, appA-C, pubs, bio, `luanvan_v3.txt`, `C1-C5.*`, hình, tools, `luanvan.pdf`) cùng file của GOLF_B và VERIFY_P2. Máy này là DESKTOP-KH7N3BB (laptop). Việc của lượt này chỉ còn commit nhật ký (`562170f`) rồi push; không dùng `sync_repo.sh`.
+- Làm tiếp trên PC: `git pull`; việc đầu tiên xem mục "CHƯA LÀM" ở TRẠNG THÁI HIỆN TẠI (sửa tên đề tài, dựng `luanvan_v3.docx/.pdf`, xem từng trang, chép đè `luanvan.pdf/docx`).
