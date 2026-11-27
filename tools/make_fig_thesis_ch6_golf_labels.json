@@ -1,0 +1,11 @@
+{
+  "t_xlabel": "Thời gian (s)",
+  "delta_ylabel": "Góc bánh trước (độ)",
+  "ay_ylabel": "a_y (m/s^2)",
+  "yaw_ylabel": "Vận tốc góc yaw (độ/s)",
+  "legend_meas": "Đo",
+  "legend_vr": "v\\cdot\\gamma đo",
+  "legend_fit": "Độ cứng nhận dạng",
+  "legend_thesis": "Thông số luận văn",
+  "legend_skip": "Không được chấm"
+}

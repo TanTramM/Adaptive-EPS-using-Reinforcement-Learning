@@ -1,60 +1,65 @@
 CHƯƠNG 6. XÁC THỰC ĐỐI TƯỢNG VÀ CHẠY BỘ ĐIỀU KHIỂN TRÊN VI ĐIỀU KHIỂN
 
-[Bản lẻ của Chương 6, ngày 26/11/2026, chưa gộp vào luận văn. Số mục, hình, bảng, phương trình và tài liệu tham khảo theo luận văn; các mục, phương trình và bảng ngoài Chương 6 được nhắc tới là của luận văn. Danh mục tài liệu cuối file chỉ gồm các tài liệu chương này dẫn.]
+[Bản lẻ của Chương 6, ngày 27/11/2026, chưa gộp vào luận văn. Số mục, hình, bảng, phương trình và tài liệu tham khảo theo luận văn; các mục, phương trình và bảng ngoài Chương 6 được nhắc tới là của luận văn. Danh mục tài liệu cuối file chỉ gồm các tài liệu chương này dẫn.]
 
 
 Các chương trước chạy ba bộ điều khiển trên máy tính, với đối tượng có phương trình lấy từ tài liệu nhưng thông số ghép từ nhiều nguồn. Chương này kiểm hai điều. Mục 6.1 đối chiếu phương trình lốp và thân xe (mục 2.3 và 2.4) với số đo của xe thật; đây là xác thực (validation: phương trình có mô tả đúng xe thật không). Mục 6.2 chạy mã của ba bộ điều khiển trên một vi điều khiển thật; đây là kiểm chứng (verification: thuật toán có được cài đặt và tính đúng không).
 
 6.1. Xác thực đối tượng bằng số đo trên xe thật
 
-6.1.1. Số đo và cách kiểm
+6.1.1. Số đo và cách so
 
-Hai bộ số đo công khai được dùng (Bảng 6.1). Bộ của Trung tâm Nghiên cứu Công nghiệp Xe (JKK) thuộc Đại học Széchenyi István [28] ghi một xe Volkswagen Golf VII lái tự nhiên trong dải tốc độ của luận văn, nhưng không công bố thông số xe. Bộ của Viện Công nghệ Karlsruhe (KIT) [27] ghi một xe Hyundai IONIQ 5 lái tới giới hạn bám ở tốc độ thấp, kèm thông số xe của tác giả. Cả hai bộ không có mô-men vô-lăng, nên cột lái (mục 2.2) không được kiểm. Mô-men phản lực $T_r$ (2.12) cũng không được kiểm, vì độ lớn của nó do $e_c$ và $t_0$ quyết định, là hai số luận văn tự chọn khi không có số đo (mục 2.3.3).
+Hai bộ số đo công khai được dùng (Bảng 6.1). Bộ của Trung tâm Nghiên cứu Công nghiệp Xe (JKK) thuộc Đại học Széchenyi István [28] ghi một xe Volkswagen Golf VII lái tự nhiên và không công bố thông số xe. Bộ của Viện Công nghệ Karlsruhe (KIT) [27] ghi một xe Hyundai IONIQ 5 lái tới giới hạn bám ở tốc độ thấp, kèm thông số xe của tác giả. Cột lái (mục 2.2) không được kiểm: bộ KIT không đo mô-men vô-lăng, còn bộ JKK có kênh mô-men lái nhưng không có mô-men trợ lực, là một đầu vào của cột lái. Mô-men phản lực $T_r$ (2.12) cũng không được kiểm, vì độ lớn của nó do $e_c$ và $t_0$ quyết định, là hai số luận văn tự chọn khi không có số đo (mục 2.3.3).
 
 @@W 24 38 38
 Bảng 6.1: Hai bộ số đo dùng để xác thực đối tượng.
 Đặc điểm | Golf VII (JKK) [28] | IONIQ 5 (KIT) [27]
 Kiểu lái, mặt đường | lái tự nhiên; đường khô | lái tới giới hạn bám; nhựa đường $\mu=1.1$, đá lát $\mu=0.7$
-Vận tốc; gia tốc ngang lớn nhất | 8 đến 38 m/s; 0.57 g | 4 đến 16 m/s; 1.2 g
-Thời lượng được chấm | khoảng 5 940 s trên hai tệp kiểm tra | 617 s trên mười tệp
+Vận tốc; gia tốc ngang | 20 đến 100 km/h; $v\gamma$ không quá 0.4 g (dải được chấm) | 4 đến 16 m/s; lớn nhất 1.2 g
+Thời lượng được chấm | khoảng 3 030 s trên hai tệp kiểm tra | 617 s trên mười tệp
 Trong vùng góc nhỏ | toàn bộ | 198 s (32 %)
 Thông số xe | khối lượng, chiều dài cơ sở theo [29], [30]; độ cứng lốp nhận dạng trên ba tệp khác | của tác giả, không chỉnh
 
-Mô hình nhận đúng góc bánh trước $\delta$ và vận tốc $v$ mà xe thật đã nhận, rồi gia tốc ngang $a_y$ và vận tốc góc yaw $\gamma$ của mô hình được so với số đo. Phương trình là của mục 2.3 và 2.4, thông số là của chiếc xe có số đo, còn hệ số hình dạng lốp giữ $C=1.3$, $E=-1$ như Chương 2. Hàm MATLAB dùng để chạy nhanh cho kết quả trùng với hai khối Tires và Bike2DOF, sai lệch tương đối dưới $10^{-14}$. Tín hiệu được đưa về 20 Hz và lọc thông thấp 3 Hz không lệch pha; chỉ dùng các đoạn có vận tốc trên 8 m/s (Golf) hoặc 4 m/s (IONIQ 5), vì phương trình góc trượt chia cho $v$. Độ lệch được đo bằng
+Mô hình nhận đúng góc bánh trước $\delta$ và vận tốc $v$ mà xe thật đã nhận, rồi gia tốc ngang $a_y$ và vận tốc góc yaw $\gamma$ của mô hình được so với số đo. Phương trình là của mục 2.3 và 2.4, được viết lại thành hàm MATLAB và đã kiểm là cho cùng kết quả với hai khối Tires và Bike2DOF của đối tượng; hệ số hình dạng lốp giữ $C=1.3$, $E=-1$ như Chương 2. Hai mô hình đơn giản hơn chạy cùng đầu vào để làm mốc: mô hình động học $a_y=v^2\delta/L$, coi bánh xe lăn không trượt, tức không có lốp; và mô hình xe đạp tuyến tính, có lốp nhưng lực ngang tỉ lệ với góc trượt, không có giới hạn $\mu F_z$.
 
-(6.1)  e_RMS = sqrt( (1/N) * sum_k (x_mh,k - x_do,k)^2 )
-[ e_{RMS}=\sqrt{\frac{1}{N}\sum_{k=1}^{N}\left(x_{mh,k}-x_{do,k}\right)^{2}} ]
-
-(6.2)  NRMSE = e_RMS / sqrt( (1/N) * sum_k x_do,k^2 )
-[ NRMSE=\frac{e_{RMS}}{\sqrt{\frac{1}{N}\sum_{k=1}^{N}x_{do,k}^{2}}} ]
-
-với $x$ là $a_y$ hoặc $\gamma$, chỉ số $mh$ là mô hình và $do$ là số đo. NRMSE (6.2) lớn khi tín hiệu nhỏ, nên luôn đi cùng $e_{RMS}$ (6.1); khoảng tin cậy 95 % lấy bằng cách lấy mẫu lại theo đoạn. Hai mô hình đơn giản hơn chạy cùng đầu vào để làm mốc: mô hình động học $a_y=v^2\delta/L$, coi bánh xe lăn không trượt, tức không có lốp; và mô hình xe đạp tuyến tính, có lốp nhưng lực ngang tỉ lệ với góc trượt và không có giới hạn $\mu F_z$. Mục 2.4 chỉ coi đối tượng hợp lệ khi góc bánh và góc trượt hông không quá 10°, nên kết quả còn được tính riêng trên các mẫu thỏa điều kiện này, gọi là vùng góc nhỏ. Kết quả được báo dưới dạng độ lệch, không đặt ngưỡng đạt.
+Độ lệch được đo bằng sai số hiệu dụng $e_{RMS}$ (căn bậc hai của trung bình bình phương hiệu giữa mô hình và số đo) và bằng NRMSE (sai số hiệu dụng chuẩn hóa: $e_{RMS}$ chia cho giá trị hiệu dụng của số đo). NRMSE lớn khi tín hiệu nhỏ, nên kết quả được tách theo dải gia tốc ngang (Golf) hoặc theo vùng góc (IONIQ 5). Mục 2.4 chỉ coi đối tượng hợp lệ khi góc bánh và góc trượt hông không quá 10°, gọi là vùng góc nhỏ. Kết quả được báo dưới dạng độ lệch, không đặt ngưỡng đạt. Cách xử lý số đo của Golf được nêu ở mục 6.1.2. Với IONIQ 5, tín hiệu được đưa về 20 Hz và lọc thông thấp 3 Hz không lệch pha, chỉ dùng các đoạn có vận tốc từ 4 m/s, và khoảng tin cậy 95 % lấy bằng cách lấy mẫu lại theo đoạn.
 
 6.1.2. Golf VII
 
-Khối lượng $m=1380$ kg và chiều dài cơ sở $L=2.63$ m lấy theo phiên bản gần nhất với mô tả của bộ dữ liệu [29], [30], cộng người lái và thiết bị đo; $l_f=0.45L$ và $I_z=m\,l_f\,l_r$ là giả định. Độ cứng góc trượt hai cầu được nhận dạng bằng bình phương tối thiểu trên ba tệp rồi giữ cố định để chấm trên hai tệp khác. Trên hai tệp này góc bánh không quá 9.1°, nên toàn bộ số đo nằm trong vùng góc nhỏ. Vì số đo chủ yếu ở vùng lốp gần tuyến tính, dữ liệu chỉ xác định được hệ số không đủ lái [17, tr. 56-57]
+Trong bộ JKK chỉ năm tệp ghi ở 100 Hz của ba người lái đầu có góc bánh trước dùng được. Tín hiệu được đưa về 20 Hz bằng cách lấy trung bình từng năm mẫu, không lọc thêm. Vì góc trượt (mục 2.3) chia cho $v$, chuỗi thời gian chỉ bị cắt ở những lúc $v<20$ km/h; mỗi đoạn dài ít nhất 10 s được mô phỏng liền từ trạng thái không, tích phân Runge-Kutta bậc bốn với bốn bước con trong mỗi 50 ms. Việc nhận dạng và việc chấm cùng dùng các mẫu sau 2 s đầu đoạn, có $v$ từ 20 đến 100 km/h và $|v\gamma|$ không quá 0.4 g, tức dải vận tốc và gia tốc ngang mà luận văn xét. Mẫu mà kênh yaw ghi bằng 0 trong khi $|v\delta/L|>0.05$ rad/s được coi là mất mẫu và bị loại. Kênh này còn ghi đúng bằng 0 khi góc lái nhỏ, ở 9 đến 26 % số mẫu được chấm tùy tệp; các mẫu đó chỉ rơi vào dải dưới 0.1 g và được giữ nguyên.
 
-(6.3)  K_us = (m/L) * (l_r/C_af - l_f/C_ar)
+Khối lượng $m=1380$ kg và chiều dài cơ sở $L=2.63$ m lấy theo phiên bản gần nhất với mô tả của bộ dữ liệu [29], [30], cộng người lái và thiết bị đo; $l_f=0.45L$ và $I_z=m\,l_f\,l_r$ là giả định, hệ số bám $\mu=1$. Ba tham số được nhận dạng bằng bình phương tối thiểu trên ba tệp (khoảng 2 170 s được chấm): độ cứng góc trượt $C_{\alpha f}$, $C_{\alpha r}$ của hai cầu và độ lệch điểm không $\delta_0$ của góc bánh. Hàm mục tiêu là tổng bình phương sai số của $a_y$ và $\gamma$, mỗi kênh chia cho giá trị hiệu dụng của số đo. Hai tệp còn lại (khoảng 3 030 s) chỉ dùng để chấm. Trên cùng đầu vào, mô hình còn chạy với bộ thông số của luận văn ($m=1573$ kg, $l_f=1.1$ m, $l_r=1.58$ m, $I_z=2873$ kg·m², $C_{\alpha f}=C_{\alpha r}=160\,000$ N/rad), chỉ trừ $\delta_0$ vì đó là sai lệch của cảm biến, để xem đối tượng đang dùng cách chiếc xe này bao xa.
+
+Dưới 0.4 g trên đường khô, lốp còn làm việc gần vùng tuyến tính, nên khác biệt chính giữa hai bộ thông số khi cua thể hiện ở hệ số không đủ lái [17, tr. 56-57]
+
+(6.1)  K_us = (m/L) * (l_r/C_af - l_f/C_ar)
 [ K_{us}=\frac{m}{L}\left(\frac{l_r}{C_{\alpha f}}-\frac{l_f}{C_{\alpha r}}\right) ]
 
 với $C_{\alpha f}$, $C_{\alpha r}$ là độ cứng góc trượt của mỗi cầu. $K_{us}>0$ nghĩa là xe không đủ lái: chạy nhanh hơn trên cùng vòng cua thì phải đánh lái thêm. Từ góc lái khi cua ổn định $\delta=L/R+K_{us}a_y$ [17, PT (3.23), tr. 56] và $a_y=v^2/R$,
 
-(6.4)  a_y = v^2*delta/(L + K_us*v^2)
+(6.2)  a_y = v^2*delta/(L + K_us*v^2)
 [ a_y=\frac{v^2\,\delta}{L+K_{us}\,v^2} ]
 
-với $K_{us}$ tính theo rad trên m/s². Như vậy, với cùng góc lái, xe càng không đủ lái thì gia tốc ngang càng nhỏ, và phần chênh tăng theo $v^2$. Kết quả nhận dạng là $K_{us}=2.06$ độ/g; giá trị này và NRMSE gần như không đổi khi đổi $m$ ±10 %, $l_f/L$ từ 0.40 đến 0.50 hay $I_z$ ±20 %.
+với $K_{us}$ tính theo rad trên m/s². Với cùng góc lái, xe càng không đủ lái thì gia tốc ngang càng nhỏ, và phần chênh tăng theo $v^2$. Nhận dạng cho $C_{\alpha f}=64\,300$ N/rad, $C_{\alpha r}=75\,700$ N/rad và $\delta_0=-0.03$°, tức $K_{us}=2.02$ độ/g, so với 0.99 độ/g của bộ thông số luận văn. Hai độ cứng này là giá trị hiệu dụng, có thể gộp cả độ đàn hồi của hệ lái. Đổi $m$ ±10 %, $l_f/L$ từ 0.40 đến 0.50 hoặc $I_z$ ±20 % rồi nhận dạng lại, $K_{us}$ vẫn là 2.02 đến 2.03 độ/g và NRMSE ở dải gộp đổi không quá 0.15 điểm phần trăm.
 
-@@W 22 14 16 16 16 16
-Bảng 6.2: Độ lệch giữa mô hình và số đo của Golf VII trên hai tệp kiểm tra, theo dải gia tốc ngang tính từ $|v\gamma|$.
-Dải | Thời lượng (s) | $e_{RMS}$ của $a_y$ (m/s²) | NRMSE $a_y$, đối tượng (%) | NRMSE $a_y$, tuyến tính (%) | NRMSE $a_y$, động học (%)
-dưới 0.1 g | 5 682 | 0.19 | 61.9 | 61.9 | 150.2
-0.1 đến 0.2 g | 219 | 0.24 | 25.6 | 25.7 | 139.5
-0.2 đến 0.3 g | 27.5 | 0.22 | 11.1 | 11.3 | 58.1
-trên 0.3 g | 10.6 | 0.27 | 8.2 | 8.4 | 35.9
+@@W 24 12 16 16 16 16
+Bảng 6.2: NRMSE (%) của $a_y$, trong ngoặc là NRMSE của $\gamma$, của Golf VII trên hai tệp kiểm tra, theo dải gia tốc ngang tính từ $|v\gamma|$.
+Dải | Thời lượng (s) | Độ cứng nhận dạng | Thông số luận văn | Tuyến tính | Động học
+dưới 0.1 g | 2 806 | 64.3 (40.5) | 69.8 (48.7) | 64.3 (40.5) | 94.6 (76.3)
+0.1 đến 0.2 g | 181 | 26.7 (12.5) | 44.7 (8.8) | 26.7 (12.5) | 83.9 (23.9)
+0.2 đến 0.3 g | 35 | 14.6 (10.9) | 25.0 (7.1) | 14.7 (10.8) | 50.1 (19.1)
+0.3 đến 0.4 g | 9 | 9.1 (12.1) | 22.1 (9.4) | 9.5 (12.0) | 45.8 (25.7)
+gộp 0.1 đến 0.4 g | 225 | 20.6 (11.9) | 35.2 (8.3) | 20.7 (11.8) | 67.5 (22.5)
 
-Sai số tuyệt đối của $a_y$ gần như không đổi giữa các dải, 0.19 đến 0.27 m/s² (0.02 đến 0.03 g), nhỏ hơn độ lệch 0.27 đến 0.50 m/s² giữa gia tốc ngang của cảm biến và tích $v\gamma$ đo trên chính chiếc xe đó; NRMSE giảm từ 61.9 xuống 8.2 % chỉ vì tín hiệu lớn dần (Bảng 6.2, Hình 6.1). Mô hình động học sai 139.5 % ở dải 0.1 đến 0.2 g vì nó tương ứng $K_{us}=0$ trong (6.4): ở 22 m/s, vận tốc trung vị của dải này, $K_{us}v^2$ khoảng 1.8 m, gần bằng $L$. Lốp tuyến tính và lốp Magic Formula chênh không quá 0.3 điểm phần trăm, vì dưới 0.3 g lực ngang còn xa giới hạn $\mu F_z$. Giao thức chấm viết trước khi chạy có ngưỡng NRMSE 15 % ở dải 0.1 đến 0.2 g; kết quả không đạt, và vì ngưỡng đó là số tự đặt nên kết quả được báo dưới dạng độ lệch.
+Ở dải gộp 0.1 đến 0.4 g (Bảng 6.2, Hình 6.1), độ cứng nhận dạng cho $e_{RMS}$ của $a_y$ là 0.28 m/s² (0.029 g), NRMSE của $a_y$ 20.6 % và của $\gamma$ 11.9 %. Bộ thông số luận văn cho $e_{RMS}$ 0.48 m/s² (0.049 g), NRMSE tương ứng 35.2 và 8.3 %. Mô hình động học sai 67.5 và 22.5 %, vì nó ứng với $K_{us}=0$ trong (6.2): ở 75 km/h, vận tốc trung vị của dải 0.1 đến 0.2 g, với $K_{us}$ nhận dạng thì $K_{us}v^2$ khoảng 1.6 m, bằng 60 % chiều dài cơ sở. Lốp tuyến tính và lốp Magic Formula chênh không quá 0.4 điểm phần trăm ở mọi dải, nên số đo này không phân biệt được hai loại lốp. Hai dải trên 0.2 g chỉ có 35 và 9 s nên số của chúng chỉ để tham khảo; dưới 0.1 g, NRMSE lớn vì $a_y$ hiệu dụng chỉ 0.31 m/s². Trên hai tệp kiểm tra góc bánh không quá 8.1° (99 % mẫu dưới 2.9°) và góc trượt hông của mô hình không quá 3.5°, nên toàn bộ số đo được chấm nằm trong vùng góc nhỏ.
 
-[Hình 6.1: Mô hình với độ cứng nhận dạng so với số đo của Golf VII trên đoạn quẹo lớn nhất của tệp kiểm tra. Từ trên xuống: góc bánh trước, gia tốc ngang, vận tốc góc yaw | Documents/Thesis/draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/Hinh_6_1_Golf.png@14.0]
+[Hình 6.1: Golf VII, đoạn quẹo lớn nhất được chấm trên tệp kiểm tra. Từ trên xuống: góc bánh trước; gia tốc ngang đo, tích $v\gamma$ đo và gia tốc ngang của hai mô hình; vận tốc góc yaw. Vùng xám có gia tốc ngang $v\gamma$ trên 0.4 g nên không được chấm | Documents/Thesis/draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/Hinh_6_1_Golf.png@14.0]
+
+Hai cảm biến của xe không thống nhất với nhau. Khi cua ổn định $a_y=v\gamma$, nhưng trong dải 0.1 đến 0.4 g, $a_y$ đo chỉ bằng 0.77 đến 0.82 lần $v\gamma$ đo ở cả năm tệp (hồi quy qua gốc tọa độ), và trên hai tệp kiểm tra hiệu của hai đại lượng có giá trị hiệu dụng 0.46 m/s². Con số này lớn hơn sai số $a_y$ của độ cứng nhận dạng (0.28 m/s²) và gần bằng sai số của bộ thông số luận văn (0.48 m/s²). Nguyên nhân chưa được xác định. Vì vậy thứ tự giữa hai bộ thông số đổi theo kênh: bộ luận văn bám $\gamma$ tốt hơn nhưng bám $a_y$ kém hơn, do $a_y$ của nó gần $v\gamma$ đo hơn là gần $a_y$ đo (Hình 6.1). Hệ số không đủ lái nhận dạng cũng phụ thuộc kênh: trên ba tệp nhận dạng, chỉ dùng $a_y$ cho 2.40 độ/g, chỉ dùng $\gamma$ cho 1.31 độ/g, dùng cả hai cho 2.02 độ/g.
+
+Phép nhận dạng và chấm được lặp lại với bốn cách chia tệp: cách ở trên, hai cách thay tệp nhận dạng dài nhất bằng một trong hai tệp kiểm tra, và một cách chỉ nhận dạng trên một tệp. $K_{us}$ nằm trong 2.02 đến 2.51 độ/g. Ở dải gộp, NRMSE của $a_y$ là 15.9 đến 20.6 % với độ cứng nhận dạng và 28.6 đến 35.2 % với bộ thông số luận văn; NRMSE của $\gamma$ tương ứng là 11.9 đến 19.1 % và 8.2 đến 11.7 %. Trên từng kênh, thứ tự giữa hai bộ thông số giống nhau ở cả bốn cách.
+
+Tóm lại, trên đường khô, trong dải 20 đến 100 km/h và tới 0.4 g, phương trình lốp và thân xe của luận văn bám chiếc Golf với $e_{RMS}$ của $a_y$ từ 0.025 đến 0.029 g khi độ cứng lốp được nhận dạng, và từ 0.044 đến 0.051 g khi giữ nguyên bộ thông số luận văn; với bộ này NRMSE của $\gamma$ là 8 đến 12 %. Mọi ước lượng $K_{us}$ của xe đo, từ 1.31 đến 2.51 độ/g, đều lớn hơn 0.99 độ/g: đối tượng của luận văn không đủ lái ít hơn chiếc xe này, còn mức chênh chỉ biết trong khoảng đó. Phép so không kiểm được phần cong của đặc tính lốp, mặt đường bám thấp, mô-men phản lực $T_r$ và cột lái.
 
 6.1.3. IONIQ 5
 
@@ -69,15 +74,15 @@ Mười tệp, trong vùng | 198 | 26.8 (21.8) | – | 26.4 (21.5) | 28.3 (19.9)
 Tệp kiểm tra, ngoài vùng | 133 | 10.7 (7.7) | 11.0 (6.2) | 13.8 (9.7) | 13.3 (9.6)
 Tệp kiểm tra, trong vùng | 51 | 23.6 (17.6) | 18.8 (4.1) | 23.3 (17.4) | 32.9 (16.8)
 
-Hình 6.2 cho tỉ số giữa $a_y$ đo và $a_y$ của mô hình theo vận tốc. Với thông số của tác giả, tỉ số giảm từ 1.04 ở 4 đến 6 m/s xuống 0.73 ở 14 đến 16 m/s, tức ở tốc độ cao mô hình đoán cao hơn thực tế khoảng 35 %. Theo (6.3), thông số này ($C_{\alpha f}=C_{\alpha r}$ với $l_f>l_r$) cho $K_{us}=-0.23$ độ/g, tức mô hình gần như trung tính, trong khi xe thật không đủ lái, và theo (6.4) phần chênh tăng theo $v^2$. Mẫu trong vùng góc nhỏ là mẫu nhanh hơn (vận tốc trung vị 10.3 so với 7.9 m/s), nên sai số ở đó lớn hơn.
+Hình 6.2 cho tỉ số giữa $a_y$ đo và $a_y$ của mô hình theo vận tốc. Với thông số của tác giả, tỉ số giảm từ 1.04 ở 4 đến 6 m/s xuống 0.73 ở 14 đến 16 m/s, tức ở tốc độ cao mô hình đoán cao hơn thực tế khoảng 35 %. Theo (6.1), thông số này ($C_{\alpha f}=C_{\alpha r}$ với $l_f>l_r$) cho $K_{us}=-0.23$ độ/g, tức mô hình gần như trung tính, trong khi xe thật không đủ lái, và theo (6.2) phần chênh tăng theo $v^2$. Mẫu trong vùng góc nhỏ là mẫu nhanh hơn (vận tốc trung vị 10.3 so với 7.9 m/s), nên sai số ở đó lớn hơn.
 
-[Hình 6.2: Tỉ số giữa $a_y$ đo và $a_y$ của mô hình theo vận tốc, IONIQ 5, bình phương tối thiểu trong từng khoảng 2 m/s. Điểm tròn: thông số của tác giả; điểm vuông: mô hình động học tính bằng $v^2\tan\delta/L$; tam giác: độ cứng nhận dạng, chấm trên năm tệp kiểm tra. Nét đứt và nét chấm: dự báo của (6.4) với $K_{us}=2.05$ độ/g cho xe thật | Documents/Thesis/draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/Hinh_6_2_TiSo.png@14.0]
+[Hình 6.2: Tỉ số giữa $a_y$ đo và $a_y$ của mô hình theo vận tốc, IONIQ 5, bình phương tối thiểu trong từng khoảng 2 m/s. Điểm tròn: thông số của tác giả; điểm vuông: mô hình động học tính bằng $v^2\tan\delta/L$; tam giác: độ cứng nhận dạng, chấm trên năm tệp kiểm tra. Nét đứt và nét chấm: dự báo của (6.2) với $K_{us}=2.05$ độ/g cho xe thật | Documents/Thesis/draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/Hinh_6_2_TiSo.png@14.0]
 
-Để kiểm nguyên nhân này, độ cứng hai cầu được nhận dạng trên năm tệp nhựa đường và chấm trên năm tệp còn lại, cho $K_{us}=2.05$ độ/g, gần bằng chiếc Golf; con số này gộp cả độ đàn hồi của hệ lái, nên không phải độ cứng riêng của lốp. Đưa vào (6.4), đường dự báo cách các điểm đo không quá 0.03 từ 8 m/s trở lên. Trên các tệp kiểm tra, trong vùng góc nhỏ, NRMSE của $\gamma$ giảm từ 17.6 xuống 4.1 % (khoảng tin cậy của hiệu từ 6.0 đến 14.6 điểm); NRMSE của $a_y$ giảm từ 23.6 xuống 18.8 %, nhưng khoảng tin cậy của hiệu chứa 0 vì chỉ có 51 s số đo. Ở tốc độ thấp tỉ số lớn hơn 1 vì góc lái trung vị tới 19°, nơi xấp xỉ $\tan\delta\approx\delta$ của mục 2.4 làm mô hình đoán thấp khoảng 7 %; đó là vùng mục 2.4 đã loại khỏi phạm vi hợp lệ.
+Để kiểm nguyên nhân này, độ cứng hai cầu được nhận dạng trên năm tệp nhựa đường và chấm trên năm tệp còn lại, cho $K_{us}=2.05$ độ/g, gần bằng chiếc Golf; con số này gộp cả độ đàn hồi của hệ lái, nên không phải độ cứng riêng của lốp. Đưa vào (6.2), đường dự báo cách các điểm đo không quá 0.03 từ 8 m/s trở lên. Trên các tệp kiểm tra, trong vùng góc nhỏ, NRMSE của $\gamma$ giảm từ 17.6 xuống 4.1 % (khoảng tin cậy của hiệu từ 6.0 đến 14.6 điểm); NRMSE của $a_y$ giảm từ 23.6 xuống 18.8 %, nhưng khoảng tin cậy của hiệu chứa 0 vì chỉ có 51 s số đo. Ở tốc độ thấp tỉ số lớn hơn 1 vì góc lái trung vị tới 19°, nơi xấp xỉ $\tan\delta\approx\delta$ của mục 2.4 làm mô hình đoán thấp khoảng 7 %; đó là vùng mục 2.4 đã loại khỏi phạm vi hợp lệ.
 
 6.1.4. Nhận xét
 
-Số đo của hai xe xác nhận cấu trúc thân xe và vai trò của độ cứng góc trượt: với thông số phù hợp, đối tượng sai 0.02 đến 0.03 g ở Golf, còn sai số của IONIQ 5 biến thiên theo vận tốc đúng như (6.4) dự báo và mất xu hướng đó khi độ cứng được nhận dạng. Số đo chưa phân biệt được lốp Magic Formula với lốp tuyến tính: trên toàn bộ số đo của mỗi xe hai mô hình chênh không quá 0.4 điểm, và ở các đỉnh trên 6 m/s² của IONIQ 5 bên nào sai ít hơn còn đổi giữa hai nhóm tệp. Phần cong của đặc tính lốp, nơi trợ lực thừa xảy ra trên đường trơn, vì vậy chưa được kiểm. Cuối cùng, đối tượng của luận văn có $K_{us}=0.99$ độ/g theo (6.3), nhỏ hơn khoảng 2 độ/g của hai xe đo, trong khi phép thử độ bền ở mục 5.6 chỉ phủ 0.79 đến 1.24 độ/g; độ bền của thứ hạng ba bộ trước mức không đủ lái của xe thật vì vậy chưa được kiểm.
+Số đo của hai xe xác nhận cấu trúc thân xe và vai trò của độ cứng góc trượt: với thông số phù hợp, đối tượng sai 0.02 đến 0.03 g ở Golf, còn sai số của IONIQ 5 biến thiên theo vận tốc đúng như (6.2) dự báo và mất xu hướng đó khi độ cứng được nhận dạng. Số đo chưa phân biệt được lốp Magic Formula với lốp tuyến tính: trên toàn bộ số đo của mỗi xe hai mô hình chênh không quá 0.4 điểm, và ở các đỉnh trên 6 m/s² của IONIQ 5 bên nào sai ít hơn còn đổi giữa hai nhóm tệp. Phần cong của đặc tính lốp, nơi trợ lực thừa xảy ra trên đường trơn, vì vậy chưa được kiểm. Cuối cùng, đối tượng của luận văn có $K_{us}=0.99$ độ/g theo (6.1), nhỏ hơn mức nhận dạng được trên hai xe đo (Golf 1.31 đến 2.51 độ/g, IONIQ 5 khoảng 2 độ/g), trong khi phép thử độ bền ở mục 5.6 chỉ phủ 0.79 đến 1.24 độ/g; độ bền của thứ hạng ba bộ trước mức không đủ lái của xe thật vì vậy chưa được kiểm.
 
 6.2. Chạy bộ điều khiển trên vi điều khiển
 

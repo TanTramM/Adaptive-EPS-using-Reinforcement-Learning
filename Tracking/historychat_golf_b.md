@@ -1,14 +1,13 @@
 # Nhật ký khung GOLF_B (chạy lại Golf VII theo cách B)
 
-## TRẠNG THÁI HIỆN TẠI (2026-11-27, sau Lượt 4)
+## TRẠNG THÁI HIỆN TẠI (2026-11-27, sau Lượt 8)
 
-- Việc theo `Documents/Thesis/Verification/HuongDan_ChayLaiGolf.md` ĐÃ XONG (không lọc thông thấp); kết quả đã điền mục 7 của file đó. Chưa sửa Chương 6, chưa sửa luận văn. Đã commit và push cùng tiến độ các khung khác (Lượt 4, theo lệnh người dùng).
-- Code: `Model/validation/RealData/script/run_golf_b.m` (mới), `diag_golf_b_channels.m`, `diag_golf_b_offset.m` (mới, chỉ đọc), `load_jkk.m` (thêm `'vcut'`, `'fc'`, mặc định cũ), `identify_cum23.m` (thêm tham số `nsub`, mặc định 1).
-- Kết quả: `Result/Verification/RealData/GolfB/`.
-- Số chính (gộp 0.1-0.4 g, NRMSE a_y / yaw): bộ khớp 15.9-20.6 / 11.9-19.1 %; thông số luận văn 28.6-35.2 / 8.2-11.7 %; K_us khớp 2.02, 2.07, 2.23, 2.51 độ/g (S0-S3).
-- Cần người đọc kết quả biết: a_y đo ≈ 0.77-0.83 lần v·r trong cua ở cả năm tệp, nên K_us phụ thuộc kênh (S0: chỉ a_y 2.40, chỉ yaw 1.31). Nguyên nhân chưa xác định.
-- Đánh giá lại (Lượt 3): hàm mục tiêu khi khớp bị chi phối bởi mẫu dưới 0.1 g (85 % mẫu tập khớp S0), nơi a_y lệch v·r một hằng khoảng +0.2 m/s² và có yaw = 0, nên δ0 và K_us là thỏa hiệp giữa hai kênh (δ0: chỉ yaw +0.041, chỉ a_y −0.065, cả hai −0.032 độ). Ghi chú cũ "yaw = 0 chỉ ảnh hưởng dải dưới 0.1 g" chưa đủ: các mẫu đó có vào hàm mục tiêu.
-- Chờ: người dùng chọn có làm ba việc đề xuất không (khớp lại S0 để kiểm độ nhạy, kiểm a_y − v·r theo dải và tốc độ, vẽ lại hình có tô xám); khung VERIFY_P2 viết lại Chương 6.
+- **VIỆC CHỜ SỬA NGAY (người dùng dặn "lưu ý lại phần này, để xíu sửa luôn", CHƯA sửa): bỏ phần hệ số không đủ lái (K_us) khỏi Chương 6.** Phạm vi: 6.1.2 bỏ PT (6.1), (6.2) và mọi số K_us (đoạn công thức, đoạn mô hình động học, đoạn hai kênh đo, đoạn bốn cách chia, đoạn tóm lại, câu độ nhạy), giữ độ cứng nhận dạng 64 300 / 75 700 so với luận văn 160 000 N/rad; 6.1.3 bỏ Hình 6.2 và phần giải thích bằng K_us, giữ bảng, một câu về vùng góc nhỏ (mẫu nhanh hơn); 6.1.4 và ch7 (hai đoạn dẫn (6.2), K_us) sửa theo; đánh lại số hình 6.3, 6.4 thành 6.2, 6.3 (cả ch7, README nếu dẫn). Đề xuất giữ MỘT câu giới hạn: đối tượng luận văn phản ứng với góc lái mạnh hơn xe đo khi tốc độ tăng và phép thử độ bền mục 5.6 chưa phủ khác biệt này. Chờ người dùng bảo "làm" (kèm chốt câu giới hạn).
+- Chương 6 bản lẻ đã viết lại phần mở đầu, 6.1.1, 6.1.2 (Golf cách B, không lọc, mặt nạ 20-100 km/h và 0.4 g): `Documents/Thesis/Verification/chuong6_xacthuc.*` (12 trang), nguồn `draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/ch6.txt`, sinh bằng `tools/make_ch6_standalone.py`, hình bằng `tools/make_fig_thesis_ch6_golf.m`. Chưa gộp vào luận văn.
+- 6.1.3 IONIQ 5 CHƯA đổi cách xử lý: vẫn lọc 3 Hz, v >= 4 m/s, tới 1.2 g.
+- ch7 mục hạn chế thứ tư còn hai câu sai hoặc cũ: "hai xe ... khoảng 2 độ/g" và "hai bộ số đo không có các tín hiệu này" (bộ Golf CÓ kênh mô-men lái, thiếu mô-men trợ lực).
+- Code Golf: `run_golf_b.m`, `diag_golf_b_*.m`, `load_jkk.m` ('vcut', 'fc'), `identify_cum23.m` (nsub); kết quả `Result/Verification/RealData/GolfB/`.
+- `Documents/Thesis/draft/v3/` và `tools/build_thesis_v3.py` là của khung khác đang làm, khung này không commit.
 
 ## LÀM TIẾP TRÊN MÁY KHÁC (ghi ở Lượt 4, 2026-11-27)
 
@@ -56,3 +55,25 @@
 - Chép hai script nằm ngoài git vào `tools/handoff_2026-11-27/` (`make_ch6_standalone.py`, `board_run.m`).
 - Chỉ ghi nhật ký của khung này; nhật ký khung khác giữ nguyên như khung đó đã ghi.
 - Thêm mục "Làm tiếp trên máy khác" ở trên (những thứ không có trong git).
+
+### Lượt 5 (2026-11-27) - Người dùng: "làm lại phần 6 từ đầu đến hết golf, xong rồi push luôn để tôi xem"
+
+- Đọc Lượt 26-33 và README bản chờ gộp của VERIFY_P2; sao lưu `Desktop/Adaptive-EPS_backup_2026-11-27_chuong6_truoc_viet_lai_Golf/`.
+- Viết lại phần mở đầu, 6.1.1, 6.1.2; Bảng 6.1 sửa dòng Golf; Bảng 6.2 mới (bốn mô hình, a_y và yaw theo dải); bỏ PT e_RMS, NRMSE nên K_us, a_y ổn định thành (6.1), (6.2), sửa số dẫn ở 6.1.3, 6.1.4, ch7; một câu ở 6.1.4 đổi theo khoảng K_us mới.
+- Hình 6.1 mới (MATLAB): thêm đường v·γ đo, tô xám mẫu không chấm (48 mẫu, đều do trên 0.4 g). `test_sim_cum23` PASS (lệch 8e-15).
+- Phát hiện câu cũ sai: "cả hai bộ không có mô-men vô-lăng" (JKK có `SteeringTorque`, không có mô-men trợ lực); đã sửa trong 6.1.1.
+- Chạy lại `diag_golf_b_channels`, `diag_golf_b_offset` từ bản trong repo để xác nhận số đưa vào chương.
+- Dựng docx, pdf: 12 trang, Word 0 vấn đề, tham chiếu bảng, hình, PT khớp.
+
+### Lượt 6 (2026-11-27) - Người dùng: bản này đã cập nhật không lọc thông thấp và lọc theo dải làm việc chưa
+
+- Trả lời: Golf đã (chỉ trung bình 5 mẫu; cắt chuỗi ở v < 20 km/h; mặt nạ khớp và chấm 20-100 km/h, |v·r| <= 0.4 g); IONIQ 5 chưa. Chỉ trả lời.
+
+### Lượt 7 (2026-11-27) - Người dùng: "đã bỏ góc chưa đủ lái chưa?"
+
+- Trả lời: chưa; liệt kê chỗ còn K_us, đề xuất bỏ và giữ một câu giới hạn. Chỉ trả lời.
+
+### Lượt 8 (2026-11-27) - Người dùng: "lưu ý lại phần này, để xíu sửa luôn"
+
+- Ghi việc chờ sửa vào TRẠNG THÁI HIỆN TẠI (mục đầu); chưa sửa chương.
+
