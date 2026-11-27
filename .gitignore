@@ -42,3 +42,6 @@ References/Dataset_JKK/*
 !References/Dataset_JKK/README.md
 !References/Dataset_JKK/.gitattributes
 !References/Dataset_JKK/jkk_dataset_03/
+
+# Office lock files
+~$*

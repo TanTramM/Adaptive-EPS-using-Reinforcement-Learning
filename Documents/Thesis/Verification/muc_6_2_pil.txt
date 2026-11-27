@@ -1,0 +1,49 @@
+6.2. Chạy bộ điều khiển trên vi điều khiển
+
+[Bản lẻ của mục 6.2, ngày 27/11/2026, tách riêng để ghép sau vào Chương 6. Số hình và bảng theo vị trí trong Chương 6 (Hình 6.1 và Bảng 6.1-6.3 thuộc mục 6.1); các mục, phương trình và bảng ngoài Chương 6 được nhắc tới là của luận văn.]
+
+Mục này kiểm chứng (verification: thuật toán có được cài đặt và tính đúng không) ba điều: ba bộ điều khiển chạy bằng mã C trên vi điều khiển có cho chỉ tiêu và thứ hạng như mô hình Simulink gốc không; thời gian tính một bước có đủ nhỏ so với chu kỳ 1 ms không; và kết quả nhạy thế nào nếu lệnh trễ một chu kỳ.
+
+6.2.1. Cách chạy
+
+Mô hình Simulink gốc của Chương 5, trong đó ba bộ điều khiển chạy bằng số thực kép trên máy tính, gọi là MIL (model-in-the-loop, mô hình trong vòng). Để kiểm chứng, ba bộ điều khiển được viết tay bằng C theo đúng phương trình sai phân của các khối Simulink (mục 3.3 và 4.1), với bảng và hệ số xuất tự động từ tệp tham số của mô hình, rồi chạy trên vi điều khiển STM32F411VET6 (lõi Cortex-M4, 100 MHz, có bộ tính số thực đơn) của board STM32F411E-Discovery (Hình 6.4). Phép chạy này gọi là PIL (processor-in-the-loop, bộ xử lý trong vòng). Phép so chính là MIL với PIL.
+
+Trong Simulink chỉ ruột của khối bộ điều khiển bị thay (Hình 6.2). Ở mỗi bước 1 ms, Simulink tính đối tượng, cảm biến, khâu giới hạn trợ lực và motor như ở Chương 5, rồi khối PIL_ctrl gửi bốn tín hiệu $T_{s,m}$, $v_m$, $a_{y,m}$ và $T_{a,lim}$ xuống chip. Chip tính một bước và trả về lệnh $T_{a,cmd}$ cùng số chu kỳ xung nhịp của bước đó. Đường truyền là bộ chuyển USB-UART CP2102 (cổng USB sang cổng nối tiếp) ở tốc độ 921 600 baud; gói yêu cầu dài 26 byte, gói trả lời 20 byte, và mỗi gói có mã kiểm tra CRC-16 để phát hiện byte hỏng (Hình 6.3). Simulink chờ trả lời rồi mới sang bước sau, nên vòng kín không chạy theo thời gian thực (một chuỗi 100 s mất khoảng 4 phút) và không thêm trễ. Riêng $T_{a,lim}$ của một bước chỉ có sau khi lệnh của bước đó rời bộ điều khiển, nên chip nhận giá trị của bước trước và hoàn tất cập nhật chống bão hòa (3.14) ở đầu bước sau, cùng thứ tự phép tính như mô hình.
+
+[Hình 6.2: Vòng kín của phép chạy PIL trong Simulink. Chỉ ruột khối bộ điều khiển (xanh) gọi vi điều khiển (cam) qua UART; Plant, Sensors, AssistLimit và Actuator (trắng) giữ nguyên như MIL và tính bằng số thực kép. Khối Trễ 1 ms đưa $T_{a,lim}$ của bước trước vào bộ điều khiển | Documents/Thesis/figures/Hinh_PIL_VongKin.png@15.5]
+
+[Hình 6.3: Một bước 1 ms của phép chạy PIL. Phía máy tính (xanh) đóng gói bốn tín hiệu và nhận lệnh; phía vi điều khiển (cam) nhận gói, kiểm mã CRC, gọi mã bộ điều khiển (lục) rồi gửi lệnh về | Documents/Thesis/figures/Hinh_PIL_KienTruc.png@13.0]
+
+[Hình 6.4: Bố trí phép chạy PIL. Board STM32F411E-Discovery nối với máy tính qua cáp USB của ST-LINK (cấp nguồn, nạp chương trình) và qua bộ chuyển USB-UART CP2102 nối với chân PA2, PA3 (trao đổi dữ liệu mỗi bước) | Figures/STM32_PIL.jpg@10.0]
+
+Có hai kiểu chạy. Kiểu phát lại hở đưa các tín hiệu vào bộ điều khiển đã ghi trong lần chạy MIL xuống chip qua từng chuỗi và so lệnh từng mẫu, nên sai lệch chỉ do cách tính. Kiểu vòng kín chạy ba chuỗi STEADY, SLIP và WEAVE của Chương 5 với seed 99999 và chấm bằng đúng hàm tính $E_{RMS}$ (5.1) và $S$ của Chương 5; lần chạy MIL ở đây trùng số của Chương 5 ở mọi cửa sổ. Ngoài ra MIL được chạy lại với trễ 1 ms trên đường lệnh, cùng độ lớn với trễ của phép thử chấp nhận (4.8).
+
+6.2.2. Kết quả
+
+@@W 13 19 21 15 15 17
+Bảng 6.4: Phát lại hở trên ba chuỗi (300 003 bước mỗi bộ): sai lệch lớn nhất của lệnh $T_{a,cmd}$ giữa PIL và MIL, độ lớn của lệnh và thời gian tính một bước trên chip.
+Bộ | $|T_{a,cmd}|$ lớn nhất của MIL (N·m) | PIL so với MIL, sai lệch lớn nhất (N·m) | Thời gian tính trung bình (µs) | Thời gian tính lớn nhất (µs) | Lớn nhất so với chu kỳ 1 ms (%)
+Map | 7.0 đến 13.4 | $1.4\times10^{-3}$ | 8.1 | 8.9 | 0.89
+PID | 16.3 đến 18.4 | $1.5\times10^{-5}$ | 4.6 | 5.0 | 0.50
+MapPID | 16.0 đến 17.4 | $1.2\times10^{-3}$ | 12.3 | 13.2 | 1.32
+
+Lệnh của chip lệch MIL không quá $1.4\times10^{-3}$ N·m, tức không quá 0.02 % của lệnh lớn nhất (Bảng 6.4). PID lệch chỉ $1.5\times10^{-5}$ N·m, còn Map và MapPID lệch cỡ $10^{-3}$ N·m. Hai bộ này có khâu bù lead-lag (3.5)-(3.6) mà PID không có; nhiều khả năng sai số làm tròn của số thực đơn ở mỗi bước được trạng thái chậm của khâu này cộng dồn, nhưng nguyên nhân chưa được tách bằng một phép thử riêng. Một bước tính trên chip tốn tối đa 13.2 µs, không quá 1.32 % của chu kỳ 1 ms. Cả ba bộ nằm chung một chương trình dùng 20 488 byte Flash và 2 016 byte RAM tĩnh.
+
+@@W 15 13 12 12 12 12 12 12
+Bảng 6.5: Chỉ tiêu toàn chuỗi (khoảng 2 đến 100 s) của MIL và PIL, seed 99999. Chênh lệch tính theo (5.3), dương nghĩa là PIL có chỉ tiêu lớn hơn MIL.
+Chuỗi | Bộ | $E_{RMS}$ của MIL (N·m) | $E_{RMS}$ của PIL (N·m) | Chênh lệch (%) | $S$ của MIL (N·m) | $S$ của PIL (N·m) | Chênh lệch (%)
+STEADY | Map | 1.0580 | 1.0580 | −0.007 | 0.1974 | 0.1974 | +0.019
+STEADY | PID | 0.2493 | 0.2493 | 0.000 | 0.5693 | 0.5692 | −0.006
+STEADY | MapPID | 0.2498 | 0.2497 | −0.015 | 0.5210 | 0.5209 | −0.014
+SLIP | Map | 0.6895 | 0.6895 | −0.002 | 0.2024 | 0.2023 | −0.025
+SLIP | PID | 0.2052 | 0.2052 | +0.003 | 0.4992 | 0.4992 | −0.002
+SLIP | MapPID | 0.1973 | 0.1975 | +0.083 | 0.4926 | 0.4929 | +0.054
+WEAVE | Map | 1.4509 | 1.4510 | 0.000 | 0.2894 | 0.2893 | −0.002
+WEAVE | PID | 0.2034 | 0.2034 | +0.004 | 0.8911 | 0.8913 | +0.023
+WEAVE | MapPID | 0.2244 | 0.2244 | +0.009 | 0.7580 | 0.7581 | +0.018
+
+Trong vòng kín, $E_{RMS}$ và $S$ của PIL lệch MIL không quá 0.083 % và 0.054 % (Bảng 6.5). Hình 6.5 cho thấy lý do: mô-men trợ lực của hai lần chạy trùng nhau gần như suốt chuỗi và chỉ khác ở những xung ngắn, lớn nhất 0.80 N·m. Xung xuất hiện khi mô-men thanh xoắn nằm sát ranh giới giữa hai bước lượng tử của cảm biến (Bảng 2.2) và hai lần chạy làm tròn $T_{s,m}$ sang hai bước khác nhau. Với Map và PID, một bước 0.01 N·m qua độ lợi tức thời của bộ điều khiển và motor (2.24) làm $T_a$ nhảy 0.19 và 0.16 N·m, gần với độ cao trung vị của các xung, 0.17 và 0.16 N·m; ở MapPID độ cao các xung phân tán hơn và chưa được phân tích riêng. Vì vậy vòng kín được so bằng chỉ tiêu chứ không so từng mẫu. Theo quy ước của Bảng 5.5, hai bộ chênh nhau dưới 5 % là ngang nhau, thứ hạng theo cả $E_{RMS}$ và $S$ của PIL giống MIL ở cả ba chuỗi. Với trễ 1 ms, $E_{RMS}$ tăng từ 0.02 đến 3.52 % và $S$ đổi từ −1.36 đến +5.18 %, lớn hơn nhiều chênh lệch của PIL, nhưng thứ hạng vẫn giữ nguyên. Trễ này lớn hơn khoảng 76 lần thời gian tính đo được, nên nó ứng với cách cài đặt mà lệnh chỉ được áp ở nhịp lấy mẫu kế tiếp.
+
+[Hình 6.5: Mô-men trợ lực của MIL và PIL trong SLIP, seed 99999, bản ghi 10 ms; vùng xám là các khoảng $\mu<0.8$. (a) $T_a$ của MIL (đường liền) và của PIL (nét đứt đen). (b) $T_a$ của PIL trừ $T_a$ của MIL, cùng thang cho ba bộ | Documents/Thesis/figures/Hinh_6_5_PIL_SLIP.png@14.5]
+
+Phép chạy là kiểu chờ từng bước với một seed, chưa có cảm biến, motor hay mạng truyền thông thật; đó là việc của thử nghiệm có phần cứng trong vòng (HIL, Hardware-in-the-Loop).

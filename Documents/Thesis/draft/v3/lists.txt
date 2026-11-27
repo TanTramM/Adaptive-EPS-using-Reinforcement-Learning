@@ -7,6 +7,7 @@ BP | Back Propagation, mạng truyền ngược
 C-EPS | Column-type Electric Power Steering, hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái
 CALIB | Tên kịch bản hiệu chỉnh dài 140 s dùng để chọn tham số
 CAN | Controller Area Network, mạng truyền tín hiệu giữa các bộ điều khiển trên xe
+CRC | Cyclic Redundancy Check, mã kiểm tra dư vòng dùng để phát hiện byte hỏng trên đường truyền
 DOB | Disturbance Observer, bộ quan sát nhiễu
 ECU | Electronic Control Unit, bộ điều khiển điện tử
 EPS | Electric Power Steering, hệ trợ lực lái điện
@@ -20,6 +21,7 @@ KIT | Viện Công nghệ Karlsruhe, nơi công bố bộ số đo của xe IONI
 LQG | Linear Quadratic Gaussian, điều khiển tuyến tính bậc hai kèm bộ ước lượng Gauss
 Map | Bộ điều khiển gồm bản đồ trợ lực và khâu bù sớm – trễ pha
 MapPID | Bộ điều khiển giữ nguyên Map và cộng thêm một nhánh PID song song
+MIL | Model-In-the-Loop, chạy bộ điều khiển dưới dạng mô hình Simulink trong vòng mô phỏng
 NRMSE | Normalized Root Mean Square Error, sai số hiệu dụng chia cho giá trị hiệu dụng của số đo
 OBD-II | On-Board Diagnostics, cổng chẩn đoán chuẩn trên ô tô
 PCHIP | Đa thức Hermite bậc ba từng đoạn giữ đơn điệu
@@ -28,7 +30,7 @@ PIL | Processor-In-the-Loop, chạy mã bộ điều khiển trên vi xử lý t
 RL | Reinforcement Learning, học tăng cường
 RMS | Root Mean Square, căn trung bình bình phương
 SLIP, STEADY, WEAVE | Tên ba kịch bản đánh giá dài 100 s: đổi vận tốc và hệ số bám, giữ cua ổn định, lái liên tục
-VDB | Vehicle Dynamics Blockset, thư viện động lực học xe của MathWorks cho MATLAB và Simulink
+UART | Universal Asynchronous Receiver-Transmitter, giao tiếp nối tiếp không đồng bộ
 
 @@H DANH MỤC KÝ HIỆU
 
@@ -87,5 +89,5 @@ $E_{RMS}$ | Căn trung bình bình phương của $e_T$ trên khoảng 2 đến 
 $\epsilon_w$ | Độ lệch tương đối có dấu của $T_s$ so với $T_{ref}$ trong cửa sổ $w$ | %
 $\Delta(A,B)$ | Chênh lệch tương đối của một chỉ tiêu giữa bộ A và bộ B | %
 $e_{RMS}$, NRMSE | Sai số hiệu dụng và sai số hiệu dụng chuẩn hóa của mô hình so với số đo (Chương 5) | như đại lượng đo, %
-$K_{us}$ | Hệ số không đủ lái của xe | độ/g
-$M_w$ | Mô-men quanh trụ lái ở phía bánh xe, tính từ lực thanh giằng lái (Chương 5) | N·m
+$L$ | Chiều dài cơ sở của xe, $L=l_f+l_r$ (Chương 5) | m
+$\delta_0$ | Độ lệch điểm không của cảm biến góc bánh, được nhận dạng và trừ đi (Chương 5) | độ

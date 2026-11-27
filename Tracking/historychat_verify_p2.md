@@ -9,7 +9,7 @@
 - Sơ đồ `PIL/docs/SoDo_PIL.drawio` (3 trang): đề xuất vẽ lại gọn (trang 1 hẹp, một trang init/step/end), chờ bảo.
 - Board đang chạy firmware PIL; Flash gốc ở `PIL/docs/backup/board_flash_original.bin`; chạy thật chỉ nối TX/RX, không GND (NoiDay.md đã sửa).
 - Memory mới (Lượt 30): không dùng lý lẽ "trước/sau khi thấy kết quả"; Tracking/CLAUDE.md và QuyTac_VietLuanVan.md 6.4 còn câu quy tắc cũ, chưa sửa.
-- Chưa commit gì.
+- **Lượt 34: bản lẻ 6.2 riêng** `Documents/Thesis/Verification/muc_6_2_pil.txt/.docx/.pdf` (chỉ MIL so PIL, bỏ SIL; Hình 6.2 vòng kín, 6.3 một bước, 6.4 board, 6.5 T_a SLIP; hình sinh bằng `tools/make_fig_thesis_ch6_pil_arch.py`). Chờ ghép vào Chương 6 (thay 6.2 của ch6.txt, kiểm lại 6.3 kết luận chương vì không còn bảng SIL). Đã push main cuối Lượt 34 (kèm file dở của khung THESIS, GOLF_B).
 - Treo: khi gộp Chương 6 sửa ch1 1.6 và ch7 7.2 ("chưa có thử nghiệm phần cứng"); trả board; quyết commit (đề xuất không commit .mat); ba chỗ yếu của giao thức PIL chưa sửa; đơn điều chỉnh tên đề tài hạn 27/11.
 
 ## BẢN NÉN
@@ -77,3 +77,9 @@ Nén lần cuối: Lượt 30. Bản đầy đủ trước khi nén: `Desktop/Ad
 - Khung GOLF_B đã dừng giữa chừng, để lại: tùy chọn 'vcut' trong load_jkk.m (chưa commit), run_golf_b.m, GolfB/GolfB_summary.txt dở, chưa có historychat_golf_b.md.
 - Sửa HuongDan_ChayLaiGolf.md (bản trước lưu ở scratchpad): ghi chú SỬA đầu file, mục 3 bước 2 chỉ trung bình khối 5 mẫu về 20 Hz, không Butterworth (thêm tùy chọn 'fc', 0 cho load_jkk, mặc định giữ 3 Hz), v·r và |a_y| lớn nhất tính từ số không lọc; khung mới sửa tiếp run_golf_b.m và được ghi đè GolfB/.
 - Hệ quả cho Chương 6: đoạn phương pháp 6.1 bỏ câu lọc 3 Hz.
+
+### Lượt 34 (2026-11-27) - Người dùng: phần PIL chưa ổn; bỏ phần so các bộ nội bộ (SIL), chỉ MIL gốc và PIL; thêm hình kiến trúc; gen PDF riêng cho 6.2 để khỏi trùng khung kia, ghép sau
+- Tạo bản lẻ riêng `Documents/Thesis/Verification/muc_6_2_pil.txt/.docx/.pdf` (5 trang; KHÔNG sửa chuong6_xacthuc.* và ch6.txt của khung kia). Bỏ SIL-d, SIL-s và đoạn giải thích lead-lag/FMA; Bảng 6.4 chỉ PIL so MIL, gộp thêm thời gian tính; Bảng 6.5 giữ MIL và PIL; vẫn giữ một câu phép thử trễ 1 ms (MIL so MIL trễ; cắt được nếu người dùng bảo). Đánh số hình theo vị trí trong Chương 6: 6.2 vòng kín, 6.3 một bước 1 ms, 6.4 ảnh board, 6.5 T_a SLIP.
+- Hình mới `tools/make_fig_thesis_ch6_pil_arch.py` -> `Documents/Thesis/figures/Hinh_PIL_VongKin.png`, `Hinh_PIL_KienTruc.png` (chữ cỡ cho khổ 16 cm, không nhánh SIL). Bản drawio ba trang `PIL/docs/SoDo_PIL.drawio` giữ nguyên (lỡ sinh bản `_1` đã xóa). Không đưa trang tuần tự chi tiết vào luận văn.
+- Khi ghép: thay mục 6.2 của ch6.txt bằng nội dung file này; bỏ Hình 6.6 cũ nếu còn; chương 6.3 (kết luận chương) còn nhắc SIL/số thực đơn? (kiểm lại khi ghép: câu "tái tạo các khối Simulink tới sai số làm tròn của số thực kép" dựa vào SIL-d, nay không còn bảng).
+- Chưa commit.

@@ -5,7 +5,7 @@
   "legend_mil": "MIL",
   "legend_pil": "PIL",
   "legend_mu": "vùng \\mu < 0.8",
-  "panel_Ta": "(a) T_a, cả chuỗi",
+  "panel_Ta": "(a) T_a, cả kịch bản",
   "panel_dTa": "(b) T_a của PIL trừ T_a của MIL",
   "dE_ylabel": "\\DeltaE_{RMS} so với MIL (%)",
   "dS_ylabel": "\\DeltaS so với MIL (%)",

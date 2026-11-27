@@ -1,0 +1,139 @@
+CHƯƠNG 5. THỰC NGHIỆM KIỂM CHỨNG
+
+Chương 4 chạy ba bộ điều khiển trên máy tính, với đối tượng có phương trình lấy từ tài liệu nhưng thông số ghép từ nhiều nguồn. Chương này kiểm hai điều. Mục 5.1 đối chiếu phương trình lốp và thân xe (mục 2.3, 2.4 và 3.1.2) với số đo của xe thật; đây là xác thực (validation: phương trình có mô tả đúng xe thật không). Mục 5.2 chạy mã của ba bộ điều khiển trên một vi điều khiển thật; đây là kiểm chứng (verification: thuật toán có được cài đặt và tính đúng không).
+
+5.1. Xác thực mô hình bằng dữ liệu đo trên xe thực
+
+5.1.1. Bộ số đo
+
+Hai bộ số đo công khai được dùng (Bảng 5.1). Bộ của Trung tâm Nghiên cứu Công nghiệp Xe (JKK) thuộc Đại học Széchenyi István [29] ghi một xe Volkswagen Golf VII lái tự nhiên và không công bố thông số xe. Bộ của Viện Công nghệ Karlsruhe (KIT) [30] ghi một xe Hyundai IONIQ 5 lái tới giới hạn bám ở tốc độ thấp, kèm thông số xe của tác giả. Cột lái (mục 3.1.2) không được kiểm: bộ KIT không đo mô-men vô-lăng, còn bộ JKK có kênh mô-men lái nhưng không có mô-men trợ lực, là một đầu vào của cột lái. Mô-men phản lực $T_r$ (3.4) cũng không được kiểm, vì độ lớn của nó do $e_c$ và $t_0$ quyết định, là hai số luận văn tự chọn khi không có số đo (mục 3.1.2).
+
+@@W 24 38 38
+Bảng 5.1: Hai bộ số đo dùng để xác thực đối tượng. Vùng góc nhỏ là vùng có góc bánh trước và góc trượt hông không quá 10° (mục 3.1.2).
+Đặc điểm | Golf VII (JKK) [29] | IONIQ 5 (KIT) [30]
+Kiểu lái, mặt đường | lái tự nhiên; đường khô | lái tới giới hạn bám; nhựa đường $\mu=1.1$ (đá lát $\mu=0.7$ không còn đoạn nào được chấm)
+Dải được chấm | 20 đến 100 km/h; $|v\gamma|$ không quá 0.4 g | cùng dải
+Số đo trong dải | vận tốc 20 đến 100 km/h; góc bánh lớn nhất 10.8° | vận tốc 20 đến 48 km/h; góc bánh lớn nhất 21.7°
+Thời lượng được chấm | 5 tệp, 5 200 s (hai tệp kiểm tra: 3 030 s) | 8 tệp, 148 s
+Trong vùng góc nhỏ | 99.97 % số mẫu | 47 % số mẫu
+Thông số xe | khối lượng, chiều dài cơ sở theo [31], [32]; độ cứng lốp nhận dạng trên ba tệp khác | của tác giả; độ cứng lốp nhận dạng trên một nửa số tệp (khoảng 70 s)
+
+5.1.2. Phương pháp so sánh
+
+Mô hình nhận đúng góc bánh trước $\delta_f$ và vận tốc $v$ mà xe thật đã nhận, rồi gia tốc ngang $a_y$ và tốc độ quay quanh trục đứng $\gamma$ (gọi tắt là tốc độ yaw) của mô hình được so với số đo. Phương trình là phương trình lốp (2.5) đến (2.10) và thân xe (3.5) đến (3.7), được viết lại thành hàm MATLAB và đã kiểm là cho cùng kết quả với khối lốp và khối thân xe của đối tượng; hệ số hình dạng lốp giữ $C=1.3$, $E=-1$ như Bảng 3.2. Hai mô hình đơn giản hơn chạy cùng đầu vào để làm mốc. Mô hình động học $a_y=v^2\delta_f/L$, với $L=l_f+l_r$ là chiều dài cơ sở, coi bánh xe lăn không trượt, tức không có lốp. Mô hình một vết với lốp tuyến tính có lốp nhưng lực ngang tỉ lệ với góc trượt, không có giới hạn $\mu F_z$.
+
+Độ lệch được đo bằng sai số hiệu dụng $e_{RMS}$ (căn bậc hai của trung bình bình phương hiệu giữa mô hình và số đo) và bằng NRMSE (sai số hiệu dụng chuẩn hóa: $e_{RMS}$ chia cho giá trị hiệu dụng của số đo). NRMSE lớn khi tín hiệu nhỏ, nên kết quả được tách theo dải gia tốc ngang tính từ $|v\gamma|$ (dưới 0.1 g, 0.1 đến 0.2 g, 0.2 đến 0.3 g và 0.3 đến 0.4 g). Mục 3.1.2 chỉ coi đối tượng hợp lệ khi góc bánh và góc trượt hông không quá 10°, gọi là vùng góc nhỏ. Kết quả được báo dưới dạng độ lệch, không đặt ngưỡng đạt.
+
+Hai bộ số đo được xử lý giống nhau. Tín hiệu được đưa về 20 Hz bằng cách lấy trung bình từng khối mẫu (5 mẫu với Golf ghi ở 100 Hz, 50 mẫu với IONIQ 5 ghi ở 1 kHz), không lọc thêm. Vì góc trượt (2.5), (2.6) chia cho $v$, chuỗi thời gian chỉ bị cắt ở những lúc $v<20$ km/h và đoạn ngắn hơn 10 s bị bỏ; mỗi đoạn còn lại được mô phỏng liền từ trạng thái không, tích phân Runge-Kutta bậc bốn với bốn bước con trong mỗi 50 ms. Việc nhận dạng và việc chấm cùng dùng các mẫu sau 2 s đầu đoạn, có $v$ từ 20 đến 100 km/h và $|v\gamma|$ không quá 0.4 g, tức dải vận tốc và gia tốc ngang mà luận văn xét. Phép nhận dạng chỉ chỉnh độ cứng góc trượt $C_{\alpha f}$, $C_{\alpha r}$ của hai cầu và độ lệch điểm không $\delta_0$ của góc bánh; $\delta_0$ là sai lệch của cảm biến nên được trừ khỏi góc bánh ở mọi mô hình. Hàm mục tiêu là tổng bình phương sai số của $a_y$ và $\gamma$, mỗi kênh chia cho giá trị hiệu dụng của số đo. Với mỗi xe, độ cứng được nhận dạng trên một nhóm tệp và chỉ được chấm trên nhóm tệp khác.
+
+5.1.3. Kết quả trên xe Golf VII
+
+Trong bộ JKK chỉ năm tệp ghi ở 100 Hz của ba người lái đầu có góc bánh trước dùng được. Mẫu mà kênh yaw ghi bằng 0 trong khi $|v\delta_f/L|>0.05$ rad/s được coi là mất mẫu và bị loại. Kênh này còn ghi đúng bằng 0 khi góc lái nhỏ, ở 9 đến 26 % số mẫu được chấm tùy tệp; các mẫu đó chỉ rơi vào dải dưới 0.1 g và được giữ nguyên.
+
+Khối lượng $m=1380$ kg và chiều dài cơ sở $L=2.63$ m lấy theo phiên bản gần nhất với mô tả của bộ dữ liệu [31], [32], cộng người lái và thiết bị đo; $l_f=0.45L$ và $I_z=m\,l_f\,l_r$ là giả định, hệ số bám $\mu=1$. Ba tham số nhận dạng được chỉnh trên ba tệp (khoảng 2 170 s được chấm). Hai tệp còn lại (khoảng 3 030 s) chỉ dùng để chấm. Trên cùng đầu vào, mô hình còn chạy với bộ thông số của luận văn ($m=1573$ kg, $l_f=1.1$ m, $l_r=1.58$ m, $I_z=2873$ kg·m², $C_{\alpha f}=C_{\alpha r}=160\,000$ N/rad, Bảng 3.2), chỉ trừ $\delta_0$ vì đó là sai lệch của cảm biến, để xem đối tượng đang dùng cách chiếc xe này bao xa.
+
+Nhận dạng cho $C_{\alpha f}=64\,300$ N/rad, $C_{\alpha r}=75\,700$ N/rad và $\delta_0=-0.03$°, tức bằng 40 đến 47 % độ cứng 160 000 N/rad của bộ thông số luận văn. Hai độ cứng này là giá trị hiệu dụng, có thể gộp cả độ đàn hồi của hệ lái. Đổi $m$ ±10 %, $l_f/L$ từ 0.40 đến 0.50 hoặc $I_z$ ±20 % rồi nhận dạng lại, NRMSE ở dải gộp đổi không quá 0.15 điểm phần trăm.
+
+@@W 24 12 16 16 16 16
+Bảng 5.2: NRMSE (%) của $a_y$, trong ngoặc là NRMSE của $\gamma$, của Golf VII trên hai tệp kiểm tra, theo dải gia tốc ngang tính từ $|v\gamma|$.
+Dải | Thời lượng (s) | Độ cứng nhận dạng | Thông số luận văn | Tuyến tính | Động học
+dưới 0.1 g | 2 806 | 64.3 (40.5) | 69.8 (48.7) | 64.3 (40.5) | 94.6 (76.3)
+0.1 đến 0.2 g | 181 | 26.7 (12.5) | 44.7 (8.8) | 26.7 (12.5) | 83.9 (23.9)
+0.2 đến 0.3 g | 35 | 14.6 (10.9) | 25.0 (7.1) | 14.7 (10.8) | 50.1 (19.1)
+0.3 đến 0.4 g | 9 | 9.1 (12.1) | 22.1 (9.4) | 9.5 (12.0) | 45.8 (25.7)
+gộp 0.1 đến 0.4 g | 225 | 20.6 (11.9) | 35.2 (8.3) | 20.7 (11.8) | 67.5 (22.5)
+
+Ở dải gộp 0.1 đến 0.4 g (Bảng 5.2, Hình 5.1), độ cứng nhận dạng cho $e_{RMS}$ của $a_y$ là 0.28 m/s² (0.029 g), NRMSE của $a_y$ 20.6 % và của $\gamma$ 11.9 %. Bộ thông số luận văn cho $e_{RMS}$ 0.48 m/s² (0.049 g), NRMSE tương ứng 35.2 và 8.3 %. Mô hình động học sai 67.5 và 22.5 %, vì nó coi bánh xe lăn không trượt nên bỏ qua hoàn toàn góc trượt của lốp. Lốp tuyến tính và lốp Magic Formula chênh không quá 0.4 điểm phần trăm ở mọi dải, nên số đo này không phân biệt được hai loại lốp. Hai dải trên 0.2 g chỉ có 35 và 9 s nên số của chúng chỉ để tham khảo; dưới 0.1 g, NRMSE lớn vì $a_y$ hiệu dụng chỉ 0.31 m/s². Trên hai tệp kiểm tra góc bánh không quá 8.1° (99 % mẫu dưới 2.9°) và góc trượt hông của mô hình không quá 3.5°, nên toàn bộ số đo được chấm nằm trong vùng góc nhỏ.
+
+[Hình 5.1: Golf VII, đoạn quẹo lớn nhất được chấm trên tệp kiểm tra. Từ trên xuống: góc bánh trước; gia tốc ngang đo, tích $v\gamma$ đo và gia tốc ngang của hai mô hình; tốc độ yaw. Vùng xám có gia tốc ngang $v\gamma$ trên 0.4 g nên không được chấm. | Documents/Thesis/draft/v2/cho_gop/2026-11-25_ch6_bo_Tr/Hinh_6_1_Golf.png@14.0]
+
+Hai cảm biến của xe không thống nhất với nhau. Khi cua ổn định $a_y=v\gamma$, nhưng trong dải 0.1 đến 0.4 g, $a_y$ đo chỉ bằng 0.77 đến 0.82 lần $v\gamma$ đo ở cả năm tệp (hồi quy qua gốc tọa độ), và trên hai tệp kiểm tra hiệu của hai đại lượng có giá trị hiệu dụng 0.46 m/s². Con số này lớn hơn sai số $a_y$ của độ cứng nhận dạng (0.28 m/s²) và gần bằng sai số của bộ thông số luận văn (0.48 m/s²). Nguyên nhân chưa được xác định. Vì vậy thứ tự giữa hai bộ thông số đổi theo kênh: bộ luận văn bám $\gamma$ tốt hơn nhưng bám $a_y$ kém hơn, do $a_y$ của nó gần $v\gamma$ đo hơn là gần $a_y$ đo (Hình 5.1).
+
+Phép nhận dạng và chấm được lặp lại với bốn cách chia tệp: cách ở trên, hai cách thay tệp nhận dạng dài nhất bằng một trong hai tệp kiểm tra, và một cách chỉ nhận dạng trên một tệp. Ở dải gộp, NRMSE của $a_y$ là 15.9 đến 20.6 % với độ cứng nhận dạng và 28.6 đến 35.2 % với bộ thông số luận văn; NRMSE của $\gamma$ tương ứng là 11.9 đến 19.1 % và 8.2 đến 11.7 %. Trên từng kênh, thứ tự giữa hai bộ thông số giống nhau ở cả bốn cách.
+
+Tóm lại, trên đường khô, trong dải 20 đến 100 km/h và tới 0.4 g, phương trình lốp và thân xe của luận văn bám chiếc Golf với $e_{RMS}$ của $a_y$ từ 0.025 đến 0.029 g khi độ cứng lốp được nhận dạng, và từ 0.044 đến 0.051 g khi giữ nguyên bộ thông số luận văn; với bộ này NRMSE của $\gamma$ là 8 đến 12 %. Phép so không kiểm được phần cong của đặc tính lốp, mặt đường bám thấp, mô-men phản lực $T_r$ và cột lái.
+
+5.1.4. Kết quả trên xe IONIQ 5
+
+Với cách xử lý của mục 5.1.2, chỉ còn tám trong mười tệp có đoạn được chấm, tổng cộng 148 s (Bảng 5.1): xe chạy ở 20 đến 48 km/h và phần lớn số đo trên 0.4 g bị loại. Hai tệp còn lại, a_2 và đá lát, không có đoạn nào dài 10 s ở trên 20 km/h. Trong 148 s đó góc bánh tới 21.7° (phân vị 99 % là 17.9°), nên chỉ 47 % số mẫu nằm trong vùng góc nhỏ; khác với Golf, phép so này gồm cả vùng mà mục 3.1.2 coi là ngoài phạm vi hợp lệ. Gia tốc ngang tại trọng tâm được tính từ gia tốc ngang đo ở cầu sau cộng $l_r$ nhân đạo hàm của tốc độ yaw (sai phân trung tâm của chuỗi 20 Hz), với $l_r=1.437$ m theo tài liệu của bộ số đo [30]; hiệu giữa $a_y$ và $v\gamma$ đo có giá trị hiệu dụng 0.77 m/s², so với 0.46 m/s² ở Golf.
+
+Vì chỉ có 148 s, các tệp được chia thành hai nhóm có thời lượng chấm gần nhau (77 s và 71 s). Độ cứng được nhận dạng trên một nhóm và chấm trên nhóm kia, rồi hai nhóm đổi chỗ, nên mỗi tệp được chấm đúng một lần với độ cứng chưa thấy nó. Năm mô hình chạy cùng đầu vào (Bảng 5.3): độ cứng nhận dạng, thông số của tác giả bộ số đo ($m=2254$ kg, $l_f=1.563$ m, $l_r=1.437$ m, $C_{\alpha f}=C_{\alpha r}=234\,008$ N/rad), thông số của luận văn như ở mục 5.1.3 với $\mu=1.1$ của nhựa đường, lốp tuyến tính với độ cứng nhận dạng, và mô hình động học.
+
+@@W 40 20 20 20
+Bảng 5.3: Sai số của năm mô hình trên IONIQ 5, dải 0.1 đến 0.4 g (135 s); mỗi tệp được chấm một lần, độ cứng nhận dạng trên nhóm tệp còn lại.
+Mô hình | $e_{RMS}$ của $a_y$ (g) | NRMSE của $a_y$ (%) | NRMSE của $\gamma$ (%)
+Độ cứng nhận dạng | 0.051 | 15.5 | 3.7
+Thông số của tác giả | 0.048 | 14.4 | 7.6
+Thông số của luận văn | 0.058 | 17.4 | 13.3
+Lốp tuyến tính | 0.051 | 15.4 | 3.8
+Động học | 0.062 | 18.7 | 7.8
+
+Với thông số của luận văn, $e_{RMS}$ của $a_y$ là 0.058 g (0.57 m/s²) và NRMSE của $\gamma$ là 13.3 % (3.2 độ/s); ở hai lần chia, NRMSE của $\gamma$ là 13.8 và 12.9 %. Sai số của $a_y$ cùng bậc với hiệu giữa $a_y$ và $v\gamma$ đo (0.77 m/s² trên cả 148 s), nên ở kênh này số đo không phân biệt rõ các mô hình: mô hình động học, không có lốp, chỉ sai hơn các mô hình có lốp 1 đến 4 điểm phần trăm, vì ở 20 đến 48 km/h và dưới 0.4 g bánh xe gần như không trượt, còn lốp Magic Formula và lốp tuyến tính chênh nhau 0.1 điểm. Kênh yaw phân biệt rõ hơn: độ cứng nhận dạng cho 3.7 %, thông số của tác giả 7.6 % và thông số của luận văn 13.3 %, cùng thứ tự ở cả hai lần chia (độ cứng nhận dạng cho 2.3 và 4.6 %). Tốc độ yaw vì vậy phụ thuộc vào độ cứng lốp và thông số xe nhiều hơn gia tốc ngang. Độ cứng nhận dạng không ổn định giữa hai nhóm: 105 455 và 147 975 N/rad (hai cầu) ở lần chia đầu, 280 558 và 600 000 N/rad ở lần chia sau, giá trị sau chạm cận trên của phép nhận dạng. Mỗi nhóm chỉ có khoảng 70 s, nên các giá trị này không được coi là kết quả đo độ cứng mà chỉ dùng để chấm.
+
+5.1.5. Nhận xét về độ thực tế của đối tượng
+
+Trên cả hai xe, với cùng cách xử lý và cùng dải làm việc (tới 0.4 g, đường khô), đối tượng với thông số của luận văn cho sai số hiệu dụng của $a_y$ từ 0.044 đến 0.051 g ở Golf (bốn cách chia tệp, 20 đến 100 km/h) và 0.058 g ở IONIQ 5 (20 đến 48 km/h), tức 11 đến 15 % của 0.4 g; NRMSE của $\gamma$ là 8 đến 12 % ở Golf và 13 % ở IONIQ 5. Ở $a_y$, sai số này cùng bậc với hiệu giữa $a_y$ và $v\gamma$ đo của chính xe (0.46 và 0.77 m/s², so với sai số 0.48 và 0.57 m/s² của đối tượng), nên số đo không cho thấy đối tượng sai hơn mức mà hai kênh đo của xe lệch nhau.
+
+Số đo cho thấy cấu trúc thân xe một vết cho gia tốc ngang và tốc độ yaw đúng bậc với xe thật, và tốc độ yaw bám tốt hơn khi độ cứng lốp được nhận dạng (3.7 % ở IONIQ 5). Số đo chưa phân biệt được lốp Magic Formula với lốp tuyến tính (chênh không quá 0.4 điểm ở Golf và 0.1 điểm ở IONIQ 5), và ở IONIQ 5 cũng chưa cho thấy mô hình có lốp hơn mô hình động học ở $a_y$ (14 đến 17 so với 19 %), vì dưới 0.4 g lốp làm việc gần vùng tuyến tính. Phần cong của đặc tính lốp, nơi trợ lực thừa xảy ra trên đường trơn, vì vậy chưa được kiểm.
+
+Độ cứng lốp là chỗ lệch lớn nhất giữa đối tượng và xe đo. Độ cứng nhận dạng trên Golf bằng 40 đến 47 % giá trị 160 000 N/rad của luận văn, và với độ cứng ấy sai số $a_y$ của Golf giảm từ 0.044 đến 0.051 g xuống 0.025 đến 0.029 g. Phép thử độ bền vững ở mục 4.8 chỉ đổi các nhóm tham số ±20 % quanh giá trị của luận văn nên chưa phủ mức chênh này; độ bền của thứ hạng ba bộ trước độ cứng lốp thấp hơn nhiều, như của xe thật, vì vậy chưa được kiểm.
+
+Về độ thực tế, trong dải làm việc của luận văn (20 đến 100 km/h, tới 0.4 g, đường khô), đối tượng tái tạo gia tốc ngang và tốc độ yaw của hai xe thật với sai số 0.04 đến 0.06 g và 8 đến 13 %, cùng bậc với độ lệch giữa hai kênh đo của xe; đối tượng vì vậy đủ thực tế để so ba bộ điều khiển trên đường khô trong dải này. Phép so ở IONIQ 5 chỉ có 148 s ở 20 đến 48 km/h nên là bằng chứng phụ so với Golf. Ngoài dải, số đo không cho kết luận: gia tốc trên 0.4 g và phần cong của lốp, mặt đường bám thấp, vận tốc trên 100 km/h, mô-men phản lực $T_r$ và cột lái. Kết quả này vì thế chưa đủ để kết luận về trợ lực thừa trên đường trơn, nơi lốp làm việc ngoài dải đã kiểm.
+
+5.2. Chạy bộ điều khiển trên vi điều khiển
+
+Mục này kiểm chứng ba điều: ba bộ điều khiển chạy bằng mã C trên vi điều khiển có cho chỉ tiêu và thứ hạng như mô hình Simulink gốc không; thời gian tính một bước có đủ nhỏ so với chu kỳ 1 ms không; và kết quả nhạy thế nào nếu lệnh trễ một chu kỳ.
+
+5.2.1. Phần cứng và mã nguồn
+
+Mô hình Simulink gốc của Chương 4, trong đó ba bộ điều khiển chạy bằng số thực kép trên máy tính, gọi là MIL (model-in-the-loop, mô hình trong vòng). Để kiểm chứng, ba bộ điều khiển được viết tay bằng C theo đúng phương trình sai phân của các khối Simulink (mục 3.3 đến 3.5 và 4.1), với bảng và hệ số xuất tự động từ tệp tham số của mô hình, rồi chạy trên vi điều khiển STM32F411VET6 (lõi Cortex-M4, 100 MHz, có bộ tính số thực đơn) của board STM32F411E-Discovery (Hình 5.2). Cả ba bộ nằm chung một chương trình dùng 20 488 byte Flash và 2 016 byte RAM tĩnh. Phép chạy này gọi là PIL (processor-in-the-loop, bộ xử lý trong vòng). Phép so chính là MIL với PIL.
+
+[Hình 5.2: Bố trí phép chạy PIL. Board STM32F411E-Discovery nối với máy tính qua cáp USB của ST-LINK (cấp nguồn, nạp chương trình) và qua bộ chuyển USB-UART CP2102 nối với chân PA2, PA3 (trao đổi dữ liệu mỗi bước). | Figures/STM32_PIL.jpg@10.0]
+
+5.2.2. Cách chạy PIL
+
+Trong Simulink chỉ ruột của khối bộ điều khiển bị thay (Hình 5.3). Ở mỗi bước 1 ms, Simulink tính đối tượng, cảm biến, khâu giới hạn trợ lực và động cơ như ở Chương 4, rồi khối PIL_ctrl gửi bốn tín hiệu $T_{s,m}$, $v_m$, $a_{y,m}$ và $T_{a,lim}$ xuống chip. Chip tính một bước và trả về lệnh $T_{a,cmd}$ cùng số chu kỳ xung nhịp của bước đó. Đường truyền là bộ chuyển USB-UART CP2102 (cổng USB sang cổng nối tiếp) ở tốc độ 921 600 baud; gói yêu cầu dài 26 byte, gói trả lời 20 byte, và mỗi gói có mã kiểm tra CRC-16 để phát hiện byte hỏng (Hình 5.4). Simulink chờ trả lời rồi mới sang bước sau, nên vòng kín không chạy theo thời gian thực (một kịch bản 100 s mất khoảng 4 phút) và không thêm trễ. Riêng $T_{a,lim}$ của một bước chỉ có sau khi lệnh của bước đó rời bộ điều khiển, nên chip nhận giá trị của bước trước và hoàn tất cập nhật chống bão hòa (3.30), (3.33) ở đầu bước sau, cùng thứ tự phép tính như mô hình.
+
+[Hình 5.3: Vòng kín của phép chạy PIL trong Simulink. Chỉ ruột khối bộ điều khiển (xanh) gọi vi điều khiển (cam) qua UART; các khối đối tượng (Plant), cảm biến (Sensors), giới hạn trợ lực (AssistLimit) và động cơ (Actuator), màu trắng, giữ nguyên như MIL và tính bằng số thực kép. Khối Trễ 1 ms đưa $T_{a,lim}$ của bước trước vào bộ điều khiển. | Documents/Thesis/figures/Hinh_PIL_VongKin.png@15.5]
+
+[Hình 5.4: Một bước 1 ms của phép chạy PIL. Phía máy tính (xanh) đóng gói bốn tín hiệu và nhận lệnh; phía vi điều khiển (cam) nhận gói, kiểm mã CRC, gọi mã bộ điều khiển (lục) rồi gửi lệnh về. | Documents/Thesis/figures/Hinh_PIL_KienTruc.png@13.0]
+
+Có hai kiểu chạy. Kiểu phát lại hở đưa các tín hiệu vào bộ điều khiển đã ghi trong lần chạy MIL xuống chip qua từng kịch bản và so lệnh từng mẫu, nên sai lệch chỉ do cách tính. Kiểu vòng kín chạy ba kịch bản STEADY, SLIP và WEAVE của mục 4.3 với seed 99999 và chấm bằng đúng hàm tính $E_{RMS}$ (4.10) và $S$ của Chương 4; lần chạy MIL ở đây trùng ở mọi cửa sổ với lần chạy seed 99999 của các mục 4.4 đến 4.7. Ngoài ra MIL được chạy lại với trễ 1 ms trên đường lệnh, cùng độ lớn với trễ của phép thử chấp nhận (4.8).
+
+5.2.3. Phát lại hở và thời gian tính
+
+@@W 13 19 21 15 15 17
+Bảng 5.4: Phát lại hở trên ba kịch bản (300 003 bước mỗi bộ): sai lệch lớn nhất của lệnh $T_{a,cmd}$ giữa PIL và MIL, độ lớn của lệnh và thời gian tính một bước trên chip.
+Bộ | $|T_{a,cmd}|$ lớn nhất của MIL (N·m) | PIL so với MIL, sai lệch lớn nhất (N·m) | Thời gian tính trung bình (µs) | Thời gian tính lớn nhất (µs) | Lớn nhất so với chu kỳ 1 ms (%)
+Map | 7.0 đến 13.4 | $1.4\times10^{-3}$ | 8.1 | 8.9 | 0.89
+PID | 16.3 đến 18.4 | $1.5\times10^{-5}$ | 4.6 | 5.0 | 0.50
+MapPID | 16.0 đến 17.4 | $1.2\times10^{-3}$ | 12.3 | 13.2 | 1.32
+
+Lệnh của chip lệch MIL không quá $1.4\times10^{-3}$ N·m, tức không quá 0.02 % của lệnh lớn nhất (Bảng 5.4). PID lệch chỉ $1.5\times10^{-5}$ N·m, còn Map và MapPID lệch cỡ $10^{-3}$ N·m. Hai bộ này có khâu bù sớm – trễ pha (3.22), (3.23) mà PID không có; nhiều khả năng sai số làm tròn của số thực đơn ở mỗi bước được trạng thái chậm của khâu này cộng dồn, nhưng nguyên nhân chưa được tách bằng một phép thử riêng. Một bước tính trên chip tốn tối đa 13.2 µs, không quá 1.32 % của chu kỳ 1 ms.
+
+5.2.4. Kết quả vòng kín
+
+@@W 15 13 12 12 12 12 12 12
+Bảng 5.5: Chỉ tiêu toàn kịch bản (khoảng 2 đến 100 s) của MIL và PIL, seed 99999. Chênh lệch tính theo (4.12), dương nghĩa là PIL có chỉ tiêu lớn hơn MIL.
+Kịch bản | Bộ | $E_{RMS}$ của MIL (N·m) | $E_{RMS}$ của PIL (N·m) | Chênh lệch (%) | $S$ của MIL (N·m) | $S$ của PIL (N·m) | Chênh lệch (%)
+STEADY | Map | 1.0580 | 1.0580 | −0.007 | 0.1974 | 0.1974 | +0.019
+STEADY | PID | 0.2493 | 0.2493 | 0.000 | 0.5693 | 0.5692 | −0.006
+STEADY | MapPID | 0.2498 | 0.2497 | −0.015 | 0.5210 | 0.5209 | −0.014
+SLIP | Map | 0.6895 | 0.6895 | −0.002 | 0.2024 | 0.2023 | −0.025
+SLIP | PID | 0.2052 | 0.2052 | +0.003 | 0.4992 | 0.4992 | −0.002
+SLIP | MapPID | 0.1973 | 0.1975 | +0.083 | 0.4926 | 0.4929 | +0.054
+WEAVE | Map | 1.4509 | 1.4510 | 0.000 | 0.2894 | 0.2893 | −0.002
+WEAVE | PID | 0.2034 | 0.2034 | +0.004 | 0.8911 | 0.8913 | +0.023
+WEAVE | MapPID | 0.2244 | 0.2244 | +0.009 | 0.7580 | 0.7581 | +0.018
+
+Trong vòng kín, $E_{RMS}$ và $S$ của PIL lệch MIL không quá 0.083 % và 0.054 % (Bảng 5.5). Hình 5.5 cho thấy lý do: mô-men trợ lực của hai lần chạy trùng nhau gần như suốt kịch bản và chỉ khác ở những xung ngắn, lớn nhất 0.80 N·m. Xung xuất hiện khi mô-men thanh xoắn nằm sát ranh giới giữa hai bước lượng tử của cảm biến (Bảng 3.1) và hai lần chạy làm tròn $T_{s,m}$ sang hai bước khác nhau. Với Map và PID, một bước 0.01 N·m qua độ lợi tức thời của bộ điều khiển và động cơ (3.9) làm $T_a$ nhảy 0.19 và 0.16 N·m, gần với độ cao trung vị của các xung, 0.17 và 0.16 N·m; ở MapPID độ cao các xung phân tán hơn và chưa được phân tích riêng. Vì vậy vòng kín được so bằng chỉ tiêu chứ không so từng mẫu. Theo quy ước của mục 4.8.3, hai bộ chênh nhau dưới 5 % là ngang nhau; với quy ước đó, thứ hạng theo cả $E_{RMS}$ và $S$ của PIL giống MIL ở cả ba kịch bản. Với trễ 1 ms, $E_{RMS}$ tăng từ 0.02 đến 3.52 % và $S$ đổi từ −1.36 đến +5.18 %, lớn hơn nhiều chênh lệch của PIL, nhưng thứ hạng vẫn giữ nguyên. Trễ này lớn hơn khoảng 76 lần thời gian tính đo được, nên nó ứng với cách cài đặt mà lệnh chỉ được áp ở nhịp lấy mẫu kế tiếp.
+
+[Hình 5.5: Mô-men trợ lực của MIL và PIL trong SLIP, seed 99999, bản ghi 10 ms; vùng xám là các khoảng $\mu<0.8$. (a) $T_a$ của MIL (đường liền) và của PIL (nét đứt đen). (b) $T_a$ của PIL trừ $T_a$ của MIL, cùng thang cho ba bộ. | Documents/Thesis/figures/Hinh_6_5_PIL_SLIP.png@14.5]
+
+Phép chạy là kiểu chờ từng bước với một seed, chưa có cảm biến, động cơ hay mạng truyền thông thật; đó là việc của thử nghiệm có phần cứng trong vòng (HIL, Hardware-in-the-Loop).
+
+5.3. Kết luận chương
+
+Với cùng cách xử lý, phương trình lốp và thân xe với thông số của luận văn bám số đo của hai xe trong dải làm việc, tới 0.4 g trên đường khô (Golf VII: 20 đến 100 km/h; IONIQ 5: 20 đến 48 km/h): sai số gia tốc ngang 0.04 đến 0.06 g và NRMSE của tốc độ yaw 8 đến 13 %, cùng bậc với độ lệch giữa hai kênh đo của xe. Số đo không phân biệt được lốp Magic Formula với lốp tuyến tính; độ cứng lốp của Golf thấp hơn nhiều so với 160 000 N/rad của luận văn (bằng 40 đến 47 %); và chưa kiểm được phần cong của lốp, mô-men phản lực, cột lái, vùng bám thấp, cũng như độ bền của thứ hạng ba bộ trước độ cứng lốp thấp hơn.
+
+Trên vi điều khiển STM32F411 với số thực đơn, lệnh của mã C viết tay lệch mô hình Simulink không quá $1.4\times10^{-3}$ N·m khi phát lại hở. Trong vòng kín, $E_{RMS}$ và $S$ trên ba kịch bản đánh giá lệch mô phỏng không quá 0.083 %, thứ hạng không đổi, và một bước tính tốn tối đa 13.2 µs trong chu kỳ 1 ms. Phép thử chạy kiểu chờ từng bước với một seed, chưa có cảm biến, động cơ hay mạng truyền thông thật. Các giới hạn được tổng hợp ở mục 6.2.

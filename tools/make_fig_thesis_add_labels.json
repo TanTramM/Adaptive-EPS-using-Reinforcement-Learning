@@ -36,12 +36,12 @@
   "left": "trái",
   "right": "phải",
   "flow": [
-    "Ca CALIB 140 s, 68 cửa sổ chấm; chỉ tiêu R, S, e_{rel} (mục 4.2)",
-    "Sàng lọc tuyến tính trên 68 đối tượng: ổn định, dự trữ pha \\geq 30°, dự trữ độ lợi \\geq 2 (mục 4.3)",
-    "Tìm từ lưới thô đến lưới mịn ở seed cục bộ của từng bộ (mục 4.4)",
+    "Kịch bản CALIB 140 s, 68 cửa sổ chấm; chỉ tiêu R, S, e_{rel} (mục 4.2.1, 4.2.2)",
+    "Sàng lọc tuyến tính trên 68 đối tượng: ổn định, dự trữ pha \\geq 30°, dự trữ độ lợi \\geq 2 (mục 4.2.3)",
+    "Tìm từ lưới thô đến lưới mịn ở seed cục bộ của từng bộ (mục 4.2.4)",
     "Đánh giá lại trên năm seed chung 99990-99994: R, S trung bình và e_{rel,max}",
-    "Dựng mặt Pareto safe và full; phép thử chấp nhận: độ lợi motor \\times2, trễ 1 ms",
+    "Dựng mặt Pareto safe và full; phép thử chấp nhận: độ lợi động cơ \\times2, trễ 1 ms",
     "Chọn J = R{\\cdot}S nhỏ nhất trên mặt full (safe nếu full rỗng), hòa trong 3 %",
-    "Cố định tham số (Bảng 4.3); chấm trên STEADY, SLIP, WEAVE với seed 99995-99999 (Chương 5)"
+    "Cố định tham số (Bảng 4.3); chấm trên STEADY, SLIP, WEAVE với seed 99995-99999 (mục 4.3 đến 4.8)"
   ]
 }

@@ -101,7 +101,7 @@ Tham số của các bộ điều khiển được chọn trên một kịch b�
 
 Ba bộ điều khiển sau đó được đánh giá trên ba kịch bản độc lập với kịch bản hiệu chỉnh, mỗi kịch bản dài 100 s: giữ cua ổn định trên đường khô, đổi vận tốc và hệ số bám khi đang cua, và đánh lái liên tục. Mỗi kịch bản được chạy với năm chuỗi nhiễu cảm biến khác nhau, và số liệu báo cáo là trung bình kèm độ lệch chuẩn giữa các chuỗi nhiễu. Độ bền vững của kết quả được kiểm tra bằng cách thay đổi từng nhóm tham số của xe trong khoảng ±20 % quanh giá trị danh định.
 
-Cuối cùng, phương trình lốp và thân xe được xác thực bằng số đo công khai của hai xe: một xe có thông số công bố kèm số đo, và một xe chỉ có số đo, với độ cứng lốp nhận dạng trên một phần số đo rồi chấm trên phần còn lại. Mã C của ba bộ điều khiển được chạy trên vi điều khiển STM32F411 trong khi đối tượng chạy trong Simulink trên máy tính (PIL, Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng), để kiểm chứng việc cài đặt thuật toán, thời gian tính và sự trùng khớp với mô phỏng.
+Cuối cùng, phương trình lốp và thân xe được xác thực bằng số đo công khai của hai xe, một xe có thông số công bố kèm số đo và một xe chỉ có số đo. Với mỗi xe, độ cứng lốp được nhận dạng trên một phần số đo rồi chấm trên phần còn lại, và mô hình với bộ thông số của luận văn được chạy trên cùng đầu vào để so. Mã C của ba bộ điều khiển được chạy trên vi điều khiển STM32F411 trong khi đối tượng chạy trong Simulink trên máy tính (PIL, Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng), để kiểm chứng việc cài đặt thuật toán, thời gian tính và sự trùng khớp với mô phỏng.
 
 1.8. Cấu trúc luận văn
 
