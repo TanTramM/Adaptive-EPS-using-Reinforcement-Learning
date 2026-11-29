@@ -6,12 +6,12 @@ Khung do người dùng mở 2026-11-12. Kế hoạch: `Documents/Shared/KeHoach
 
 ---
 
-## TRẠNG THÁI HIỆN TẠI (2026-11-29, sau Lượt 11)
+## TRẠNG THÁI HIỆN TẠI (2026-11-29, sau Lượt 15)
 
-- Khung này làm K2 và K3 của `Documents/Thesis/KeHoach_GopY_2811.md` (người dùng chốt gộp, Lượt 7). Kế hoạch duy nhất: `Documents/Shared/KeHoach_DoNhay_K2K3.md` bản 2 (Lượt 11).
-- K2: chênh lệch giữa các bộ có cảm nhận được không, đánh giá cả bám lẫn ồn; đổi chênh lệch ra N·m theo đoạn, so JND [26] (1 N·m: 14.8 % / 18 %; 5 N·m: 10.2 % / 12.7 %); ngưỡng rung vô-lăng cần tìm; không mô phỏng lại (chỉ tùy chọn xuất 28 ca 1 ms cho tần số cắt S).
-- K3: khoảng theo min-max trong phân khúc xe hoặc giữa các bộ thông số công bố, mỗi đại lượng một khoảng có nguồn; không đổi t_0, e_c; tổ hợp xe nhỏ nhất, xe lớn nhất.
-- Chưa tìm nguồn, chưa chạy, chưa viết code. Chờ chốt 6 điểm ở mục 5 kế hoạch. Chưa commit. Hạn: K2 tối 02/12, K3 trưa 03/12.
+- Khung này làm K2 và K3 của `Documents/Thesis/KeHoach_GopY_2811.md` (người dùng chốt gộp, Lượt 7). Kế hoạch duy nhất: `Documents/Shared/KeHoach_DoNhay_K2K3.md` (mục 5 = quyết định).
+- K2 (không mô phỏng lại, trừ xuất 28 ca 1 ms): chênh lệch ra N·m so JND [26]; dao động mô-men tay so mốc Lee 0.2-0.3 N·m (đỉnh, cửa sổ giữ cua); "khác thật" = cùng dấu 5 seed; tần số cắt 5 Hz không thử.
+- K3: cùng một xe, đổi theo nguyên nhân (load_full, tire_soft, tire_stiff, col_lo, col_hi, worst); giữ bộ điều khiển, T_ref, T_a,max; không đổi t_0, e_c; xe khác ghi là hạn chế.
+- Còn chờ: máy chạy (5.6, tính sau), số seed K3 (5.8). Chưa tìm nguồn, chưa chạy, chưa viết code. Chưa commit. Hạn: K2 tối 02/12, K3 trưa 03/12.
 
 ---
 
@@ -73,3 +73,10 @@ Chốt 5.1 (chênh lệch là thật khi cùng dấu ở cả 5 seed) và 5.2 th
 Tìm (References + web): không thấy nguồn nào thử độ nhạy theo tần số cắt. Đọc kiểm trong PDF: Lee TCST 2018 [2] trang PDF 8 (dao động mô-men tay < 0.3 N·m trên xe, người lái không khó chịu); Lee Control Eng. Practice 106 (2021) [7] trang PDF 9 (chỉnh sao cho dao động tần số cao không vượt < 0.2 N·m; chữ "<0.2 N m" ở trang 8 là sai số bám, đừng lẫn); Åström-Hägglund [19] tr. 257 (phương sai tín hiệu điều khiển). Chỉ qua tóm tắt tìm kiếm, chưa đọc: Giacomin Ws 3-315 Hz (bura.brunel.ac.uk không kết nối được), bằng sáng chế lọc cao qua 3 Hz.
 Công cụ: curl tải PDF lỗi (không kết nối được Brunel; lỗi kiểm thu hồi chứng chỉ ở NTNU). Agent web-fetch: tải Skogestad bị bộ phân loại quyền của auto mode từ chối ("Destructive or Unwanted Actions") ở bước theo chuyển hướng; không thử đường vòng, đã báo người dùng. Python -I bỏ qua PYTHONIOENCODING: dùng -X utf8.
 Điểm mới 5.7 chờ chốt: dùng mức 0.2-0.3 N·m của nhóm Lee làm mốc tham khảo cho phần nhanh của T_s (cần xuất 28 ca 1 ms). Còn chờ: 5.3, 5.4, 5.5, 5.6, 5.7. Chưa chạy mô phỏng.
+
+### Lượt 14 (2026-11-29) - Người dùng: chốt điểm 7, ghi kế hoạch, chưa làm; điểm 3 nên làm thế nào, min-max từng đại lượng không ổn vì đổi xe là đổi cả bộ
+Chốt 5.7: mốc nhóm Lee 0.2-0.3 N·m cho phần nhanh của T_s (kéo theo xuất 28 ca 1 ms, chưa chạy); thêm đề xuất chờ chốt: báo RMS và đỉnh, xếp loại theo đỉnh, chỉ ở cửa sổ giữ cua. Điểm 3: đề xuất đổi theo NGUYÊN NHÂN trên cùng một xe (chở tải: m, l_f, l_r, I_z theo cơ học đặt tải, C_alpha theo tải đứng công thức lốp; lốp: C_alpha; cột lái: T_f; một tổ hợp xấu), thay cho theo xe (thông số không công bố đủ, luận văn chỉnh lại cho từng xe, T_a,max tính từ xe, không tách nguyên nhân); ghi vào 5.3, CHƯA CHỐT, chưa viết lại 3.1-3.3. Kiểm mã: load_derived tính lại F_zf, F_zr; C_alpha là hằng số; make_ta_max dùng thông số xe. Chưa tìm nguồn, chưa chạy.
+
+### Lượt 15 (2026-11-29) - Người dùng: chốt kế hoạch điểm 3, điểm 7; chạy trên đâu tính sau
+Chốt 5.3 (biến thể theo nguyên nhân trên cùng một xe; gộp luôn điểm 4, 5) và cách đo của 5.7 (RMS và đỉnh, xếp loại theo đỉnh, chỉ cửa sổ giữ cua). Viết lại mục 3, 4, 5 của kế hoạch (công thức đặt tải: trọng tâm mới, I_z theo trục song song, C_alpha theo tỉ số K(F_z); 6 biến thể). Máy: tính sau. Phát hiện chỗ hở: quy tắc "cùng dấu 5 seed" không áp được cho biến thể chỉ chạy seed 99999, thêm điểm 5.8 chờ chốt (A chạy đủ 5 seed, B theo điều kiện). Chưa tìm nguồn, chưa chạy.
+

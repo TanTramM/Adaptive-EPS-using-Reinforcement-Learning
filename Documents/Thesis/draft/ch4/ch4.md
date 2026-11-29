@@ -35,8 +35,8 @@ Nguồn: `ch4.txt` (sửa ở đây). `ch4.docx`, `ch4.pdf` sinh bằng `python 
 - Đã bỏ mục độ bền vững ±20 %, các hình và phép phụ rối (28/11).
 - Số trong chương sinh từ csv (`tools/make_ch5_numbers.py`); Hình đáp ứng vẽ bằng `tools/make_fig_thesis_ch4_resp.m`.
 
-## Việc còn lại (kế hoạch `../../KeHoach_LuanVan.md`)
+## Việc còn lại (kế hoạch `Documents/Shared/kehoach/KeHoach_LuanVan.md`)
 - K2: thay mục 4.3 bằng phương pháp đánh giá mới (chênh lệch có cảm nhận được không, độ nhạy theo lựa chọn đánh giá).
 - K3: mục độ nhạy theo thông số xe (mục mới trước kết luận chương), khoảng có nguồn.
-- Kế hoạch chi tiết của khung đánh giá: `Documents/Shared/KeHoach_DoNhay_K2K3.md`.
+- Kế hoạch chi tiết của khung đánh giá: `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md`.
 - Phản biện B13 (cách đọc chênh lệch với mốc JND) thuộc K2.

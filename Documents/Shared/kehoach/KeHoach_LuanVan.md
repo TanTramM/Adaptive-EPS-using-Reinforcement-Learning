@@ -1,14 +1,12 @@
 # Kế hoạch và hiện trạng luận văn
 
-File duy nhất ghi kế hoạch chung của luận văn (gộp 29/11/2026 từ dàn ý, tiến độ và kế hoạch góp ý cũ). Việc của từng chương ghi ở `draft/<thư mục>/<tên>.md`. Quy tắc viết ở `Tracking/CLAUDE.md`. Phản biện giả định: `PhanBien_LuanVan.md`.
+File duy nhất ghi kế hoạch chung của luận văn (gộp 29/11/2026 từ dàn ý, tiến độ và kế hoạch góp ý cũ). Việc của từng chương ghi ở `Documents/Thesis/draft/<thư mục>/<tên>.md`. Quy tắc viết ở `Tracking/CLAUDE.md`. Phản biện giả định: `Documents/Shared/phanbien/PhanBien_LuanVan.md`.
 
 ## 1. Cấu trúc thư mục
 
 ```
 Documents/Thesis/
   luanvan.txt / .docx / .pdf   bản duy nhất của cả luận văn (sinh ra, không sửa tay)
-  KeHoach_LuanVan.md           file này
-  PhanBien_LuanVan.md
   figures/                     hình và csv của luận văn
   draft/
     others/                    bìa, tóm tắt, danh mục, công trình, tài liệu, phụ lục, lý lịch
@@ -27,7 +25,7 @@ Bản sáu chương đầy đủ, khoảng 96 trang, Word 0 vấn đề. Đã l�
 | Gói | Góp ý | Trạng thái | Nơi ghi chi tiết | Vào luận văn |
 |---|---|---|---|---|
 | K1 | Vi điều khiển chưa chạy thời gian thực, đo thời gian trên chip | chờ làm; quyết định giữ hay bỏ 5.2 ngày 04/12 | `PIL/docs/KeHoach_PIL.md` mục 11, `draft/ch5/ch5_2/ch5_2.md` | 5.2 |
-| K2 | Phương pháp đánh giá, chênh lệch có ý nghĩa không | kế hoạch xong, chờ chốt | `Documents/Shared/KeHoach_DoNhay_K2K3.md` | thay mục 4.3 |
+| K2 | Phương pháp đánh giá, chênh lệch có ý nghĩa không | kế hoạch xong, chờ chốt | `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md` | thay mục 4.3 |
 | K3 | Độ nhạy theo thông số xe, khoảng có nguồn | kế hoạch xong, chờ chốt | như trên | mục mới trước kết luận Chương 4 |
 | K4 | Repo chia sẻ cho thầy | chưa làm: repo mới sinh bằng script từ danh sách file; không đưa `References/` (bộ JKK không giấy phép, PDF có bản quyền) và `Tracking/` | đây | Phụ lục B (đường dẫn, nếu muốn) |
 | K5 | Chương 1 và các loại EPS | xong (chờ người dùng đọc) | `draft/ch1/ch1.md` | đã vào |

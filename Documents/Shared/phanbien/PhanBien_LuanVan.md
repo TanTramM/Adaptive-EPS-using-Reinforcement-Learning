@@ -259,3 +259,197 @@ Phần lớn đã được viết thật trong chương. Cần chuẩn bị tr�
    - Độ nhạy I_z trong phép kiểm T_r (B15.3).
    - Biến thể xe có T_r gấp ba (B10).
    - Đây là phép thử thêm, không chỉnh tham số bộ điều khiển đã chốt.
+
+---
+
+## Phụ lục: câu hỏi phản biện và cách trả lời (bản 10/2026, gộp 2026-11-29)
+
+Chép nguyên văn từ `Documents/Shared/PhanBien.txt`; tên ca và số liệu là của thời điểm viết, kiểm lại với luận văn hiện tại trước khi dùng.
+
+```text
+==============================================================================================================================================================================================
+CÂU HỎI PHẢN BIỆN VÀ CÁCH TRẢ LỜI
+==============================================================================================================================================================================================
+GHI CHÚ 2026-10-10: tên ca trong file này (TK, TC1-TC6) là tên CŨ; từ 2026-10-10 dùng CALIB, DRY, SLIP, WEAVE (bảng đổi tên ở Tracking/CLAUDE.md, mục 5 phần Làm một bộ điều khiển). Số liệu giữ nguyên như lúc viết.
+File dùng chung cho toàn luận văn, chia section theo chương. Mỗi mục gồm: câu hỏi hội đồng có thể đặt, câu trả lời ngắn (nói miệng được trong 30 giây), cơ sở và số liệu kèm theo để trả lời khi
+bị hỏi sâu, và điểm yếu thật cần thừa nhận. Nguyên tắc: không chối điểm yếu đã biết, nêu rõ nó ảnh hưởng tới kết luận nào và đã kiểm tra độ nhạy ra sao. Cập nhật dần sau mỗi lần phản biện với
+người hướng dẫn hoặc khi phát hiện thêm điểm yếu.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Mục lục các section
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+P. Mô hình đối tượng (Plant)           - chương plant.txt
+R. Giá trị đặt và giới hạn trợ lực     - chương ref.txt
+M. Bản đồ trợ lực truyền thống (Map)   - chương map.txt
+T. Ca thử và chỉ tiêu đánh giá         - chương TestCases.txt
+C. Bộ điều khiển PI, PID, SMC           - đang làm (C1 PID cũ đã xóa; C2-C5 PI/PID mới; SMC chưa)
+L. Học tăng cường (RL)                 - đang làm (chương rl.txt chưa viết)
+G. Câu hỏi chung toàn luận văn         - phạm vi, đóng góp, tính mới
+
+==============================================================================================================================================================================================
+P. MÔ HÌNH ĐỐI TƯỢNG (PLANT)
+==============================================================================================================================================================================================
+P1. Cánh tay đòn của mô-men phản hồi: vì sao tách độ lệch caster khỏi pneumatic trail, và các con số 48 mm, 25 mm lấy ở đâu?
+Câu hỏi có thể đặt: "Mô-men phản hồi trên tay lái tính bằng lực bên nhân một khoảng lệch $e_p$. Em lấy khoảng lệch này từ đâu? Khi lốp trượt hoàn toàn thì mô-men phản hồi có về không không?
+Con số 48 mm có nguồn không, hay em chọn để kết quả đẹp?"
+Trả lời ngắn: Khoảng lệch gồm hai phần theo đúng [2] (PT 1.14) và [4] (PT 3-4): độ lệch caster $e_c$ là hình học của trụ quay lái, cố định; pneumatic trail $t$ là do áp suất phân bố trên vết
+tiếp xúc, co dần về không khi lốp trượt. Mô hình chỉ cho phần pneumatic co lại, nên khi lốp bão hòa mô-men phản hồi không về không mà còn $e_c F_{yf}/n_{st}$. Tổng 48 mm và tỉ lệ chia 25/23 mm
+đều là tự chọn vì không có số đo của một xe cụ thể; vì vậy độ lớn của trợ lực thừa được báo cáo kèm độ nhạy trên toàn dải, không dựa vào một con số.
+Cơ sở:
+Cấu trúc. [2] mục 1.3 PT (1.14) viết mô-men quanh trụ quay lái với cánh tay đòn gồm chiều dài caster và pneumatic trail. [4] mục 2 PT (3) viết $T_z = F_Y(e_m + e_p)$, nêu rõ độ lệch cơ khí
+$e_m$ là hằng số, và PT (4) co theo góc trượt và hệ số bám chỉ áp cho $e_p$ khí nén. Mô hình dùng đúng cấu trúc này: $e_p = e_c + \max(0, t_0 - \ldots)$ (PT (17) plant.txt).
+Pneumatic trail. [2] mục 3.2 PT (3.13): ở góc trượt bằng không bằng một phần ba nửa chiều dài vết tiếp xúc, và bằng không khi trượt hoàn toàn (PT (3.13a)); mục 1.2: khoảng một phần tư chiều
+dài vết tiếp xúc. Với nửa vết tiếp xúc 50-70 mm cho 17-35 mm; chọn giá trị giữa $t_0 = 25$ mm theo quy tắc đặt ra trước khi chạy mô phỏng.
+Tổng 48 mm. Tự chọn(3), từ hai ước lượng cùng cho dải 30-60 mm: pneumatic trail cộng caster, và mô-men phản hồi vài N.m ứng với lực bên vài nghìn N. Mô-men phản hồi tỉ lệ thuận với tổng này
+nên độ lớn của $T_r$ chỉ đúng về bậc độ lớn.
+Độ nhạy (plant.txt Bảng 6, mô phỏng hở vòng, 0.2 g, $\mu$ từ 0.8 xuống 0.3): $t_0 = 0$ (toàn caster) mô-men cảm biến giảm 0.8-2.7%; dải của [2] (17-35 mm) giảm 6-13%; $t_0 = 25$ mm (chọn) giảm
+9-10%; $t_0 = 48$ mm (toàn pneumatic) giảm 18%. Chiều của hiện tượng (mô-men giảm khi $\mu$ giảm) không phụ thuộc $t_0$.
+Điểm yếu thật: tỉ lệ caster/pneumatic không có nguồn đo; nửa vết tiếp xúc 50-70 mm là ước lượng thông thường, không có trong tài liệu tham khảo. Nếu có thông số hình học treo của một xe cụ thể
+thì thay vào là chốt được. Không có số đo nào cho nên không được nói "con số này đúng", chỉ được nói "kết luận định tính không đổi trên toàn dải".
+Ảnh hưởng tới kết quả (đã chạy lại toàn bộ): khi lốp bão hòa mô-men phản hồi không còn mất hẳn, nên các ca nguy hiểm nhẹ đi rõ rệt so với bản đầu gộp caster vào phần co lại. TC3 (μ giảm khi
+cua gấp 100 km/h): $e_{rel}$ từ -99.99% xuống -14.1%; TC4 (vũng nước): từ -98.8% xuống -83.6%; TC2 (cua 0.25 g, μ = 0.3): từ -7.85% xuống -3.5%; mô phỏng hở vòng 0.2 g: từ 18% xuống 9-10%.
+Giới hạn trợ lực $T_{a,max}$ tăng 6-16% (+0.92 N.m từ 30 km/h trở lên, ví dụ 6.1 lên 7.0 N.m ở 60 km/h) vì $T_r$ ở 0.4 g tăng từ 9.0 lên 9.9 N.m; độ dốc tự nhiên của bản đồ trong vùng 0.1-0.3 g tăng tới 17.9 nên
+$K_{max}$ đổi từ 10 sang 18 và khâu lead thiết kế lại (bản đó chưa có motor; khi thêm motor bản đồ được chia hai bậc, $K_{max}$ = 8 và 6, xem map.txt mục 2.5).
+Nếu bị hỏi vì sao bản đầu làm khác: bản đầu gộp caster vào $e_{p0}$ và chỉ nêu đó là hạn chế, vì mọi kịch bản lúc đó nằm trong vùng chưa trượt hoàn toàn, nơi cách gộp không ảnh hưởng. Khi thêm
+các ca nguy hiểm (lốp bão hòa) thì giả thiết này trở nên quyết định, nên đã tách lại theo [2], [4] và chạy lại toàn bộ. Trả lời thẳng, không chối: đây là chỗ phát hiện và sửa, không phải chỗ
+che.
+
+==============================================================================================================================================================================================
+R. GIÁ TRỊ ĐẶT VÀ GIỚI HẠN TRỢ LỰC
+==============================================================================================================================================================================================
+(chưa có câu hỏi)
+
+==============================================================================================================================================================================================
+M. BẢN ĐỒ TRỢ LỰC TRUYỀN THỐNG (MAP)
+==============================================================================================================================================================================================
+M1. Bản đồ hiệu chỉnh ở đường khô, ca TC1 là đường khô, sao $T_s$ vẫn vọt lố so với $T_{d,ref}$ khi vào bậc đánh lái?
+
+Trả lời ngắn: hiệu chỉnh của bản đồ là hiệu chỉnh tĩnh, nó bảo đảm $T_s = T_{d,ref}$ khi xe đã ổn định, không bảo đảm trong lúc đang đánh lái. Đỉnh là đáp ứng quá độ, một đỉnh rồi tắt,
+không dao động, và trạng thái xác lập về đúng giá trị đặt.
+
+Cơ sở và số liệu: ở trạng thái xác lập vận tốc góc của trục bằng không nên ma sát khô và quán tính không còn trong phương trình cân bằng $T_s = T_r - T_a$ (map.txt mục 2.3), nên hiệu chỉnh
+tĩnh đúng; ở các cửa sổ giữ góc của TC1 sai số không quá 0.069 N.m (2.1% giá trị đặt, lớn nhất ở 100 km/h, 0.3 g). Khi vào bậc đánh lái đầu tiên (20 km/h, giá trị đặt 1.0 N.m) $T_s$ lên
+4.38 N.m rồi về 1.00 N.m sau 1 s đến 2 s. Tách nguyên nhân bằng ba lần chạy cùng ca: bỏ ma sát khô thì đỉnh còn 2.39 N.m, tức ma sát chiếm hơn một nửa; không có trợ lực thì đỉnh 8.07 N.m
+và xác lập 2.70 N.m, tức bản đồ đã giảm đỉnh đi một nửa; phần còn lại do quán tính của cột lái, độ trễ của khâu bù và motor, và trợ lực chạm $T_{a,max}$ = 3.74 N.m ở 20 km/h tại đúng lúc
+đỉnh.
+
+Điểm yếu thật: không thể có bản đồ tĩnh nào bám tuyệt đối trong lúc đang đánh lái, vì bản đồ chỉ biết giá trị $T_s$ hiện tại, không biết ma sát hay gia tốc; xe thật bù bằng các khâu bù ma
+sát, bù quán tính và giảm chấn, các khâu mà [1], [4], [5] không mô tả nên không được đưa vào (map.txt mục 2.8). Vì vậy chỉ tiêu chính của luận văn lấy ở các cửa sổ xác lập chứ không phải
+RMS toàn ca, và sai số quá độ này chung cho mọi bộ điều khiển. Không được nói bản đồ bám tuyệt đối; chỉ được nói bám đúng ở trạng thái xác lập trong vùng lái thường ngày (từ 30 km/h, tới
+0.3 g).
+
+==============================================================================================================================================================================================
+T. CA THỬ VÀ CHỈ TIÊU ĐÁNH GIÁ
+==============================================================================================================================================================================================
+(chưa có câu hỏi)
+
+==============================================================================================================================================================================================
+C. BỘ ĐIỀU KHIỂN PID, SMC
+==============================================================================================================================================================================================
+C1. PID ở chu kỳ 1 ms được chỉnh thế nào, và PID dùng để so sánh với Map và RL đã được chỉnh công bằng chưa?
+Câu hỏi có thể đặt: "Em nói PID chỉnh bằng Ziegler-Nichols. Ở 1 ms quy tắc đó cho gì? Em chỉnh PID theo tiêu chí nào, có cố tình làm PID yếu hay mạnh hơn Map không?"
+Trả lời ngắn: Ziegler-Nichols không dùng được ở 1 ms (độ lợi tới hạn cỡ 2000-4000, cho Kp cỡ 2458 và T_a đảo chiều từng mẫu). PID được chỉnh bằng pidtune trên ĐÚNG mô hình tuyến tính đã dùng
+để thiết kế khâu lead của Map, cùng tiêu chí độ dự trữ pha ít nhất 45 độ theo [1], và cùng tần số cắt với vòng Map ở độ dốc lớn nhất (286 rad/s). Hai bộ điều khiển vì vậy nhanh như nhau, có
+độ dự trữ tương đương (PID 54.0 độ, 6.60 lần; Map 45.8 độ, 6.12 lần) và độ lợi cao tần ngang nhau (cỡ 156 và 153); khác biệt kết quả đến từ cấu trúc, không từ việc một bên được chỉnh mạnh
+hơn.
+Cơ sở:
+ZN: find_ultimate_gain.m ở 1 ms, 20 km/h, mu = 0.2, a_y = 0.1 g: tắt dần đến Kp = 1024, duy trì dao động ở Kp = 4096, Pu = 4.0 ms. Hệ số ZN Kp = 2458, Ki = 1.2e6 chạy 6 ca: TV(T_a) 2774-5191
+N.m/s (Result/PID/TestCases_ZN1ms/).
+Chỉnh mới (tune_pid.m, DieuKhien_PID.txt mục 8.2): G1 = K/(J s^2 + C s + K + k_r) và G0 (k_r = 0), giữ bậc không 1 ms; pidtune('PIDF', 286.2 rad/s, PhaseMargin 45) cho Kp = 16.48, Ki =
+266.9, Kd = 0.203, T_filt = 1.452 ms; dạng rời rạc Euler tiến của pidtune trùng với cài đặt trong Simulink. Độ dự trữ kiểm trên cả G1 và G0.
+Điểm yếu thật: mô hình thiết kế tuyến tính bỏ qua ma sát khô và phi tuyến lốp (Map cũng thế); tần số cắt bằng Map là một lựa chọn, bản bảo thủ 143 rad/s chưa chạy; chưa có nhiễu cảm biến;
+T_a của PID có gợn và gai khi mu nhảy bậc (DieuKhien_PID.txt 8.4).
+
+
+C2. Thầy hướng dẫn nói "muốn bám nhanh thì tăng $K_p$": vì sao PI không chỉ việc tăng $K_p$ cho nhanh?
+Câu hỏi có thể đặt: "Muốn bám nhanh thì tăng $K_p$, sao em không tăng, hoặc làm một bộ $K_p$ lớn hẳn dùng khi cần bám nhanh và một bộ $K_p$ vừa dùng khi bình thường?"
+Trả lời ngắn: với đối tượng này, $K_p$ không phải đòn bẩy chính của tốc độ. Tần số cắt của vòng PI xấp xỉ $\omega_c \approx K_i \cdot G(0)$ (với $G(0)$ = 0.83 là độ lợi tĩnh từ $T_a$ sang
+$T_s$), tức do khâu tích phân quyết định; $K_p \cdot G(0)$ chỉ cỡ 0.2 nên phần P đóng góp ít. Muốn nâng tốc độ phải nâng $K_i$, mà $K_i$ bị cộng hưởng của cột lái (khoảng 6.3 Hz) chặn qua độ
+dự trữ biên. Nâng $K_p$ quá khoảng 0.4 thì vòng cắt qua 1 lần thứ hai ngay sau đỉnh cộng hưởng, độ dự trữ pha tụt dưới 45 độ và dao động xuất hiện.
+Cơ sở (mô phỏng giấy bằng mô hình tuyến tính $G(s) = K/(J_{col}s^2 + C_{col}s + K + k_r)$ nhân trễ motor 100 Hz, giữ mẫu 1 ms và trễ 1 mẫu tính toán; script tạm, sẽ đo lại trên PRSM khi làm
+B1): $\omega_n$ = 39.7 rad/s, $\zeta$ = 0.155, đỉnh $|G|$ = 2.70 (8.6 dB) tại 38.7 rad/s. Với $K_i$ = 8: $\omega_c \approx$ 8 x 0.83 = 6.6 rad/s (số thiết kế cũ 7 rad/s), $|L(j7)|$ =
+sqrt(0.95^2 + 0.21^2) = 0.97. Bước đánh lái 1 N.m, $K_i$ = 8, mô phỏng từng bước 1 ms: $K_p$ = 0.25, 0.5, 1, 2, 4 cho thời gian về dưới 0.05 N.m lần lượt 625, 708, 971, 2763 ms và phân kỳ;
+nhanh hơn ở 50 ms đầu (e_T = 0.659, 0.471, 0.155) nhưng rung do cộng hưởng và T_a ở bước đầu = $K_p$ x e_T (4 N.m ở $K_p$ = 4, gần $T_{a,max}$). Số cũ: nâng $K_p$ từ 0.124 lên 0.303 ở
+$\omega_c$ = 6 chỉ giảm R 4 % (1.225 xuống 1.177).
+Điểm yếu thật: các con số trên là phân tích tuyến tính giữ góc vô-lăng và mô phỏng giấy, chưa gồm ma sát khô, bão hòa $T_{a,max}$ và nhiễu; trần $K_p$ phụ thuộc $K_i$ và cổng PM >= 45 độ là
+quy ước thực hành ([1] mục III.D), GM >= 2 là lựa chọn của tác giả; lời thầy đúng cho đối tượng có băng thông thấp hơn cộng hưởng rất nhiều, không đúng khi cộng hưởng nằm gần tần số cắt như
+ở đây.
+C3. Cộng hưởng, băng thông, độ dự trữ pha (PM) và độ dự trữ biên (GM) có nghĩa gì với PI, nhìn ở nhịp 1 ms?
+Câu hỏi có thể đặt: "Cộng hưởng ở đâu ra, băng thông là gì, PM và GM ảnh hưởng thế nào đến PI của em, cho ví dụ cụ thể?"
+Trả lời ngắn: cột lái là khối quán tính nhỏ nối vô-lăng bằng thanh xoắn rất cứng, tắt dần yếu, nên có tần số riêng $\omega_n = \sqrt{(K + k_r)/J_{col}}$ = 39.7 rad/s (6.3 Hz) và khuếch đại
+2.7 lần ở đó. Băng thông là tốc độ thay đổi nhanh nhất vòng kín còn bám được, xấp xỉ tần số cắt $\omega_c$ (nơi độ lợi vòng hở bằng 1). PM là số độ trễ pha còn dư tại $\omega_c$ trước khi
+phản hồi âm thành dương, đổi sang thời gian là PM/$\omega_c$: PI ở 7 rad/s chịu thêm cỡ 0.1 s trễ, Map ở khoảng 148 rad/s chỉ cỡ 5 ms. GM là hệ số nhân độ lợi còn dư trước khi mất ổn định;
+với PI, trễ pha của khâu I dời điểm pha -180 độ xuống sát đỉnh cộng hưởng nên GM giảm từ 14 (chỉ P, $K_p$ = 0.22) còn khoảng 1.8-2.2 ($K_i$ = 8).
+Cơ sở (mô phỏng giấy từng bước 1 ms, bước 1 N.m): chỉ P ($K_p$ = 0.25) sai số xác lập còn 0.829 = 1/(1 + 0.25 x 0.83), P một mình không triệt sai số tĩnh; $K_p$ = 0.25, $K_i$ = 8 về 0 sau
+khoảng 0.5 s (gần 3/$\omega_c$ = 0.43 s), phần I bằng phần P sau $T_i = K_p/K_i$ = 31 ms. Chỉ P: $K_p$ = 1 có PM 20 độ, $\omega_c$ = 52 rad/s, chịu thêm 6.8 ms trễ (mô phỏng thêm 4 ms: dao
+động còn 0.004, 6 ms: 0.155); phân kỳ ở khoảng $K_p$ = 3.1-3.3 (GM 3.1 ở $K_p$ = 1). $K_p$ = 0.25 và $K_i$ tăng: 4 và 8 êm, 12 rung nhẹ, 16 rung mạnh, 24 phân kỳ, tức mất ổn định ở khoảng
+gấp đôi $K_i$ = 8, khớp GM khoảng 1.8-2.2.
+Điểm yếu thật: đây là mô hình giấy một bậc tự do giữ góc, hai giá trị $k_r$ (30 và 0), chưa chạy trên PRSM; mô hình trễ (ZOH cộng 1 mẫu) lệch nhẹ so với thiết kế cũ (GM 2.36 và 2.02). Giải
+thích GM ở bản nháp đầu (phía giảm độ lợi, ổn định có điều kiện) sai và đã đính chính: GM nhỏ của PI là dự trữ phía tăng độ lợi.
+C4. Nếu PI không đạt thì vì sao cần PID, và PID có chắc cải thiện không?
+Câu hỏi có thể đặt: "Em dừng ở PI hay làm tiếp PID? Thêm khâu vi phân để làm gì, và nó có bù được cái PI thiếu không?"
+Trả lời ngắn: PI chỉ có hai tham số ($K_p$, $K_i$) và cả hai bị cộng hưởng chặn (mục C2, C3), nên băng thông của PI bị trần cứng khoảng 7 rad/s trong thiết kế cũ, chậm hơn Map nhiều lần ở
+bám động (R 1.105 so với 0.716 trên ca TK). Khâu vi phân D đáp ứng theo tốc độ đổi của $T_s$, cộng pha dương vào đúng vùng gần cộng hưởng nên có thể làm giảm chấn và cho phép nâng $\omega_c$
+mà vẫn giữ PM >= 45 độ; đó là lý do duy nhất để thêm D. Đây mới là GIẢ THUYẾT, chưa kiểm tra; cái giá chắc chắn là D khuếch đại nhiễu cảm biến tỷ lệ $K_d/T_{filt}$ (PID cũ ở 286 rad/s cho
+$T_a$ bang-bang khi có nhiễu, TV 2000-2500 N.m/s).
+Cơ sở: cổng chuyển sang PID phải viết TRƯỚC khi chạy PI, cùng quy tắc chọn với Map (khuỷu Pareto của R theo S): chỉ làm PID nếu không điểm PI nào đạt đồng thời R <= 1.02 x R_Map và S <=
+S_Map trên ca TK (kết quả cũ thỏa cổng này). Quyết định phải xét cả hai kết quả: trên ca TK PI kém Map về R, nhưng trên ca chuẩn cũ (nhiễu, 5 hạt giống) PI có RMS e_T nhỏ hơn Map ở TC1-TC5
+(0.499 so với 0.602 ở TC1, 0.674 so với 1.706 ở TC5) và lớn hơn ở TC6 (0.071 so với 0.012); trợ lực thừa sau khi mu giảm ở TC3 là -0.13 % so với -14.12 % của Map. Phương án thay thế rẻ hơn
+D: bộ lọc chặn (notch) quanh 35-39 rad/s hoặc feedforward theo góc/tốc độ vô-lăng (không đợi sai số), giải quyết đúng chỗ PI yếu (đánh lái nhanh, các đỉnh nhọn ở TC1 do $T_a$ chạm $T_{a,max}$
+ở 20 km/h).
+Điểm yếu thật: số liệu so sánh trên là của lần thiết kế cũ (đã xóa, sao lưu), phải đo lại khi làm lại; chưa biết D có nâng được $\omega_c$ hay không; GM >= 2 chặn PI là ngưỡng tự chọn (nguồn
+[1] chỉ đòi PM), hạ ngưỡng sẽ cho PI nhanh hơn nên cần thử trước khi kết luận "PI không đủ".
+C5. Có thể dùng hai bộ ($K_p$ lớn khi cần bám nhanh, $K_p$ vừa khi bình thường) không?
+Câu hỏi có thể đặt: "Gợi ý của thầy là một bộ $K_p$ lớn khi cần nhanh và một bộ vừa khi bình thường. Em đã thử chưa, nó lợi gì?"
+Trả lời ngắn: về lý thuyết được, nhưng lợi nhỏ vì bộ "lớn" vẫn phải ổn định riêng: trần $K_p$ là khoảng 0.4-0.5 nếu $K_i$ nhỏ và khoảng 0.25-0.3 nếu $K_i$ = 8, tức bộ nhanh chỉ hơn bộ thường
+cỡ gấp đôi và phải đi kèm $K_i$ nhỏ (chậm triệt sai số tĩnh). Lúc cần nhanh (đánh lái gấp) lại là lúc kích cộng hưởng, nên chính lúc đó dễ rung; khi $T_a$ chạm $T_{a,max}$ thì tăng $K_p$ vô
+ích; $K_p$ lớn khuếch đại nhiễu $T_s$ sang $T_a$ ($K_p$ x 0.0104 N.m); và cần luật chuyển bộ dựa trên tín hiệu đo (|e_T|, tốc độ vô-lăng) kèm trễ lặp để không giật. Biến thể hai bộ theo tốc
+độ xe (v <= 60 và v >= 65 km/h, nội suy tuyến tính) đã làm ở lần cũ, tương tự Map hai bậc.
+Cơ sở: mô phỏng giấy $K_i$ = 8 (mục C2): $K_p$ = 0.25 về dưới 0.05 N.m sau 625 ms, $K_p$ = 1 sau 971 ms (rung), $K_p$ = 2 sau 2763 ms; tức tăng $K_p$ làm nhanh 50 ms đầu nhưng làm xác lập
+chậm hơn. Cổng PM >= 45 độ tuyến tính loại $K_p$ = 0.5 ở $K_i$ = 8 (giao cắt thứ hai có PM 25 độ ở đường khô và 20 độ ở $k_r$ = 0).
+Điểm yếu thật: chưa đo trên PRSM; nếu hai bộ chỉ cải thiện R vài phần trăm (bằng cỡ độ lệch giữa các hạt giống) thì không đáng thêm độ phức tạp; nên kiểm bằng cổng nhận 2K viết trước (R giảm
+quá một ngưỡng mà S không tăng).
+
+==============================================================================================================================================================================================
+L. HỌC TĂNG CƯỜNG (RL)
+==============================================================================================================================================================================================
+L1. Tín hiệu nào cho agent biết hệ số bám $\mu$ đã đổi, và ở dải làm việc nào?
+Câu hỏi có thể đặt: "Em nói RL thích ứng được khi $\mu$ đổi mà không cần ước lượng $\mu$. Vậy agent dựa vào tín hiệu nào để biết $\mu$ đổi? Bản đồ tra bảng không biết thì RL biết bằng cách
+nào?"
+Trả lời ngắn: Trong vùng lái nhẹ (dưới khoảng 0.15 g) gia tốc ngang và tốc độ quay thân xe gần như không đổi khi $\mu$ đổi, nên không có tín hiệu cảnh báo sớm nào; tín hiệu duy nhất đổi rõ
+là mô-men cảm biến $T_s$, tức sai số $e_T$ đã xảy ra, và ở vùng này agent phản ứng sau như một bộ điều khiển phản hồi thông thường. Dấu vết của $\mu$ trong $a_y$ chỉ rõ khi xe chạy gần giới
+hạn bám (từ khoảng 0.25 g), đúng vùng mà trợ lực thừa nguy hiểm; chỗ khác biệt thật của RL so với bản đồ nằm ở vùng này và ở khả năng bám khi độ lợi của plant thay đổi theo vận tốc.
+Cơ sở:
+Phép đo (kết quả Result/RL/Step2/RL_mu_trace_steady_state.csv và .png; script đo đã bị xóa cùng code RL, cần viết lại nếu muốn chạy lại): trạng thái xác lập của plant hở vòng ($T_a = 0$), giữ nguyên góc vô-lăng đã đặt để
+được gia tốc ngang cho trước trên đường khô ($\mu = 0.8$), rồi cho $\mu$ xuống 0.3 và giải lại trạng thái xác lập. Phương trình dùng là bản độc lập của test_model_rl_s.m, không phải mô hình
+Simulink.
+Độ đổi tương đối của $a_y$ ở 40 km/h: +0.05% (0.10 g), -0.4% (0.20 g), -1.1% (0.25 g), -3.4% (0.30 g). Ở 100 km/h: +0.2% (0.10 g), -1.3% (0.20 g), -3.6% (0.25 g), -7.9% (0.30 g). Dưới 0.15 g
+độ đổi nhỏ hơn 0.25%, thấp hơn mức nhiễu của cảm biến gia tốc nên coi như không có thông tin.
+Tốc độ quay thân xe $\gamma$ không thêm thông tin ở trạng thái xác lập: $a_y = v\gamma$ nên hai đại lượng đổi cùng tỉ lệ (hai cột trùng nhau đến $10^{-12}$ %). $\gamma$ chỉ có ích trong giai
+đoạn chuyển tiếp, khi $eta$ còn biến thiên và $a_y = v(\doteta + \gamma)$.
+Mô-men cảm biến $T_s$ đổi mạnh hơn $a_y$ từ 7 đến 30 lần ở mọi điểm đo: -1.8% (0.05 g), -9.3% (0.20 g), -25.4% (0.30 g) ở 40 km/h; -1.6%, -10.0%, -24.3% ở 100 km/h. Nhưng $T_s$ đi vào bài
+toán qua $e_T = T_s - T_{d,ref}$, tức là sai số đã xảy ra, nên khai thác nó là phản hồi sau, cùng bản chất với khâu tích phân của PID.
+Thang thời gian (mô phỏng Model_RL_s, 40 km/h, 0.2 g, $T_a = 0$, $\mu$ từ 0.8 xuống 0.3): $T_s$ đạt 63% giá trị mới sau 1.30 s, 90% sau 3.07 s, 98% sau 5.27 s. Chậm vì $T_s = K(       heta_1
+-        heta_2)$ phải đợi trục lái $    heta_2$ dịch chuyển, dù công thức mô-men tự chỉnh phụ thuộc $\mu$ tức thì. Không đo được hằng số thời gian của $a_y$ ở điểm này vì nó chỉ đổi 0.35%.
+Hệ quả cho thiết kế: lập luận "agent suy ra $\mu$ từ $a_y$ và $\gamma$" chỉ đúng ở vùng gần giới hạn bám; ở dải lái bình thường lợi thế của RL không thể là biết $\mu$ sớm hơn, mà phải được
+chứng minh bằng các chỉ tiêu khác (bám khi độ lợi plant đổi theo vận tốc và biên độ lái, xử lý bão hòa $T_{a,max}$, độ rung $TV(T_a)$).
+Điểm yếu thật: (1) mới đo ở trạng thái xác lập và một điểm chuyển tiếp ($T_s$, 0.2 g); chưa đo thang thời gian của $a_y$ ở vùng gần giới hạn, nơi dấu vết lớn. (2) Khi chưa huấn luyện thì
+chưa biết agent có tận dụng được dấu vết 1-8% của $a_y$ hay không; nếu không, kết quả có thể chỉ ngang PID. (3) Lúc đầu tôi đã nêu sai rằng $T_s$ phản ứng trong vài ms và $a_y$ đổi rõ ở mọi
+dải; phép đo bác bỏ cả hai, nên các lập luận cũ về cửa sổ nhìn lại của agent dựa trên hai điều đó cần được xét lại theo số liệu này.
+L2. PID chỉnh cùng tiêu chí với Map đã gần xóa hết trợ lực thừa, vậy RL còn mang lại gì?
+Câu hỏi có thể đặt: "Kết quả của chính em cho thấy PID thắng Map ở mọi chỉ tiêu bám và trợ lực thừa gần 0 ở mọi ca. Vậy tại sao cần RL?"
+Trả lời ngắn: Đây là câu hỏi quan trọng nhất của luận văn và hiện CHƯA có câu trả lời được kiểm chứng. Về bám, PID gần như không chừa chỗ cho RL (RMS e_T 0.001-0.04 N.m ở TC2-TC6). Chỗ còn
+lại là độ êm của mô-men trợ lực: Map êm hơn PID 1.7-25 lần (TV(T_a)), PID có gợn và gai chạm giới hạn khi mu nhảy bậc. RL chỉ có đóng góp nếu đạt mức bám gần PID với độ êm gần Map, hoặc bền
+hơn PID khi có nhiễu cảm biến và sai lệch tham số. Nếu không, kết luận trung thực là RL không hơn PID trong bài toán này.
+Cơ sở: Result/Compare/Map_vs_PID/, cùng 6 ca, cùng chu kỳ 1 ms, chưa có nhiễu. RMS e_T Map so với PID: TC2 0.836 và 0.022; TC3 0.396 và 0.008; TC4 0.868 và 0.044; TC5 1.707 và 0.030. Trợ lực
+thừa: TC3 -14.08% và -0.0003%; TC4 trong vũng nước -83.6% và -1.06%. TV(T_a) Map so với PID: TC4 3.20 và 11.38; TC5 2.96 và 10.33; TC6 0.018 và 0.459 N.m/s.
+Điểm yếu thật: mục tiêu ban đầu "RL khắc phục trợ lực thừa của Map" vẫn đúng nhưng yếu, vì PID cũng khắc phục được; dấu vết của mu trong a_y rất nhỏ ở dải lái nhẹ (L1) nên RL không có thông
+tin sớm hơn PID; chưa đo ảnh hưởng của nhiễu, nơi PID với độ lợi cao có thể kém đi.
+
+
+==============================================================================================================================================================================================
+G. CÂU HỎI CHUNG TOÀN LUẬN VĂN
+==============================================================================================================================================================================================
+(chưa có câu hỏi)
+==============================================================================================================================================================================================
+```

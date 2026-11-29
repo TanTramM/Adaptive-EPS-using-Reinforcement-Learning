@@ -86,3 +86,15 @@ Nén lần cuối: Lượt 30. Bản đầy đủ trước khi nén: `Desktop/Ad
 ### Lượt 36 (2026-11-29, laptop) - Người dùng: "gom hết backup từ trước đến giờ, zip thành một file sao cho nhẹ nhất mà vẫn đủ khi unzip, tạo thư mục backup trong repo, copy zip vào; xong commit và push hết mọi thay đổi"
 - `backup/Adaptive-EPS_backups_laptop_den_2026-11-29.zip` (61.6 MB, deflate mức 9, mở được bằng Windows): 21 bản sao lưu `Desktop/Adaptive-EPS_backup*` của LAPTOP (339 file, 74.5 MB, kiểm SHA-256 từng file khớp). Bản sao lưu trên PC (Desktop máy PC) KHÔNG có trong zip này. LZMA chỉ nhỏ thêm khoảng 3 MB mà Windows không mở được nên không dùng. Bản gốc trên Desktop giữ nguyên.
 - Commit toàn bộ thay đổi trong repo (gồm file của các khung khác) bằng `tools/sync_repo.sh`.
+
+### Lượt 37 (2026-11-29, laptop) - Người dùng: "cấu trúc lại folder shared, bỏ cái không dùng, ba folder kế hoạch, phản biện, tiến độ, gom md và file theo logic đó, outdate thì xóa"; trả lời: chuyển file K2K3 ngay; xóa và ghi tóm tắt tiến độ; gom quy chuẩn và phương pháp vào một md, phản biện gộp vào file md trong Documents (Thesis), tài liệu tham khảo chuyển vào draft/others
+- `Documents/Shared/` còn: `kehoach/` (QuyChuan_PhuongPhap.md = QuyChuan.txt + PhuongPhap_TimThamSo.txt nguyên văn trong hai khối text; KeHoach_SSW.txt; KeHoach_DoNhay_K2K3.md) và `tiendo/TienDo.md` (tóm tắt 17 file kế hoạch đã xóa). Không tạo folder phanbien vì PhanBien.txt đã gộp (nguyên văn) vào cuối `Documents/Thesis/PhanBien_LuanVan.md`.
+- References.txt chép nguyên văn vào `draft/others/others.md` (giữ quy tắc bốn file mỗi thư mục).
+- Cập nhật `Tracking/CLAUDE.md` (cây thư mục, đường dẫn quy chuẩn, ghi chú các file đã xóa), đường dẫn K2K3 trong `KeHoach_LuanVan.md` và `ch4.md`. Comment trong code vẫn nhắc tên file cũ (không sửa). Khung độ nhạy cần được báo đường dẫn mới. Chưa commit.
+
+### Lượt 38 (2026-11-29, laptop) - Người dùng: "quét repo, move tất cả những file có tính chất tương tự như kế hoạch, rule, bỏ vào shared"; trả lời: chỉ chuyển JSTT_Rules (CLAUDE.md giữ ở Tracking/); chuyển kế hoạch và phản biện của luận văn (tài liệu PIL giữ ở PIL/docs); ghi chú cũ xóa và tóm tắt vào TienDo
+- Chuyển: `Documents/Shared/quytac/JSTT_Rules.md`, `Shared/kehoach/KeHoach_LuanVan.md`, `Shared/phanbien/PhanBien_LuanVan.md`.
+- Xóa 13 file (bảy `Notes/Controllers/DieuKhien_*.txt`, KeHoach_Map2_Dense.md, Paper/Outline/dan_y_04, 05, history 3D_modelling_plan.txt và MAPPID_LAPTOP.md, tools/handoff README); tóm tắt thêm vào `Shared/tiendo/TienDo.md`. Cập nhật đường dẫn trong CLAUDE.md, kế hoạch luận văn, draft md; quy tắc đặt file kế hoạch bộ điều khiển mới nay là `Documents/Shared/kehoach/DieuKhien_<Ctrl>.md`. Comment trong code và json vẫn nhắc tên file cũ. Giữ: PIL/docs, `LyThuyet_Map.txt`, Outline 00-06, nhật ký, draft/*.md. Chưa commit.
+
+### Lượt 39 (2026-11-29, laptop) - Người dùng: "commit đi"
+- Commit toàn bộ thay đổi của Lượt 37, 38 (dọn và gom `Documents/Shared`), gồm cả nhật ký khung độ nhạy đang sửa. Chỉ commit, chưa push. Lượt 40 phải nén nhật ký (nén lần cuối: Lượt 30).
