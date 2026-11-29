@@ -10,11 +10,13 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 165 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 167 commit)
 
 
-### 2026-11-29 (laptop 1)
+### 2026-11-29 (laptop 3)
 
+- 13:29 3c1b979 [laptop] Documents/Shared reorganised (kehoach, quytac, phanbien, tiendo): standards and method merged, thesis plan and critique moved in, closed plans and old controller notes removed and summarised
+- 12:56 35914ef [laptop] repo_history updated
 - 12:56 e363676 [laptop] Thesis restructured into per-chapter folders (draft/others, ch1-ch6, ch5_1, ch5_2), chapter 1 rewritten, critique fixes; verification and old drafts removed; laptop backups zipped into backup/
 
 ### 2026-11-28 (? 1)
@@ -310,3 +312,4 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - 2026-11-27 12:33 [PC] 2026-11-27: repo da chuyen RIENG TU; them References/Dataset_JKK/jkk_dataset_03 (58 MB, khong co giay phep dang lai: khong chuyen cong khai lai neu chua xoa khoi lich su).
 - 2026-11-27 22:21 [laptop] Lượt 34 VERIFY_P2: Documents/Thesis/Verification/muc_6_2_pil.pdf; hình bằng tools/make_fig_thesis_ch6_pil_arch.py; kèm file dở của khung THESIS và GOLF_B
 - 2026-11-29 12:56 [laptop] 2026-11-29 [laptop]: luan van tai cau truc (draft theo chuong, dung bang tools/build_thesis.py); ban sao luu laptop den 29/11 trong backup/*.zip
+- 2026-11-29 13:29 [laptop] 2026-11-29 [laptop]: Documents/Shared gom lai thanh kehoach, quytac, phanbien, tiendo; file ke hoach cu xoa va tom tat trong Shared/tiendo/TienDo.md
