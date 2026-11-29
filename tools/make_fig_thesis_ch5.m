@@ -16,6 +16,8 @@ repoDir = fileparts(fileparts(mfilename('fullpath')));
 ctrlDir = fullfile(repoDir, 'Result', 'Controllers');
 outDir  = fullfile(repoDir, 'Documents', 'Thesis', 'figures');
 lab = jsondecode(fileread(fullfile(repoDir, 'tools', 'make_fig_thesis_ch5_labels.json'), 'Encoding', 'UTF-8'));
+if exist('outDirOverride', 'var'), outDir = outDirOverride; end      % set by make_fig_thesis_ch4_resp.m (other folder and labels)
+if exist('labOverride', 'var'), f = fieldnames(labOverride); for i = 1:numel(f), lab.(f{i}) = labOverride.(f{i}); end, end
 set(groot, 'defaultAxesFontSize', 10, 'defaultLegendFontSize', 9);
 co = get(groot, 'defaultAxesColorOrder');
 ctrls = {'Map', 'PID', 'MapPID'};

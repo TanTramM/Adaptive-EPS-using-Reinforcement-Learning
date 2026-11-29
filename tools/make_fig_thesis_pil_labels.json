@@ -1,0 +1,30 @@
+{
+  "arch_pc_title": "Máy tính: MATLAB/Simulink",
+  "arch_sensors": ["Mô hình", "cảm biến"],
+  "arch_plant": ["Đối tượng", "C-EPS"],
+  "arch_limit": ["Giới hạn trợ lực,", "động cơ trợ lực"],
+  "arch_serial": ["Khối", "giao tiếp", "nối tiếp"],
+  "arch_bridge": ["CP2102", "USB–UART"],
+  "arch_usb": "USB",
+  "arch_tx": "TXD → PA3",
+  "arch_rx": "RXD ← PA2",
+  "arch_board_title": "STM32F411E-Discovery",
+  "arch_chip_title": ["STM32F411VET6", "Cortex-M4, 100 MHz"],
+  "arch_uart": ["USART2"],
+  "arch_ctrl": ["Bộ điều", "khiển (mã C)", "Map, PID,", "MapPID"],
+  "arch_stlink": "ST-LINK",
+  "arch_power": "USB: nguồn, nạp chương trình",
+
+  "loop_pc": "Máy tính (Simulink)",
+  "loop_chip": "Vi điều khiển STM32F411",
+  "loop_link": "đường truyền nối tiếp UART",
+  "loop_1": ["\\bf1. Đo ở bước {\\itk}\\rm", "{\\itT}_{s,m}({\\itk}), {\\itv}_m({\\itk}), {\\ita}_{y,m}({\\itk})", "kèm {\\itT}_{a,lim}({\\itk}−1)"],
+  "loop_2": ["\\bf2. Gói gửi\\rm", "số bước {\\itk}, bốn tín hiệu,", "mã kiểm tra"],
+  "loop_3": ["\\bf3. Tính một bước bộ điều khiển\\rm", "kiểm tra gói; cập nhật tích phân của bước {\\itk}−1;", "tính {\\itT}_{a,cmd}({\\itk}); đếm số chu kỳ xung nhịp"],
+  "loop_4": ["\\bf4. Gói trả\\rm", "{\\itT}_{a,cmd}({\\itk}), số chu kỳ,", "mã kiểm tra"],
+  "loop_5": ["\\bf5. Mô phỏng tiếp\\rm", "giới hạn trợ lực → {\\itT}_{a,lim}({\\itk})", "động cơ trợ lực → {\\itT}_a", "đối tượng tiến thêm 1 ms"],
+  "loop_next": ["bước kế tiếp", "{\\itk} ← {\\itk} + 1"],
+
+  "t_xlabel": "Thời gian (s)",
+  "dTa_ylabel": "\\DeltaT_a (N{\\cdot}m)"
+}

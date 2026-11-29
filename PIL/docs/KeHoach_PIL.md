@@ -24,9 +24,10 @@ Kế hoạch DUY NHẤT của Phần 2 kiểm chứng luận văn. Viết lại 
 | Đo độ trễ | tìm nguyên nhân 15.5 ms mỗi bước | **XONG** (khung điều phối) | nguyên nhân là lớp `serialport` của MATLAB; .NET SerialPort chỉ 1.72 ms (mục 3.3) |
 | PIL_SIM | cầu nối MATLAB, model vòng kín PIL | **XONG**; vòng đại số `T_a_lim` giải bằng phương án A | `test_pil_bridge` PASS: ba bộ SIL-d khớp MIL gốc 1.1e-13 đến 7.3e-13 N·m (tới lần lật bộ lượng tử đầu); chip 2.7-3.0 ms mỗi bước trong Simulink |
 | PIL_RUN | chạy chính thức, phân tích, hình | **XONG** 2026-11-25 (khung điều phối chạy thay, người dùng bảo); còn ảnh và video board (người dùng chụp) | PIL so MIL vòng kín: E_RMS lệch tối đa 0.083 %, S 0.054 %; thứ hạng không đổi; bảng ở mục 5.4 |
-| Viết luận văn | mục chạy trên vi điều khiển | sau 29/11 (Phần 3) | |
+| Viết luận văn | mục chạy trên vi điều khiển | bản lẻ `Documents/Thesis/Verification/muc5_2_PIL.*` (mục 5.2, 28/11) | chỉ so PIL với MIL |
+| **K1: PIL thời gian thực** (góp ý buổi báo cáo 28/11, `Documents/Thesis/KeHoach_GopY_2811.md`) | nhịp 1 ms do chip tạo, đo thời gian trên chip và đo độc lập | **KẾ HOẠCH, CHỜ CHỐT** (mục 11) | quyết định giữ hay bỏ mục 5.2 ngày 04/12 |
 
-Chưa commit gì trong `PIL/`.
+Mã, firmware và kết quả của các gói trên đã commit (4936c9b, 27/11).
 
 ---
 
@@ -367,3 +368,172 @@ Chạy code C sinh tự động của Map, PID, MapPID trên STM32F411 trong ch�
 Mục mới "Chạy bộ điều khiển trên vi điều khiển" (chương 5): ảnh board, bảng thời gian thực thi, bảng double so single, kết quả phép thử trễ. Giới hạn ở chương 6: chưa HIL, chưa cảm biến và motor thật.
 
 **Nguồn phần cứng và phần mềm:** Embedded Coder Support Package for STM32 (https://www.mathworks.com/matlabcentral/fileexchange/43093); hướng dẫn PIL của gói (https://www.mathworks.com/help/stm32b/ug/pil-execution-matlab-coder.html); trang hỗ trợ STM32 (https://www.mathworks.com/hardware-support/stm32.html). Không dùng được trên máy này (không cài thêm gói).
+
+---
+
+## 11. GÓI K1: TRIỂN KHAI TRÊN XE KHÁC MIL THẾ NÀO (PIL thời gian thực và trễ; góp ý buổi báo cáo 28/11; kế hoạch viết 2026-11-29, bản 2 cùng ngày, CHƯA LÀM, chờ người dùng chốt mục 11.8)
+
+Gói K1 trong `Documents/Thesis/KeHoach_GopY_2811.md` (góp ý G1). Khung VERIFY_P2 điều phối và tự làm; chỉ tách PIL_FW hay PIL_SIM ra khung riêng nếu người dùng muốn chạy song song. Sở hữu theo mục 2 của file góp ý: `PIL/**`, `Documents/Thesis/Verification/muc5_2_PIL.*`, `Documents/Thesis/figures/Hinh_PIL_*`, `tools/make_fig_thesis_pil*`, `tools/make_thesis_5_2.py`, nhật ký `historychat_verify_p2.md`, `historychat_pil_*.md`. Không sửa `Model/`, `draft/v3/`.
+
+### 11.0 Câu hỏi chính (bản 2, người dùng chốt 2026-11-29; thay cách đặt vấn đề ở 11.1)
+
+**Khi triển khai trên xe thật, bộ điều khiển chạy khác MIL ở đâu, khác bao nhiêu, có chấp nhận được không.** MIL chạy theo bước thời gian của Simulink: tính tức thì, chu kỳ đều tuyệt đối, tín hiệu cảm biến đến không trễ, số thực kép. Trên xe, mỗi điều đó đều khác. "Thời gian thực" (bậc 1 ở 11.3) chỉ là MỘT phần của câu trả lời: phần tốc độ xử lý của ECU.
+
+**Bảng khác biệt giữa MIL và triển khai thật** (đây là khung của tiểu mục mới trong 5.2; mỗi dòng phải có cột kết quả khi xong):
+
+| # | Khác biệt | Trên xe thật | Trong MIL | Cách lượng hóa | Trạng thái |
+|---|---|---|---|---|---|
+| D1 | Mã và số học | Mã C trên ECU, số thực đơn (hoặc số nguyên cố định) | Khối Simulink, số thực kép | PIL so MIL (mục 5.4) | ĐÃ CÓ: E_RMS lệch tối đa 0.083 %, S 0.054 %, thứ hạng giữ |
+| D2 | Thời gian tính của ECU | Mỗi bước mất một khoảng thời gian thật | Bằng 0 | Đo trên chip trong ngắt 1 kHz thật (bậc 1) | Đo chờ từng bước: tối đa 13.2 µs (1.3 % chu kỳ); CHƯA đo trong ngắt |
+| D3 | Độ đều của chu kỳ 1 ms | Bộ định thời, độ trễ ngắt, ngắt khác, truyền thông | Đều tuyệt đối | Đo trên chip (bậc 1, 3) và bằng dụng cụ (bậc 2) | CHƯA |
+| D4 | Trễ của cả vòng phản hồi T_s | Đọc cảm biến mô-men (SENT hoặc ADC) + tính + đưa lệnh ra bộ điều khiển dòng điện: tổng cỡ 0 đến vài ms [CẦN NGUỒN cho từng thành phần] | Không trễ, chỉ có ZOH 1 ms của cảm biến và động cơ bậc nhất 1.6 ms | Quét `ctrl_delay` (biến có sẵn, trễ thuần trên lệnh T_a) 0, 1, 2, 3, 5, 10 ms. Lý do dùng một biến: trong vòng phản hồi T_s, trễ ở cảm biến, ở tính toán và ở lệnh nối tiếp nhau nên cộng lại thành trễ tổng của vòng; chỉ đường giá trị đặt (qua v, a_y) không đi qua cảm biến T_s | Đã có 1 ms (E_RMS +0.02 đến +3.52 %, thứ hạng giữ); CHƯA quét |
+| D5 | Tín hiệu qua CAN (v, a_y) | Chu kỳ khung và độ trễ của CAN, cỡ 10-20 ms [CẦN NGUỒN; `sensors.json` ghi 10 ms là GIẢ ĐỊNH] | Cập nhật 10 ms, không trễ thêm | Quét `sens_Tupd_v`, `sens_Tupd_a_y` (biến có sẵn) 10, 20, 50, 100 ms; chu kỳ dài hơn dùng làm cách gần đúng cho trễ (không có biến trễ thuần trên v, a_y, không sửa model) | CHƯA |
+| D6 | Cảm biến thật | Nhiễu, lượng tử, lệch không, trôi | Nhiễu và lượng tử theo Bảng 3.1 | Mức nhiễu 0.5 và 2 lần thuộc gói K2; lệch không, trôi: chỉ nêu | thuộc K2 / chỉ nêu |
+| D7 | Đối tượng thật khác mô hình | Thông số xe đổi theo tải, lốp | Một bộ thông số | Mục 5.1 (xác thực) và gói K3 (độ nhạy) | thuộc K3 |
+| D8 | Những gì PIL và MIL đều không có | Mất khung CAN, chẩn đoán lỗi, an toàn chức năng (ISO 26262), giới hạn dòng theo điện áp ắc quy và nhiệt | Không có | Chỉ nêu trong giới hạn | chỉ nêu |
+
+**"Chấp nhận được" đọc theo đúng quy tắc của Chương 4** (không đặt ngưỡng mới): một khác biệt coi là không đáng kể nếu chênh lệch E_RMS, S nhỏ hơn độ phân tán theo seed của chính cặp đó ở Chương 4, và đặt cạnh mốc cảm nhận JND 10.2-18 % [26]; ngoài ra thứ hạng ba bộ có giữ không, và vòng kín có dao động không. Với D4, D5 kết quả là một **mức trễ chịu được** (trễ lớn nhất mà các điều trên còn đúng), so với giá trị thực tế của D2 và của cảm biến, CAN.
+
+**Phần B (MỚI): quét trễ trong MIL** cho D4, D5. Chạy bằng `run_cases(..., 'SSW')` như mục 5.4, ba bộ × ba kịch bản, mỗi lần đổi một biến, seed 99999 trước; mức nào chạm ngưỡng "đáng kể" thì chạy thêm năm seed 99995-99999 để so độ phân tán. Kết quả `PIL/results/delay_sweep/`, bảng `PIL_delay_sweep_s99999.csv`; dọn thư mục rỗng mà `run_cases` tạo trong `Result/` (bài học mục 5.4). Không sửa model; `ctrl_delay` và `sens_Tupd_*` là biến của base workspace. Ước 3 × 3 × (5 + 3 + 1) = 81 lần chạy 100 s mô phỏng (đo thời gian thật ở lần đầu rồi ước lại). Đầu ra cho luận văn: một hình E_RMS và S theo trễ của ba bộ, một câu mức trễ chịu được.
+
+**Pacer (phương án P ở 11.4) đổi vai:** chỉ dùng để cho thấy bộ thử máy tính và USB không mô phỏng được truyền thông của xe (mỗi vòng khoảng 2 ms); đây là giới hạn của bộ thử, không phải của bộ điều khiển. Chạy ở chế độ thường của Simulink Desktop Real-Time; KHÔNG dùng kernel mode (làm sập laptop ngày 29/11, Lượt 46 nhật ký VERIFY_P2).
+
+**Tiểu mục mới trong 5.2** (tên dự kiến "Khác biệt khi triển khai trên xe"): bảng D1-D8 với kết quả; một hình thời gian tính và chu kỳ trên chip (bậc 1); một hình chỉ tiêu theo trễ (phần B); một đoạn kết luận chấp nhận được hay không theo tiêu chí trên, và các điều chưa kiểm (D6-D8).
+
+### 11.0b Các yếu tố có thể làm MIL lệch HIL và xe thật, xếp theo độ quan trọng (bản 3, 2026-11-29; thay bảng D1-D8 ở 11.0 khi chốt)
+
+Độ quan trọng = khả năng làm đổi kết luận của luận văn (thứ hạng ba bộ, "MapPID giữ mô-men lái mục tiêu"), nhân với độ lớn thực tế của yếu tố đó. Khả thi = làm xong và có số trước tối 03/12. Biến có sẵn trong base workspace (không sửa model): `ctrl_delay` (trễ thuần trên lệnh), `motor_wm` (băng thông động cơ), `act_gain_mult` (hệ số mô-men động cơ), `sens_Tupd_*` (chu kỳ cập nhật), bước lượng tử và nhiễu của từng cảm biến (`sensor_noise_vars`). Lệch không của cảm biến và mô hình tay người KHÔNG có biến: phải chép model vòng kín sang `PIL/models/` rồi thêm khối (như `build_pil_model`), không sửa `Model/original/`.
+
+| Hạng | Yếu tố | Vì sao MIL có thể lệch thực tế | Trong MIL hiện nay | Phương án kiểm | Khả thi | Cần board |
+|---|---|---|---|---|---|---|
+| **Cao** 1 | Người lái thật nắm vô-lăng | MIL lái bằng góc vô-lăng đặt trước, mô-men trợ lực không tác động ngược lại góc; tay người có độ cứng, quán tính và phản ứng, là yếu tố quen thuộc gây dao động vòng trợ lực | Nguồn góc, độc lập bộ điều khiển (`make_cases.m`) | Thay nguồn góc bằng mô hình tay người khối lượng-lò xo-giảm chấn có nguồn tài liệu, kiểm dao động và chỉ tiêu | THẤP (sửa cấu trúc đối tượng, cần nguồn tham số tay người; không kịp) | không |
+| **Cao** 2 | Trễ tổng của vòng phản hồi T_s | Lọc chống răng cưa và đọc cảm biến (SENT hoặc ADC), thời gian tính, chu kỳ PWM và vòng dòng điện đều thêm trễ; PID và MapPID có khâu đạo hàm, nhạy với trễ | Không trễ | Quét `ctrl_delay` 0, 1, 2, 3, 5, 10 ms: tìm mức trễ chịu được | CAO (biến có sẵn, khoảng nửa ngày máy) | không (board chỉ cho số đo phần tính) |
+| **Cao** 3 | Động cơ trợ lực yếu hoặc chậm hơn | Băng thông vòng dòng điện thật, giảm mô-men khi điện áp ắc quy thấp hay động cơ nóng | Bậc nhất 100 Hz, hệ số 1 | Quét `motor_wm` (100, 50, 25 Hz) và `act_gain_mult` (0.8, 1.2) | CAO (biến có sẵn) | không |
+| **Cao** 4 | Sai lệch của a_y và v | a_y đo lệch do mặt đường nghiêng, lắp đặt, lệch không; v sai 2-3 % do bán kính lốp; hai tín hiệu này quyết định mô-men lái mục tiêu T_d,ref của PID và MapPID, và bản đồ của Map | Chỉ nhiễu và lượng tử | Thêm lệch không và sai số tỉ lệ cho a_y, v trong bản chép model ở `PIL/models/`; quét lệch a_y ±0.02 g, v ±3 % (mức CẦN NGUỒN) | TRUNG BÌNH (0.5-1 ngày) | không |
+| **Cao** 5 | Lệch không, trôi của cảm biến mô-men T_s | Lệch không đi thẳng vào sai số bám; khâu tích phân bám theo giá trị sai nên trợ lực lệch tĩnh | Chỉ nhiễu và lượng tử | Như 4, quét lệch T_s (mức CẦN NGUỒN, ví dụ theo bảng thông số cảm biến Valeo [21]) | TRUNG BÌNH | không |
+| Trung bình 6 | Bộ lọc tín hiệu T_s trong ECU | ECU thật thường lọc mô-men đo; bộ lọc thêm trễ pha | Không lọc | Gộp vào hạng 2 (một bộ lọc bậc nhất hằng số tau gần bằng trễ tau); nếu cần thì thêm khối lọc trong bản chép model | CAO nếu gộp | không |
+| Trung bình 7 | CAN: chu kỳ, trễ, mất khung | Chu kỳ khung của ESC, độ trễ hàng đợi, có lúc mất khung | Cập nhật 10 ms, không trễ, không mất | Quét `sens_Tupd_v`, `sens_Tupd_a_y` 10, 20, 50, 100 ms; mất khung chỉ nêu | CAO (phần chu kỳ) | không |
+| Trung bình 8 | Bộ giải đối tượng trên máy HIL | Máy HIL giải đối tượng bằng bước cố định (ví dụ ode4 1 ms hoặc 0.1 ms), MIL dùng bước thay đổi; chỉ là khác biệt MIL so HIL, không phải so xe | Bước thay đổi | Chạy MIL với bộ giải bước cố định qua `Simulink.SimulationInput` (không sửa file model), so chỉ tiêu | CAO | không |
+| Trung bình 9 | Nhiễu cảm biến mức khác | Cảm biến thật ồn hơn hoặc ít hơn giả định | Theo Bảng 3.1 | Gói K2 (0.5 và 2 lần) | thuộc K2 | không |
+| Trung bình 10 | Đối tượng khác mô hình | Lốp, ma sát cột lái, thông số xe | Một bộ thông số | Mục 5.1 và gói K3 | thuộc K3 | không |
+| Thấp 11 | Số học và mã trên ECU | Số thực đơn, FMA, trình biên dịch | Số thực kép, khối Simulink | PIL so MIL | ĐÃ CÓ: E_RMS lệch tối đa 0.083 %, thứ hạng giữ | **có** (đã làm) |
+| Thấp 12 | Thời gian tính, quá hạn | ECU tính không kịp trong 1 ms | Tính tức thì | Bậc 1 (ngắt 1 kHz trên chip) | CAO; đã biết 13.2 µs, 1.3 % chu kỳ khi chờ từng bước | **có** |
+| Thấp 13 | Độ rung chu kỳ | Độ trễ ngắt, ngắt khác, truyền thông | Đều tuyệt đối | Bậc 1-3 trên chip, kiểm bằng logic analyzer | CAO (có dụng cụ) | **có** |
+| Thấp 14 | Khe hở, đàn hồi hộp giảm tốc, gợn mô-men động cơ | Không có trong mô hình cột lái | Không có | Chỉ nêu (cần mô hình và số đo) | THẤP | không |
+| Thấp 15 | Khởi động, chuyển chế độ, chẩn đoán lỗi, an toàn chức năng (ISO 26262), giới hạn nhiệt | Phần mềm ECU thật còn nhiều lớp ngoài luật điều khiển | Không có | Chỉ nêu trong giới hạn | không làm | không |
+
+**Vai trò của board sau khi xếp hạng:** board chỉ trả lời được các yếu tố về phía ECU (hạng 11-13), và đó là các yếu tố ít rủi ro nhất: số học đã đo, lệch rất nhỏ; thời gian tính 1.3 % chu kỳ. Board vẫn cần vì (a) nó biến hai yếu tố này từ giả định thành SỐ ĐO trên vi điều khiển thật, và (b) mức trễ chịu được ở hạng 2 chỉ có nghĩa khi đặt cạnh trễ thật đã đo của phần tính; thầy cũng yêu cầu đo trên chip. Nhưng không nên dồn phần lớn thời gian vào board: các yếu tố quan trọng nhất (hạng 2-5, 7, 8) kiểm bằng MIL, không cần board.
+
+**Đề xuất thứ tự làm** (thay lịch 11.7 khi chốt):
+1. MIL, biến có sẵn, chạy máy trong lúc làm việc khác: hạng 2, 3, 7, 8 (khoảng 1 ngày máy).
+2. Board bậc 1 bằng phương án A (nạp đoạn vào Flash, đơn giản nhất, 1 ngày) thay vì B: đủ cho hạng 12, 13; chỉ làm B nếu còn thời gian.
+3. Bản chép model có lệch không cảm biến: hạng 4, 5 (0.5-1 ngày), sau khi tìm được nguồn cho mức lệch.
+4. Hạng 1, 14, 15: viết thành giới hạn và hướng phát triển (HIL có người lái hoặc mô hình tay người).
+Tiêu chí "chấp nhận được" như 11.0 (theo quy tắc Chương 4); mỗi yếu tố báo mức chịu được và so với giá trị thực tế có nguồn.
+
+### 11.0c Chọn việc tới 04/12 (bản 4, 2026-11-29, CHỜ CHỐT; thay 11.3, 11.4, 11.7 khi chốt)
+
+**Phần thầy gợi ý, làm thành "vòng kín thời gian thực" (gọi tắt RT):** đối tượng chạy trên máy tính theo đồng hồ thật (Simulink chế độ thường, khối Real-Time Synchronization 1 ms; nếu không được thì Simulation Pacing có sẵn của Simulink, không cần driver), bộ điều khiển chạy trên chip theo ngắt 1 kHz CỦA CHIP. Hai bên KHÔNG chờ nhau: mỗi bước máy tính gửi tín hiệu đo mới nhất và lấy lệnh mới nhất chip đã gửi; chip mỗi ngắt dùng gói đầu vào mới nhất đã nhận, tính, gửi lệnh kèm số bước của đầu vào đã dùng. Nhờ số bước đó, máy tính đo được trễ hiệu dụng của từng lệnh (số bước giữa lúc đo và lúc lệnh được áp vào đối tượng). Trực quan: scope Simulink chạy theo thời gian thật, quay video được.
+
+**RT trả lời các yếu tố nào trong bảng 11.0b:**
+- Hạng 2 (trễ tổng của vòng): đo được trễ THẬT của bộ thử và ảnh hưởng của nó lên E_RMS, S, thứ hạng. Quan trọng hơn: so kết quả RT với MIL có thêm đúng trễ đã đo (từ quét `ctrl_delay`); nếu khớp thì mô hình "MIL + trễ" dự báo đúng một hệ chạy thời gian thật, và quét trễ dùng được để suy cho các mức trễ của xe.
+- Hạng 12, 13 (thời gian tính, độ rung chu kỳ): đo trên chip trong ngắt thật, khi chip đang vừa tính vừa truyền.
+- Hạng 11 (số học): chạy lại trong vòng kín.
+- Yếu tố mới chỉ RT mới có: hai đồng hồ độc lập (máy tính và chip), lấy mẫu không đồng bộ, gói đến lệch pha hoặc trễ thất thường; giống lệch đồng bộ giữa ECU và cảm biến trên xe.
+- KHÔNG trả lời: hạng 1 (người lái), 3 (động cơ), 4, 5 (lệch cảm biến), 7 (CAN thật), 8 (bộ giải HIL), 9, 10, 14, 15. Lưu ý: trễ của bộ thử qua USB (khoảng 1-2 ms) không phải trễ của xe; với đường T_s thì đó là trường hợp xấu hơn thực tế.
+
+**Rủi ro lớn nhất của RT: máy tính có giữ được 1 ms không.** Số đo có sẵn (`historychat_pil_sim.md`, Lượt 1): riêng phần Simulink và các khối ngoài bộ điều khiển đã tốn 0.54-0.91 ms mỗi bước ở chế độ thường; cả bước SIL-d 0.85-1.08 ms. Tức là sát biên 1 ms. Vì vậy làm **phép thử chặn G0 trước** (nửa ngày, không cần board, không động tới nhân Windows): `Model_<Ctrl>_PIL` ở chế độ `sil_d`, bộ giải bước cố định 1 ms, khối Real-Time Synchronization 1 ms, chạy 10-100 s, đếm số tick trễ. Nếu trễ nhiều thì thử, theo thứ tự: tắt bớt ghi tín hiệu, chế độ Accelerator (kiểm khối có hỗ trợ không), bỏ khối MATLAB Function gọi extrinsic bằng S-function MEX. Nếu vẫn không giữ được 1 ms thì RT chạy ở 1 ms và báo số tick trễ trung thực (vẫn trực quan), hoặc người dùng quyết các phương án ngoài lịch: tắt Memory Integrity tạm thời để dùng kernel mode (máy đã sập một lần, đối tượng phải sinh mã được và đổi sang khối truyền nối tiếp của sldrt), hoặc đưa đối tượng lên chip (bậc 4). Không đề xuất môi trường mô phỏng khác (Python, Modelica): phải viết và kiểm lại cả đối tượng, không kịp và mất tính so được với MIL.
+
+**Thứ tự làm tới 04/12:**
+
+| Ngày | Việc | Trả lời hạng |
+|---|---|---|
+| CN 29/11 | G0 (máy tính có giữ 1 ms không) | điều kiện của RT |
+| T2 30/11 | Firmware chế độ RT: TIM2 1 kHz, dùng gói mới nhất, DWT (chu kỳ, thời gian tính), PD13, gửi kèm số bước. Đêm: MIL quét `ctrl_delay` 0-10 ms (hạng 2) | 2, 12, 13 |
+| T3 01/12 | Phía máy tính: cầu nối không chờ, model RT; chạy ba bộ trên SLIP (rồi STEADY, WEAVE nếu kịp), mỗi lần 100 s thật; quay video. Đêm: MIL quét động cơ `motor_wm`, `act_gain_mult` (hạng 3) và chu kỳ CAN (hạng 7) | 2, 3, 7, 11-13 |
+| T4 02/12 | Phân tích: phân bố trễ hiệu dụng, chu kỳ, thời gian tính; RT so MIL và so MIL có cùng trễ; hình. Nếu còn thời gian: bộ giải bước cố định (hạng 8) | 2, 8 |
+| T5 03/12 | Viết tiểu mục "Khác biệt khi triển khai trên xe" (bảng 11.0b với kết quả, hình RT, hình quét trễ, giới hạn); dựng docx, pdf; nộp tối | |
+| T6 04/12 | Quyết định giữ hay bỏ 5.2 | |
+
+Bỏ khỏi lịch, ghi thành giới hạn: hạng 1 (người lái), 4, 5 (lệch cảm biến, cần bản chép model và nguồn mức lệch), 14, 15. Phát lại thời gian thực từ Flash (phương án A ở 11.4) và truyền liên tục (B) không làm nữa: RT đã cho số đo thời gian trên chip trong ngắt thật; tính đúng từng bit đã kiểm ở phép chờ từng bước.
+
+### 11.1 Góp ý và câu hỏi phải trả lời
+
+- Góp ý của thầy: vi điều khiển đang chạy theo bước của MATLAB (chờ từng gói), chưa phải thời gian thực; gợi ý khối pacer; phải đo thời gian chạy thật trên chip.
+- Câu hỏi của K1: **khi nhịp 1 ms do chính chip tạo ra, bộ điều khiển có tính xong trong mỗi chu kỳ không, nhịp có đều không, và lệnh có giữ đúng như khi chạy chờ từng bước không.** Đại lượng cần đo: (1) chu kỳ thật giữa hai lần bắt đầu bước và độ rung nhịp; (2) thời gian tính `ctrl_step`; (3) thời gian đáp ứng, từ lúc bắt đầu bước tới lúc có lệnh; (4) số lần trễ hạn (bước sau đến khi bước trước chưa xong); (5) tải CPU; (6) lệnh so với lệnh của phép phát lại chờ từng bước đã có (`PIL_replay_*.mat`) và so với MIL.
+- Phần chờ từng bước hiện có (mục 5.4, bản lẻ 5.2.3, 5.2.4) GIỮ NGUYÊN, làm phép kiểm tính đúng. K1 thêm một tiểu mục thời gian thực.
+
+### 11.2 Vì sao không chỉ thêm khối pacer vào vòng kín hiện có
+
+- Pacer (khối Real-Time Sync của Simulink Desktop Real-Time) chỉ bắt Simulink chờ cho đủ 1 ms thời gian thật mỗi bước; nó không làm vòng gửi nhận nhanh hơn. Giấy phép có trên máy (`license('test','Real-Time_Win_Target')` = 1, kiểm 29/11); lõi thời gian thực cần cài bằng `sldrtkernel -install` (quyền quản trị, chưa thử).
+- Số đo có sẵn: trong lần phát lại chờ từng bước của Map, SLIP (`PIL_replay_Map_SLIP_s99999.mat`, trường `tin`), **cả 100 001 lượt gửi nhận đều dài hơn 1 ms**: trung bình 1.98 ms, phân vị 99 % là 2.31 ms, phân vị 99.99 % là 5.73 ms, lớn nhất 11.1 ms. Mục 3.3 (PowerShell, không qua MATLAB): trung bình 1.00 ms, lớn nhất 6.1 ms. Vòng kín với đối tượng trên máy tính và bộ điều khiển trên chip vì vậy KHÔNG giữ được chu kỳ 1 ms qua đường USB-UART này, có pacer hay không. Nguyên nhân là cầu USB (dữ liệu USB đi theo khung 1 ms) và lịch của Windows, không phải chip.
+- Hệ quả: muốn thời gian thực thì **nhịp phải do chip tạo** (ngắt định thời 1 kHz), còn máy tính chỉ cấp dữ liệu và nhận kết quả theo khối, không nằm trong vòng 1 ms. Đây cũng là cách một ECU trợ lực lái thật chạy: tác vụ điều khiển gọi theo ngắt định thời.
+- Pacer vẫn có thể dùng để MINH HỌA điều trên (phương án P, mục 11.4): chạy vòng kín hiện có với pacer 1 ms một đoạn ngắn và đếm số bước trễ.
+
+### 11.3 Các bậc (dừng ở bậc nào cũng có kết quả dùng được)
+
+| Bậc | Việc | Trả lời | Ước công |
+|---|---|---|---|
+| 1 | Phát lại thời gian thực: bộ điều khiển chạy trong ngắt TIM 1 kHz trên chip, đầu vào là chuỗi đầu vào MIL đã ghi (`PIL_<Ctrl>_<CA>_io_s99999.mat`); chip ghi chu kỳ, thời gian tính, thời gian đáp ứng, trễ hạn bằng DWT; lệnh so với phát lại chờ từng bước và MIL | (1)-(6), đo trên chip | 1.5-2 ngày |
+| 2 | Đo độc lập: một chân GPIO lên khi bắt đầu bước, xuống khi có lệnh; đo bằng logic analyzer hoặc máy hiện sóng | kiểm số DWT bằng dụng cụ ngoài | 0.5 ngày (khi có dụng cụ) |
+| 3 | Có tải: truyền dữ liệu đồng thời (phương án B tự có tải này) và thêm một tác vụ nền giả (vòng tính bận hoặc gửi log liên tục) | nhịp có giữ khi chip bận việc khác | 0.5 ngày |
+| 4 | Vòng kín trên chip: mã C của đối tượng, cảm biến, giới hạn, động cơ chạy cùng bộ điều khiển trong ngắt 1 kHz | thời gian thực và vòng kín cùng lúc | 3 ngày trở lên, rủi ro cao (mục 11.6); KHÔNG làm trước 04/12 |
+
+### 11.4 Phương án cấp dữ liệu cho bậc 1 (CHỜ CHỐT)
+
+Một kịch bản 100 s có 100 001 bước; bốn đầu vào float32 là 16 byte mỗi bước, tức 1.6 MB mỗi kịch bản, 4.8 MB cho ba kịch bản. RAM 128 KB, Flash 512 KB (firmware dùng 20 KB).
+
+| Phương án | Cách làm | Được | Mất | Công |
+|---|---|---|---|---|
+| **B. Truyền liên tục có bộ đệm (ĐỀ XUẤT)** | Máy tính gửi đầu vào trước theo khối; chip nhận bằng DMA vòng vào bộ đệm RAM (ví dụ 2 048 bước, 32 KB, đủ 2 s); ngắt 1 kHz lấy từ bộ đệm, tính, ghi kết quả vào bộ đệm ra; chip gửi kết quả theo lô (ví dụ 100 bước một lần) kèm mức đầy của bộ đệm, máy tính gửi thêm khi bộ đệm còn chỗ. Lưu lượng: vào 16 KB/s, ra khoảng 8-12 KB/s, so với khả năng khoảng 92 KB/s của 921 600 baud | Chạy đủ ba kịch bản × ba bộ, 900 009 bước, đúng dữ liệu của Bảng 5.4; đường truyền chạy song song nên có sẵn tải của bậc 3; máy tính trễ tới 2 s vẫn không ảnh hưởng nhịp | Firmware thêm DMA, bộ đệm, giao thức lô; nếu máy tính ngừng hơn 2 s thì bộ đệm cạn: chip đếm và báo số bước cạn (không che giấu), lần chạy đó làm lại | 1.5-2 ngày |
+| A. Nạp đoạn dữ liệu vào Flash | Ghi đoạn đầu vào vào Flash bằng STM32CubeProgrammer (sector 5-7 từ 0x08020000, 384 KB); ngắt 1 kHz đọc tuần tự; kết quả gửi về liên tục hoặc sau mỗi đoạn | Đơn giản nhất, không cần nhận dữ liệu trong lúc chạy, tất định | Chỉ khoảng 24 s mỗi lần nạp với float32 (khoảng 49 s nếu nén về int16 theo bước lượng tử của cảm biến, cần kiểm `T_a_lim`); phải chọn cửa sổ, không đủ cả kịch bản; nạp lại nhiều lần | 1 ngày |
+| C. Nạp vào RAM | Gửi một đoạn vào RAM, chạy, gửi kết quả, lặp | Đơn giản | Chỉ khoảng 6 s mỗi đoạn, giữa các đoạn nhịp bị ngắt | 0.5 ngày; KHÔNG đề xuất |
+| P. Pacer minh họa (thêm, không thay bậc 1) | Vòng kín hiện có (`Model_<Ctrl>_PIL`) thêm khối Real-Time Sync 1 ms, chạy 10 s, đếm số bước trễ | Trả lời thẳng gợi ý của thầy bằng số đo | Cần cài lõi sldrt (quyền quản trị); chỉ là bằng chứng phụ | 0.5 ngày |
+
+Đề xuất: **B làm chính**; nếu tới tối 01/12 B chưa chạy ổn thì lùi về A trên cửa sổ chọn sẵn (ví dụ quanh lúc mu giảm của SLIP và đoạn lượn chu kỳ ngắn của WEAVE), vẫn đủ cho bậc 1. P làm nếu còn nửa ngày, sau bậc 1.
+
+### 11.5 Thiết kế firmware và cách đo (bậc 1-3)
+
+- **Một firmware, thêm chế độ**, không đổi chế độ chờ từng bước hiện có (INIT, STEP, PING giữ nguyên để tái lập kết quả 25/11). Thêm lệnh bắt đầu chạy thời gian thực (chọn bộ, số bước), khối dữ liệu vào, lệnh dừng, và gói báo cáo lô. Định dạng chi tiết ghi vào mục 4.3 khi chốt (mục 4 do khung điều phối sửa).
+- **Nhịp:** TIM2 (32 bit, xung 100 MHz) tạo ngắt cập nhật 1 kHz, ưu tiên cao nhất; ngắt UART, DMA thấp hơn; vòng chính chỉ lo gói tin. `ctrl_step` gọi TRONG ngắt TIM (như tác vụ định thời của ECU). FPU lazy stacking để mặc định; kiểm ART accelerator và prefetch đã bật.
+- **Ghi trên chip, mỗi bước k:** `t_k` = DWT ở lệnh đầu của ngắt; chu kỳ `P_k = t_k - t_(k-1)`; `c_k` = số chu kỳ của `ctrl_step`; `r_k` = từ `t_k` tới lúc lệnh đã ghi vào bộ đệm ra; trễ hạn = cờ cập nhật của TIM2 đã bật lại trước khi ngắt kết thúc, hoặc ngắt đến khi bước trước chưa xong; số bước bộ đệm vào cạn. Tải CPU = tổng thời gian trong ngắt chia thời gian chạy.
+- **Kết quả gửi về mỗi bước:** lệnh `T_a` (float32), `c_k`, `P_k - 100 000` và `r_k` (số nguyên ngắn); thống kê tính ở máy tính.
+- **Đo độc lập (bậc 2):** chân PD13 (LED cam trên board, có sẵn, không cần hàn) lên ở đầu ngắt, xuống sau khi ghi lệnh. Dụng cụ cần: logic analyzer (loại 8 kênh 24 MHz dùng phần mềm PulseView, giá thấp) hoặc máy hiện sóng. Đo: chu kỳ, độ rộng xung (bằng `r_k`), so với DWT. Không có dụng cụ thì phương án thay: dùng một bộ định thời khác của chip ở chế độ input capture bắt cạnh của chân đó (phần cứng bắt cạnh, không qua mã ghi DWT; nhưng chung xung nhịp nên không kiểm được sai số thạch anh) và ước sai số tần số thạch anh bằng số bước chip báo chia cho thời gian đồng hồ máy tính trên 100 s (chỉ cỡ ppm, ghi là ước lượng).
+- **Kiểm tính đúng:** cùng đầu vào, cùng mã, cùng thứ tự phép tính, nên lệnh ở chế độ thời gian thực PHẢI bằng đúng từng bit lệnh của phép phát lại chờ từng bước (`PIL_replay_<Ctrl>_<CA>_s99999.mat`, trường `y`). Lệch dù một bit là lỗi cài đặt, phải tìm ra trước khi báo số. So với MIL thì giữ nguyên Bảng 5.4.
+- **Bậc 3:** chạy lại một kịch bản (SLIP, MapPID, bộ nặng nhất) với tác vụ nền giả ở vòng chính và với gói báo cáo dày hơn; so phân bố `P_k`, `r_k` với lần không tải.
+
+### 11.6 Bậc 4 (vòng kín trên chip): vì sao để sau 04/12
+
+- Đối tượng gồm cột lái có ma sát `tanh` dốc (cần bước nhỏ, Tracking/CLAUDE.md quy tắc test), lốp Pacejka, thân xe 2DOF, cảm biến có nhiễu và lượng tử, giới hạn, động cơ. MIL dùng bộ giải bước thay đổi; trên chip phải dùng bước cố định (ví dụ RK4 0.1 ms), nên phải kiểm trước trong MATLAB rằng bản bước cố định khớp MIL, rồi mới viết C hoặc sinh mã (Simulink Coder có giấy phép; với đối tượng, mã sinh tự động hợp lý hơn so với bộ điều khiển). Chip không có FPU số thực kép; đối tượng ở số thực đơn cần kiểm thêm. Nhiễu cảm biến phải tái tạo đúng chuỗi seed 99999 hoặc nạp sẵn.
+- Ước 3 ngày trở lên, rủi ro cao; không vừa lịch 30/11-03/12. Đề xuất: ghi là hướng phát triển; nếu người dùng muốn thì làm sau 04/12 cho buổi demo.
+
+### 11.7 Lịch (theo `KeHoach_GopY_2811.md` mục 4)
+
+| Ngày | Việc | Xong khi |
+|---|---|---|
+| CN 29/11 | Kế hoạch này; người dùng chốt mục 11.8; kiểm dụng cụ đo; (nếu chọn P) thử cài lõi sldrt | chốt phương án |
+| T2 30/11 | Firmware: TIM2 1 kHz, DWT, PD13, chạy với đầu vào hằng (không truyền) để có số chu kỳ và thời gian tính đầu tiên; rồi DMA vòng, bộ đệm, gói lô | chip chạy 100 s ở 1 kHz với đầu vào hằng, có số trễ hạn |
+| T3 01/12 | `PIL/matlab/run_pil_rt.m` (gửi khối, nhận lô, chạy tiếp được); chạy 9 lần phát lại (ba bộ × ba kịch bản, mỗi lần 100 s thật); so từng bit với phát lại chờ từng bước; đo bằng dụng cụ (bậc 2); nếu B chưa ổn thì lùi về A | 9 file `PIL_RT_<Ctrl>_<CA>_s99999.mat`, so từng bit xong |
+| CN 29/11 - T2 30/11 (máy chạy song song với firmware) | Phần B: quét `ctrl_delay`, `sens_Tupd_v`, `sens_Tupd_a_y` trong MIL (11.0), seed 99999; tìm nguồn cho giá trị thực tế của D4, D5 (cảm biến mô-men SENT hoặc ADC, chu kỳ CAN của ESC) | `PIL_delay_sweep_s99999.csv`; nguồn ghi vào 11.0 |
+| T4 02/12 | Bậc 3; `analyze_pil_rt.m` -> `PIL_RT_summary_s99999.csv`; phần B chạy thêm năm seed ở các mức chạm ngưỡng; hình mới trong `tools/make_fig_thesis_pil.m` (thời gian tính và chu kỳ trên chip; chỉ tiêu theo trễ); (nếu còn thời gian) P | csv và hai hình |
+| T5 03/12 | Viết tiểu mục "Khác biệt khi triển khai trên xe" (bảng D1-D8, hai hình, kết luận) trong `tools/make_thesis_5_2.py`; sửa câu "không chạy theo thời gian thực" ở 5.2.2 thành: phần chờ từng bước dùng để kiểm tính đúng; dựng docx, pdf; **nộp bản lẻ (tối)** | bản lẻ 5.2 trả lời được "triển khai trên xe khác MIL thế nào" |
+| T6 04/12 | Người dùng quyết định giữ hay bỏ 5.2 | |
+
+Nếu chậm: bậc 1 với phương án A trên hai cửa sổ là mức tối thiểu để giữ 5.2.
+
+### 11.8 Cần người dùng chốt trước khi làm
+
+1. **Phương án cấp dữ liệu:** B (đề xuất, lùi về A nếu chậm), hay A ngay từ đầu.
+2. **Dụng cụ đo:** có logic analyzer hay máy hiện sóng không; nếu không, có mua logic analyzer giá thấp không, hay dùng phương án thay (input capture và đồng hồ máy tính, ghi rõ không độc lập hoàn toàn).
+3. **Pacer minh họa (P):** có làm không. Lõi đã cài 29/11 (bản 5.16.0); chỉ chạy chế độ thường, kernel mode làm sập laptop.
+3b. **Phần B (quét trễ trong MIL, 11.0):** đồng ý không; các mức quét (`ctrl_delay` 0-10 ms, chu kỳ CAN 10-100 ms) có cần thêm hay bớt; dùng chu kỳ cập nhật dài hơn làm cách gần đúng cho trễ của CAN (không sửa model) có được không.
+3c. **Tiêu chí "chấp nhận được":** dùng đúng quy tắc của Chương 4 (nhỏ hơn độ phân tán theo seed, đặt cạnh JND 10.2-18 %, thứ hạng giữ, không dao động) như 11.0, hay muốn tiêu chí khác.
+4. **Bậc 4:** đồng ý để sau 04/12 không.
+5. **Board mượn:** dùng được tới bao giờ (lịch cần tới 04/12, demo 05-11/12); nạp lại Flash gốc khi trả (mục 3.1).
+
+### 11.9 Đầu ra dự kiến
+
+- Firmware: chế độ thời gian thực trong `PIL/f411/Core/Src/pil_app.c` (và file mới nếu cần), không phá chế độ cũ; ghi cấu hình TIM2, ưu tiên ngắt, chân PD13 vào `NoiDay.md`.
+- MATLAB: `run_pil_rt.m`, `analyze_pil_rt.m`; kết quả `PIL/results/PIL_RT_<Ctrl>_<CA>_s99999.mat`, `PIL_RT_summary_s99999.csv` (chu kỳ trung bình, nhỏ nhất, lớn nhất, độ rung; thời gian tính và đáp ứng trung bình, phân vị 99.9 %, lớn nhất; số trễ hạn; tải CPU; sai lệch so phát lại chờ từng bước và so MIL), ảnh chụp dụng cụ đo (nếu có).
+- Luận văn: tiểu mục 5.2.5 "Chạy theo nhịp thời gian thực" (một bảng, một hình), không nhắc kích thước gói tin hay CRC (người dùng chốt 28/11).
+- Báo dạng mô tả như mục 6: không ngưỡng đạt hay không đạt; mốc tham khảo duy nhất là chu kỳ 1 ms.

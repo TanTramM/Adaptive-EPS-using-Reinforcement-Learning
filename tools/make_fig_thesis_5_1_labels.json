@@ -1,0 +1,10 @@
+{
+  "title_delta": "Góc bánh trước",
+  "title_car": "Gia tốc ngang, thông số của xe",
+  "title_thesis": "Gia tốc ngang, thông số luận văn",
+  "delta": "\\delta_f (độ)",
+  "ay": "a_y (m/s^2)",
+  "time": "Thời gian (s)",
+  "legend_meas": "Đo",
+  "legend_model": "Mô hình"
+}

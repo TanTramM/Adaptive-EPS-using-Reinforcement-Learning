@@ -1,0 +1,5 @@
+channel,model,slope_model_over_measured_0p1_0p4g,seconds
+ay,car,1.0253088311234,224.7
+ay,thesis,1.1798159748704,224.7
+yaw,car,0.910531933950726,224.7
+yaw,thesis,0.986578730346852,224.7
