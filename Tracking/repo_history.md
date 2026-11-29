@@ -10,11 +10,21 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 161 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 165 commit)
 
 
-### 2026-11-27 (PC 10, laptop 1)
+### 2026-11-29 (laptop 1)
 
+- 12:56 e363676 [laptop] Thesis restructured into per-chapter folders (draft/others, ch1-ch6, ch5_1, ch5_2), chapter 1 rewritten, critique fixes; verification and old drafts removed; laptop backups zipped into backup/
+
+### 2026-11-28 (? 1)
+
+- 00:40 d230f62 [?] temp_tracking
+
+### 2026-11-27 (PC 10, laptop 3)
+
+- 22:21 d90d271 [laptop] Thesis v3: chapters 4-6, appendices A-C, references, publications, biography assembled (luanvan_v3.txt); C1-C5 docx/pdf; luanvan.pdf replaced; thesis log compressed
+- 22:21 5aada21 [laptop] repo_history updated
 - 22:21 c3e0736 [laptop] VERIFY_P2: muc 6.2 PIL rieng (chi MIL so PIL), hinh kien truc PIL, cap nhat tracking
 - 12:33 535c442 [PC] repo_history updated
 - 12:33 d559b58 [PC] References: add jkk_dataset_03 (no stated licence, repository must stay private); GOLF_B log compressed
@@ -299,3 +309,4 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - 2026-11-27 12:30 [PC] 2026-11-27: them References/Dataset_KIT (ban giai nen, 164 MB, CC BY-SA 4.0) vao git. Dataset_JKK chua day (nguon khong ghi giay phep), tai tu https://jkk-research.github.io/dataset/jkk_dataset_03/ va giai nen vao References/Dataset_JKK/jkk_dataset_03/.
 - 2026-11-27 12:33 [PC] 2026-11-27: repo da chuyen RIENG TU; them References/Dataset_JKK/jkk_dataset_03 (58 MB, khong co giay phep dang lai: khong chuyen cong khai lai neu chua xoa khoi lich su).
 - 2026-11-27 22:21 [laptop] Lượt 34 VERIFY_P2: Documents/Thesis/Verification/muc_6_2_pil.pdf; hình bằng tools/make_fig_thesis_ch6_pil_arch.py; kèm file dở của khung THESIS và GOLF_B
+- 2026-11-29 12:56 [laptop] 2026-11-29 [laptop]: luan van tai cau truc (draft theo chuong, dung bang tools/build_thesis.py); ban sao luu laptop den 29/11 trong backup/*.zip
