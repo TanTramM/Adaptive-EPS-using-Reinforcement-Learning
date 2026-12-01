@@ -119,7 +119,6 @@ BP | Back Propagation, mạng truyền ngược
 C-EPS | Column-type Electric Power Steering, hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái
 CALIB | Tên kịch bản hiệu chỉnh dài 140 s dùng để chọn tham số
 CAN | Controller Area Network, mạng truyền tín hiệu giữa các bộ điều khiển trên xe
-DOB | Disturbance Observer, bộ quan sát nhiễu
 ECU | Electronic Control Unit, bộ điều khiển điện tử
 EPS | Electric Power Steering, hệ trợ lực lái điện
 ESC | Electronic Stability Control, hệ ổn định điện tử
@@ -128,7 +127,6 @@ HIL | Hardware-in-the-Loop, thử có phần cứng trong vòng
 HILS | Hardware-In-the-Loop Simulation, mô phỏng có phần cứng trong vòng
 JKK | Trung tâm Nghiên cứu Công nghiệp Xe của Đại học Széchenyi István, nơi công bố bộ số đo của xe Golf
 JND | Just Noticeable Difference, ngưỡng phân biệt: độ chênh nhỏ nhất mà người lái nhận ra
-LQG | Linear Quadratic Gaussian, điều khiển tuyến tính bậc hai kèm bộ ước lượng Gauss
 Map | Bộ điều khiển gồm bản đồ trợ lực và khâu bù sớm – trễ pha
 MapPID | Bộ điều khiển giữ nguyên Map và cộng thêm một nhánh PID song song
 MIL | Model-In-the-Loop, chạy bộ điều khiển dưới dạng mô hình Simulink trong vòng mô phỏng
@@ -211,114 +209,134 @@ CHƯƠNG 1. TỔNG QUAN
 
 1.1.1. Cấu hình và phân loại
 
-Hệ thống lái phải đáp ứng hai yêu cầu trái ngược nhau: lái nhẹ khi đỗ xe và chạy chậm, nhưng khi chạy nhanh vẫn để người lái cảm nhận rõ phản lực từ mặt đường [1]. Hệ trợ lực giảm lực quay vô-lăng; ngày nay phần lớn xe du lịch dùng trợ lực lái điện (EPS, Electric Power Steering, hệ trợ lực dùng động cơ điện) thay cho hệ thủy lực [2]. EPS nhẹ hơn và dễ bảo dưỡng hơn vì không cần bơm, dầu và ống dẫn [3], và đặc tính trợ lực chỉnh được bằng phần mềm, có thể phối hợp với các hệ điều khiển điện khác trên xe [2]. Vì vậy bộ điều khiển trợ lực quyết định cảm giác lái, và đó là đối tượng mà luận văn quan tâm.
+Hệ thống lái cần nhẹ khi đỗ xe và chạy chậm, nhưng khi chạy nhanh vẫn phải cho người lái cảm nhận rõ phản lực từ mặt đường [1]. Hệ trợ lực giúp giảm lực quay vô-lăng. Ngày nay phần lớn xe du lịch dùng trợ lực lái điện (EPS, Electric Power Steering) thay cho trợ lực thủy lực [2]. EPS không cần bơm, dầu và ống dẫn nên nhẹ hơn và dễ bảo dưỡng hơn [3]. Đặc tính trợ lực được chỉnh bằng phần mềm và có thể phối hợp với các hệ điều khiển khác trên xe [2]. Vì vậy bộ điều khiển trợ lực quyết định cảm giác lái, và đó là đối tượng của luận văn.
 
-Theo vị trí đặt động cơ, EPS có bốn kiểu phổ biến: động cơ gắn vào cột lái (column-assist), vào trục bánh răng (pinion-assist), trực tiếp vào thanh răng (rack-assist), và vào thanh răng qua một cụm bánh răng riêng (double pinion-assist) [4, tr. 11]. Một số công trình chỉ chia ba nhóm là cột lái, bánh răng và thanh răng [2]. Nhà sản xuất JTEKT mô tả khác biệt giữa các kiểu như sau [5]. Kiểu cột lái đặt động cơ và ECU trong khoang cabin nên không cần chống nước, không ảnh hưởng tới bố trí động cơ và hộp số, phù hợp với xe nhỏ có lực thanh răng nhỏ, về nguyên tắc dùng cho xe hạng nhẹ, cỡ nhỏ và cỡ trung. Kiểu trục bánh răng đặt cụm trợ lực ở trục bánh răng trong khoang động cơ, hoạt động êm hơn kiểu cột lái. Kiểu hai bánh răng tách phần trợ lực khỏi trục vô-lăng nên bố trí tự do hơn và đạt công suất lớn. Kiểu thanh răng đặt ở khoang động cơ, dành cho xe cỡ trung tới lớn cần chất lượng lái cao hơn; loại truyền động thẳng vào thanh răng có ma sát và quán tính nhỏ.
+Theo vị trí đặt động cơ, EPS có bốn kiểu phổ biến [4, tr. 11]. Động cơ có thể gắn vào cột lái (column-assist), vào trục bánh răng (pinion-assist), trực tiếp vào thanh răng (rack-assist), hoặc vào thanh răng qua một cụm bánh răng riêng (double pinion-assist). Có công trình chỉ chia ba nhóm là cột lái, bánh răng và thanh răng [2].
 
-Luận văn nghiên cứu kiểu cột lái, gọi là C-EPS (Column-type EPS). Hình 1.1 là ảnh một cụm cột lái trợ lực điện tháo từ xe, với động cơ (hình trụ, bên phải ảnh) gắn vào cột lái qua hộp giảm tốc và vô-lăng ở bên trái. Vị trí đặt động cơ quyết định phần nào của hệ lái nằm giữa động cơ, cảm biến mô-men và bánh răng, nên quán tính, hệ số cản, ma sát quy đổi và độ đàn hồi trong mô hình động lực học khác nhau giữa các kiểu; mô hình của luận văn ứng với kiểu cột lái (mục 2.2).
+Theo nhà sản xuất JTEKT [5], kiểu cột lái đặt động cơ và bộ điều khiển điện tử (ECU, Electronic Control Unit) trong khoang cabin. Nhờ vậy cụm trợ lực không cần chống nước và không ảnh hưởng đến bố trí động cơ, hộp số. Kiểu này hợp với xe có lực thanh răng nhỏ, về nguyên tắc từ xe hạng nhẹ đến cỡ trung. Kiểu trục bánh răng đặt trong khoang động cơ và êm hơn kiểu cột lái. Kiểu hai bánh răng bố trí tự do hơn và đạt công suất lớn. Kiểu thanh răng dành cho xe cỡ trung và lớn cần chất lượng lái cao hơn.
+
+Luận văn nghiên cứu kiểu cột lái, gọi là C-EPS (Column-type EPS). Vị trí đặt động cơ làm các kiểu khác nhau về quán tính, hệ số cản, ma sát quy đổi và độ đàn hồi. Mô hình của luận văn ứng với kiểu cột lái (mục 2.2). Hình 1.1 là một cụm cột lái trợ lực điện tháo từ xe: động cơ hình trụ ở bên phải ảnh gắn vào cột lái qua hộp giảm tốc, vô-lăng ở bên trái.
 
 [Hình 1.1: Cụm cột lái trợ lực điện. Cụm tháo từ một xe, có thêm chú thích tiếng Việt. Ảnh gốc: Samf4u, Wikimedia Commons, giấy phép CC BY-SA 4.0 [6]. | Documents/Thesis/figures/Hinh_1_1_EPAS_column.jpg@12]
 
-Trong hệ C-EPS, bộ điều khiển điện tử (ECU, Electronic Control Unit) nhận mô-men thanh xoắn và vận tốc xe, rồi xác định mô-men trợ lực của động cơ dựa trên các đường đặc tính lập sẵn [4]. Cảm giác lái vì thế phụ thuộc chủ yếu vào cách ECU biến mô-men đo được thành mô-men trợ lực. Cấu tạo của hệ được trình bày ở mục 2.1.
+Trong hệ C-EPS, ECU đọc mô-men thanh xoắn (mô-men đo trên thanh xoắn của cột lái) và vận tốc xe, rồi xác định mô-men trợ lực của động cơ theo các đường đặc tính lập sẵn [4]. Cảm giác lái vì thế phụ thuộc chủ yếu vào cách tính này. Cấu tạo của hệ được trình bày ở mục 2.1.
 
 1.1.2. Bản đồ trợ lực trong bộ điều khiển EPS
 
-Trong thực hành, ECU lưu một bản đồ trợ lực (assist map), tức bảng tra hai chiều cho mô-men trợ lực theo mô-men thanh xoắn đo được và vận tốc xe. Vì mô-men trợ lực phần lớn do bản đồ quyết định, hình dạng bản đồ là yếu tố ảnh hưởng nhiều nhất tới cảm giác lái [7]. Độ dốc của bản đồ lớn nhất khi xe đứng yên và giảm dần khi vận tốc tăng, bởi khi đỗ xe cần mô-men lớn nhất để quay bánh xe, còn khi chạy nhanh vô-lăng phải nặng hơn để xe ổn định [2]. Cảm giác lái do bản đồ tạo ra được chỉnh bằng thử nghiệm trên xe thật, và công việc chỉnh này tốn nhiều thời gian [8].
+ECU lưu một bản đồ trợ lực (assist map), tức bảng tra hai chiều cho mô-men trợ lực theo mô-men thanh xoắn và vận tốc xe. Vì mô-men trợ lực phần lớn do bản đồ quyết định, hình dạng bản đồ ảnh hưởng nhiều nhất tới cảm giác lái [7]. Độ dốc của bản đồ lớn nhất khi xe đứng yên và giảm dần khi vận tốc tăng. Lý do là lúc đỗ xe cần mô-men lớn để quay bánh xe, còn khi chạy nhanh vô-lăng cần nặng hơn để xe ổn định [2]. Cảm giác lái do bản đồ tạo ra được chỉnh bằng thử nghiệm trên xe thật, một công việc tốn nhiều thời gian [8].
 
-Bản đồ không dùng riêng được: độ lợi lớn ở vận tốc thấp và tính phi tuyến của bản đồ có thể làm hệ lái mất ổn định, gây rung hoặc phân kỳ, nên bản đồ luôn đi kèm khâu bù ổn định. Lee và cộng sự [2] phân tích điều kiện ổn định và dùng khâu bù sớm – trễ pha (lead-lag, ghép một khâu sớm pha với một khâu trễ pha). Bộ điều khiển EPS thông thường vì thế gồm bản đồ trợ lực, logic ổn định, và các logic phụ để chỉnh đặc tính động như giảm chấn, quán tính và ma sát [7]. Trong luận văn, tên Map chỉ tổ hợp của bản đồ trợ lực và khâu bù sớm – trễ pha; các logic phụ giảm chấn, quán tính và ma sát không được đưa vào.
+Bản đồ không dùng một mình được. Độ lợi lớn ở vận tốc thấp và tính phi tuyến của bản đồ có thể làm hệ lái rung hoặc mất ổn định, nên bản đồ luôn đi kèm một khâu bù ổn định. Lee và cộng sự [2] phân tích điều kiện ổn định và dùng khâu bù sớm – trễ pha (lead-lag). Bộ điều khiển EPS thông thường vì thế gồm bản đồ trợ lực, khâu ổn định và các khâu phụ chỉnh giảm chấn, quán tính và ma sát [7]. Trong luận văn, tên Map chỉ bản đồ trợ lực cùng khâu bù sớm – trễ pha; các khâu phụ nói trên không được đưa vào.
 
 1.2. Hiện tượng trợ lực thừa trên mặt đường trơn
 
-Mặt đường ướt không phải trường hợp hiếm: theo Cục Đường cao tốc Liên bang Hoa Kỳ (FHWA, Federal Highway Administration), hơn 77 % số vụ va chạm liên quan đến thời tiết xảy ra khi mưa hoặc mưa phùn [9]. Số liệu này không tách riêng vai trò của hệ thống lái; nó chỉ cho thấy cần xét hành vi của hệ thống lái trên mặt đường ướt.
+Mặt đường ướt không phải trường hợp hiếm. Theo Cục Đường cao tốc Liên bang Hoa Kỳ (FHWA, Federal Highway Administration), hơn 77 % số vụ va chạm liên quan đến thời tiết xảy ra khi mưa hoặc mưa phùn [9]. Con số này không tách riêng vai trò của hệ lái, nhưng cho thấy cần xét hành vi của hệ lái trên mặt đường ướt.
 
-Khi hệ số bám giữa lốp và mặt đường giảm, người lái cảm nhận sự thay đổi qua mô-men ở vô-lăng. Mô-men tự lựa của lốp tăng theo góc trượt trong vùng tuyến tính rồi giảm mạnh khi vượt khỏi vùng đó; trên đường có hệ số bám thấp vùng này hẹp hơn nhiều nên bị vượt thường xuyên hơn, khiến lực lái giảm đáng kể và người lái mất cảm giác đường [10]. Nếu hệ trợ lực vẫn cho trợ lực như trên đường khô thì lực lái còn lại nhỏ bất thường, và người lái thiếu kinh nghiệm có thể bẻ lái nhiều hơn mức cần thiết trong khúc cua và có nguy cơ mất kiểm soát xe [10,11]. Mặt khác, sự nhẹ đi của vô-lăng cũng mang thông tin rằng lốp đang gần hết bám, nên một bộ điều khiển chỉnh mô-men lái cần cân nhắc phần thông tin này (mục 3.5.2).
+Khi hệ số bám giữa lốp và mặt đường giảm, người lái cảm nhận qua mô-men ở vô-lăng. Mô-men tự lựa của lốp (mô-men có xu hướng đưa bánh xe về hướng đang đi) tăng theo góc trượt trong vùng tuyến tính, rồi giảm mạnh khi ra khỏi vùng đó. Trên đường bám thấp, vùng này hẹp hơn nhiều nên bị vượt thường xuyên hơn. Khi đó lực lái giảm đáng kể và người lái mất cảm giác đường [10].
 
-Bản đồ chỉ nhận mô-men thanh xoắn và vận tốc xe, không nhận thông tin về mặt đường [1,11]. Hơn nữa, đặc tính trợ lực truyền thống được thiết kế cho điều kiện đầy tải và hệ số bám cao, để bảo đảm lái nhẹ trong trường hợp cần mô-men lớn nhất [1]. Vì vậy ở mọi điều kiện nhẹ hơn, trong đó có mặt đường trơn, hệ cấp nhiều trợ lực hơn mức cần thiết; hiện tượng này gọi là trợ lực thừa (over-assist).
+Nếu hệ trợ lực vẫn cấp trợ lực như trên đường khô, lực lái còn lại nhỏ bất thường. Người lái thiếu kinh nghiệm có thể đánh lái nhiều hơn cần thiết trong khúc cua và có nguy cơ mất kiểm soát xe [10,11]. Mặt khác, vô-lăng nhẹ đi cũng báo cho người lái biết lốp sắp hết bám, nên một bộ điều khiển chỉnh mô-men lái cần cân nhắc thông tin này (mục 3.5.2).
 
-Mô-men phản lực còn chịu ảnh hưởng của ma sát trong hệ lái [12], nên sai lệch giữa trợ lực của bản đồ và nhu cầu thực không chỉ do mặt đường. Bản đồ cũng chỉ bù được một phần thay đổi do hệ số bám: khi hệ số bám giảm làm mô-men phản lực giảm, bản đồ giảm trợ lực theo mô-men thanh xoắn nhưng người lái vẫn cảm nhận một phần của lượng thay đổi, và phần đó càng nhỏ khi bản đồ càng dốc (phân tích ở mục 3.3.4). Độ dốc lớn làm tăng độ lợi vòng, khuếch đại nhiễu cảm biến và thu hẹp dự trữ ổn định, tức khoảng còn lại trước khi vòng điều khiển mất ổn định [2,7], nên độ dốc của bản đồ không thể tăng tùy ý.
+Bản đồ chỉ nhận mô-men thanh xoắn và vận tốc xe, không biết tình trạng mặt đường [1,11]. Đặc tính trợ lực truyền thống lại được thiết kế cho xe đầy tải trên đường bám cao, để tay lái vẫn nhẹ khi cần mô-men lớn nhất [1]. Vì vậy ở mọi điều kiện nhẹ hơn, trong đó có đường trơn, hệ cấp nhiều trợ lực hơn cần thiết. Hiện tượng này gọi là trợ lực thừa (over-assist).
+
+Mô-men phản lực từ mặt đường còn chịu ảnh hưởng của ma sát trong hệ lái [12], nên sai lệch giữa trợ lực của bản đồ và nhu cầu thực không chỉ do mặt đường. Khi hệ số bám giảm, bản đồ giảm trợ lực theo mô-men thanh xoắn nhưng chỉ bù được một phần thay đổi. Người lái vẫn cảm nhận phần còn lại, và bản đồ càng dốc thì phần này càng nhỏ (mục 3.3.4). Tuy nhiên độ dốc không thể tăng tùy ý, vì độ dốc lớn khuếch đại nhiễu cảm biến và thu hẹp dự trữ ổn định, tức khoảng còn lại trước khi vòng điều khiển mất ổn định [2,7].
 
 1.3. Tình hình nghiên cứu
 
-Các nghiên cứu về vấn đề này đi theo ba hướng: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và thêm hoặc thay bằng một vòng phản hồi mô-men lái. Bảng 1.1 ở cuối mục tóm tắt chín công trình tiêu biểu; cột hạn chế gồm cả điều các tác giả tự nêu lẫn nhận xét của luận văn khi so với bài toán trợ lực thừa ở mục 1.2.
+Các nghiên cứu liên quan đi theo ba hướng: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và phản hồi mô-men lái. Bảng 1.1 ở cuối mục tóm tắt chín công trình tiêu biểu; cột hạn chế gồm điều các tác giả tự nêu và nhận xét của luận văn.
 
 1.3.1. Hiệu chỉnh trợ lực theo điều kiện mặt đường
 
-Li và Xia [13] lập đường đặc tính trợ lực cho từng loại điều kiện đường trên mô hình ADAMS/Car (phần mềm mô phỏng hệ nhiều vật) và chọn đường đặc tính theo thời gian thực nhờ nhận dạng điều kiện đường bằng mạng nơ-ron BP (Back Propagation, mạng truyền ngược); kết quả chỉ ở mức mô phỏng. Bảng mô-men vô-lăng lý tưởng theo vận tốc và gia tốc ngang của [13], trình bày ở mục 2.5, được luận văn dùng làm cơ sở xây dựng mô-men lái mục tiêu (mục 3.2.1). Li và cộng sự [1] thiết kế nhiều bản đồ theo tải trục trước và hệ số bám, đánh giá bằng đồng mô phỏng TruckSim (phần mềm mô phỏng động lực học xe tải) và Simulink, chưa có kiểm chứng thực nghiệm; cùng nhóm, [11] hiệu chỉnh trợ lực theo hệ số bám và cộng một dòng bù, nhưng dòng bù làm đáp ứng quá độ khi lái xấu đi.
+Li và Xia [13] lập đường đặc tính trợ lực cho từng loại đường trên mô hình xe dựng bằng ADAMS/Car, một phần mềm mô phỏng cơ hệ. Khi chạy, mạng nơ-ron truyền ngược (BP, Back Propagation) nhận dạng loại đường để chọn đường đặc tính; công trình chỉ kiểm bằng mô phỏng. Công trình này cũng đưa ra bảng mô-men vô-lăng lý tưởng theo vận tốc và gia tốc ngang (mục 2.5), là cơ sở để luận văn lập mô-men lái mục tiêu (mục 3.2.1).
 
-Fan và cộng sự [10] cấp dòng bù cho động cơ với hệ số bù do logic mờ tính từ hệ số ma sát lốp - đường ước lượng và từ vận tốc xe, giới hạn ở 25 % để không làm việc đánh lái nặng thêm quá mức. Điểm chung của các công trình này là cần thông tin mặt đường do một khâu nhận dạng hoặc ước lượng cung cấp, và vẫn dùng bản đồ làm phần chính của trợ lực, nên giới hạn về độ dốc của bản đồ không được giải quyết; mức bù ở [10] không gắn với một mô-men lái mục tiêu.
+Li và cộng sự [1] thiết kế nhiều bản đồ theo tải trục trước và hệ số bám, đánh giá bằng đồng mô phỏng TruckSim (phần mềm mô phỏng xe tải) và Simulink, chưa thử thực nghiệm. Cùng nhóm tác giả, [11] chỉnh trợ lực theo hệ số bám và cộng thêm một dòng bù, nhưng dòng bù làm đáp ứng khi đánh lái xấu đi. Fan và cộng sự [10] cũng cấp dòng bù cho động cơ. Hệ số bù do logic mờ tính từ hệ số ma sát ước lượng và vận tốc xe, được giới hạn ở 25 % để tay lái không nặng quá.
+
+Các công trình này đều cần thông tin mặt đường. Bản đồ vẫn là phần chính của trợ lực nên giới hạn về độ dốc còn nguyên, và mức bù ở [10] không gắn với một mô-men lái mục tiêu.
 
 1.3.2. Điều khiển mờ và mờ nơ-ron
 
-Saifia và cộng sự [14] biểu diễn phần phi tuyến của EPS bằng mô hình mờ Takagi-Sugeno và đưa ra điều kiện ổn định hóa, với lực ngang của lốp coi là tỉ lệ với góc trượt. Nguyen và cộng sự [15] dùng hệ suy diễn mờ nơ-ron thích nghi (ANFIS, Adaptive Neuro-Fuzzy Inference System) kết hợp điều khiển hướng trường cho động cơ, kiểm chứng bằng ba kịch bản mô phỏng; chính các tác giả nêu ANFIS đòi hỏi tính toán phức tạp, phụ thuộc việc hiệu chỉnh tập luật, và thay đổi hệ số bám có thể ảnh hưởng đến độ bền vững của hệ. Hai công trình nhắm tới ổn định hoặc bám sát trên mô hình hệ lái, chưa trực tiếp xét sai lệch mô-men do hệ số bám thay đổi trên mô hình lốp phi tuyến.
+Saifia và cộng sự [14] mô tả phần phi tuyến của EPS bằng mô hình mờ Takagi-Sugeno và đưa ra điều kiện ổn định hóa, với lực ngang của lốp tỉ lệ với góc trượt. Nguyen và cộng sự [15] kết hợp hệ suy diễn mờ nơ-ron thích nghi (ANFIS, Adaptive Neuro-Fuzzy Inference System) với điều khiển hướng trường cho động cơ, kiểm bằng ba kịch bản mô phỏng. Chính các tác giả nêu rằng ANFIS tính toán phức tạp, phụ thuộc việc chỉnh tập luật, và thay đổi hệ số bám có thể ảnh hưởng đến độ bền vững. Hai công trình hướng tới ổn định và bám trên mô hình hệ lái, chưa xét trực tiếp sai lệch mô-men do hệ số bám thay đổi trên mô hình lốp phi tuyến.
 
 1.3.3. Điều khiển phản hồi mô-men lái
 
-Zhao và cộng sự [3] dùng hai vòng: vòng ngoài là đường đặc tính lái cho mô-men trợ lực tham chiếu, vòng trong là bộ điều khiển PID (Proportional - Integral - Derivative, tỉ lệ - tích phân - vi phân) làm cho mô-men trợ lực thực bám mô-men tham chiếu đó; đại lượng được bám là mô-men do bản đồ yêu cầu, không phải mô-men mà người lái cần cảm nhận, và công trình không xét sự thay đổi của hệ số bám. Theo tổng quan ở [7], Kim và Song (2002) là những người đầu tiên đề xuất xác định mô-men lái mục tiêu rồi cho mô-men lái của người lái bám theo, dùng bộ điều khiển PI (tỉ lệ - tích phân). Lee và cộng sự [8] phát triển tiếp hướng này: bám trực tiếp mô-men lái mục tiêu lập từ dữ liệu thử xe có cảm giác lái được đánh giá cao, bằng bộ điều khiển trượt thích nghi; lực thanh răng danh định tính từ mô hình lốp tuyến tính, và kết quả được kiểm chứng bằng mô phỏng và HILS (Hardware-In-the-Loop Simulation, mô phỏng có phần cứng trong vòng). Lee và cộng sự [7] tách khối tạo cảm giác lái khỏi khối phản hồi mô-men; thử nghiệm trên xe thật ở trạng thái đỗ so sánh PID, bộ bù sớm – trễ pha và LQG (Linear Quadratic Gaussian, điều khiển tuyến tính bậc hai kèm bộ ước lượng Gauss), cùng kèm bộ quan sát nhiễu (DOB, Disturbance Observer), và bộ bù sớm – trễ pha cho sai số bám nhỏ nhất, trong khoảng 0.1 N·m. Điểm chung của [8] và [7] là thay bản đồ bằng bộ điều khiển phản hồi, nên phần trợ lực mà bản đồ đang cung cấp trên đường khô không còn được giữ lại; còn [3] giữ đường đặc tính nhưng bám mô-men mà chính đường đó yêu cầu, nên không có một mục tiêu độc lập với bản đồ.
+Zhao và cộng sự [3] dùng hai vòng điều khiển. Đường đặc tính lái đặt mô-men trợ lực tham chiếu, còn bộ điều khiển PID (Proportional - Integral - Derivative, tỉ lệ - tích phân - vi phân) ở vòng trong làm mô-men trợ lực thực bám theo. Đại lượng được bám vẫn là mô-men do bản đồ yêu cầu, không phải mô-men người lái cần cảm nhận; công trình cũng không xét hệ số bám thay đổi.
+
+Theo tổng quan ở [7], Kim và Song (2002) là những người đầu tiên đề xuất xác định một mô-men lái mục tiêu rồi cho mô-men lái bám theo bằng bộ điều khiển PI (tỉ lệ - tích phân). Lee và cộng sự [8] bám trực tiếp mô-men mục tiêu lập từ dữ liệu thử xe có cảm giác lái được đánh giá cao, bằng bộ điều khiển trượt thích nghi. Lực thanh răng danh định tính từ mô hình lốp tuyến tính; kết quả được kiểm bằng mô phỏng và mô phỏng có phần cứng trong vòng (HILS, Hardware-In-the-Loop Simulation). Lee và cộng sự [7] tách khối tạo cảm giác lái khỏi khối phản hồi mô-men và thử trên xe thật đang đỗ. Khi cùng dùng bộ quan sát nhiễu, bộ bù sớm – trễ pha bám tốt hơn PID và một bộ điều khiển tối ưu tuyến tính, với sai số trong khoảng 0.1 N·m.
+
+Hai công trình [8] và [7] thay bản đồ bằng bộ điều khiển phản hồi, nên không còn phần trợ lực mà bản đồ đang cấp trên đường khô. Công trình [3] giữ đường đặc tính, nhưng mô-men được bám do chính đường đó đặt ra.
 
 @@W 15 13 28 18 26
 Bảng 1.1: Các công trình liên quan và hạn chế đối với bài toán của luận văn
 Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối với bài toán
-Li và Xia (2012) [13] | Hiệu chỉnh trợ lực | Chọn đường đặc tính trợ lực theo mặt đường nhận dạng bằng mạng nơ-ron BP | Mô phỏng ADAMS/Car | Cần nhận dạng mặt đường; chỉ chọn trong các đường lập sẵn
-Li và cộng sự (2023) [1] | Hiệu chỉnh trợ lực | Nhiều bản đồ theo tải trục trước và hệ số bám, mô-men cản lái xác định bằng mạng nơ-ron BP | Đồng mô phỏng TruckSim và Simulink | Cần tải trục và hệ số bám; chưa có kiểm chứng thực nghiệm
-Fan và cộng sự (2014) [10] | Bù dòng động cơ | Hệ số bù từ hệ số ma sát ước lượng và vận tốc, tính bằng logic mờ, giới hạn 25 % | Mô phỏng Simulink; thử vật lý để kiểm chứng mô hình | Cần ước lượng hệ số ma sát; hệ số bù không gắn với mô-men lái mục tiêu
-Li và cộng sự (2020) [11] | Hiệu chỉnh trợ lực, bù dòng động cơ | Hệ số trợ lực theo mô-men cản lái; dòng bù theo hệ số bám | Đồng mô phỏng TruckSim và Simulink | Cần hệ số bám; dòng bù làm đáp ứng quá độ xấu đi
-Saifia và cộng sự (2015) [14] | Điều khiển mờ | Mô hình mờ Takagi-Sugeno của EPS, ổn định hóa khi dòng động cơ bị giới hạn | Mô phỏng | Lực ngang lốp tuyến tính theo góc trượt; tập trung ổn định hóa; bão hòa gây rung
-Nguyen và cộng sự (2025) [15] | Điều khiển mờ nơ-ron | ANFIS kết hợp điều khiển hướng trường | Mô phỏng ba kịch bản | Tác giả nêu độ phức tạp tính toán và ảnh hưởng của hệ số bám tới độ bền vững
-Zhao và cộng sự (2011) [3] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; hiệu chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu, không phải mô-men người lái cần cảm nhận; không xét hệ số bám
-Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HILS | Lực thanh răng danh định từ lốp tuyến tính; thay thế bản đồ
-Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Phản hồi mô-men lái mục tiêu lập từ lực thanh răng, thiết kế theo miền tần số, bộ quan sát nhiễu | Mô phỏng và thử trên xe ở trạng thái đỗ | Kiểm chứng ở xe đỗ; thay thế bản đồ
+Li và Xia (2012) [13] | Hiệu chỉnh trợ lực | Chọn đường đặc tính theo mặt đường nhận dạng bằng mạng BP | Mô phỏng ADAMS/Car | Cần nhận dạng mặt đường; chỉ chọn trong các đường lập sẵn
+Li và cộng sự (2023) [1] | Hiệu chỉnh trợ lực | Nhiều bản đồ theo tải trục trước và hệ số bám; mô-men cản lái từ mạng BP | Đồng mô phỏng TruckSim và Simulink | Cần tải trục và hệ số bám; chưa thử thực nghiệm
+Fan và cộng sự (2014) [10] | Bù dòng động cơ | Hệ số bù logic mờ từ hệ số ma sát ước lượng và vận tốc, giới hạn 25 % | Mô phỏng Simulink; thử vật lý để kiểm mô hình | Cần ước lượng hệ số ma sát; không gắn với mô-men lái mục tiêu
+Li và cộng sự (2020) [11] | Hiệu chỉnh trợ lực, bù dòng động cơ | Hệ số trợ lực theo mô-men cản lái; dòng bù theo hệ số bám | Đồng mô phỏng TruckSim và Simulink | Cần hệ số bám; đáp ứng quá độ xấu đi
+Saifia và cộng sự (2015) [14] | Điều khiển mờ | Mô hình mờ Takagi-Sugeno; ổn định hóa khi dòng động cơ bị giới hạn | Mô phỏng | Lốp tuyến tính; tập trung ổn định hóa; bão hòa gây rung
+Nguyen và cộng sự (2025) [15] | Điều khiển mờ nơ-ron | ANFIS kết hợp điều khiển hướng trường | Mô phỏng ba kịch bản | Tác giả nêu tính toán phức tạp và hệ số bám có thể ảnh hưởng độ bền vững
+Zhao và cộng sự (2011) [3] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu; không xét hệ số bám
+Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HILS | Lực thanh răng danh định từ lốp tuyến tính; thay bản đồ
+Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Bám mô-men lái mục tiêu lập từ lực thanh răng; thiết kế miền tần số; bộ quan sát nhiễu | Mô phỏng và thử trên xe đang đỗ | Thử trên xe đứng yên; thay bản đồ
 
 1.4. Khoảng trống nghiên cứu
 
-Đặt các công trình ở mục 1.3 cạnh bài toán trợ lực thừa, luận văn thấy ba khoảng trống.
+So với bài toán trợ lực thừa ở mục 1.2, các công trình trên còn ba khoảng trống.
 
-Thứ nhất, về thông tin mặt đường. Các cách hiệu chỉnh trợ lực theo điều kiện đường giảm được trợ lực thừa nhưng cần một khâu nhận dạng mặt đường hoặc ước lượng hệ số bám [1,10,11,13], và vẫn lấy bản đồ làm phần chính nên giới hạn về độ dốc còn nguyên. Điều khiển mờ và mờ nơ-ron [14,15] tập trung vào ổn định và bám trên mô hình hệ lái, chưa trực tiếp xử lý sai lệch mô-men do mặt đường.
+Thứ nhất, về thông tin mặt đường. Các cách hiệu chỉnh trợ lực cần một khâu nhận dạng mặt đường hoặc ước lượng hệ số bám [1,10,11,13]. Điều khiển mờ và mờ nơ-ron [14,15] chưa nhắm trực tiếp vào sai lệch mô-men do mặt đường.
 
-Thứ hai, về vị trí của bản đồ. Phản hồi mô-men lái có đại lượng mục tiêu rõ ràng và có khả năng khử sai lệch xác lập, nhưng các công trình đã khảo sát hoặc bám mô-men do bản đồ yêu cầu [3], hoặc thay bản đồ bằng bộ điều khiển phản hồi [7,8]. Trong các tài liệu đã khảo sát, luận văn chưa thấy thiết kế giữ lại bản đồ và khâu bù đã chỉnh, đồng thời thêm phản hồi theo một mô-men lái mục tiêu độc lập với bản đồ.
+Thứ hai, về vai trò của bản đồ. Phản hồi mô-men lái có mục tiêu rõ ràng và có khả năng khử sai lệch xác lập, nhưng các công trình đã khảo sát hoặc bám mô-men do bản đồ yêu cầu [3], hoặc thay hẳn bản đồ [7,8]. Luận văn chưa thấy trong các tài liệu này một thiết kế vừa giữ bản đồ và khâu bù đã chỉnh, vừa thêm phản hồi theo một mô-men lái mục tiêu độc lập với bản đồ.
 
-Thứ ba, về cách đánh giá. Các công trình phản hồi mô-men lái được thử với lốp tuyến tính [8] hoặc với xe đứng yên [7]. Trong các tài liệu đã khảo sát, luận văn chưa thấy phép so sánh trên lốp phi tuyến, khi hệ số bám thay đổi, giữa bản đồ, phản hồi thay bản đồ và phản hồi mắc song song với bản đồ, với tham số của mỗi cấu trúc được chọn theo cùng một quy tắc.
+Thứ ba, về cách đánh giá. Các bộ phản hồi mô-men lái được thử với lốp tuyến tính [8] hoặc khi xe đứng yên [7]. Trong các tài liệu đã khảo sát, luận văn chưa thấy phép so sánh nào có đủ các điều kiện sau: lốp phi tuyến; hệ số bám thay đổi; ba cấu trúc là bản đồ, phản hồi thay bản đồ và phản hồi song song với bản đồ; tham số chọn theo cùng một quy tắc.
 
-Từ đó luận văn đặt bài toán: giảm sai lệch mô-men ở vô-lăng khi điều kiện mặt đường thay đổi, mà vẫn giữ nguyên bản đồ và khâu bù đã được hiệu chỉnh trên đường khô, và không cần biết hệ số bám của mặt đường.
+Từ đó luận văn đặt bài toán: giảm sai lệch mô-men ở vô-lăng khi mặt đường thay đổi, vẫn giữ bản đồ và khâu bù đã hiệu chỉnh trên đường khô, và không cần biết hệ số bám.
 
 1.5. Mục tiêu và hướng nghiên cứu
 
-Mục tiêu của luận văn là nghiên cứu cấu trúc MapPID, trong đó một nhánh PID được cắm thêm vào bản đồ trợ lực sẵn có, để giảm sai lệch giữa mô-men thanh xoắn và mô-men lái mục tiêu khi hệ số bám của mặt đường thay đổi, và đánh giá cấu trúc này so với Map và PID trong cùng điều kiện.
+Mục tiêu của luận văn là nghiên cứu cấu trúc MapPID, trong đó một nhánh PID được thêm song song vào bản đồ trợ lực sẵn có. Cấu trúc này nhằm giảm sai lệch giữa mô-men thanh xoắn và mô-men lái mục tiêu khi hệ số bám của mặt đường thay đổi. Luận văn cũng so sánh MapPID với Map và PID trong cùng điều kiện.
 
-Hướng giải quyết là phản hồi sai lệch giữa mô-men đo được và một mô-men lái mục tiêu tính từ vận tốc xe và gia tốc ngang theo bảng mô-men ưa thích của người lái [13], bảng có xu hướng khớp với số đo trên xe thật [16]. Hai đại lượng này đều đo được trên xe, nên cách làm không đòi hỏi ước lượng hệ số bám. Bộ điều khiển PID phù hợp với phản hồi này vì thành phần tích phân khử sai số mô-men xác lập mà không cần biết mặt đường, và PID đã được dùng cho phản hồi mô-men ở [3] và [7]. Điều khiển mờ [14,15] và các bộ điều khiển dựa mô hình không được chọn vì hai lý do. Chúng thay toàn bộ bộ điều khiển trợ lực, tức bỏ bản đồ đã hiệu chỉnh, trái với yêu cầu giữ nguyên bản đồ. Ngoài ra chính [15] nêu ANFIS tính toán phức tạp và phụ thuộc việc chỉnh tập luật, còn [14] thiết kế ổn định hóa chứ không bám mô-men lái mục tiêu.
-
-Tuy vậy, PID đứng một mình sẽ thay thế bản đồ nên mất phần trợ lực mà bản đồ đã cung cấp cho đường khô. Luận văn vì thế đề xuất MapPID, một nhánh PID mắc song song với bản đồ và khâu bù: bản đồ tiếp tục cấp phần trợ lực đó, nhánh PID chỉ phải sửa phần bản đồ để lại, chủ yếu là sai số xác lập khi hệ số bám thay đổi, với điều kiện vòng điều khiển ổn định và động cơ không bão hòa. Cách làm này giữ nguyên bản đồ và khâu bù đã được chỉnh bằng thử nghiệm trên xe thật [8]; với mỗi xe, cần chỉnh bốn tham số của nhánh PID và lập bảng mô-men lái mục tiêu khớp với bản đồ của xe (mục 3.5.3).
+Mô-men lái mục tiêu được lấy từ bảng mô-men ưa thích của người lái theo vận tốc và gia tốc ngang [13]. Bảng này có xu hướng khớp với số đo trên xe thật [16], và cả hai đại lượng đầu vào đều đo được trên xe. Bản đồ và khâu bù tiếp tục cấp phần trợ lực đã chỉnh cho đường khô, còn nhánh PID sửa phần sai lệch còn lại. Khi vòng điều khiển ổn định và động cơ không bão hòa, thành phần tích phân khử được sai lệch xác lập. PID đã được dùng cho phản hồi mô-men lái [3,7]. Điều khiển mờ [14,15] và các bộ điều khiển dựa mô hình không được chọn vì chúng thay toàn bộ bộ điều khiển trợ lực.
 
 1.6. Đối tượng và phạm vi nghiên cứu
 
 1.6.1. Đối tượng nghiên cứu
 
-Đối tượng nghiên cứu là hệ C-EPS lắp trên một xe du lịch dạng sedan, cùng ba bộ điều khiển trợ lực Map, PID và MapPID. Thông số cột lái lấy từ Lee và cộng sự [2], thân xe từ Rajamani [17], lốp từ Pacejka [18], và các giá trị không tìm được nguồn do luận văn tự chọn; nguồn của từng thông số ghi ở mục 3.1.4. Bộ số này không thuộc một xe thực cụ thể, nên kết quả số gắn với nó; điều có thể chuyển sang xe khác là quy trình chọn tham số, trong đó mỗi xe cần chỉnh lại bốn tham số của nhánh PID và lập bảng mô-men lái mục tiêu khớp với bản đồ của xe đó.
+Đối tượng nghiên cứu là hệ C-EPS trên một xe du lịch dạng sedan và ba bộ điều khiển trợ lực Map, PID và MapPID. Thông số cột lái lấy từ Lee và cộng sự [2], thân xe từ Rajamani [17], lốp từ Pacejka [18]; các giá trị không tìm được nguồn do luận văn tự chọn (mục 3.1.4). Bộ thông số này không thuộc một xe thực cụ thể, nên kết quả số chỉ gắn với nó; phần có thể chuyển sang xe khác là quy trình chọn tham số.
 
 1.6.2. Phạm vi nghiên cứu
 
-Kết quả về bộ điều khiển thu được bằng mô phỏng trên máy tính; mã của bộ điều khiển được chạy thêm trên vi điều khiển trong vòng mô phỏng, còn thử nghiệm trên hệ lái thật hay trên xe thật chưa thực hiện. Phương trình của đối tượng chỉ được xác thực một phần bằng số đo công khai của một xe khác (Chương 5). Góc vô-lăng được cho trước, không có mô hình người lái trong vòng điều khiển, nên mô-men thanh xoắn đáp ứng tự do với thay đổi của mặt đường và của bộ điều khiển. Chỉ xét chuyển động ngang và chuyển động quay quanh trục đứng của thân xe, với vận tốc dọc xem như không đổi trong các phương trình ngang. Cảm biến có nhiễu, lượng tử hóa và chu kỳ cập nhật, còn động cơ trợ lực được mô hình hóa bằng khâu quán tính bậc nhất. Hệ số bám của mặt đường là đầu vào của mô hình, nhưng bộ điều khiển không ước lượng nó. Giới hạn mô-men trợ lực $T_{a,max}$ được tính từ nhu cầu trên đường khô (mục 3.2.3), không đại diện cho năng lực của một động cơ thương mại. Luận văn chỉ xét kiểu cột lái; khả năng áp dụng cho các kiểu EPS khác được bàn ở Chương 6.
+@@L13 - Bộ điều khiển được đánh giá bằng mô phỏng; mã của bộ điều khiển được chạy thêm trên vi điều khiển trong vòng mô phỏng. Luận văn chưa thử trên hệ lái thật hay xe thật.
+@@L13 - Phương trình của đối tượng chỉ được xác thực một phần, bằng số đo công khai của một xe khác (Chương 5).
+@@L13 - Chỉ xét chuyển động ngang và chuyển động quay quanh trục đứng của thân xe; trong các phương trình ngang, vận tốc dọc được xem là không đổi.
+@@L13 - Góc vô-lăng được cho trước và không mô hình hóa người lái, nên mô-men thanh xoắn đáp ứng tự do khi mặt đường và bộ điều khiển thay đổi.
+@@L13 - Cảm biến có nhiễu, lượng tử hóa và chu kỳ cập nhật; động cơ trợ lực được mô hình hóa bằng khâu quán tính bậc nhất.
+@@L13 - Giới hạn mô-men trợ lực $T_{a,max}$ được tính theo nhu cầu trên đường khô (mục 3.2.3), không đại diện cho một động cơ thương mại.
+@@L13 - Chỉ xét kiểu cột lái; khả năng áp dụng cho các kiểu EPS khác được bàn ở Chương 6.
 
 1.7. Phương pháp nghiên cứu
 
-Luận văn dùng mô hình hóa và mô phỏng, kết hợp đối chiếu một phần mô hình với số đo và chạy bộ điều khiển trên vi điều khiển. Trước hết, mô hình phi tuyến của cột lái, lốp và thân xe được xây dựng cùng mô-men lái mục tiêu, rồi ba bộ điều khiển Map, PID và MapPID được thiết kế trên mô hình đó.
+Luận văn dùng mô hình hóa và mô phỏng, kết hợp đối chiếu một phần mô hình với số đo và chạy bộ điều khiển trên vi điều khiển, theo bốn bước.
 
-Tham số của các bộ điều khiển được chọn trên một kịch bản hiệu chỉnh riêng, gọi là CALIB, dài 140 s. Mỗi bộ được quét tham số; kết quả của mỗi bộ là một mặt Pareto (tập các bộ tham số mà không bộ nào khác tốt hơn đồng thời ở cả hai chỉ tiêu) của hai chỉ tiêu: sai số bám (RMS, Root Mean Square, căn trung bình bình phương, của sai lệch mô-men so với mô-men lái mục tiêu, tính theo phần trăm mô-men lái mục tiêu) và độ ồn của mô-men trợ lực. Điểm cuối cùng được chọn trên mặt Pareto theo cùng một quy tắc cho cả ba bộ, với các điều kiện chung về ổn định và sai lệch giữ cua.
-
-Ba bộ điều khiển sau đó được đánh giá trên ba kịch bản độc lập với kịch bản hiệu chỉnh, mỗi kịch bản dài 100 s: giữ cua ổn định trên đường khô, đổi vận tốc và hệ số bám khi đang cua, và đánh lái liên tục. Mỗi kịch bản được chạy với năm chuỗi nhiễu cảm biến khác nhau, và số liệu báo cáo là trung bình kèm độ lệch chuẩn giữa các chuỗi nhiễu.
-
-Cuối cùng, phương trình lốp và thân xe được xác thực bằng số đo công khai của một xe Volkswagen Golf VII: độ cứng lốp được nhận dạng trên một phần số đo rồi chấm trên phần còn lại, và mô hình với bộ thông số của luận văn được chạy trên cùng đầu vào để so. Mã C của ba bộ điều khiển được chạy trên vi điều khiển STM32F411 trong khi đối tượng chạy trong Simulink trên máy tính (PIL, Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng), để kiểm chứng việc cài đặt thuật toán, thời gian tính và sự trùng khớp với mô phỏng.
+@@L13 - Mô hình hóa và thiết kế: lập mô hình phi tuyến của cột lái, lốp và thân xe cùng mô-men lái mục tiêu, rồi thiết kế ba bộ điều khiển Map, PID và MapPID trên mô hình đó.
+@@L13 - Chọn tham số: quét tham số của từng bộ trên một kịch bản hiệu chỉnh dài 140 s, gọi là CALIB. Hai chỉ tiêu là sai số bám và độ ồn của mô-men trợ lực. Sai số bám là giá trị căn trung bình bình phương (RMS, Root Mean Square) của sai lệch so với mô-men lái mục tiêu, tính theo phần trăm mục tiêu. Các bộ tham số mà không bộ nào khác tốt hơn đồng thời ở cả hai chỉ tiêu tạo thành mặt Pareto. Điểm cuối được chọn trên mặt này theo cùng một quy tắc cho cả ba bộ, kèm các điều kiện chung về ổn định và sai lệch giữ cua.
+@@L13 - Đánh giá: so ba bộ trên ba kịch bản dài 100 s, độc lập với CALIB. Ba kịch bản là giữ cua ổn định trên đường khô, đổi vận tốc và hệ số bám khi đang cua, và đánh lái liên tục. Mỗi kịch bản chạy với năm chuỗi nhiễu cảm biến; kết quả là trung bình kèm độ lệch chuẩn.
+@@L13 - Xác thực và kiểm chứng: phương trình lốp và thân xe được đối chiếu với số đo công khai của một xe Volkswagen Golf VII. Độ cứng lốp được nhận dạng trên một phần số đo rồi chấm trên phần còn lại; bộ thông số của luận văn cũng được chạy trên cùng đầu vào để so. Mã C của ba bộ điều khiển được chạy trên vi điều khiển STM32F411, còn đối tượng chạy trong Simulink trên máy tính (PIL, Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng). Phép thử này kiểm việc cài đặt, thời gian tính và sự trùng khớp với mô phỏng.
 
 1.8. Đóng góp của luận văn
 
-Đối chiếu với ba khoảng trống ở mục 1.4, các đóng góp chính của luận văn gồm:
+Luận văn có ba đóng góp, gắn với các khoảng trống ở mục 1.4.
 
-@@L13 - Đề xuất MapPID, cấu trúc cắm thêm một nhánh PID song song với bản đồ trợ lực mà không sửa bản đồ và không cần ước lượng hệ số bám, trả lời khoảng trống thứ nhất và thứ hai; với mỗi xe cần chỉnh bốn tham số của nhánh PID cùng một bảng mô-men lái mục tiêu khớp với bản đồ của xe (Chương 3).
-@@L13 - So sánh Map, PID và MapPID trên mô hình phi tuyến liên kết cột lái, lốp và thân xe, khi hệ số bám thay đổi, với tham số mỗi bộ chọn trên mặt Pareto theo cùng một quy tắc, trả lời khoảng trống thứ ba (Chương 3 và 4); MapPID giữ sai số bám thấp hơn Map nhiều lần, còn khác biệt với PID nhỏ hơn nhiều và phụ thuộc kịch bản.
-@@L13 - Xác thực một phần phương trình của đối tượng bằng số đo trên xe thật và chạy mã của ba bộ điều khiển trên vi điều khiển (Chương 5).
+@@L13 - Đề xuất cấu trúc MapPID (khoảng trống thứ nhất và thứ hai): mắc một nhánh PID song song với bản đồ, giữ nguyên bản đồ và khâu bù, không cần ước lượng hệ số bám. Với mỗi xe cần chỉnh bốn tham số của nhánh PID và lập bảng mô-men lái mục tiêu khớp với bản đồ của xe (mục 3.5.3).
+@@L13 - So sánh Map, PID và MapPID khi hệ số bám thay đổi (khoảng trống thứ ba), trên mô hình phi tuyến liên kết cột lái, lốp và thân xe (Chương 3 và 4). Tham số mỗi bộ được chọn trên mặt Pareto theo cùng một quy tắc. MapPID giữ sai số bám thấp hơn Map nhiều lần, còn khác biệt với PID nhỏ hơn nhiều và phụ thuộc kịch bản.
+@@L13 - Kiểm tra độ tin cậy của phép so sánh trên: xác thực một phần phương trình của đối tượng bằng số đo trên xe thật, và chạy mã của ba bộ điều khiển trên vi điều khiển (Chương 5).
 
 1.9. Cấu trúc luận văn
 
-Luận văn gồm sáu chương. Chương 1 trình bày tổng quan về hệ thống lái trợ lực điện, hiện tượng trợ lực thừa, tình hình nghiên cứu và các khoảng trống, mục tiêu, đối tượng, phạm vi, phương pháp và đóng góp của luận văn. Chương 2 trình bày cơ sở lý thuyết từ các tài liệu đã công bố: động lực học cột lái, lốp và thân xe, mô-men lái mong muốn của người lái, bản đồ trợ lực và bộ điều khiển PID. Chương 3 trình bày mô hình hệ thống nghiên cứu, mô-men lái mục tiêu, ba bộ điều khiển và cấu trúc MapPID đề xuất. Chương 4 trình bày việc hiệu chỉnh tham số và đánh giá ba bộ điều khiển bằng mô phỏng. Chương 5 trình bày thực nghiệm kiểm chứng: xác thực mô hình bằng số đo trên xe thật và chạy bộ điều khiển trên vi điều khiển. Chương 6 nêu kết luận, hạn chế và hướng phát triển.
+Luận văn gồm sáu chương.
+
+@@L13 - Chương 1: tổng quan, khoảng trống nghiên cứu, mục tiêu, đối tượng, phạm vi, phương pháp và đóng góp.
+@@L13 - Chương 2: cơ sở lý thuyết từ các tài liệu đã công bố về động lực học cột lái, lốp và thân xe, mô-men lái mong muốn, bản đồ trợ lực và bộ điều khiển PID.
+@@L13 - Chương 3: mô hình hệ thống, mô-men lái mục tiêu, ba bộ điều khiển và cấu trúc MapPID đề xuất.
+@@L13 - Chương 4: hiệu chỉnh tham số và đánh giá ba bộ điều khiển bằng mô phỏng.
+@@L13 - Chương 5: xác thực mô hình bằng số đo trên xe thật và chạy bộ điều khiển trên vi điều khiển.
+@@L13 - Chương 6: kết luận, hạn chế và hướng phát triển.
 
 CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 
@@ -1208,59 +1226,103 @@ Số đo vì vậy ủng hộ cấu trúc lốp và thân xe một vết khi đ�
 
 5.2.1. Cấu hình thử
 
-Mục này kiểm chứng việc cài đặt ba bộ điều khiển trên một vi điều khiển: lệnh điều khiển và các chỉ tiêu có giữ như trong mô phỏng không, và thời gian tính một bước có đủ nhỏ so với chu kỳ điều khiển 1 ms không. Phép thử theo cách PIL (Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng): bộ điều khiển chạy trên chip, còn đối tượng, mô hình cảm biến, khâu giới hạn trợ lực và động cơ trợ lực vẫn chạy trong Simulink trên máy tính. Mốc so sánh là MIL (Model-In-the-Loop, mô hình trong vòng mô phỏng), tức cả vòng kín, kể cả bộ điều khiển, được mô phỏng trong Simulink như ở Chương 4.
-Ba bộ điều khiển được viết tay bằng ngôn ngữ C theo đúng phương trình sai phân của các khối Simulink (mục 3.3 đến 3.5), với bảng tra và hệ số xuất tự động từ tệp tham số của mô hình. Chip là STM32F411VET6 (lõi Cortex-M4 chạy 100 MHz) trên board STM32F411E-Discovery; chip tính bằng số thực đơn 32 bit, còn Simulink tính bằng số thực kép 64 bit. Máy tính trao đổi dữ liệu với chip qua mạch CP2102, chuyển từ cổng USB sang cổng nối tiếp UART (Universal Asynchronous Receiver-Transmitter, bộ truyền nhận nối tiếp không đồng bộ) (Hình 5.2). Một cáp USB thứ hai nối vào mạch ST-LINK trên board để cấp nguồn và nạp chương trình. Hình 5.3 là bố trí thực tế.
+Mục này kiểm chứng việc cài đặt ba bộ điều khiển trên một vi điều khiển qua ba câu hỏi: chip có tính kịp ở nhịp 1 ms của chính nó khi tín hiệu cảm biến đến liên tục không, lệnh tính trên chip có đúng như trong mô phỏng không, và vòng kín thay đổi ra sao so với mô phỏng và chịu được trễ đến đâu. Phép thử theo cách PIL (Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng). Mốc so sánh là MIL (Model-In-the-Loop, mô hình trong vòng mô phỏng), tức cả vòng kín, kể cả bộ điều khiển, được mô phỏng trong Simulink như ở Chương 4.
+Hệ thử chia vòng kín theo đúng ranh giới trên xe (Hình 5.2). Chip chạy toàn bộ phần điều khiển trợ lực của bộ điều khiển điện tử trên xe, gọi tắt là ECU (Electronic Control Unit): mô-men lái mục tiêu, bộ điều khiển Map, PID hoặc MapPID, giới hạn trợ lực $T_{a,max}(v)$, phép chặn mô-men, và khâu chống bão hòa tích phân dùng lệnh đã chặn của chính chip. Máy tính chỉ mô phỏng phần vật lý: đối tượng, cảm biến và động cơ trợ lực. Mã trên chip được viết tay bằng ngôn ngữ C theo đúng phương trình sai phân của các khối Simulink (mục 3.3 đến 3.5), với bảng tra và hệ số xuất tự động từ tệp tham số của mô hình. Chip là STM32F411VET6 (lõi Cortex-M4 chạy 100 MHz) trên board STM32F411E-Discovery, tính bằng số thực đơn 32 bit, còn Simulink tính bằng số thực kép 64 bit. Máy tính trao đổi dữ liệu với chip qua mạch CP2102, chuyển từ cổng USB sang cổng nối tiếp UART (Universal Asynchronous Receiver-Transmitter, bộ truyền nhận nối tiếp không đồng bộ). Một cáp USB thứ hai nối vào mạch ST-LINK trên board để cấp nguồn và nạp chương trình. Hình 5.3 là bố trí thực tế.
 
-[Hình 5.2: Cấu trúc hệ thử PIL. Đối tượng, mô hình cảm biến, khâu giới hạn trợ lực và động cơ trợ lực chạy trong Simulink; bộ điều khiển chạy trên vi điều khiển. | Documents/Thesis/figures/Hinh_PIL_CauTruc.png@15.8]
+[Hình 5.2: Cấu trúc hệ thử PIL. Chip chạy phần điều khiển của ECU; máy tính mô phỏng đối tượng, cảm biến và động cơ trợ lực. | Documents/Thesis/figures/Hinh_PIL_CauTrucECU.png@15.8]
 
 [Hình 5.3: Bố trí thực tế của phép thử. Board STM32F411E-Discovery nối với máy tính qua cáp USB của ST-LINK và qua mạch CP2102 nối với chân PA2, PA3. | Figures/STM32_PIL.jpg@8.5]
 
-5.2.2. Vòng trao đổi dữ liệu
+5.2.2. Luồng dữ liệu và thời gian
 
-Hình 5.4 mô tả một bước mô phỏng $k$, dài 1 ms. Máy tính lấy $T_{s,m}$, $v_m$ và $a_{y,m}$ từ mô hình cảm biến, đóng chúng cùng $T_{a,lim}$ vào một gói tin và gửi xuống chip. Mỗi gói có mã kiểm tra, nên chênh lệch giữa PIL và MIL không do lỗi truyền. Chip kiểm tra gói, tính một bước của bộ điều khiển, rồi gửi trả lệnh $T_{a,cmd}$ kèm số chu kỳ xung nhịp mà bước tính đã dùng. Simulink đưa lệnh qua khâu giới hạn trợ lực và động cơ trợ lực, tính đối tượng thêm một bước rồi lặp lại. Map chỉ dùng $T_{s,m}$ và $v_m$; PID và MapPID dùng cả bốn tín hiệu.
-Simulink chờ nhận được trả lời rồi mới sang bước sau. Vòng kín vì vậy không chạy theo thời gian thực (một kịch bản 100 s mất khoảng 4 phút), và thời gian truyền không tạo thêm trễ trong vòng điều khiển. Riêng $T_{a,lim}$ của một bước chỉ có sau khi lệnh của bước đó đã rời bộ điều khiển, nên ở bước $k$ chip nhận $T_{a,lim}(k-1)$ và hoàn tất việc cập nhật khâu tích phân có chống bão hòa (3.30), (3.33) của bước trước rồi mới tính lệnh mới. Thứ tự này cho cùng giá trị tích phân như khối Simulink, nên không tạo thêm khác biệt giữa PIL và MIL.
+Máy tính đóng vai cảm biến và gửi tín hiệu theo đúng chu kỳ ở Bảng 3.1, không chờ chip: $T_{s,m}$ mỗi 1 ms, như một cảm biến mô-men tự gửi giá trị số về ECU; $v_m$ và $a_{y,m}$ chung một lần gửi mỗi 10 ms, như khung dữ liệu của hệ ổn định điện tử. Chip tự giữ nhịp bằng ngắt của một bộ định thời 1 kHz: cứ mỗi 1 ms, nó lấy giá trị mới nhất đã nhận của từng luồng, tính lệnh, chặn trong $\pm T_{a,max}(v)$ rồi gửi lệnh về kèm số thứ tự của các tín hiệu đã dùng. Máy tính mô phỏng theo đồng hồ của nó, mỗi bước 1 ms bằng bộ giải bước cố định bậc ba (ode3 của Simulink), và ở mỗi bước đưa lệnh mới nhất đã nhận vào động cơ. Không bên nào chờ bên nào (Hình 5.4). Nhờ số thứ tự, mỗi lệnh có một trễ hiệu dụng $D$, là số bước từ lúc đo $T_{s,m}$ đến lúc lệnh tính từ giá trị đó được đưa vào đối tượng.
 
-[Hình 5.4: Vòng trao đổi dữ liệu trong một bước 1 ms. | Documents/Thesis/figures/Hinh_PIL_VongDuLieu.png@15.8]
+[Hình 5.4: Đường đi của một lệnh và trễ hiệu dụng (sơ đồ; độ lệch pha giữa hai đồng hồ khác nhau ở mỗi lần chạy). | Documents/Thesis/figures/Hinh_PIL_HaiLuong.png@15.8]
 
-5.2.3. Lệnh điều khiển và thời gian tính
+Dữ liệu gồm ba bộ điều khiển trong ba kịch bản đánh giá STEADY, SLIP và WEAVE (mục 4.3), mỗi lần 100 s, cảm biến có nhiễu với seed 99999 (số khởi tạo chuỗi nhiễu), riêng SLIP lặp thêm hai lần, tổng cộng 15 lần chạy. Trước mỗi lần chạy, vòng chạy 2 s không ghi lại, và chỉ tiêu tính từ giây thứ 2. Lần nào máy tính dừng hoặc chậm so với đồng hồ quá 10 ms thì được đo lại; có hai lần như vậy. Chín lần chạy chính đều hết 100.0 s theo đồng hồ máy tính; trong 900 831 nhịp, chip không lỡ nhịp nào và máy tính không mất lệnh nào (Bảng 5.4).
 
-Phép so thứ nhất tách riêng phần tính của bộ điều khiển. Tín hiệu vào của khối bộ điều khiển được ghi lại trong lần chạy MIL, sau đó phát lại cho chip theo từng bước, và lệnh của chip được so với lệnh của MIL ở cùng bước. Hai bên nhận cùng đầu vào nên sai lệch chỉ do cách tính. Dữ liệu gồm ba kịch bản đánh giá STEADY, SLIP và WEAVE (mục 4.3), mỗi kịch bản 100 s, cảm biến có nhiễu với seed 99999 (số khởi tạo chuỗi nhiễu), tổng cộng 300 003 bước cho mỗi bộ. Bảng 5.4 cho sai lệch lệnh và thời gian tính.
+@@W 40 20 20 20
+Bảng 5.4: Số đo thời gian trong chín lần chạy chính. Mỗi cột gộp ba kịch bản của một bộ; tuổi của $v$, $a_y$ là số bước từ lúc đo đến lúc lệnh dùng chúng được đưa vào đối tượng.
+Đại lượng | Map | PID | MapPID
+Thời gian tính và chặn một bước trên chip, trung bình / lớn nhất (µs) | 10.1 / 10.6 | 6.8 / 6.9 | 14.5 / 15.1
+Từ đầu nhịp đến khi có lệnh, lớn nhất (µs) | 12.9 | 9.4 | 17.4
+Chu kỳ nhịp trên chip lệch 1 ms, lớn nhất (µs) | 0.06 | 0.06 | 0.04
+Tải của vi xử lý trong ngắt tính và gửi lệnh (%) | 3.6 | 3.3 | 4.1
+Trễ hiệu dụng $D$ trung bình của mỗi lần chạy (ms) | 2.1 đến 2.7 | 2.3 đến 2.8 | 2.1 đến 2.8
+Trễ hiệu dụng $D$ lớn nhất (ms) | 5 | 5 | 5
+Tuổi trung bình của $v$, $a_y$ (ms) | 6.9 đến 7.5 | 7.1 đến 7.6 | 6.9 đến 7.6
+Số bước máy tính trễ hơn 1 ms (trên 294 003 bước) | 3 | 7 | 9
 
-@@W 13 22 18 15 15 17
-Bảng 5.4: Sai lệch lệnh giữa PIL và MIL khi nhận cùng đầu vào, và thời gian tính một bước trên chip.
-Bộ | Sai lệch lớn nhất của $T_{a,cmd}$ (N·m) | $|T_{a,cmd}|$ lớn nhất của MIL (N·m) | Thời gian tính trung bình (µs) | Thời gian tính lớn nhất (µs) | Lớn nhất so với chu kỳ 1 ms (%)
-Map | $1.4\times10^{-3}$ | 13.4 | 8.1 | 8.9 | 0.89
-PID | $1.5\times10^{-5}$ | 18.4 | 4.6 | 5.0 | 0.50
-MapPID | $1.2\times10^{-3}$ | 17.4 | 12.3 | 13.2 | 1.32
+Bước tính lâu nhất là 15.1 µs ở MapPID, bộ chạy cả hai nhánh, tức khoảng 1.5 % của chu kỳ 1 ms, và nhịp của chip lệch không quá 0.06 µs. Tín hiệu đến chip không đều tuyệt đối, nên ở khoảng 2 % số nhịp chip dùng lại giá trị $T_{s,m}$ của nhịp trước. Đồng hồ của chip, chạy bằng thạch anh riêng, và đồng hồ của máy tính lệch nhau khoảng 67 phần triệu (khoảng 7 ms trong 100 s), tức một đồng hồ độc lập cũng xác nhận vòng trên máy tính chạy đúng thời gian thực. Chương trình chứa cả ba bộ và phần truyền nhận dùng 24 264 byte bộ nhớ Flash (4.6 % của 512 KB) và 3 292 byte RAM cấp phát tĩnh (2.5 % của 128 KB).
+Trễ $D$ trung bình của chín lần là 2.47 ms, gồm bốn phần: chờ tới nhịp kế của chip 0.50 ms, tính trên chip 0.01 ms, truyền qua cổng nối tiếp và USB theo cả hai chiều 1.47 ms, chờ tới bước kế của máy tính 0.49 ms (hai chiều truyền không tách riêng được vì hai bên không chung đồng hồ). Một ECU nhận cảm biến mô-men dạng số cũng có hai phần đầu, tổng khoảng 0.5 ms; hai phần sau, khoảng 2 ms, là của hệ thử. Phần trễ do đường truyền và máy tính thêm vào vì vậy là khoảng 2 ms; trễ riêng của cảm biến và của vòng dòng điện động cơ trên xe không có trong phép thử.
 
-Lệnh của PID trên chip lệch MIL không quá $1.5\times10^{-5}$ N·m. Map và MapPID lệch tới $1.4\times10^{-3}$ và $1.2\times10^{-3}$ N·m, nhiều nhất khoảng 0.02 % của lệnh lớn nhất trong cùng kịch bản. Hai bộ này có khâu bù sớm – trễ pha (3.22), (3.23) mà PID không có. Ở dạng sai phân, đầu ra của khâu là tổng các tích với hệ số 5.86, −11.36 và 5.51, trong khi tổng ba hệ số chỉ là 0.0054; các tích lớn gần như triệt tiêu nhau, và sai số làm tròn của số thực đơn được trạng thái chậm của khâu (hằng số thời gian 94 ms) cộng dồn lại. Giải thích này là ước lượng bậc độ lớn, chưa được tách bằng một phép thử riêng.
-Thời gian tính được đo trên chip bằng bộ đếm chu kỳ xung nhịp, chỉ quanh phần tính của bộ điều khiển, không gồm thời gian truyền. MapPID tốn nhiều nhất vì chạy cả hai nhánh: trung bình 12.3 µs và lớn nhất 13.2 µs, tức 1.32 % của chu kỳ 1 ms. Chương trình chứa cả ba bộ dùng 20 488 byte bộ nhớ Flash (3.9 % của 512 KB) và 2 016 byte RAM cấp phát tĩnh, gồm cả phần dành cho ngăn xếp và vùng nhớ động (1.5 % của 128 KB).
+5.2.3. Phép tính trên chip
+
+Để tách sai lệch do cách tính khỏi sai lệch do thời gian, đầu vào mà chip đã dùng ở từng nhịp được dựng lại từ số thứ tự nó gửi về. Trên chuỗi đầu vào đó, cùng bước tính được chạy trên máy tính bằng số thực kép, và lệnh của hai bên được so ở từng nhịp. Bản số thực kép này khớp lệnh đã chặn của khối Simulink không quá $4.6\times10^{-12}$ N·m trên đầu vào ghi từ MIL; bảng $T_{a,max}(v)$ trên chip lệch khối tra bảng của Simulink không quá $1.3\times10^{-6}$ N·m. Bảng 5.5 gom 15 lần chạy.
+
+@@W 12 15 15 18 25 15
+Bảng 5.5: Sai lệch giữa lệnh trên chip và lệnh tính bằng số thực kép trên cùng đầu vào, 15 lần chạy. Số nhịp bị chặn là số nhịp lệnh đạt giới hạn trợ lực.
+Bộ | Số nhịp | Số nhịp bị chặn | Sai lệch lớn nhất (N·m) | Sai lệch hiệu dụng lớn nhất của một lần (N·m) | $|T_a|$ lớn nhất (N·m)
+Map | 500 494 | 18 | $1.4\times10^{-3}$ | $2.2\times10^{-4}$ | 9.0
+PID | 500 459 | 3 284 | $1.4\times10^{-4}$ | $6.0\times10^{-5}$ | 9.4
+MapPID | 500 455 | 3 393 | $1.3\times10^{-3}$ | $2.3\times10^{-4}$ | 9.4
+
+Trên 1 501 408 nhịp, lệnh của chip lệch không quá $1.4\times10^{-3}$ N·m, khoảng 0.015 % của lệnh lớn nhất, kể cả ở các nhịp bị chặn, khi khâu chống bão hòa làm việc. Map và MapPID lệch nhiều hơn PID. Hai bộ này có khâu bù sớm – trễ pha (3.22), (3.23) mà PID không có. Ở dạng sai phân, đầu ra của khâu là tổng các tích với hệ số 5.86, −11.36 và 5.51, trong khi tổng ba hệ số chỉ là 0.0054; các tích lớn gần như triệt tiêu nhau, và sai số làm tròn của số thực đơn được trạng thái chậm của khâu (hằng số thời gian 94 ms) cộng dồn lại. Giải thích này là ước lượng bậc độ lớn, chưa được tách bằng một phép thử riêng.
 
 5.2.4. So sánh trong vòng kín
 
-Phép so thứ hai chạy vòng kín: MIL và PIL chạy cùng ba kịch bản với cùng chuỗi nhiễu, và mỗi lần chạy được chấm bằng sai số bám $E_{RMS}$ (4.10) và độ ồn $S$ như ở mục 4.3. Chênh lệch tương đối $\Delta$ tính theo (4.12), với A là PIL và B là MIL; $\Delta$ dương nghĩa là PIL có chỉ tiêu lớn hơn.
-PIL chỉ chạy với seed 99999, một trong năm seed của Chương 4, nên các giá trị trong Bảng 5.5 khác giá trị trung bình năm seed ở Chương 4.
+Vòng chạy theo thời gian thực (ký hiệu RT, real time) được so với MIL dùng cùng bộ giải ode3 và cùng chuỗi nhiễu; hai bộ giải của MIL cho $E_{RMS}$ lệch nhau không quá 0.17 % và $S$ không quá 1.1 %. Mỗi lần chạy còn được so với một lần MIL thứ hai, gọi là MIL có trễ: ở mỗi bước, bộ điều khiển trong mô hình nhận $T_{s,m}$ trễ đúng $D$ bước và $v_m$, $a_{y,m}$ trễ đúng tuổi đã đo, còn giới hạn trợ lực và chống bão hòa đặt như trên chip. Sai số bám $E_{RMS}$ (4.10) và độ ồn $S$ tính như ở mục 4.3; chênh lệch tương đối $\Delta$ theo (4.12), với A là RT và B là MIL. Chỉ có seed 99999, một trong năm seed của Chương 4, nên giá trị khác giá trị trung bình năm seed ở Chương 4.
 
-@@W 15 13 12 12 12 12 12 12
-Bảng 5.5: Sai số bám và độ ồn trong vòng kín của MIL và PIL, tính trên khoảng 2 đến 100 s, seed 99999.
-Kịch bản | Bộ | $E_{RMS}$ của MIL (N·m) | $E_{RMS}$ của PIL (N·m) | $\Delta$ (%) | $S$ của MIL (N·m) | $S$ của PIL (N·m) | $\Delta$ (%)
-STEADY | Map | 1.0580 | 1.0580 | −0.007 | 0.1974 | 0.1974 | +0.019
-STEADY | PID | 0.2493 | 0.2493 | 0.000 | 0.5693 | 0.5692 | −0.006
-STEADY | MapPID | 0.2498 | 0.2497 | −0.015 | 0.5210 | 0.5209 | −0.014
-SLIP | Map | 0.6895 | 0.6895 | −0.002 | 0.2024 | 0.2023 | −0.025
-SLIP | PID | 0.2052 | 0.2052 | +0.003 | 0.4992 | 0.4992 | −0.002
-SLIP | MapPID | 0.1973 | 0.1975 | +0.083 | 0.4926 | 0.4929 | +0.054
-WEAVE | Map | 1.4509 | 1.4510 | 0.000 | 0.2894 | 0.2893 | −0.002
-WEAVE | PID | 0.2034 | 0.2034 | +0.004 | 0.8911 | 0.8913 | +0.023
-WEAVE | MapPID | 0.2244 | 0.2244 | +0.009 | 0.7580 | 0.7581 | +0.018
+@@W 14 13 13 15 15 15 15
+Bảng 5.6: Sai số bám $E_{RMS}$ của vòng chạy theo thời gian thực so với MIL, chín lần chạy chính, tính trên khoảng 2 đến 100 s.
+Kịch bản | Bộ | $D$ trung bình (ms) | MIL (N·m) | RT (N·m) | $\Delta$ so MIL (%) | $\Delta$ so MIL có trễ (%)
+STEADY | Map | 2.67 | 1.0579 | 1.0589 | +0.09 | +0.02
+STEADY | PID | 2.80 | 0.2493 | 0.2520 | +1.10 | +0.01
+STEADY | MapPID | 2.81 | 0.2497 | 0.2538 | +1.61 | −0.02
+SLIP | Map | 2.45 | 0.6895 | 0.6922 | +0.40 | −0.01
+SLIP | PID | 2.29 | 0.2053 | 0.2140 | +4.23 | −0.03
+SLIP | MapPID | 2.14 | 0.1976 | 0.2050 | +3.72 | −0.73
+WEAVE | Map | 2.13 | 1.4509 | 1.4531 | +0.15 | −0.01
+WEAVE | PID | 2.54 | 0.2036 | 0.2136 | +4.93 | −0.06
+WEAVE | MapPID | 2.38 | 0.2244 | 0.2363 | +5.28 | −0.05
 
-$E_{RMS}$ của PIL lệch MIL không quá 0.083 % và $S$ không quá 0.054 %, cả hai giá trị lớn nhất đều ở MapPID trong SLIP (Bảng 5.5). Thứ tự của ba bộ theo $E_{RMS}$ và theo $S$ trong từng kịch bản giống nhau giữa MIL và PIL.
-Hình 5.5 vẽ hiệu giữa mô-men trợ lực của PIL và của MIL, $\Delta T_a$, cho MapPID trong SLIP. Phần lớn thời gian hiệu này gần bằng không: 81 % số mẫu lệch dưới 0.01 N·m. Phần còn lại chủ yếu là những xung ngắn, lớn nhất 0.80 N·m ở khoảng giây 42; sau xung lớn nhất đó hai lần chạy còn lệch nhau cỡ 0.1 N·m đến khoảng giây 44.
-Độ cao của các xung phù hợp với việc bộ lượng tử hóa của cảm biến làm tròn sang hai mức khác nhau: khi tín hiệu nằm sát ranh giới giữa hai mức, một chênh lệch rất nhỏ giữa hai lần chạy cũng đủ để $T_{s,m}$ khác nhau một mức. Một mức 0.01 N·m (Bảng 3.1), qua độ lợi tức thời của bộ điều khiển và động cơ trợ lực (3.9), làm $T_a$ thay đổi khoảng 0.28 N·m, và 118 trong 164 xung cao hơn 0.15 N·m nằm trong khoảng 0.24 đến 0.32 N·m. Vì vậy vòng kín được so bằng chỉ tiêu chứ không so từng mẫu.
+@@W 16 16 17 17 17 17
+Bảng 5.7: Độ ồn $S$ của vòng chạy theo thời gian thực so với MIL, cùng các lần chạy và ký hiệu như Bảng 5.6.
+Kịch bản | Bộ | MIL (N·m) | RT (N·m) | $\Delta$ so MIL (%) | $\Delta$ so MIL có trễ (%)
+STEADY | Map | 0.198 | 0.219 | +10.4 | +5.6
+STEADY | PID | 0.571 | 0.608 | +6.5 | +0.2
+STEADY | MapPID | 0.523 | 0.553 | +5.8 | +0.4
+SLIP | Map | 0.204 | 0.209 | +2.4 | +0.7
+SLIP | PID | 0.501 | 0.521 | +4.0 | +0.2
+SLIP | MapPID | 0.495 | 0.526 | +6.2 | +2.6
+WEAVE | Map | 0.290 | 0.326 | +12.5 | +0.9
+WEAVE | PID | 0.894 | 0.962 | +7.6 | 0.0
+WEAVE | MapPID | 0.759 | 0.801 | +5.4 | 0.0
 
-[Hình 5.5: Hiệu mô-men trợ lực giữa PIL và MIL của MapPID trong SLIP. $\Delta T_a=T_{a,PIL}-T_{a,MIL}$, seed 99999, bản ghi 10 ms; vùng xám là các khoảng $\mu<0.8$. | Documents/Thesis/figures/Hinh_PIL_SLIP.png@15.8]
+So với MIL không trễ, vòng chạy theo thời gian thực có $E_{RMS}$ lớn hơn 0.09 đến 5.3 % và $S$ lớn hơn 2.4 đến 12.5 %. So với MIL có trễ, $E_{RMS}$ lệch trong khoảng −0.73 đến +0.02 %, còn $S$ lệch không quá 2.6 %, trừ Map trong STEADY (+5.6 %). Lần chạy đó cũng là lần nhịp của chip và bước của máy tính lệch pha nhiều nhất: ở 37 % số bước, máy tính nhận lại lệnh của nhịp trước hoặc bỏ qua một nhịp, trong khi mô hình tính đều một lần mỗi bước. Đây nhiều khả năng là nguyên nhân, nhưng chưa được tách bằng một phép thử riêng. Như vậy phần lớn khác biệt giữa MIL và cách chạy theo thời gian thực đến từ trễ của vòng.
+Thứ tự của ba bộ theo $E_{RMS}$ giống MIL trong mọi kịch bản và mọi lần chạy. Thứ tự theo $S$ cũng giống, trừ giữa PID và MapPID trong SLIP: hai giá trị này chỉ cách nhau khoảng 1 % ở cả MIL lẫn khi chạy thật, và thứ tự đảo ở một trong ba lần chạy. Ba lần chạy SLIP của cùng một bộ cho $E_{RMS}$ cách nhau tối đa 1.7 % và $S$ tối đa 1.9 %; so với MIL có trễ của từng lần, cả 15 lần lệch không quá 1.7 % ở $E_{RMS}$ và 5.6 % ở $S$.
+Hình 5.5 cho thấy điều đó theo thời gian ở MapPID trong WEAVE. So với MIL không trễ, hiệu mô-men trợ lực có giá trị hiệu dụng 0.50 N·m và các xung tới 8.5 N·m ở những lúc mô-men đổi nhanh nhất, khi chỉ cần lệch vài mili giây là hai tín hiệu đã cách xa nhau. So với MIL có trễ, giá trị hiệu dụng còn 0.059 N·m và xung lớn nhất 0.92 N·m. Trên chín lần chạy chính, giá trị hiệu dụng của hiệu này giảm từ 0.19 đến 0.66 N·m xuống còn 0.038 đến 0.18 N·m.
 
-Phép thử này chỉ kiểm việc cài đặt và thời gian tính của bộ điều khiển. Vòng kín chạy chờ từng bước với một chuỗi nhiễu, chưa có cảm biến, động cơ hay mạng truyền thông thật trong vòng; những phần đó thuộc thử nghiệm HIL (Hardware-in-the-Loop, phần cứng trong vòng).
+[Hình 5.5: Hiệu mô-men trợ lực $\Delta T_a$ của MapPID trong WEAVE: vòng chạy theo thời gian thực trừ MIL không trễ (trên) và trừ MIL có trễ đã đo (dưới). | Documents/Thesis/figures/Hinh_PIL_SaiLechVongKin.png@15.8]
+
+5.2.5. Ảnh hưởng của trễ vòng
+
+Trễ trung bình 2.1 đến 2.8 ms ở trên là của hệ thử, không phải của một ECU cụ thể. Để biết vòng điều khiển chịu được trễ đến đâu, MIL được chạy thêm với một khâu trễ thuần 1, 2, 3, 5 và 10 ms trên mô-men trợ lực đã chặn đưa vào đối tượng, cho ba bộ trong ba kịch bản (Bảng 5.8).
+
+@@W 16 14 14 14 14 14 14
+Bảng 5.8: Mức tăng lớn nhất của sai số bám và độ ồn trong ba kịch bản khi vòng bị trễ thêm, so với không trễ (MIL, seed 99999).
+Trễ thêm (ms) | Map: $\Delta E_{RMS}$ (%) | Map: $\Delta S$ (%) | PID: $\Delta E_{RMS}$ (%) | PID: $\Delta S$ (%) | MapPID: $\Delta E_{RMS}$ (%) | MapPID: $\Delta S$ (%)
+1 | 0.1 | 5.2 | 2.1 | 2.9 | 1.8 | 2.0
+2 | 0.3 | 11 | 4.1 | 5.9 | 4.2 | 4.4
+3 | 0.5 | 19 | 6.6 | 9.1 | 6.9 | 7.1
+5 | 1.0 | 34 | 12 | 17 | 14 | 45
+10 | 2.9 | 166 | 94 | 149 | 112 | 285
+
+Đến 3 ms, $E_{RMS}$ tăng không quá 6.9 %, và thứ tự ba bộ theo cả hai chỉ tiêu giữ như khi không trễ; trễ trung bình đo trên hệ thử nằm trong khoảng này. Từ 5 ms, thứ tự theo $S$ giữa PID và MapPID đảo ở STEADY và SLIP. Ở 10 ms, PID và MapPID tăng $E_{RMS}$ tới 94 % và 112 %, tăng $S$ tới 149 % và 285 %, thứ tự theo $E_{RMS}$ của hai bộ này đảo ở SLIP. Hình 5.6 cho thấy nguyên nhân ở một đoạn của STEADY: khi người lái trả vô-lăng nhanh, vòng có trễ 10 ms dao động giữa hai giới hạn trợ lực, còn trễ 3 ms cho đáp ứng gần giống trường hợp không trễ. Ở Map, $E_{RMS}$ ít đổi (tăng tối đa 2.9 %) nhưng $S$ cũng tăng mạnh ở 10 ms, tới 166 %.
+
+[Hình 5.6: Mô-men trợ lực của MapPID khi người lái trả vô-lăng ở giây 39 của STEADY, với trễ vòng thêm 0, 3 và 10 ms (MIL, seed 99999). | Documents/Thesis/figures/Hinh_PIL_TreVong.png@15.8]
+
+Về phạm vi, phần của ECU trong hệ thử giống trên xe ở cách chia phần mềm, nhịp riêng của chip, việc lấy giá trị mới nhất lệch pha với nơi gửi và thời gian tính. Đường tín hiệu qua USB thì chậm và rung hơn đường nối trực tiếp trên xe, nên về phần đường truyền các kết quả ở trên nghiêng về phía bất lợi. Cách gửi tín hiệu tương ứng một cảm biến mô-men dạng số; cảm biến dạng tương tự được ECU lấy mẫu ngay trong nhịp tính sẽ gần MIL hơn. Chip chỉ chạy phần điều khiển, chưa có các tác vụ khác của ECU như truyền thông, chẩn đoán lỗi và an toàn; người lái đặt trước góc vô-lăng; cảm biến và động cơ là mô hình, chu kỳ 10 ms của $v$, $a_y$ là giả định; các phép đo dùng một seed, một board và một máy tính. Bước tiếp theo là thử nghiệm HIL (Hardware-in-the-Loop, phần cứng trong vòng), trong đó đối tượng chạy trên một thiết bị thời gian thực riêng và nối với chip bằng đúng loại tín hiệu của xe.
 
 5.3. Kết luận chương
 

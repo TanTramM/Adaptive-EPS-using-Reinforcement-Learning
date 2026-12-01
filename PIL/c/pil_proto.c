@@ -67,6 +67,41 @@ void pil_rep_build(uint8_t out[PIL_REP_LEN], uint8_t cmd, uint8_t status, uint32
     out[18] = (uint8_t)crc; out[19] = (uint8_t)(crc >> 8);
 }
 
+void pil_rtout_build(uint8_t out[PIL_RTOUT_LEN], uint8_t flags, uint32_t tick, uint32_t k_used, float T_a,
+                     uint16_t c_ctrl, uint16_t lat, uint16_t resp, int16_t dper)
+{
+    uint16_t crc, u;
+    out[0] = PIL_SYNC0; out[1] = PIL_SYNC1;
+    out[2] = PIL_CMD_RT_OUT; out[3] = flags;
+    put_u32(&out[4], tick);
+    put_u32(&out[8], k_used);
+    put_f32(&out[12], T_a);
+    out[16] = (uint8_t)c_ctrl; out[17] = (uint8_t)(c_ctrl >> 8);
+    out[18] = (uint8_t)lat;    out[19] = (uint8_t)(lat >> 8);
+    out[20] = (uint8_t)resp;   out[21] = (uint8_t)(resp >> 8);
+    u = (uint16_t)dper;
+    out[22] = (uint8_t)u;      out[23] = (uint8_t)(u >> 8);
+    crc = pil_crc16(&out[2], 22);
+    out[24] = (uint8_t)crc; out[25] = (uint8_t)(crc >> 8);
+}
+
+void pil_rtout_ecu_build(uint8_t out[PIL_RTOUT_ECU_LEN], uint8_t flags, uint32_t tick, uint32_t k_ts, uint32_t k_esc, float T_a,
+                         uint16_t c_ctrl, uint16_t lat, uint16_t resp, int16_t dper, uint16_t age_ts, uint16_t age_esc)
+{
+    const uint16_t half[6] = { c_ctrl, lat, resp, (uint16_t)dper, age_ts, age_esc };
+    uint16_t crc;
+    int i;
+    out[0] = PIL_SYNC0; out[1] = PIL_SYNC1;
+    out[2] = PIL_CMD_RT_OUT_ECU; out[3] = flags;
+    put_u32(&out[4], tick);
+    put_u32(&out[8], k_ts);
+    put_u32(&out[12], k_esc);
+    put_f32(&out[16], T_a);
+    for (i = 0; i < 6; i++) { out[20 + 2 * i] = (uint8_t)half[i]; out[21 + 2 * i] = (uint8_t)(half[i] >> 8); }
+    crc = pil_crc16(&out[2], 30);
+    out[32] = (uint8_t)crc; out[33] = (uint8_t)(crc >> 8);
+}
+
 int pil_rep_parse(const uint8_t in[PIL_REP_LEN], uint8_t *cmd, uint8_t *status, uint32_t *k, float *T_a, uint32_t *cycles)
 {
     uint16_t crc;

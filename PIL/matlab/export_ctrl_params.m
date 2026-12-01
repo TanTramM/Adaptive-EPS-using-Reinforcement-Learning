@@ -81,6 +81,14 @@ fprintf(fid, 'static const real_t REF_V_BP[%d] = {%s};   /* v [m/s] */\n', numel
 fprintf(fid, 'static const real_t REF_AY_BP[%d] = {%s};   /* |a_y| [m/s^2] */\n', numel(ra), numlist(ra));
 fprintf(fid, 'static const real_t REF_TABLE[%d] = {%s};\n\n', numel(rt), numlist(reshape(rt', 1, [])));
 
+% assist limit T_a,max(v) of the block AssistLimit (same base variables, set by load_ref)
+mv = g('Tamax_v_bp_ms'); mt = g('Tamax_table'); mv = mv(:)'; mt = mt(:)';
+assert(numel(mv) == numel(mt) && all(diff(mv) > 0), 'Tamax table');
+fprintf(fid, '/* ---- Assist limit T_a,max(v) [N.m], v [m/s] (AssistLimit.mdl, ref.json field Ta_max). */\n');
+fprintf(fid, '#define TAMAX_N %d\n', numel(mv));
+fprintf(fid, 'static const real_t TAMAX_V_BP[%d] = {%s};\n', numel(mv), numlist(mv));
+fprintf(fid, 'static const real_t TAMAX_TABLE[%d] = {%s};\n\n', numel(mt), numlist(mt));
+
 % PID gains
 Kp = g('PID_Kp'); Ki = g('PID_Ki'); Kaw = g('PID_Kaw'); Tf = g('PID_Tf'); Kd = g('PID_Kd');
 fprintf(fid, '/* ---- PID: Kp %.6g, Ki %.6g 1/s, Kd %.6g s, Tf %.6g s, Kaw %.6g 1/s */\n', Kp, Ki, Kd, Tf, Kaw);

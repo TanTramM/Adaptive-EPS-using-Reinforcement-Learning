@@ -25,26 +25,30 @@ Nguồn: `ch1.txt` (sửa ở đây). `ch1.docx`, `ch1.pdf` sinh bằng `python 
 - Hình 1.1: Cụm cột lái trợ lực điện
 - Bảng 1.1: Các công trình liên quan và hạn chế đối với bài toán của luận văn
 Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối với bài toán
-Li và Xia (2012) [13] | Hiệu chỉnh trợ lực | Chọn đường đặc tính trợ lực theo mặt đường nhận dạng bằng mạng nơ-ron BP | Mô phỏng ADAMS/Car | Cần nhận dạng mặt đường; chỉ chọn trong các đường lập sẵn
-Li và cộng sự (2023) [1] | Hiệu chỉnh trợ lực | Nhiều bản đồ theo tải trục trước và hệ số bám, mô-men cản lái xác định bằng mạng nơ-ron BP | Đồng mô phỏng TruckSim và Simulink | Cần tải trục và hệ số bám; chưa có kiểm chứng thực nghiệm
-Fan và cộng sự (2014) [10] | Bù dòng động cơ | Hệ số bù từ hệ số ma sát ước lượng và vận tốc, tính bằng logic mờ, giới hạn 25 % | Mô phỏng Simulink; thử vật lý để kiểm chứng mô hình | Cần ước lượng hệ số ma sát; hệ số bù không gắn với mô-men lái mục tiêu
-Li và cộng sự (2020) [11] | Hiệu chỉnh trợ lực, bù dòng động cơ | Hệ số trợ lực theo mô-men cản lái; dòng bù theo hệ số bám | Đồng mô phỏng TruckSim và Simulink | Cần hệ số bám; dòng bù làm đáp ứng quá độ xấu đi
-Saifia và cộng sự (2015) [14] | Điều khiển mờ | Mô hình mờ Takagi-Sugeno của EPS, ổn định hóa khi dòng động cơ bị giới hạn | Mô phỏng | Lực ngang lốp tuyến tính theo góc trượt; tập trung ổn định hóa; bão hòa gây rung
-Nguyen và cộng sự (2025) [15] | Điều khiển mờ nơ-ron | ANFIS kết hợp điều khiển hướng trường | Mô phỏng ba kịch bản | Tác giả nêu độ phức tạp tính toán và ảnh hưởng của hệ số bám tới độ bền vững
-Zhao và cộng sự (2011) [4] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; hiệu chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu, không phải mô-men người lái cần cảm nhận; không xét hệ số bám
-Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HILS | Lực thanh răng danh định từ lốp tuyến tính; thay thế bản đồ
-Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Phản hồi mô-men lái mục tiêu lập từ lực thanh răng, thiết kế theo miền tần số, bộ quan sát nhiễu | Mô phỏng và thử trên xe ở trạng thái đỗ | Kiểm chứng ở xe đỗ; thay thế bản đồ
+Li và Xia (2012) [13] | Hiệu chỉnh trợ lực | Chọn đường đặc tính theo mặt đường nhận dạng bằng mạng BP | Mô phỏng ADAMS/Car | Cần nhận dạng mặt đường; chỉ chọn trong các đường lập sẵn
+Li và cộng sự (2023) [1] | Hiệu chỉnh trợ lực | Nhiều bản đồ theo tải trục trước và hệ số bám; mô-men cản lái từ mạng BP | Đồng mô phỏng TruckSim và Simulink | Cần tải trục và hệ số bám; chưa thử thực nghiệm
+Fan và cộng sự (2014) [10] | Bù dòng động cơ | Hệ số bù logic mờ từ hệ số ma sát ước lượng và vận tốc, giới hạn 25 % | Mô phỏng Simulink; thử vật lý để kiểm mô hình | Cần ước lượng hệ số ma sát; không gắn với mô-men lái mục tiêu
+Li và cộng sự (2020) [11] | Hiệu chỉnh trợ lực, bù dòng động cơ | Hệ số trợ lực theo mô-men cản lái; dòng bù theo hệ số bám | Đồng mô phỏng TruckSim và Simulink | Cần hệ số bám; đáp ứng quá độ xấu đi
+Saifia và cộng sự (2015) [14] | Điều khiển mờ | Mô hình mờ Takagi-Sugeno; ổn định hóa khi dòng động cơ bị giới hạn | Mô phỏng | Lốp tuyến tính; tập trung ổn định hóa; bão hòa gây rung
+Nguyen và cộng sự (2025) [15] | Điều khiển mờ nơ-ron | ANFIS kết hợp điều khiển hướng trường | Mô phỏng ba kịch bản | Tác giả nêu tính toán phức tạp và hệ số bám có thể ảnh hưởng độ bền vững
+Zhao và cộng sự (2011) [4] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu; không xét hệ số bám
+Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HILS | Lực thanh răng danh định từ lốp tuyến tính; thay bản đồ
+Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Bám mô-men lái mục tiêu lập từ lực thanh răng; thiết kế miền tần số; bộ quan sát nhiễu | Mô phỏng và thử trên xe đang đỗ | Thử trên xe đứng yên; thay bản đồ
 
 1
 
 ## Bố cục đã chốt (29/11)
-Đóng góp đứng ngay trước cấu trúc luận văn; mọi mục khác đứng trước đóng góp. 1.4 ba khoảng trống, 1.8 ba đóng góp trỏ về khoảng trống.
+Đóng góp đứng ngay trước cấu trúc luận văn; mọi mục khác đứng trước đóng góp. 1.4 ba khoảng trống, 1.8 ba đóng góp trỏ về khoảng trống (đóng góp thứ ba củng cố phép so sánh của đóng góp thứ hai).
+
+## Văn phong (thầy góp ý 29/11)
+Câu ngắn, một ý một câu, không lặp ý giữa 1.4, 1.5, 1.6 và 1.8. "Không cần ước lượng hệ số bám" chỉ nêu ở bài toán (1.4) và đóng góp (1.8); "bốn tham số" chỉ nêu ở 1.8.
 
 ## Biến thể câu không có PIL (dùng nếu bỏ mục 5.2)
-- 1.6.2, câu đầu: "Kết quả về bộ điều khiển thu được bằng mô phỏng trên máy tính; thử nghiệm trên vi điều khiển, trên hệ lái thật hay trên xe thật không thuộc phạm vi luận văn."
-- 1.7, đoạn đầu: "Luận văn dùng mô hình hóa và mô phỏng, kết hợp đối chiếu một phần mô hình với số đo." (giữ câu "Trước hết, ..."); đoạn cuối bỏ câu về mã C trên STM32F411.
-- 1.8, đóng góp thứ ba: "Xác thực một phần phương trình của đối tượng bằng số đo trên xe thật (Chương 5)."
-- 1.9: "Chương 5 trình bày việc xác thực mô hình bằng số đo trên xe thật."
+- 1.6.2, gạch đầu dòng thứ nhất: "Bộ điều khiển được đánh giá bằng mô phỏng. Luận văn chưa thử trên vi điều khiển, trên hệ lái thật hay xe thật."
+- 1.7, câu mở đầu: "Luận văn dùng mô hình hóa và mô phỏng, kết hợp đối chiếu một phần mô hình với số đo, theo bốn bước."
+- 1.7, gạch đầu dòng thứ tư: đổi tên thành "Xác thực" và bỏ câu về mã C trên STM32F411.
+- 1.8, đóng góp thứ ba: "Kiểm tra độ tin cậy của phép so sánh trên: xác thực một phần phương trình của đối tượng bằng số đo trên xe thật (Chương 5)."
+- 1.9, Chương 5: "xác thực mô hình bằng số đo trên xe thật."
 
 ## Việc còn lại
 - Phản biện B12: đoạn về nhóm ước lượng giới hạn bám từ mô-men lái chưa viết (cần nguồn đã đọc).

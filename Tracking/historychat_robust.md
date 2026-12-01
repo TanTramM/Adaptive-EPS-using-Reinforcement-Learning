@@ -6,12 +6,12 @@ Khung do người dùng mở 2026-11-12. Kế hoạch: `Documents/Shared/KeHoach
 
 ---
 
-## TRẠNG THÁI HIỆN TẠI (2026-11-29, sau Lượt 15)
+## TRẠNG THÁI HIỆN TẠI (02/12/2026 00:10, sau Lượt 17)
 
-- Khung này làm K2 và K3 của `Documents/Thesis/KeHoach_GopY_2811.md` (người dùng chốt gộp, Lượt 7). Kế hoạch duy nhất: `Documents/Shared/KeHoach_DoNhay_K2K3.md` (mục 5 = quyết định).
-- K2 (không mô phỏng lại, trừ xuất 28 ca 1 ms): chênh lệch ra N·m so JND [26]; dao động mô-men tay so mốc Lee 0.2-0.3 N·m (đỉnh, cửa sổ giữ cua); "khác thật" = cùng dấu 5 seed; tần số cắt 5 Hz không thử.
-- K3: cùng một xe, đổi theo nguyên nhân (load_full, tire_soft, tire_stiff, col_lo, col_hi, worst); giữ bộ điều khiển, T_ref, T_a,max; không đổi t_0, e_c; xe khác ghi là hạn chế.
-- Còn chờ: máy chạy (5.6, tính sau), số seed K3 (5.8). Chưa tìm nguồn, chưa chạy, chưa viết code. Chưa commit. Hạn: K2 tối 02/12, K3 trưa 03/12.
+- Khung này làm K2 và K3; kế hoạch duy nhất `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md` (mục 5 = quyết định, mục 6 = kế hoạch chạy K3, bước K3-0 đến K3-8).
+- K3-0 xong: PC, TEMP và bộ đệm ổ D (`D:/sim_tmp/robust2`, `D:/sim_cache/robust2`); đủ 5 seed 99995-99999 (5.6, 5.8).
+- K3-1 xong (bản nháp): `Result/Compare/Robust_v2/Robust2_ranges.csv`, kế hoạch 5.9. Bỏ biến thể cột lái (không nguồn). Đang chờ K3-2: người dùng duyệt bảng và quyết ba điểm (nguồn tải EU chưa đọc tại gốc, vị trí hàng ghế giả định, biến thể áp suất lốp dựa trên hệ số của tệp ví dụ). Chưa viết mã, chưa chạy. Chưa commit.
+- K2: chưa làm phần chạy (xuất 28 ca 1 ms). Hạn K3 bản lẻ trưa 03/12.
 
 ---
 
@@ -80,3 +80,12 @@ Chốt 5.7: mốc nhóm Lee 0.2-0.3 N·m cho phần nhanh của T_s (kéo theo x
 ### Lượt 15 (2026-11-29) - Người dùng: chốt kế hoạch điểm 3, điểm 7; chạy trên đâu tính sau
 Chốt 5.3 (biến thể theo nguyên nhân trên cùng một xe; gộp luôn điểm 4, 5) và cách đo của 5.7 (RMS và đỉnh, xếp loại theo đỉnh, chỉ cửa sổ giữ cua). Viết lại mục 3, 4, 5 của kế hoạch (công thức đặt tải: trọng tâm mới, I_z theo trục song song, C_alpha theo tỉ số K(F_z); 6 biến thể). Máy: tính sau. Phát hiện chỗ hở: quy tắc "cùng dấu 5 seed" không áp được cho biến thể chỉ chạy seed 99999, thêm điểm 5.8 chờ chốt (A chạy đủ 5 seed, B theo điều kiện). Chưa tìm nguồn, chưa chạy.
 
+
+### Lượt 16 (02/12/2026 00:06, PC) - Người dùng /loop: làm K3 theo mục 6 kế hoạch; K3-0 hỏi chốt máy và số seed
+Đọc Tracking/CLAUDE.md, trạng thái và Lượt 11-15, kế hoạch mục 0, 1, 3, 5, 6, Lượt 64-65 của historychat_verify_p2.md (ở khung PIL người dùng nói không quan tâm máy chạy nhiều app). Người dùng chốt: PC, ổ D; cách A (đủ 5 seed). Đã ghi kế hoạch 5.6, 5.8, nhật ký thay đổi, KeHoach_LuanVan mục 7. Giờ máy khi bắt đầu là 01/12 23:55, đã quá hạn 16:00 của K3-1. Lỗi công cụ: heredoc làm `\r` trong đường dẫn ổ D thành ký tự điều khiển và làm hỏng mã hóa chữ Việt; đã sửa, đổi đường dẫn sang dấu `/`, script Python viết bằng Write.
+
+### Lượt 17 (02/12/2026 00:10, PC) - K3-1: tìm nguồn bảng 3.2
+- Đọc tại bản gốc: Pacejka, Tyre and Vehicle Dynamics (References/), Eq. (4.E25) tr. 187 (PDF 202), Bảng A3.1 tr. 629 (PDF 644): $K_{y\alpha}=p_{Ky1}F_{z0}\sin[p_{Ky4}\arctan(F_z/(p_{Ky2}F_{z0}))]$, lốp 205/60R15 2.2 bar, $F_{z0}=4000$ N, $p_{Ky2}=2.130$, $p_{Ky4}=2$. FMVSS 138 S4.2(a) qua law.cornell.edu: đèn cảnh báo khi thiếu 25 % áp suất khuyến nghị. Schmeitz, Besselink, de Hoogh, Nijmeijer 2005 (Reifen Fahrwerk Fahrbahn, tr. 201-225; bản TU/e): công thức độ cứng có áp suất ở tr. 15, đo 2.0-2.8 bar, dùng trong khoảng 1 bar; áp suất tăng làm độ cứng giảm ở tải thấp, tăng ở tải cao (tr. 8); KHÔNG có số $p_{py1}$, $p_{py2}$.
+- Chưa đọc tại gốc: EU 1230/2012 (75 kg mỗi người đặt tại điểm R, chỉ có đoạn trích tìm kiếm; legislation.gov.uk, EUR-Lex trả 202 rỗng, curl ra tệp rỗng). Không nguồn: ma sát cột lái theo nhiệt độ hay lão hóa (chỉ bằng sáng chế, diễn đàn) nên bỏ col_lo, col_hi, ghi giới hạn.
+- Số nháp (Robust2_ranges.csv): load_full = 5 người x 75 kg, hàng trước tại trọng tâm (x = 1.10 m), hàng sau x = 2.00 m (giả định), không hành lý: m 1948 kg, l_f 1.2040 m, l_r 1.4760 m, I_z 3034.2 kg.m^2, C_alpha_f x1.0761, C_r x1.2304. tire_press (thiếu 25 %, PPY1 = -0.6249, PPY2 = -0.0654 của tệp ví dụ Simscape 245/60R16, không ghi nguồn đo): độ cứng x1.146 (trước), x1.142 (sau), tức lốp thiếu hơi lại cứng hơn theo hệ số đó.
+- Ghi kế hoạch 5.9, nhật ký thay đổi, KeHoach_LuanVan mục 7. Chờ người dùng duyệt (K3-2).

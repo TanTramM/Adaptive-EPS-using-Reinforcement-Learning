@@ -6,10 +6,12 @@
  * UART  : USART2, PA2 = TX, PA3 = RX (AF7), 921600 baud 8N1, no flow control. Register-level driver
  *         (the HAL UART driver is not part of the project); receive by interrupt into a ring buffer.
  * Loop  : bytes -> pil_rx_feed -> INIT/STEP/PING -> reply. DWT->CYCCNT is read around exactly one ctrl_step call.
+ *         RT_START switches to the real-time mode of pil_rt.c (ctrl_step from a 1 kHz timer) until RT_STOP.
  */
 #include "main.h"
 #include "pil_app.h"
 #include "pil_proto.h"
+#include "pil_rt.h"
 #include "ctrl_api.h"
 #include <string.h>
 
@@ -190,6 +192,26 @@ static void handle(const pil_req_t *r)
             pil_rep_build(rep, r->cmd, PIL_ST_OK, r->k, (float)ta, c1 - c0);
         }
         break;
+    case PIL_CMD_RT_START_ECU:
+    case PIL_CMD_RT_START:
+        if (r->id >= CTRL_MAP && r->id <= CTRL_MAPPID) {
+            s_inited = 0;                             /* the step-by-step mode needs a new INIT afterwards */
+            pil_rt_start(r->id, r->cmd == PIL_CMD_RT_START_ECU);   /* receiver on DMA before the PC sees the reply */
+            pil_rep_build(rep, r->cmd, PIL_ST_OK, r->k, 0.0f, 0u);
+        } else {
+            pil_rep_build(rep, r->cmd, PIL_ST_BAD_CMD, r->k, 0.0f, 0u);
+        }
+        break;
+    case PIL_CMD_RT_STOP:
+        pil_rep_build(rep, r->cmd, PIL_ST_OK, pil_rt_stat(PIL_RT_STAT_TICKS), 0.0f, 0u);
+        break;
+    case PIL_CMD_RT_STAT:
+        pil_rep_build(rep, r->cmd, PIL_ST_OK, r->id, 0.0f, pil_rt_stat(r->id));
+        break;
+    case PIL_CMD_RT_IN:
+    case PIL_CMD_RT_TS:
+    case PIL_CMD_RT_ESC:
+        return;                                       /* outside the mode: ignored, no reply */
     default:
         pil_rep_build(rep, r->cmd, PIL_ST_BAD_CMD, r->k, 0.0f, 0u);
         break;
@@ -209,7 +231,17 @@ void pil_app_init(void)
 
 void pil_app_poll(void)
 {
-    while (s_tail != s_head) {
+    if (pil_rt_active()) {                    /* real-time mode: input comes through DMA (pil_rt.c) */
+        pil_req_t req;
+        if (pil_rt_poll(&req)) {              /* any other command ends the mode, then is handled as usual */
+            pil_rt_stop();
+            pil_rx_reset(&s_rx);
+            s_tail = s_head;
+            handle(&req);
+        }
+        return;
+    }
+    while (s_tail != s_head && !pil_rt_active()) {
         pil_req_t req;
         uint8_t d = s_ring[s_tail];
         int rc;

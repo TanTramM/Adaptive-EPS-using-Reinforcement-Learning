@@ -1,0 +1,18 @@
+{
+  "pc": "Máy tính",
+  "pc_sub": "(nhịp 1 ms)",
+  "chip": "Vi điều khiển",
+  "chip_sub": "(ngắt 1 kHz)",
+  "down": "tín hiệu đo của bước k",
+  "wait_tick": "chờ nhịp",
+  "compute": "tính (dưới 13 µs)",
+  "up": "lệnh {\\itT}_{a,cmd}",
+  "wait_step": "chờ bước",
+  "delay": "trễ hiệu dụng D = 3 bước (3 ms)",
+  "time": "thời gian",
+  "ta": "{\\itT}_a (N·m)",
+  "t": "t (s)",
+  "d0": "Không trễ",
+  "d3": "Trễ 3 ms",
+  "d10": "Trễ 10 ms"
+}

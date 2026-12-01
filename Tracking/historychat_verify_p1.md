@@ -140,3 +140,11 @@ Vòng 2: hình thời gian đổi sang đoạn kiểm tra có nhiều thời gia
 
 - Hình 5.1 còn hai ô (a) góc bánh, (b) a_y đo và mô hình thông số của xe; `make_fig_thesis_5_1.m` vẫn mô phỏng cả thông số luận văn để ghi độ dốc (1.025/1.180, 0.911/0.987) vào GolfB_S0_slopes.csv. Sửa đoạn dẫn hình và chú thích 5.1.4 (bỏ nhắc ô thông số luận văn và sai số 0.33 trong đoạn); đoạn độ dốc tách thành đoạn riêng. Dựng lại txt/docx/pdf 6 trang, Word 0 vấn đề, đã xem trang hình. Sao lưu: Desktop/Adaptive-EPS_backup_2026-11-28_truoc_hinh_hai_o. Chưa commit. Bẫy: heredoc bash biến `
 ` trong chuỗi MATLAB thành xuống dòng thật (đã sửa).
+
+### Lượt 41 (2026-11-29, laptop) - Người dùng: "đọc lại repo, tôi đã move các file md về 1 thư mục share, tìm lại file history và md của bạn"
+
+- Chỉ tìm, không sửa file luận văn. Vị trí mới: nhật ký này vẫn ở `Tracking/historychat_verify_p1.md`; nguồn mục 5.1 là `Documents/Thesis/draft/ch5/ch5_1/ch5_1.txt`, kế hoạch mục 5.1 là `Documents/Thesis/draft/ch5/ch5_1/ch5_1.md` (không còn `Documents/Thesis/Verification/muc_5_1_nguon.txt`); kế hoạch và phản biện chung nằm ở `Documents/Shared/kehoach/`, `Documents/Shared/phanbien/`, `Documents/Shared/tiendo/TienDo.md`. Các file cũ của Verification (`muc_5_1_xacthuc.*`) không còn trong repo. Chưa commit.
+
+### Lượt 42 (2026-11-29, laptop) - Người dùng: "đang làm tới đâu rồi"
+
+- Chỉ đọc (git, nhật ký, ch5_1.txt và ch5_1.md) và báo tình trạng; không sửa file luận văn.

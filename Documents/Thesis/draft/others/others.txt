@@ -121,7 +121,6 @@ BP | Back Propagation, mạng truyền ngược
 C-EPS | Column-type Electric Power Steering, hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái
 CALIB | Tên kịch bản hiệu chỉnh dài 140 s dùng để chọn tham số
 CAN | Controller Area Network, mạng truyền tín hiệu giữa các bộ điều khiển trên xe
-DOB | Disturbance Observer, bộ quan sát nhiễu
 ECU | Electronic Control Unit, bộ điều khiển điện tử
 EPS | Electric Power Steering, hệ trợ lực lái điện
 ESC | Electronic Stability Control, hệ ổn định điện tử
@@ -130,7 +129,6 @@ HIL | Hardware-in-the-Loop, thử có phần cứng trong vòng
 HILS | Hardware-In-the-Loop Simulation, mô phỏng có phần cứng trong vòng
 JKK | Trung tâm Nghiên cứu Công nghiệp Xe của Đại học Széchenyi István, nơi công bố bộ số đo của xe Golf
 JND | Just Noticeable Difference, ngưỡng phân biệt: độ chênh nhỏ nhất mà người lái nhận ra
-LQG | Linear Quadratic Gaussian, điều khiển tuyến tính bậc hai kèm bộ ước lượng Gauss
 Map | Bộ điều khiển gồm bản đồ trợ lực và khâu bù sớm – trễ pha
 MapPID | Bộ điều khiển giữ nguyên Map và cộng thêm một nhánh PID song song
 MIL | Model-In-the-Loop, chạy bộ điều khiển dưới dạng mô hình Simulink trong vòng mô phỏng

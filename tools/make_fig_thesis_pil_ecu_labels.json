@@ -1,0 +1,71 @@
+{
+  "pc_title": "Máy tính: MATLAB/Simulink",
+  "sensors": [
+    "Mô hình",
+    "cảm biến"
+  ],
+  "plant": [
+    "Đối tượng",
+    "C-EPS"
+  ],
+  "motor": [
+    "Động cơ",
+    "trợ lực"
+  ],
+  "serial": [
+    "Khối",
+    "giao tiếp",
+    "nối tiếp"
+  ],
+  "bridge": [
+    "CP2102",
+    "USB–UART"
+  ],
+  "usb": "USB",
+  "board_title": "STM32F411E-Discovery",
+  "chip_title": "STM32F411VET6, ngắt định thời 1 kHz",
+  "ref": [
+    "Mô-men lái",
+    "mục tiêu"
+  ],
+  "ctrl": [
+    "Bộ điều khiển",
+    "Map, PID,",
+    "MapPID"
+  ],
+  "limit": [
+    "Giới hạn trợ lực",
+    "và phép chặn"
+  ],
+  "aw": [
+    "chống",
+    "bão hòa"
+  ],
+  "s1": "{\\itT}_s: mỗi 1 ms",
+  "s2": "{\\itv}, {\\ita}_y: mỗi 10 ms",
+  "cmd": "{\\itT}_a đã chặn: mỗi 1 ms",
+  "pc": "Máy tính",
+  "pc_sub": "(bước 1 ms)",
+  "chip": "Vi điều khiển",
+  "chip_sub": "(ngắt 1 kHz)",
+  "down": "{\\itT}_s (mỗi bước)",
+  "esc": "{\\itv}, {\\ita}_y (mỗi 10 bước)",
+  "wait_tick": "chờ nhịp",
+  "compute": "tính, chặn (dưới 16 µs)",
+  "up": "lệnh {\\itT}_a",
+  "wait_step": "chờ bước",
+  "delay": "trễ D = 3 bước (3 ms)",
+  "time": "thời gian",
+  "t": "Thời gian (s)",
+  "d1": "Vòng thời gian thực trừ MIL không trễ",
+  "d2": "Vòng thời gian thực trừ MIL có trễ đã đo",
+  "dTa": "\\DeltaT_a (N{\\cdot}m)",
+  "latest": [
+    "Nhận,",
+    "giữ giá trị",
+    "mới nhất"
+  ],
+  "va": "{\\itv}, {\\ita}_y",
+  "tsv": "{\\itT}_s, {\\itv}",
+  "v": "{\\itv}"
+}

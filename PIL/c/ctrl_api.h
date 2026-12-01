@@ -25,4 +25,13 @@ void   ctrl_init(ctrl_id_t id);
  * (Map uses T_s, v; PID and MapPID use T_s, v, a_y, T_a_lim). Returns 0 before the first ctrl_init. */
 real_t ctrl_step(const ctrl_in_t *in);
 
+/* ---- The step as the ECU runs it (KeHoach_PIL.md section 11.2): controller, assist limit and anti-windup in one place. ---- */
+
+/* Assist limit T_a,max(v) [N.m], v [m/s]: table of ref.json, linear, clipped outside (block Lookup_Tamax of AssistLimit.mdl). */
+real_t ctrl_tamax(real_t v);
+
+/* One step of the ECU: ctrl_step with T_a_lim = the limited command of the previous step (kept here, 0 after ctrl_init),
+ * then the clamp to +/- T_a_max(v) (Cal T_a_lim of Actuator.mdl). Returns the LIMITED command. */
+real_t ctrl_step_ecu(real_t T_s, real_t v, real_t a_y);
+
 #endif /* CTRL_API_H */

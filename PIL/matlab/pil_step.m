@@ -1,6 +1,11 @@
 function varargout = pil_step(cmd, varargin)
-%PIL_STEP  One controller step in one of three modes; called from the MATLAB Function block of Model_<Ctrl>_PIL.
-%   pil_step('mode', 'sil_d'|'sil_s'|'pil' [, 'COM3'])   choose the mode (default 'sil_d') and, for 'pil', the port
+%PIL_STEP  One controller step in one of four modes; called from the MATLAB Function block of Model_<Ctrl>_PIL.
+%   pil_step('mode', 'sil_d'|'sil_s'|'pil'|'rt' [, 'COM3' [, satMode]])   choose the mode (default 'sil_d') and the port;
+%                               'rt' = real-time mode of the board (pil_rt_mex): the call paces the simulation at 1 ms of wall
+%                               clock, sends the input and returns the newest output of the chip without waiting for it.
+%                               satMode (rt only, default 1): 3 = ECU mode (the chip limits the command, two sensor streams;
+%                               the thesis runs), 1 send the saturation deficit, 0 send T_a_lim (pil_proto.h)
+%   R = pil_step('rtlog')       counters of the chip and logs of the last 'rt' run (set at 'end')
 %   pil_step('begin', id)       start a run: reset the step counter and the log, init the controller (id 1 Map, 2 PID, 3 MapPID);
 %                               'pil' opens the port if it is closed, pings the board and sends INIT
 %   y = pil_step('step', u)     u = [T_s v a_y T_a_lim] (double); returns T_a (double)
@@ -14,15 +19,16 @@ function varargout = pil_step(cmd, varargin)
 % 'begin' at the start of the call, s), tin (time spent inside this function per step, s: the round trip to the board in 'pil').
 % tcall(k+1) - tcall(k) - tin(k) is the time Simulink and the other blocks use between two calls.
 % Plan: PIL/docs/KeHoach_PIL.md section 5.3.
-persistent mode port ctrlId k n T_a cyc tcall tin Uin0 t0 running
-if isempty(mode), mode = 'sil_d'; port = 'COM3'; k = 0; n = 0; running = false; ctrlId = 0; end
+persistent mode port ctrlId k n T_a cyc tcall tin Uin0 t0 running satMode rtLog
+if isempty(mode), mode = 'sil_d'; port = 'COM3'; k = 0; n = 0; running = false; ctrlId = 0; satMode = 1; rtLog = []; end
 
 switch lower(cmd)
     case 'mode'
         m = lower(varargin{1});
-        if ~any(strcmp(m, {'sil_d', 'sil_s', 'pil'})), error('pil_step:mode', 'mode must be sil_d, sil_s or pil'); end
+        if ~any(strcmp(m, {'sil_d', 'sil_s', 'pil', 'rt'})), error('pil_step:mode', 'mode must be sil_d, sil_s, pil or rt'); end
         mode = m;
         if numel(varargin) > 1, port = varargin{2}; end
+        if numel(varargin) > 2, satMode = varargin{3}; end
     case 'getmode'
         varargout{1} = mode;
     case 'begin'
@@ -38,6 +44,11 @@ switch lower(cmd)
                 if r.status ~= 0, error('pil_step:ping', 'PING status %d', r.status); end
                 r = pil_serial('init', ctrlId);
                 if r.status ~= 0, error('pil_step:init', 'INIT status %d', r.status); end
+            case 'rt'
+                pil_serial('close');                       % the port is exclusive
+                pil_rt_mex('open', port);
+                rtLog = [];
+                pil_rt_mex('begin', ctrlId, satMode, 1);
         end
         running = true; t0 = tic;
     case 'step'
@@ -52,6 +63,7 @@ switch lower(cmd)
             case 'pil'
                 r = pil_serial('step', k, u);
                 y = r.T_a; c = r.cycles;
+            case 'rt', y = pil_rt_mex('step', u); c = 0;
         end
         dt = toc(ts);
         if k > numel(T_a)
@@ -68,7 +80,15 @@ switch lower(cmd)
     case 'log'
         varargout{1} = struct('mode', mode, 'ctrlId', ctrlId, 'k', (1:n).', 'T_a', T_a(1:n), 'u', Uin0(1:n, :), ...
                               'cycles', cyc(1:n), 'tcall', tcall(1:n), 'tin', tin(1:n));
+    case 'rtlog'
+        varargout{1} = rtLog;
     case {'end', 'close'}
+        if strcmp(mode, 'rt') && running
+            stats = pil_rt_mex('end');
+            rtLog = pil_rt_mex('log');
+            rtLog.stats = stats; rtLog.satMode = satMode;
+            pil_rt_mex('close');
+        end
         running = false;
         if strcmp(mode, 'pil'), pil_serial('close'); end
         if strcmpi(cmd, 'close'), T_a = []; cyc = []; tcall = []; tin = []; Uin0 = []; n = 0; k = 0; end

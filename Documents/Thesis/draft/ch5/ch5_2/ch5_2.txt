@@ -2,56 +2,100 @@
 
 5.2.1. Cấu hình thử
 
-Mục này kiểm chứng việc cài đặt ba bộ điều khiển trên một vi điều khiển: lệnh điều khiển và các chỉ tiêu có giữ như trong mô phỏng không, và thời gian tính một bước có đủ nhỏ so với chu kỳ điều khiển 1 ms không. Phép thử theo cách PIL (Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng): bộ điều khiển chạy trên chip, còn đối tượng, mô hình cảm biến, khâu giới hạn trợ lực và động cơ trợ lực vẫn chạy trong Simulink trên máy tính. Mốc so sánh là MIL (Model-In-the-Loop, mô hình trong vòng mô phỏng), tức cả vòng kín, kể cả bộ điều khiển, được mô phỏng trong Simulink như ở Chương 4.
-Ba bộ điều khiển được viết tay bằng ngôn ngữ C theo đúng phương trình sai phân của các khối Simulink (mục 3.3 đến 3.5), với bảng tra và hệ số xuất tự động từ tệp tham số của mô hình. Chip là STM32F411VET6 (lõi Cortex-M4 chạy 100 MHz) trên board STM32F411E-Discovery; chip tính bằng số thực đơn 32 bit, còn Simulink tính bằng số thực kép 64 bit. Máy tính trao đổi dữ liệu với chip qua mạch CP2102, chuyển từ cổng USB sang cổng nối tiếp UART (Universal Asynchronous Receiver-Transmitter, bộ truyền nhận nối tiếp không đồng bộ) (Hình 5.2). Một cáp USB thứ hai nối vào mạch ST-LINK trên board để cấp nguồn và nạp chương trình. Hình 5.3 là bố trí thực tế.
+Mục này kiểm chứng việc cài đặt ba bộ điều khiển trên một vi điều khiển qua ba câu hỏi: chip có tính kịp ở nhịp 1 ms của chính nó khi tín hiệu cảm biến đến liên tục không, lệnh tính trên chip có đúng như trong mô phỏng không, và vòng kín thay đổi ra sao so với mô phỏng và chịu được trễ đến đâu. Phép thử theo cách PIL (Processor-In-the-Loop, bộ xử lý trong vòng mô phỏng). Mốc so sánh là MIL (Model-In-the-Loop, mô hình trong vòng mô phỏng), tức cả vòng kín, kể cả bộ điều khiển, được mô phỏng trong Simulink như ở Chương 4.
+Hệ thử chia vòng kín theo đúng ranh giới trên xe (Hình 5.2). Chip chạy toàn bộ phần điều khiển trợ lực của bộ điều khiển điện tử trên xe, gọi tắt là ECU (Electronic Control Unit): mô-men lái mục tiêu, bộ điều khiển Map, PID hoặc MapPID, giới hạn trợ lực $T_{a,max}(v)$, phép chặn mô-men, và khâu chống bão hòa tích phân dùng lệnh đã chặn của chính chip. Máy tính chỉ mô phỏng phần vật lý: đối tượng, cảm biến và động cơ trợ lực. Mã trên chip được viết tay bằng ngôn ngữ C theo đúng phương trình sai phân của các khối Simulink (mục 3.3 đến 3.5), với bảng tra và hệ số xuất tự động từ tệp tham số của mô hình. Chip là STM32F411VET6 (lõi Cortex-M4 chạy 100 MHz) trên board STM32F411E-Discovery, tính bằng số thực đơn 32 bit, còn Simulink tính bằng số thực kép 64 bit. Máy tính trao đổi dữ liệu với chip qua mạch CP2102, chuyển từ cổng USB sang cổng nối tiếp UART (Universal Asynchronous Receiver-Transmitter, bộ truyền nhận nối tiếp không đồng bộ). Một cáp USB thứ hai nối vào mạch ST-LINK trên board để cấp nguồn và nạp chương trình. Hình 5.3 là bố trí thực tế.
 
-[Hình 5.2: Cấu trúc hệ thử PIL. Đối tượng, mô hình cảm biến, khâu giới hạn trợ lực và động cơ trợ lực chạy trong Simulink; bộ điều khiển chạy trên vi điều khiển. | Documents/Thesis/figures/Hinh_PIL_CauTruc.png@15.8]
+[Hình 5.2: Cấu trúc hệ thử PIL. Chip chạy phần điều khiển của ECU; máy tính mô phỏng đối tượng, cảm biến và động cơ trợ lực. | Documents/Thesis/figures/Hinh_PIL_CauTrucECU.png@15.8]
 
 [Hình 5.3: Bố trí thực tế của phép thử. Board STM32F411E-Discovery nối với máy tính qua cáp USB của ST-LINK và qua mạch CP2102 nối với chân PA2, PA3. | Figures/STM32_PIL.jpg@8.5]
 
-5.2.2. Vòng trao đổi dữ liệu
+5.2.2. Luồng dữ liệu và thời gian
 
-Hình 5.4 mô tả một bước mô phỏng $k$, dài 1 ms. Máy tính lấy $T_{s,m}$, $v_m$ và $a_{y,m}$ từ mô hình cảm biến, đóng chúng cùng $T_{a,lim}$ vào một gói tin và gửi xuống chip. Mỗi gói có mã kiểm tra, nên chênh lệch giữa PIL và MIL không do lỗi truyền. Chip kiểm tra gói, tính một bước của bộ điều khiển, rồi gửi trả lệnh $T_{a,cmd}$ kèm số chu kỳ xung nhịp mà bước tính đã dùng. Simulink đưa lệnh qua khâu giới hạn trợ lực và động cơ trợ lực, tính đối tượng thêm một bước rồi lặp lại. Map chỉ dùng $T_{s,m}$ và $v_m$; PID và MapPID dùng cả bốn tín hiệu.
-Simulink chờ nhận được trả lời rồi mới sang bước sau. Vòng kín vì vậy không chạy theo thời gian thực (một kịch bản 100 s mất khoảng 4 phút), và thời gian truyền không tạo thêm trễ trong vòng điều khiển. Riêng $T_{a,lim}$ của một bước chỉ có sau khi lệnh của bước đó đã rời bộ điều khiển, nên ở bước $k$ chip nhận $T_{a,lim}(k-1)$ và hoàn tất việc cập nhật khâu tích phân có chống bão hòa (3.30), (3.33) của bước trước rồi mới tính lệnh mới. Thứ tự này cho cùng giá trị tích phân như khối Simulink, nên không tạo thêm khác biệt giữa PIL và MIL.
+Máy tính đóng vai cảm biến và gửi tín hiệu theo đúng chu kỳ ở Bảng 3.1, không chờ chip: $T_{s,m}$ mỗi 1 ms, như một cảm biến mô-men tự gửi giá trị số về ECU; $v_m$ và $a_{y,m}$ chung một lần gửi mỗi 10 ms, như khung dữ liệu của hệ ổn định điện tử. Chip tự giữ nhịp bằng ngắt của một bộ định thời 1 kHz: cứ mỗi 1 ms, nó lấy giá trị mới nhất đã nhận của từng luồng, tính lệnh, chặn trong $\pm T_{a,max}(v)$ rồi gửi lệnh về kèm số thứ tự của các tín hiệu đã dùng. Máy tính mô phỏng theo đồng hồ của nó, mỗi bước 1 ms bằng bộ giải bước cố định bậc ba (ode3 của Simulink), và ở mỗi bước đưa lệnh mới nhất đã nhận vào động cơ. Không bên nào chờ bên nào (Hình 5.4). Nhờ số thứ tự, mỗi lệnh có một trễ hiệu dụng $D$, là số bước từ lúc đo $T_{s,m}$ đến lúc lệnh tính từ giá trị đó được đưa vào đối tượng.
 
-[Hình 5.4: Vòng trao đổi dữ liệu trong một bước 1 ms. | Documents/Thesis/figures/Hinh_PIL_VongDuLieu.png@15.8]
+[Hình 5.4: Đường đi của một lệnh và trễ hiệu dụng (sơ đồ; độ lệch pha giữa hai đồng hồ khác nhau ở mỗi lần chạy). | Documents/Thesis/figures/Hinh_PIL_HaiLuong.png@15.8]
 
-5.2.3. Lệnh điều khiển và thời gian tính
+Dữ liệu gồm ba bộ điều khiển trong ba kịch bản đánh giá STEADY, SLIP và WEAVE (mục 4.3), mỗi lần 100 s, cảm biến có nhiễu với seed 99999 (số khởi tạo chuỗi nhiễu), riêng SLIP lặp thêm hai lần, tổng cộng 15 lần chạy. Trước mỗi lần chạy, vòng chạy 2 s không ghi lại, và chỉ tiêu tính từ giây thứ 2. Lần nào máy tính dừng hoặc chậm so với đồng hồ quá 10 ms thì được đo lại; có hai lần như vậy. Chín lần chạy chính đều hết 100.0 s theo đồng hồ máy tính; trong 900 831 nhịp, chip không lỡ nhịp nào và máy tính không mất lệnh nào (Bảng 5.4).
 
-Phép so thứ nhất tách riêng phần tính của bộ điều khiển. Tín hiệu vào của khối bộ điều khiển được ghi lại trong lần chạy MIL, sau đó phát lại cho chip theo từng bước, và lệnh của chip được so với lệnh của MIL ở cùng bước. Hai bên nhận cùng đầu vào nên sai lệch chỉ do cách tính. Dữ liệu gồm ba kịch bản đánh giá STEADY, SLIP và WEAVE (mục 4.3), mỗi kịch bản 100 s, cảm biến có nhiễu với seed 99999 (số khởi tạo chuỗi nhiễu), tổng cộng 300 003 bước cho mỗi bộ. Bảng 5.4 cho sai lệch lệnh và thời gian tính.
+@@W 40 20 20 20
+Bảng 5.4: Số đo thời gian trong chín lần chạy chính. Mỗi cột gộp ba kịch bản của một bộ; tuổi của $v$, $a_y$ là số bước từ lúc đo đến lúc lệnh dùng chúng được đưa vào đối tượng.
+Đại lượng | Map | PID | MapPID
+Thời gian tính và chặn một bước trên chip, trung bình / lớn nhất (µs) | 10.1 / 10.6 | 6.8 / 6.9 | 14.5 / 15.1
+Từ đầu nhịp đến khi có lệnh, lớn nhất (µs) | 12.9 | 9.4 | 17.4
+Chu kỳ nhịp trên chip lệch 1 ms, lớn nhất (µs) | 0.06 | 0.06 | 0.04
+Tải của vi xử lý trong ngắt tính và gửi lệnh (%) | 3.6 | 3.3 | 4.1
+Trễ hiệu dụng $D$ trung bình của mỗi lần chạy (ms) | 2.1 đến 2.7 | 2.3 đến 2.8 | 2.1 đến 2.8
+Trễ hiệu dụng $D$ lớn nhất (ms) | 5 | 5 | 5
+Tuổi trung bình của $v$, $a_y$ (ms) | 6.9 đến 7.5 | 7.1 đến 7.6 | 6.9 đến 7.6
+Số bước máy tính trễ hơn 1 ms (trên 294 003 bước) | 3 | 7 | 9
 
-@@W 13 22 18 15 15 17
-Bảng 5.4: Sai lệch lệnh giữa PIL và MIL khi nhận cùng đầu vào, và thời gian tính một bước trên chip.
-Bộ | Sai lệch lớn nhất của $T_{a,cmd}$ (N·m) | $|T_{a,cmd}|$ lớn nhất của MIL (N·m) | Thời gian tính trung bình (µs) | Thời gian tính lớn nhất (µs) | Lớn nhất so với chu kỳ 1 ms (%)
-Map | $1.4\times10^{-3}$ | 13.4 | 8.1 | 8.9 | 0.89
-PID | $1.5\times10^{-5}$ | 18.4 | 4.6 | 5.0 | 0.50
-MapPID | $1.2\times10^{-3}$ | 17.4 | 12.3 | 13.2 | 1.32
+Bước tính lâu nhất là 15.1 µs ở MapPID, bộ chạy cả hai nhánh, tức khoảng 1.5 % của chu kỳ 1 ms, và nhịp của chip lệch không quá 0.06 µs. Tín hiệu đến chip không đều tuyệt đối, nên ở khoảng 2 % số nhịp chip dùng lại giá trị $T_{s,m}$ của nhịp trước. Đồng hồ của chip, chạy bằng thạch anh riêng, và đồng hồ của máy tính lệch nhau khoảng 67 phần triệu (khoảng 7 ms trong 100 s), tức một đồng hồ độc lập cũng xác nhận vòng trên máy tính chạy đúng thời gian thực. Chương trình chứa cả ba bộ và phần truyền nhận dùng 24 264 byte bộ nhớ Flash (4.6 % của 512 KB) và 3 292 byte RAM cấp phát tĩnh (2.5 % của 128 KB).
+Trễ $D$ trung bình của chín lần là 2.47 ms, gồm bốn phần: chờ tới nhịp kế của chip 0.50 ms, tính trên chip 0.01 ms, truyền qua cổng nối tiếp và USB theo cả hai chiều 1.47 ms, chờ tới bước kế của máy tính 0.49 ms (hai chiều truyền không tách riêng được vì hai bên không chung đồng hồ). Một ECU nhận cảm biến mô-men dạng số cũng có hai phần đầu, tổng khoảng 0.5 ms; hai phần sau, khoảng 2 ms, là của hệ thử. Phần trễ do đường truyền và máy tính thêm vào vì vậy là khoảng 2 ms; trễ riêng của cảm biến và của vòng dòng điện động cơ trên xe không có trong phép thử.
 
-Lệnh của PID trên chip lệch MIL không quá $1.5\times10^{-5}$ N·m. Map và MapPID lệch tới $1.4\times10^{-3}$ và $1.2\times10^{-3}$ N·m, nhiều nhất khoảng 0.02 % của lệnh lớn nhất trong cùng kịch bản. Hai bộ này có khâu bù sớm – trễ pha (3.22), (3.23) mà PID không có. Ở dạng sai phân, đầu ra của khâu là tổng các tích với hệ số 5.86, −11.36 và 5.51, trong khi tổng ba hệ số chỉ là 0.0054; các tích lớn gần như triệt tiêu nhau, và sai số làm tròn của số thực đơn được trạng thái chậm của khâu (hằng số thời gian 94 ms) cộng dồn lại. Giải thích này là ước lượng bậc độ lớn, chưa được tách bằng một phép thử riêng.
-Thời gian tính được đo trên chip bằng bộ đếm chu kỳ xung nhịp, chỉ quanh phần tính của bộ điều khiển, không gồm thời gian truyền. MapPID tốn nhiều nhất vì chạy cả hai nhánh: trung bình 12.3 µs và lớn nhất 13.2 µs, tức 1.32 % của chu kỳ 1 ms. Chương trình chứa cả ba bộ dùng 20 488 byte bộ nhớ Flash (3.9 % của 512 KB) và 2 016 byte RAM cấp phát tĩnh, gồm cả phần dành cho ngăn xếp và vùng nhớ động (1.5 % của 128 KB).
+5.2.3. Phép tính trên chip
+
+Để tách sai lệch do cách tính khỏi sai lệch do thời gian, đầu vào mà chip đã dùng ở từng nhịp được dựng lại từ số thứ tự nó gửi về. Trên chuỗi đầu vào đó, cùng bước tính được chạy trên máy tính bằng số thực kép, và lệnh của hai bên được so ở từng nhịp. Bản số thực kép này khớp lệnh đã chặn của khối Simulink không quá $4.6\times10^{-12}$ N·m trên đầu vào ghi từ MIL; bảng $T_{a,max}(v)$ trên chip lệch khối tra bảng của Simulink không quá $1.3\times10^{-6}$ N·m. Bảng 5.5 gom 15 lần chạy.
+
+@@W 12 15 15 18 25 15
+Bảng 5.5: Sai lệch giữa lệnh trên chip và lệnh tính bằng số thực kép trên cùng đầu vào, 15 lần chạy. Số nhịp bị chặn là số nhịp lệnh đạt giới hạn trợ lực.
+Bộ | Số nhịp | Số nhịp bị chặn | Sai lệch lớn nhất (N·m) | Sai lệch hiệu dụng lớn nhất của một lần (N·m) | $|T_a|$ lớn nhất (N·m)
+Map | 500 494 | 18 | $1.4\times10^{-3}$ | $2.2\times10^{-4}$ | 9.0
+PID | 500 459 | 3 284 | $1.4\times10^{-4}$ | $6.0\times10^{-5}$ | 9.4
+MapPID | 500 455 | 3 393 | $1.3\times10^{-3}$ | $2.3\times10^{-4}$ | 9.4
+
+Trên 1 501 408 nhịp, lệnh của chip lệch không quá $1.4\times10^{-3}$ N·m, khoảng 0.015 % của lệnh lớn nhất, kể cả ở các nhịp bị chặn, khi khâu chống bão hòa làm việc. Map và MapPID lệch nhiều hơn PID. Hai bộ này có khâu bù sớm – trễ pha (3.22), (3.23) mà PID không có. Ở dạng sai phân, đầu ra của khâu là tổng các tích với hệ số 5.86, −11.36 và 5.51, trong khi tổng ba hệ số chỉ là 0.0054; các tích lớn gần như triệt tiêu nhau, và sai số làm tròn của số thực đơn được trạng thái chậm của khâu (hằng số thời gian 94 ms) cộng dồn lại. Giải thích này là ước lượng bậc độ lớn, chưa được tách bằng một phép thử riêng.
 
 5.2.4. So sánh trong vòng kín
 
-Phép so thứ hai chạy vòng kín: MIL và PIL chạy cùng ba kịch bản với cùng chuỗi nhiễu, và mỗi lần chạy được chấm bằng sai số bám $E_{RMS}$ (4.10) và độ ồn $S$ như ở mục 4.3. Chênh lệch tương đối $\Delta$ tính theo (4.12), với A là PIL và B là MIL; $\Delta$ dương nghĩa là PIL có chỉ tiêu lớn hơn.
-PIL chỉ chạy với seed 99999, một trong năm seed của Chương 4, nên các giá trị trong Bảng 5.5 khác giá trị trung bình năm seed ở Chương 4.
+Vòng chạy theo thời gian thực (ký hiệu RT, real time) được so với MIL dùng cùng bộ giải ode3 và cùng chuỗi nhiễu; hai bộ giải của MIL cho $E_{RMS}$ lệch nhau không quá 0.17 % và $S$ không quá 1.1 %. Mỗi lần chạy còn được so với một lần MIL thứ hai, gọi là MIL có trễ: ở mỗi bước, bộ điều khiển trong mô hình nhận $T_{s,m}$ trễ đúng $D$ bước và $v_m$, $a_{y,m}$ trễ đúng tuổi đã đo, còn giới hạn trợ lực và chống bão hòa đặt như trên chip. Sai số bám $E_{RMS}$ (4.10) và độ ồn $S$ tính như ở mục 4.3; chênh lệch tương đối $\Delta$ theo (4.12), với A là RT và B là MIL. Chỉ có seed 99999, một trong năm seed của Chương 4, nên giá trị khác giá trị trung bình năm seed ở Chương 4.
 
-@@W 15 13 12 12 12 12 12 12
-Bảng 5.5: Sai số bám và độ ồn trong vòng kín của MIL và PIL, tính trên khoảng 2 đến 100 s, seed 99999.
-Kịch bản | Bộ | $E_{RMS}$ của MIL (N·m) | $E_{RMS}$ của PIL (N·m) | $\Delta$ (%) | $S$ của MIL (N·m) | $S$ của PIL (N·m) | $\Delta$ (%)
-STEADY | Map | 1.0580 | 1.0580 | −0.007 | 0.1974 | 0.1974 | +0.019
-STEADY | PID | 0.2493 | 0.2493 | 0.000 | 0.5693 | 0.5692 | −0.006
-STEADY | MapPID | 0.2498 | 0.2497 | −0.015 | 0.5210 | 0.5209 | −0.014
-SLIP | Map | 0.6895 | 0.6895 | −0.002 | 0.2024 | 0.2023 | −0.025
-SLIP | PID | 0.2052 | 0.2052 | +0.003 | 0.4992 | 0.4992 | −0.002
-SLIP | MapPID | 0.1973 | 0.1975 | +0.083 | 0.4926 | 0.4929 | +0.054
-WEAVE | Map | 1.4509 | 1.4510 | 0.000 | 0.2894 | 0.2893 | −0.002
-WEAVE | PID | 0.2034 | 0.2034 | +0.004 | 0.8911 | 0.8913 | +0.023
-WEAVE | MapPID | 0.2244 | 0.2244 | +0.009 | 0.7580 | 0.7581 | +0.018
+@@W 14 13 13 15 15 15 15
+Bảng 5.6: Sai số bám $E_{RMS}$ của vòng chạy theo thời gian thực so với MIL, chín lần chạy chính, tính trên khoảng 2 đến 100 s.
+Kịch bản | Bộ | $D$ trung bình (ms) | MIL (N·m) | RT (N·m) | $\Delta$ so MIL (%) | $\Delta$ so MIL có trễ (%)
+STEADY | Map | 2.67 | 1.0579 | 1.0589 | +0.09 | +0.02
+STEADY | PID | 2.80 | 0.2493 | 0.2520 | +1.10 | +0.01
+STEADY | MapPID | 2.81 | 0.2497 | 0.2538 | +1.61 | −0.02
+SLIP | Map | 2.45 | 0.6895 | 0.6922 | +0.40 | −0.01
+SLIP | PID | 2.29 | 0.2053 | 0.2140 | +4.23 | −0.03
+SLIP | MapPID | 2.14 | 0.1976 | 0.2050 | +3.72 | −0.73
+WEAVE | Map | 2.13 | 1.4509 | 1.4531 | +0.15 | −0.01
+WEAVE | PID | 2.54 | 0.2036 | 0.2136 | +4.93 | −0.06
+WEAVE | MapPID | 2.38 | 0.2244 | 0.2363 | +5.28 | −0.05
 
-$E_{RMS}$ của PIL lệch MIL không quá 0.083 % và $S$ không quá 0.054 %, cả hai giá trị lớn nhất đều ở MapPID trong SLIP (Bảng 5.5). Thứ tự của ba bộ theo $E_{RMS}$ và theo $S$ trong từng kịch bản giống nhau giữa MIL và PIL.
-Hình 5.5 vẽ hiệu giữa mô-men trợ lực của PIL và của MIL, $\Delta T_a$, cho MapPID trong SLIP. Phần lớn thời gian hiệu này gần bằng không: 81 % số mẫu lệch dưới 0.01 N·m. Phần còn lại chủ yếu là những xung ngắn, lớn nhất 0.80 N·m ở khoảng giây 42; sau xung lớn nhất đó hai lần chạy còn lệch nhau cỡ 0.1 N·m đến khoảng giây 44.
-Độ cao của các xung phù hợp với việc bộ lượng tử hóa của cảm biến làm tròn sang hai mức khác nhau: khi tín hiệu nằm sát ranh giới giữa hai mức, một chênh lệch rất nhỏ giữa hai lần chạy cũng đủ để $T_{s,m}$ khác nhau một mức. Một mức 0.01 N·m (Bảng 3.1), qua độ lợi tức thời của bộ điều khiển và động cơ trợ lực (3.9), làm $T_a$ thay đổi khoảng 0.28 N·m, và 118 trong 164 xung cao hơn 0.15 N·m nằm trong khoảng 0.24 đến 0.32 N·m. Vì vậy vòng kín được so bằng chỉ tiêu chứ không so từng mẫu.
+@@W 16 16 17 17 17 17
+Bảng 5.7: Độ ồn $S$ của vòng chạy theo thời gian thực so với MIL, cùng các lần chạy và ký hiệu như Bảng 5.6.
+Kịch bản | Bộ | MIL (N·m) | RT (N·m) | $\Delta$ so MIL (%) | $\Delta$ so MIL có trễ (%)
+STEADY | Map | 0.198 | 0.219 | +10.4 | +5.6
+STEADY | PID | 0.571 | 0.608 | +6.5 | +0.2
+STEADY | MapPID | 0.523 | 0.553 | +5.8 | +0.4
+SLIP | Map | 0.204 | 0.209 | +2.4 | +0.7
+SLIP | PID | 0.501 | 0.521 | +4.0 | +0.2
+SLIP | MapPID | 0.495 | 0.526 | +6.2 | +2.6
+WEAVE | Map | 0.290 | 0.326 | +12.5 | +0.9
+WEAVE | PID | 0.894 | 0.962 | +7.6 | 0.0
+WEAVE | MapPID | 0.759 | 0.801 | +5.4 | 0.0
 
-[Hình 5.5: Hiệu mô-men trợ lực giữa PIL và MIL của MapPID trong SLIP. $\Delta T_a=T_{a,PIL}-T_{a,MIL}$, seed 99999, bản ghi 10 ms; vùng xám là các khoảng $\mu<0.8$. | Documents/Thesis/figures/Hinh_PIL_SLIP.png@15.8]
+So với MIL không trễ, vòng chạy theo thời gian thực có $E_{RMS}$ lớn hơn 0.09 đến 5.3 % và $S$ lớn hơn 2.4 đến 12.5 %. So với MIL có trễ, $E_{RMS}$ lệch trong khoảng −0.73 đến +0.02 %, còn $S$ lệch không quá 2.6 %, trừ Map trong STEADY (+5.6 %). Lần chạy đó cũng là lần nhịp của chip và bước của máy tính lệch pha nhiều nhất: ở 37 % số bước, máy tính nhận lại lệnh của nhịp trước hoặc bỏ qua một nhịp, trong khi mô hình tính đều một lần mỗi bước. Đây nhiều khả năng là nguyên nhân, nhưng chưa được tách bằng một phép thử riêng. Như vậy phần lớn khác biệt giữa MIL và cách chạy theo thời gian thực đến từ trễ của vòng.
+Thứ tự của ba bộ theo $E_{RMS}$ giống MIL trong mọi kịch bản và mọi lần chạy. Thứ tự theo $S$ cũng giống, trừ giữa PID và MapPID trong SLIP: hai giá trị này chỉ cách nhau khoảng 1 % ở cả MIL lẫn khi chạy thật, và thứ tự đảo ở một trong ba lần chạy. Ba lần chạy SLIP của cùng một bộ cho $E_{RMS}$ cách nhau tối đa 1.7 % và $S$ tối đa 1.9 %; so với MIL có trễ của từng lần, cả 15 lần lệch không quá 1.7 % ở $E_{RMS}$ và 5.6 % ở $S$.
+Hình 5.5 cho thấy điều đó theo thời gian ở MapPID trong WEAVE. So với MIL không trễ, hiệu mô-men trợ lực có giá trị hiệu dụng 0.50 N·m và các xung tới 8.5 N·m ở những lúc mô-men đổi nhanh nhất, khi chỉ cần lệch vài mili giây là hai tín hiệu đã cách xa nhau. So với MIL có trễ, giá trị hiệu dụng còn 0.059 N·m và xung lớn nhất 0.92 N·m. Trên chín lần chạy chính, giá trị hiệu dụng của hiệu này giảm từ 0.19 đến 0.66 N·m xuống còn 0.038 đến 0.18 N·m.
 
-Phép thử này chỉ kiểm việc cài đặt và thời gian tính của bộ điều khiển. Vòng kín chạy chờ từng bước với một chuỗi nhiễu, chưa có cảm biến, động cơ hay mạng truyền thông thật trong vòng; những phần đó thuộc thử nghiệm HIL (Hardware-in-the-Loop, phần cứng trong vòng).
+[Hình 5.5: Hiệu mô-men trợ lực $\Delta T_a$ của MapPID trong WEAVE: vòng chạy theo thời gian thực trừ MIL không trễ (trên) và trừ MIL có trễ đã đo (dưới). | Documents/Thesis/figures/Hinh_PIL_SaiLechVongKin.png@15.8]
+
+5.2.5. Ảnh hưởng của trễ vòng
+
+Trễ trung bình 2.1 đến 2.8 ms ở trên là của hệ thử, không phải của một ECU cụ thể. Để biết vòng điều khiển chịu được trễ đến đâu, MIL được chạy thêm với một khâu trễ thuần 1, 2, 3, 5 và 10 ms trên mô-men trợ lực đã chặn đưa vào đối tượng, cho ba bộ trong ba kịch bản (Bảng 5.8).
+
+@@W 16 14 14 14 14 14 14
+Bảng 5.8: Mức tăng lớn nhất của sai số bám và độ ồn trong ba kịch bản khi vòng bị trễ thêm, so với không trễ (MIL, seed 99999).
+Trễ thêm (ms) | Map: $\Delta E_{RMS}$ (%) | Map: $\Delta S$ (%) | PID: $\Delta E_{RMS}$ (%) | PID: $\Delta S$ (%) | MapPID: $\Delta E_{RMS}$ (%) | MapPID: $\Delta S$ (%)
+1 | 0.1 | 5.2 | 2.1 | 2.9 | 1.8 | 2.0
+2 | 0.3 | 11 | 4.1 | 5.9 | 4.2 | 4.4
+3 | 0.5 | 19 | 6.6 | 9.1 | 6.9 | 7.1
+5 | 1.0 | 34 | 12 | 17 | 14 | 45
+10 | 2.9 | 166 | 94 | 149 | 112 | 285
+
+Đến 3 ms, $E_{RMS}$ tăng không quá 6.9 %, và thứ tự ba bộ theo cả hai chỉ tiêu giữ như khi không trễ; trễ trung bình đo trên hệ thử nằm trong khoảng này. Từ 5 ms, thứ tự theo $S$ giữa PID và MapPID đảo ở STEADY và SLIP. Ở 10 ms, PID và MapPID tăng $E_{RMS}$ tới 94 % và 112 %, tăng $S$ tới 149 % và 285 %, thứ tự theo $E_{RMS}$ của hai bộ này đảo ở SLIP. Hình 5.6 cho thấy nguyên nhân ở một đoạn của STEADY: khi người lái trả vô-lăng nhanh, vòng có trễ 10 ms dao động giữa hai giới hạn trợ lực, còn trễ 3 ms cho đáp ứng gần giống trường hợp không trễ. Ở Map, $E_{RMS}$ ít đổi (tăng tối đa 2.9 %) nhưng $S$ cũng tăng mạnh ở 10 ms, tới 166 %.
+
+[Hình 5.6: Mô-men trợ lực của MapPID khi người lái trả vô-lăng ở giây 39 của STEADY, với trễ vòng thêm 0, 3 và 10 ms (MIL, seed 99999). | Documents/Thesis/figures/Hinh_PIL_TreVong.png@15.8]
+
+Về phạm vi, phần của ECU trong hệ thử giống trên xe ở cách chia phần mềm, nhịp riêng của chip, việc lấy giá trị mới nhất lệch pha với nơi gửi và thời gian tính. Đường tín hiệu qua USB thì chậm và rung hơn đường nối trực tiếp trên xe, nên về phần đường truyền các kết quả ở trên nghiêng về phía bất lợi. Cách gửi tín hiệu tương ứng một cảm biến mô-men dạng số; cảm biến dạng tương tự được ECU lấy mẫu ngay trong nhịp tính sẽ gần MIL hơn. Chip chỉ chạy phần điều khiển, chưa có các tác vụ khác của ECU như truyền thông, chẩn đoán lỗi và an toàn; người lái đặt trước góc vô-lăng; cảm biến và động cơ là mô hình, chu kỳ 10 ms của $v$, $a_y$ là giả định; các phép đo dùng một seed, một board và một máy tính. Bước tiếp theo là thử nghiệm HIL (Hardware-in-the-Loop, phần cứng trong vòng), trong đó đối tượng chạy trên một thiết bị thời gian thực riêng và nối với chip bằng đúng loại tín hiệu của xe.

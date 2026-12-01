@@ -42,3 +42,15 @@ Tạo 2026-11-25 (gói PIL_FW). Điện áp mục tiêu đo bằng ST-LINK: 2.90
 
 - Nạp bằng CubeIDE (Run/Debug trên cấu hình Debug hoặc Release, ST-LINK) hoặc bằng CubeProgrammer: `STM32_Programmer_CLI -c port=SWD freq=4000 -d PIL/f411/Release/f411.elf -v -rst`.
 - Thử liên kết: MATLAB `cd PIL; setup_pil; pil_ping('COMx')` (dùng .NET `System.IO.Ports.SerialPort`, khoảng 2 ms mỗi vòng) (COMx là cổng của CP2102 trong Device Manager). `pil_ping('selftest')` kiểm CRC và khung gói tin không cần board.
+
+## Chế độ thời gian thực (2026-12-01)
+
+- Firmware nạp đêm 30/11 có cả hai chế độ: chờ từng bước (kiểm trùng từng bit số đo 25/11) và thời gian thực (`PIL/f411/Core/Src/pil_rt.c`). Nối dây không đổi.
+- Chân PD13 (LED cam): lên mức cao từ lúc vào ngắt 1 kHz đến khi khung lệnh đã xếp hàng gửi; dùng cho máy hiện sóng hoặc logic analyzer nếu cần đo ngoài (chưa đo).
+- TIM2 ưu tiên 0, nhận USART2 qua DMA1 Stream5, gửi qua DMA1 Stream6 (kênh 4). Chip tự dừng nhịp sau 3 s không có đầu vào.
+- Sao lưu Flash ngay trước khi nạp bản này: `Desktop/Adaptive-EPS_backup_2026-11-30_PIL_truoc_RT/flash_truoc_RT.bin` (PC). Trả board vẫn nạp lại `board_flash_original.bin`.
+
+## Chế độ ECU thời gian thực (2026-12-01 trưa; dùng cho luận văn)
+
+- Firmware nạp 01/12 11:14: thêm chế độ ECU (chip chạy cả giới hạn trợ lực và phép chặn; nhận T_s mỗi 1 ms, v và a_y mỗi 10 ms). Hai chế độ cũ vẫn còn. Nối dây, chân PD13, DMA, TIM2 như mục trên.
+

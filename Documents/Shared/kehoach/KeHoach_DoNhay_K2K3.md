@@ -149,7 +149,7 @@ Người dùng nhận xét: đổi xe thì thông số đổi theo bộ, không 
 
 Kiểm được trong mã: `load_derived.m` tính lại $F_{zf}$, $F_{zr}$ theo $m$, $l_f$, $l_r$, nhưng $C_{\alpha f}$, $C_r$ là hằng số, nên đổi tải phải đổi độ cứng lốp theo công thức; `make_ta_max.m` tính $T_{a,max}$ từ thông số xe, phải giữ bảng danh định.
 
-### 5.6. Máy chạy — TÍNH SAU
+### 5.6. Máy chạy — ĐÃ CHỐT 02/12/2026 00:06: PC, TEMP `D:/sim_tmp/robust2`, bộ đệm `D:/sim_cache/robust2`
 
 Laptop (chỉ ổ C, bộ đệm `C:\sim_cache\robust`) hay PC. Cần trước khi xuất 28 ca và trước khi chạy K3.
 
@@ -157,13 +157,51 @@ Laptop (chỉ ổ C, bộ đệm `C:\sim_cache\robust`) hay PC. Cần trước k
 
 Dùng mức 0.2 N·m [7] và 0.3 N·m [2] làm mốc tham khảo cho phần nhanh của $T_s$; xuất thêm 28 ca 1 ms. Vì [2], [7] không nói cách đo biên độ: báo cả RMS và biên độ đỉnh của phần nhanh, **xếp loại theo biên độ đỉnh** (chặt hơn), **chỉ trên các cửa sổ giữ cua** (ngoài cửa sổ giữ, phần lọc cao qua lẫn phản ứng với lệnh lái nhanh); kịch bản không có cửa sổ giữ thì báo số, không xếp loại. Giới hạn phải ghi trong bài: đó là mức các tác giả dùng, không phải ngưỡng cảm nhận đo bằng thí nghiệm; họ không nêu đo đỉnh hay hiệu dụng, cũng không nêu dải tần.
 
-### 5.8. Số seed cho K3 — CHƯA CHỐT
+### 5.9. Bảng giá trị K3 (K3-1, 02/12/2026 00:10) — CHỜ DUYỆT (K3-2)
+
+Bản nháp: `Result/Compare/Robust_v2/Robust2_ranges.csv`. Nguồn đã đọc tại bản gốc: Pacejka, Tyre and Vehicle Dynamics, Eq. (4.E25) tr. 187 và Bảng A3.1 tr. 629 (lốp 205/60R15, 2.2 bar, $F_{z0}=4000$ N, $p_{Ky2}=2.130$, $p_{Ky4}=2$) cho độ cứng góc trượt theo tải đứng; FMVSS 138 S4.2(a) (đèn cảnh báo ở mức thiếu 25 % áp suất khuyến nghị); Schmeitz, Besselink và cộng sự 2005 (dạng công thức có áp suất, tr. 15 bản TU/e; đo 2.0-2.8 bar, dùng được trong khoảng 1 bar), bài này không cho số $p_{py1}$, $p_{py2}$. Chưa đọc được tại bản gốc: Quy định EU 1230/2012 (75 kg mỗi người đặt tại điểm R; legislation.gov.uk và EUR-Lex trả trang rỗng). Không có nguồn: ma sát cột lái theo nhiệt độ, lão hóa (chỉ có bằng sáng chế, diễn đàn) nên bỏ `col_lo`, `col_hi`, ghi giới hạn. Vị trí hàng ghế là giả định của luận văn. Hệ số áp suất chỉ có trong tệp lốp ví dụ của Simscape (245/60R16, không ghi nguồn đo); với hệ số đó, lốp thiếu 25 % áp suất lại CỨNG hơn khoảng 14-15 %.
+
+### 5.8. Số seed cho K3 — ĐÃ CHỐT 02/12/2026 00:06: cách A, đủ 5 seed 99995-99999 cho mọi biến thể
 
 Quy tắc 5.1 chỉ gọi hai bộ là khác khi cùng dấu ở cả 5 seed, nên biến thể chỉ chạy seed 99999 thì không kết luận được "khác". Hai cách:
 - **A (đề xuất):** chạy đủ 5 seed cho cả 6 biến thể: 90 lượt (biến thể, bộ), khoảng 10 giờ một tiến trình nếu mỗi lượt chạy hai lần (khoảng 5 giờ nếu bộ chạy riêng của khung ghi chỉ tiêu và 1 ms trong một lần), chạy qua đêm 01/12.
 - **B:** seed 99999 cho mọi biến thể; chỉ biến thể làm thứ hạng đổi hoặc chênh sát ranh giới xếp loại cảm nhận mới chạy đủ 5 seed; biến thể còn lại chỉ báo chênh lệch, không gọi "khác".
 
 Ghi chú cho khung THESIS (không sửa hộ): cập nhật `KeHoach_GopY_2811.md` và `Tracking/CLAUDE.md` rằng K2, K3 gộp vào khung ROBUST, không mở khung METRIC.
+
+## 6. Kế hoạch chạy K3 (bản chạy; khung COMMON viết 01/12/2026, khung ROBUST thực hiện)
+
+Mục này thay mục 4 (lịch cũ đã trễ) cho phần K3 và sửa các chỗ cũ của mục 1, 3. Mọi điều đã chốt ở mục 3 và 5 giữ nguyên. Hai quyết định còn treo có đề xuất ở 6.1; người dùng chốt khi mở khung.
+
+### 6.0. Sửa chỗ cũ
+
+- Bản lẻ KHÔNG ghi vào `Documents/Thesis/draft/` (quy tắc mỗi thư mục chương đúng bốn file; `draft/v3/cho_gop/` không còn). Ghi vào `Result/Compare/Robust_v2/banle/K3_donhay.txt`, đúng cú pháp `ch*.txt` (đầu `tools/txt2docx.py`), số mục, hình, bảng đánh tạm 4.8.x. Khung THESIS ghép vào `draft/ch4/ch4.txt`.
+- `Documents/Shared/KeHoach_DoBenThamSo.txt` đã xóa (bản cũ: `git show 35914ef:Documents/Shared/KeHoach_DoBenThamSo.txt`, mục 3 có các bẫy khi đổi biến); không ghi dòng trỏ vào file đó nữa.
+- Mã v1 (`robust_variants.m`, `run_robust_cases.m`, `summarize_robust.m`, `plot_robust.m`) giữ nguyên để tái lập bản 1; mã mới đặt tên `robust2_*.m` trong `Model/shared/Sim/script/`, có thể chép khung từ mã v1.
+- Kết quả: `Result/Compare/Robust_v2/<biến thể>/` (không ghi vào `Result/Compare/Robust/`).
+
+### 6.1. Hai quyết định còn treo (đề xuất, người dùng chốt)
+
+- **5.6 Máy: đề xuất PC** (i7-13700F, ổ D cho TEMP và bộ đệm: `D:\sim_tmp\robust2`, `D:\sim_cache\robust2`; ổ C chỉ còn vài GB). Ràng buộc: khung VERIFY_P2 đang đo thời gian thực của PIL trên cùng PC; khi K3 chạy nhiều tiến trình MATLAB thì phép đo đó bị nhiễu. Hai khung thống nhất giờ chạy (đề xuất K3 chạy đêm 01/12 sang sáng 02/12, PIL không đo thời gian thực trong giờ đó). Phương án lùi: laptop (bộ đệm `C:\sim_cache\robust2`).
+- **5.8 Số seed: đề xuất A (đủ 5 seed 99995-99999 cho mọi biến thể)**, vì quy tắc 5.1 chỉ gọi "khác" khi cùng dấu ở cả 5 seed; chạy B thì phần lớn kết luận chỉ là "chênh", không có kết luận "khác". Chi phí: tối đa 6 biến thể × 3 bộ × 5 seed = 90 lượt (biến thể, bộ), mỗi lượt ba kịch bản; chạy ba tiến trình song song (mỗi tiến trình một bộ điều khiển) thì khoảng 3.5-4.5 giờ. Tín hiệu 1 ms (phần nhanh của $T_s$, mục 2.2): ghi cùng lần chạy nếu được; nếu không đủ giờ thì chỉ seed 99999.
+
+### 6.2. Các bước
+
+| Bước | Việc | Đầu ra | Điều kiện qua bước | Hạn đề xuất |
+|---|---|---|---|---|
+| K3-0 | Đọc mục 0, 1, 3, 5, 6 của file này; đọc nhật ký ROBUST; chốt 6.1 với người dùng; hẹn giờ máy với khung VERIFY_P2 | dòng chốt ở mục 5 | người dùng trả lời 6.1 | 01/12 trưa |
+| K3-1 | Tìm nguồn cho bảng 3.2, mỗi đại lượng một khoảng, đọc tại bản gốc (số trang, phương trình); ứng viên ở `References/`: Pacejka (độ cứng góc trượt theo tải đứng trong Magic Formula), Rajamani, Mehrabi, Lee 2018 (ma sát cột lái), ADAC hoặc auto-data (tải trọng cho phép, khối lượng người) | `Robust2_ranges.csv` (biến thể, đại lượng, danh định, giá trị, nguồn, trang) và bảng tóm tắt trong nhật ký | mỗi giá trị có nguồn đã đọc, hoặc ghi rõ là giả định của luận văn kèm lý do; nguyên nhân nào không có nguồn tới 16:00 thì bỏ, ghi là giới hạn | 01/12 16:00 |
+| K3-2 | **Người dùng duyệt bảng giá trị** | dòng "đã duyệt" ở mục 5 | người dùng nói duyệt | 01/12 17:00 |
+| K3-3 | Viết `robust2_variants.m` (bảng biến thể, công thức đặt tải ở 3.2), `robust2_run.m` (chạy tiếp được: bỏ qua lượt đã có file; ghi tiến độ), `robust2_check.m` | mã | grep xác nhận `load_map`, `load_pid`, `load_mappid`, `load_ref`, `load_assistlimit` không tính gì từ $m$, $C_\alpha$, $T_f$ (nếu có: dừng, hỏi người dùng) | 01/12 19:00 |
+| K3-4 | Kiểm trước khi chạy dài: R0 (biến trong workspace đúng bảng, lệch < 1e-12; biến ngoài biến thể đúng danh định), R1 (xe danh định chạy lại trùng `Result/Controllers/<Ctrl>/Cases_ssw/` seed 99999), chạy thử một biến thể một bộ | `Robust2_R0R1.txt` | R0, R1 đạt | 01/12 20:00 |
+| K3-5 | Chạy đủ theo 6.1, ba tiến trình nền; mỗi lần `sim` xong gọi `Simulink.sdi.clear`; theo dõi dung lượng ổ | `Result/Compare/Robust_v2/<biến thể>/` | R2 (mỗi biến thể khác danh định), R3 (đủ kịch bản, cửa sổ, seed); lỗi mô phỏng lẻ thì ghi lại và chạy tiếp | 02/12 sáng |
+| K3-6 | Tổng hợp theo 3.4: chênh so với danh định từng seed, quy tắc 5.1, thứ hạng ba bộ, xếp loại cảm nhận theo 2.1 (JND [26]) và 2.2 (mốc 0.2-0.3 N·m), tỉ lệ thời gian chạm $T_{a,max}$; một hình | `Robust2_summary.csv/.txt`, hình `Robust2_*.png` | mọi số trong bản tóm tắt sinh từ csv | 02/12 tối |
+| K3-7 | Viết bản lẻ mục 4.8 (khoảng 2 trang: bảng nguyên nhân, giá trị, nguồn; một hình; kết luận cả khi MapPID kém), câu đề xuất cho 1.6.2, 6.1, 6.2; danh sách tài liệu mới ghi [MỚI] | `Result/Compare/Robust_v2/banle/K3_donhay.txt` | văn gọn theo góp ý của thầy (câu ngắn, không lặp); mọi số có trong csv | 03/12 trưa |
+| K3-8 | Cập nhật file này (mục 5, nhật ký), `KeHoach_LuanVan.md` (có ngày giờ, mục 7), nhật ký ROBUST; commit chỉ file của khung khi người dùng bảo | | | sau mỗi bước |
+
+### 6.3. Không làm
+
+Không chọn lại bộ điều khiển, không sửa bảng mô-men lái mục tiêu, $T_{a,max}$, model, `.json`, `run_cases.m`; không đổi $t_0$, $e_c$; không chạy "xe khác"; không thêm biến thể ngoài bảng 3.2 đã duyệt.
 
 ## Nhật ký thay đổi
 
@@ -172,3 +210,6 @@ Ghi chú cho khung THESIS (không sửa hộ): cập nhật `KeHoach_GopY_2811.m
 - 2026-11-29: Lượt 13: chốt 5.1 và 5.2; thêm 5.7.
 - 2026-11-29: Lượt 14: chốt 5.7; đề xuất cách lấy biến thể theo nguyên nhân.
 - 2026-11-29: Lượt 15: chốt 5.3 (theo nguyên nhân, gộp điểm 4, 5) và cách đo ở 5.7; viết lại mục 3 và 4; máy tính sau; thêm 5.8.
+- 01/12/2026 10:36: khung COMMON thêm mục 6 (kế hoạch chạy K3): sửa đường dẫn cũ, đề xuất cho 5.6 (PC, hẹn giờ với PIL) và 5.8 (A, năm seed), bước K3-0 đến K3-8 kèm hạn.
+- 02/12/2026 00:06: khung ROBUST, K3-0: người dùng chốt 5.6 (PC, ổ D) và 5.8 (cách A, 5 seed). Giờ máy lúc bắt đầu K3 là 01/12 23:55, đã quá hạn 16:00 của K3-1; tiếp tục K3-1 ngay.
+- 02/12/2026 00:10: khung ROBUST, K3-1: thêm 5.9 (bảng giá trị nháp, nguồn đã đọc và chưa đọc), bỏ biến thể cột lái vì không có nguồn; chờ duyệt.

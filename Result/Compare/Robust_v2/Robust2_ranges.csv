@@ -1,0 +1,17 @@
+variant,quantity,nominal,value,unit,source,where,status
+load_full,dm_occupants,0,375,kg,"EU Reg. 1230/2012 Annex I Part A 2.6.2.1-2.6.2.2 (75 kg per passenger at R point), 5 seats","only search snippet, original NOT read (legislation.gov.uk and EUR-Lex returned empty)",PENDING_USER
+load_full,x_front_row,-,1.10,m behind front axle,thesis assumption (front R point at CG),none,PENDING_USER
+load_full,x_rear_row,-,2.00,m behind front axle,thesis assumption (rear R point 0.68 m ahead of rear axle),none,PENDING_USER
+load_full,luggage,0,0,kg,no source read; left out,none,PENDING_USER
+load_full,m,1573,1948,kg,formula 3.2 of plan,-,computed
+load_full,l_f,1.10,1.2040,m,formula 3.2 of plan,-,computed
+load_full,l_r,1.58,1.4760,m,formula 3.2 of plan,-,computed
+load_full,I_z,2873,3034.2,kg.m^2,formula 3.2 of plan (parallel axis),-,computed
+load_full,C_alpha_f,160000,172176,N/rad,"Pacejka, Tyre and Vehicle Dynamics, Eq. (4.E25) book p.187; Table A3.1 book p.629 (205/60R15, 2.2 bar, Fzo=4000 N, pKy2=2.130, pKy4=2)",References/Tyre and Vehicle Dynamics.pdf PDF p.202 and p.644,computed (factor 1.0761)
+load_full,C_r,160000,196864,N/rad,same as above,same,computed (factor 1.2304)
+tire_press,dp_i,0,-0.25,-,"FMVSS 138 S4.2(a), 49 CFR 571.138: warning lamp at 25 % below recommended cold pressure",law.cornell.edu/cfr/text/49/571.138 (read),PENDING_USER
+tire_press,C_alpha factor (form),1,-,-,"Schmeitz, Besselink, de Hoogh, Nijmeijer 2005, Reifen Fahrwerk Fahrbahn pp.201-225, cornering stiffness equation p.15 of TU/e PDF; tested 2.0-2.8 bar, valid ~1 bar",pure.tue.nl/ws/files/1689943 (read),read
+tire_press,PPY1 PPY2,-,-0.6249 -0.0654,-,"MathWorks Simscape demo tire file sm_car_heave_roll_tire_245_60_R16.tir (no measurement provenance)",MATLAB R2023a toolbox/physmod/sm/smdemos,WEAK
+tire_press,C_alpha_f,160000,183344,N/rad,computed (factor 1.1459),-,PENDING_USER
+tire_press,C_r,160000,182752,N/rad,computed (factor 1.1422),-,PENDING_USER
+col,T_f,2,-,N.m,no source found for friction vs temperature or ageing (web search: patents and forums only),-,DROP (limitation)

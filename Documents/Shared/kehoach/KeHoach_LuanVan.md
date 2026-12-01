@@ -1,5 +1,9 @@
 # Kế hoạch và hiện trạng luận văn
 
+**Cập nhật lần cuối: 02/12/2026 00:12** (chi tiết ở mục 7).
+
+**Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
+
 File duy nhất ghi kế hoạch chung của luận văn (gộp 29/11/2026 từ dàn ý, tiến độ và kế hoạch góp ý cũ). Việc của từng chương ghi ở `Documents/Thesis/draft/<thư mục>/<tên>.md`. Quy tắc viết ở `Tracking/CLAUDE.md`. Phản biện giả định: `Documents/Shared/phanbien/PhanBien_LuanVan.md`.
 
 ## 1. Cấu trúc thư mục
@@ -16,19 +20,23 @@ Documents/Thesis/
 
 Dựng: `C:/Users/ADMIN/anaconda3/python.exe -I -X utf8 tools/build_thesis.py` (chỉ ghép `luanvan.txt`); thêm `--docs` để xuất Word, PDF từng thư mục và cả luận văn (cần Word, vài phút); `--only ch1,luanvan` để xuất một phần. Số tài liệu trong nguồn là số nháp (khối `refs` của `others.txt`), script đánh lại theo thứ tự trích.
 
-## 2. Hiện trạng (29/11)
+## 2. Hiện trạng (cập nhật 02/12/2026 00:12)
 
-Bản sáu chương đầy đủ, khoảng 96 trang, Word 0 vấn đề. Đã làm theo góp ý: tên đề tài mới và họ Trầm; bỏ mục độ bền vững và hình rối; Chương 5 chỉ còn Golf và PIL chờ từng bước; Chương 1 viết lại (tình hình, khoảng trống, mục tiêu, phạm vi, phương pháp, đóng góp, cấu trúc); phản biện B1, B2, B3, B6, B9, B16 đã sửa chữ.
+- Bản sáu chương đầy đủ; bản cả quyển `luanvan.docx/.pdf` dựng 29/11 14:07, khoảng 96 trang, Word 0 vấn đề.
+- Đã làm theo góp ý: tên đề tài mới và họ Trầm; bỏ mục độ bền vững và hình rối; Chương 5 chỉ còn Golf và PIL chạy chờ từng bước; phản biện B1, B2, B3, B6, B9, B16 đã sửa chữ.
+- Chương 1 viết lại gọn tối 29/11 theo góp ý "ngôn ngữ dài dòng": 8 trang (cũ 10), đóng góp đứng trước cấu trúc luận văn. Mới có ở `draft/ch1/`, CHƯA ghép vào `luanvan.docx/.pdf`.
+- Tóm tắt và Chương 2-6 chưa rút gọn theo góp ý trên.
+- Đã commit hiện trạng 02/12/2026 trên PC (chưa push), gồm Chương 1 mới, mục 5.2 bản chạy như ECU, mã và kết quả PIL, nhật ký các khung, bảng nháp K3.
 
 ## 3. Góp ý buổi báo cáo 28/11 và việc còn mở
 
 | Gói | Góp ý | Trạng thái | Nơi ghi chi tiết | Vào luận văn |
 |---|---|---|---|---|
-| K1 | Vi điều khiển chưa chạy thời gian thực, đo thời gian trên chip | chờ làm; quyết định giữ hay bỏ 5.2 ngày 04/12 | `PIL/docs/KeHoach_PIL.md` mục 11, `draft/ch5/ch5_2/ch5_2.md` | 5.2 |
-| K2 | Phương pháp đánh giá, chênh lệch có ý nghĩa không | kế hoạch xong, chờ chốt | `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md` | thay mục 4.3 |
-| K3 | Độ nhạy theo thông số xe, khoảng có nguồn | kế hoạch xong, chờ chốt | như trên | mục mới trước kết luận Chương 4 |
+| K1 | Vi điều khiển chưa chạy thời gian thực, đo thời gian trên chip | chip chạy phần điều khiển của ECU theo thời gian thực, đo xong 01/12; 02/12 người dùng chốt giữ 5.2, làm gọn khoảng 5 trang và sửa sáu điểm tự phản biện (VERIFY_P2 Lượt 65), hạn tối 03/12; chưa sửa; bỏ 5.2 chỉ khi không kịp (xét 04/12) | `PIL/docs/KeHoach_PIL.md` mục 11, `draft/ch5/ch5_2/ch5_2.md` | 5.2 |
+| K2 | Phương pháp đánh giá, chênh lệch có ý nghĩa không | đã chốt phần chính 29/11; khung ROBUST đang làm (người dùng báo 02/12) | `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md` | thay mục 4.3 |
+| K3 | Độ nhạy theo thông số xe, khoảng có nguồn | kế hoạch chạy K3-0 đến K3-8 thêm 01/12 (mục 6 của file chi tiết); đề xuất PC và năm seed, chờ người dùng chốt; chưa tìm nguồn, chưa chạy | như trên | mục mới trước kết luận Chương 4 |
 | K4 | Repo chia sẻ cho thầy | chưa làm: repo mới sinh bằng script từ danh sách file; không đưa `References/` (bộ JKK không giấy phép, PDF có bản quyền) và `Tracking/` | đây | Phụ lục B (đường dẫn, nếu muốn) |
-| K5 | Chương 1 và các loại EPS | xong (chờ người dùng đọc) | `draft/ch1/ch1.md` | đã vào |
+| K5 | Chương 1 và các loại EPS | viết lại gọn 29/11, chờ người dùng đọc | `draft/ch1/ch1.md` | chưa ghép bản mới |
 
 Các khung nộp bản lẻ viết đúng định dạng `ch*.txt`; khung THESIS ghép vào thư mục chương tương ứng.
 
@@ -40,8 +48,19 @@ Các khung nộp bản lẻ viết đúng định dạng `ch*.txt`; khung THESIS
 
 ## 5. Việc người dùng
 
-Các ô `[điền]` (xem `draft/others/others.md`); đơn đổi tên đề tài phải khớp tên mới; cho biết có đổi đề mục Chương 5, 6 theo mục lục duyệt 26/11 không.
+Đọc Chương 1 bản mới (`draft/ch1/ch1.pdf`); các ô `[điền]` (xem `draft/others/others.md`); đơn đổi tên đề tài phải khớp tên mới; cho biết có đổi đề mục Chương 5, 6 theo mục lục duyệt 26/11 không.
 
 ## 6. Mục lục duyệt ngày 26/11 (tham chiếu)
 
 C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đề xuất MapPID; C4 Mô phỏng và đánh giá; C5 Thực nghiệm kiểm chứng (5.1.1 Dữ liệu thử nghiệm, 5.1.2 Phương pháp kiểm chứng, 5.1.3 Kết quả Golf, 5.1.5 Nhận xét; 5.2.1 Cấu hình thử nghiệm, 5.2.2 Vòng hở và thời gian tính, 5.2.3 Vòng kín, 5.2.4 Nhận xét; 5.3); C6 Kết luận và hướng phát triển (6.2 Hạn chế của đề tài). Đề mục Chương 5, 6 hiện tại còn khác danh sách này; Chương 1 đã đổi theo ý người dùng ngày 29/11.
+
+## 7. Nhật ký cập nhật (mới nhất ở trên)
+
+| Ngày giờ | Khung | Thay đổi |
+|---|---|---|
+| 02/12/2026 00:12 | COMMON | K1: người dùng chốt phương án B cho mục 5.2; cập nhật mục 2 và dòng K1; commit hiện trạng. |
+| 02/12/2026 00:10 | COMMON | K2: ghi khung ROBUST đang làm (người dùng báo). |
+| 02/12/2026 00:10 | ROBUST | K3-1: tìm nguồn bảng 3.2, bản nháp `Result/Compare/Robust_v2/Robust2_ranges.csv`; ma sát cột lái không có nguồn (bỏ, ghi giới hạn); chờ người dùng quyết vị trí tải, áp suất lốp và duyệt (K3-2). |
+| 02/12/2026 00:06 | ROBUST | K3-0: người dùng chốt máy chạy PC (TEMP, bộ đệm ổ D) và đủ 5 seed 99995-99999 cho mọi biến thể (mục 5.6, 5.8 của `KeHoach_DoNhay_K2K3.md`). |
+| 01/12/2026 10:36 | COMMON | K3: thêm kế hoạch chạy (mục 6 của `KeHoach_DoNhay_K2K3.md`), cập nhật dòng K3 ở mục 3. |
+| 30/11/2026 22:34 | COMMON | Đặt quy tắc ghi ngày giờ và mở bảng này; cập nhật mục 2 (Chương 1 viết lại, chưa ghép, chưa commit), trạng thái K1, K2, K3, K5 ở mục 3 theo nhật ký các khung ngày 29/11, thêm việc đọc Chương 1 ở mục 5. |

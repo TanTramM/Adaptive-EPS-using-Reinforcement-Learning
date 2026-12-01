@@ -1,0 +1,5 @@
+File,Ticks,Outputs_differ,MaxAbs_diff_Nm
+PIL_RT_Map_SLIP_main_s99999.mat,100089,0,0
+PIL_RT_PID_SLIP_main_s99999.mat,100087,0,0
+PIL_RT_MapPID_SLIP_main_s99999.mat,100088,0,0
+PIL_RT_MapPID_SLIP_raw_s99999.mat,100082,0,0
