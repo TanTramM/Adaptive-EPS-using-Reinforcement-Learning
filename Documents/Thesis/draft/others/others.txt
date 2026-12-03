@@ -126,7 +126,6 @@ EPS | Electric Power Steering, hệ trợ lực lái điện
 ESC | Electronic Stability Control, hệ ổn định điện tử
 FHWA | Federal Highway Administration, Cục Đường cao tốc Liên bang Hoa Kỳ
 HIL | Hardware-in-the-Loop, thử có phần cứng trong vòng
-HILS | Hardware-In-the-Loop Simulation, mô phỏng có phần cứng trong vòng
 JKK | Trung tâm Nghiên cứu Công nghiệp Xe của Đại học Széchenyi István, nơi công bố bộ số đo của xe Golf
 JND | Just Noticeable Difference, ngưỡng phân biệt: độ chênh nhỏ nhất mà người lái nhận ra
 Map | Bộ điều khiển gồm bản đồ trợ lực và khâu bù sớm – trễ pha

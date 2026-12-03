@@ -1,0 +1,19 @@
+{
+  "caster": "góc caster",
+  "axis": "trục quay đứng",
+  "vertical": "phương thẳng đứng",
+  "vertical2": "qua tâm bánh",
+  "topmount": "gối đỡ trên của giảm chấn",
+  "balljoint": "khớp cầu dưới",
+  "balljoint2": "(khuất sau bánh)",
+  "travel": "chiều xe chạy",
+  "ec": "{\\ite}_{\\itc}  (thành phần cơ khí)",
+  "keyA": "{\\itA}: trục quay đứng cắt mặt đường",
+  "keyP": "{\\itP}: tâm vùng tiếp xúc của lốp",
+  "titleA": "(a)  Góc trượt nhỏ: {\\itt}_{\\itp} dài",
+  "titleB": "(b)  Góc trượt lớn: {\\itt}_{\\itp} ngắn lại",
+  "adh": "gai lốp còn bám",
+  "sli": "gai lốp trượt",
+  "plane": "mặt phẳng bánh",
+  "tyre": "bao lốp nhìn từ trên"
+}

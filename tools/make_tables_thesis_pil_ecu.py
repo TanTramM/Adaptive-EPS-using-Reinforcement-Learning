@@ -1,6 +1,6 @@
-"""Print every number of thesis section 5.2 from the result files in PIL/results/rt_ecu (real-time runs of the ECU mode) and
-PIL/results/sweep (loop delay in MIL). Run from the repository root: python -I -X utf8 tools/make_tables_thesis_pil_ecu.py"""
-import pandas as pd, numpy as np, scipy.io as sio
+"""Print every number of thesis section 5.2 from the result files in PIL/results/rt_ecu (real-time runs of the ECU mode).
+Run from the repository root: python -I -X utf8 tools/make_tables_thesis_pil_ecu.py"""
+import pandas as pd, numpy as np
 
 R = 'PIL/results/rt_ecu/'
 s = pd.read_csv(R + 'PIL_RT_summary_s99999.csv')
@@ -67,21 +67,10 @@ for c in C:
     print(c, 'E', x.E_RT.round(5).tolist(), f"spread {100 * (x.E_RT.max() / x.E_RT.min() - 1):.2f} %", 'S', x.S_RT.round(5).tolist(),
           f"spread {100 * (x.S_RT.max() / x.S_RT.min() - 1):.2f} %", 'D', x.DelayT_mean_ms.round(2).tolist())
 
-print('== share of PC steps in which the chip tick did not advance by exactly one, against dS of RT vs MIL with delay')
-a, b = [], []
-for _, r in v.iterrows():
-    D = sio.loadmat(R + f'PIL_RT_{r.Ctrl}_{r.Case}_{r.Tag}_s99999.mat', squeeze_me=True, struct_as_record=False)
-    d = np.diff(D['pc'].tick_used.astype(np.int64)[2000:])
-    a.append(100 * np.mean(d != 1)); b.append(r.dS_RT_MILdelay_pct)
-print('share %.1f..%.1f %%, correlation with dS %.2f' % (min(a), max(a), np.corrcoef(a, b)[0, 1]))
-for _, r, sh in zip(range(len(v)), v.itertuples(), a):
-    print(f"   {r.Ctrl} {r.Case} {r.Tag}: share {sh:.1f} dS {r.dS_RT_MILdelay_pct:+.2f} dE {r.dE_RT_MILdelay_pct:+.2f}")
-
-A = pd.read_csv('PIL/results/sweep/PIL_sweep_change_s99999.csv')
-print('== delay table (MIL): max over the three cases of dE | dS')
-for d in [1, 2, 3, 5, 10]:
-    row = [str(d)]
-    for c in C:
-        x = A[(A.Ctrl == c) & (A.Tag == f'dact{d}')]; assert len(x) == 3
-        row += ['%.1f' % x.dE_pct.max(), '%.1f' % x.dS_pct.max()]
-    print(' | '.join(row))
+print('== clamp and anti-windup ticks (15 runs), from PIL_RT_saturation')
+z = pd.read_csv(R + 'PIL_RT_saturation_s99999.csv')
+assert len(z) == 15 and z.Chip_vs_double_mismatch.sum() == 0
+for c in C:
+    x = z[z.Ctrl == c]
+    print(f"{c}: ticks {x.Ticks.sum()} clamp {x.Clamp_ticks.sum()} (+{x.Clamp_pos_ticks.sum()} -{x.Clamp_neg_ticks.sum()}) at limit on chip {x.Chip_at_limit_ticks.sum()} "
+          f"episodes {x.Clamp_episodes.sum()} AW {x.AW_active_ticks.sum()} | max diff clamp {x.MaxDiff_clamp_ticks_Nm.max():.2e} AW {x.MaxDiff_AW_ticks_Nm.max():.2e}")

@@ -1,0 +1,12 @@
+{
+  "t1": "(a)  Góc trượt rất nhỏ",
+  "t2": "(b)  Góc trượt lớn hơn",
+  "d1": "Gần như cả vết còn bám, lực đặt xa {\\itP} nhất",
+  "d2": "Phía sau đã trượt, điểm đặt lực dịch về phía {\\itP}",
+  "e1": "\\Delta \\approx 0,  nên  {\\itt}_{\\itp} \\approx {\\itt}_0",
+  "e2": "{\\itt}_{\\itp} = {\\itt}_0 − \\Delta",
+  "adh": "vùng bám",
+  "sli": "vùng trượt",
+  "limit": "giới hạn ma sát",
+  "foot": "sgn(\\alpha) tan\\alpha = |tan\\alpha|, nên \\Delta không âm với cả hai chiều trượt; \\mu càng nhỏ thì \\Delta càng lớn."
+}

@@ -1,0 +1,17 @@
+2026-12-02 01:22 robust2_check R1
+Map     s99995 max relative difference 0 OK
+Map     s99996 max relative difference 0 OK
+Map     s99997 max relative difference 0 OK
+Map     s99998 max relative difference 0 OK
+Map     s99999 max relative difference 0 OK
+PID     s99995 max relative difference 0 OK
+PID     s99996 max relative difference 0 OK
+PID     s99997 max relative difference 0 OK
+PID     s99998 max relative difference 0 OK
+PID     s99999 max relative difference 0 OK
+MapPID  s99995 max relative difference 0 OK
+MapPID  s99996 max relative difference 0 OK
+MapPID  s99997 max relative difference 0 OK
+MapPID  s99998 max relative difference 0 OK
+MapPID  s99999 max relative difference 0 OK
+[robust2_check] R1 PASS

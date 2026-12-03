@@ -50,7 +50,7 @@ def export(docx, pdf, fields=False, save_docx=False):
                 for k in range(1, doc.TablesOfContents.Count + 1):
                     doc.TablesOfContents(k).Update()
                 doc.Fields.Update()
-        doc.ExportAsFixedFormat(out, 17)                            # 17 = wdExportFormatPDF
+        doc.ExportAsFixedFormat(out, 17, CreateBookmarks=1)         # 17 = wdExportFormatPDF; 1 = outline from the headings
         if save_docx:
             doc.SaveAs2(os.path.join(work, 'updated.docx'), 16)     # 16 = wdFormatXMLDocument
         doc.Close(False)

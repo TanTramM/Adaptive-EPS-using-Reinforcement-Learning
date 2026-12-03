@@ -1,6 +1,6 @@
 # Nhật ký khung THESIS (chỉnh sửa nội dung luận văn theo góp ý của thầy)
 
-## TRẠNG THÁI HIỆN TẠI (2026-11-29, sau Lượt 40)
+## TRẠNG THÁI HIỆN TẠI (2026-12-04, sau Lượt 42)
 
 - **Vị trí các file của khung THESIS (sau khi người dùng gom md về `Documents/Shared/`):**
   - Nhật ký này: `Tracking/historychat_thesis.md` (chỉ file này; không còn bản nào khác trong `Tracking/`).
@@ -62,3 +62,18 @@ Nén lần cuối: Lượt 40. Bản đầy đủ trước khi nén: `Desktop/Ad
 - Tìm lại: nhật ký ở `Tracking/historychat_thesis.md`; kế hoạch Chương 4 ở `Documents/Thesis/draft/ch4/ch4.md` (nội dung `draft/ch4/ch4.txt`); kế hoạch luận văn và phản biện đã nằm ở `Documents/Shared/kehoach/` và `Documents/Shared/phanbien/`. Không có bản md riêng nào khác của khung này.
 - Nén nhật ký: Lượt 40 - 30 = 10, đã nén trong lượt này (Lượt 26-35 vào BẢN NÉN, giữ nguyên văn Lượt 36-40, hợp nhất TRẠNG THÁI, VIỆC TREO giữ nguyên). Sao lưu trước khi nén: `Desktop/Adaptive-EPS_backup_2026-11-29_historychat_thesis_truoc_nen_luot40/`.
 - Lưu ý: các ghi chép PC của phiên 27-28/11 (ch4 bản PC, quyết định 4.8, dựng C1-C4) đã được bản laptop gom vào BẢN NÉN ở Lượt 16-24; không có nhật ký PC riêng cần đọc lại.
+
+### Lượt 41 (2026-12-03 23:48, PC) - Người dùng: "đọc và đánh giá lại tôi đang làm gì, đang làm tới đâu, dựa theo thời gian modify file và time trong nhật ký để xác định status"
+
+- Chỉ đọc, không sửa file luận văn. Kết luận: nhật ký này KHÔNG ghi gì từ 29/11 đến nay, nên việc 01-03/12 không thuộc khung này trong nhật ký; các file `draft/ch1|ch2|ch3/*_claude|_gemini|_mix.txt` và `Reading_note_c1/c2.txt` (02-03/12) do người dùng làm, khung ghi là COMMON hay ROBUST/VERIFY_P2 tùy file.
+- Hiện trạng theo mtime: `luanvan.pdf` 02/12 23:27, `luanvan.txt` 03/12 00:13 (txt mới hơn pdf, chưa dựng lại); ch1 mới nhất `ch1_mix.txt` 03/12 23:03 (sau reading note c1 22:55); ch2 `Reading_note_c2` 03/12 23:20 nhận xét bản mix 00:13; ch3 chưa có reading note, `ch3_mix.txt` 03/12 00:30.
+- Kế hoạch `KeHoach_LuanVan.md` cập nhật 02/12 23:20 nhưng mục 3 vẫn ghi K3 "chưa chạy" trong khi nhật ký ROBUST ghi K3-7 xong 02/12 01:42: cần sửa. K1 (PIL, 5.2) hạn 03/12 tối, chưa thấy sửa trong nhật ký VERIFY_P2 (lượt mới nhất 03/12 22:19).
+- Việc của khung này còn mở: ghép Chương 1 mới và các chương chọn bản mix vào `luanvan.*`; Tóm tắt, Abstract; rà soát cuối; ch6 còn câu PIL cũ (COMMON Lượt 309). Hạn: 04/12 quyết định 5.2 và ghép; 11/12 nộp; 14/12 hạn cuối.
+- Chưa commit.
+
+### Lượt 42 (2026-12-04, PC) - Người dùng: "đánh giá và trả lời cho tôi các note trong Reading_note_c2.txt, chưa sửa gì"
+
+- Chỉ trả lời, không sửa file. (1) Dẫn nhập câu 1-3 của `ch2_mix.txt`: đồng ý bỏ câu 1 (liệt kê lại mục lục); câu 3 nói "phần điều chỉnh của luận văn ở Chương 3" là ý thầy yêu cầu tách lý thuyết người khác và phần của mình, đề xuất giữ một câu hoặc chuyển vào 1.9; nếu bỏ hết thì bỏ đồng loạt ở các chương khác cho thống nhất.
+- (2) Hình 2.2 mới `Figures/main/Fig_3_Tire_force.png` (03/12 23:10): đúng; F_yf vuông góc mặt phẳng bánh và hướng về phía bánh đang chỉ khi alpha_f > 0, khớp PT (2.5) và Rajamani (đã đo: hướng mũi tên khoảng 115°, mặt phẳng bánh khoảng 27°). Việc treo 1 về chiều F_yf coi như xong phần hình. Nhưng `ch2_mix.txt` vẫn trỏ `Documents/Thesis/figures/Hinh_2_3_Tire_force.png` (13/11, ảnh cũ, khác file); `Fig_3_Tire_force.pdf` còn bản 06/11.
+- (3) Đoạn trọng số giá trị đặt ở 2.7.2 (câu 69-74): khó hiểu vì chỉ nêu "vọt xung điều khiển" mà không giải thích; đề xuất viết lại theo bốn ý (giá trị đặt đổi theo bậc, đạo hàm của bậc là xung lớn; c = 0 thì khâu vi phân chỉ thấy đầu ra đo vốn biến thiên liên tục nhờ quán tính; P và I vẫn nhận đủ sai lệch nên độ chính xác xác lập và khả năng khử nhiễu tải không đổi; lý do riêng của luận văn về T_ref lượng tử để ở 3.4.2). Lưu ý dấu sai lệch ở Ch2 (y_sp - y) ngược với e_T = T_s - T_ref ở Ch3.
+

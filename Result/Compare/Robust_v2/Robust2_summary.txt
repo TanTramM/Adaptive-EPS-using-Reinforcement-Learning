@@ -1,0 +1,111 @@
+Robust2 summary (K3), 2026-12-02 01:39, seeds 99995-99999; classes counted at seed 99999; sources: Robust2_*.csv
+Per case: E_RMS nom -> load_full (mean of seeds), change N.m [min, max], change % [min, max], rule; S change % [min, max], rule; Sat % nom -> load
+Map     STEADY  E 1.0585 -> 1.3279 N.m, d +0.2694 [+0.2691, +0.2695] N.m, +25.45 % [+25.43, +25.48] higher; S +2.60 % [+2.41, +2.79] higher; Sat 0.000 -> 0.000 %; peak T_a 71.6 -> 71.6 % of T_a,max
+Map     SLIP    E 0.6895 -> 0.9467 N.m, d +0.2572 [+0.2571, +0.2574] N.m, +37.30 % [+37.29, +37.33] higher; S -5.22 % [-5.48, -4.98] lower; Sat 0.000 -> 0.000 %; peak T_a 97.3 -> 96.9 % of T_a,max
+Map     WEAVE   E 1.4510 -> 1.4136 N.m, d -0.0375 [-0.0375, -0.0374] N.m, -2.58 % [-2.58, -2.58] lower; S -0.28 % [-0.33, -0.23] lower; Sat 0.000 -> 0.000 %; peak T_a 94.7 -> 94.7 % of T_a,max
+PID     STEADY  E 0.2496 -> 0.3086 N.m, d +0.0590 [+0.0585, +0.0594] N.m, +23.64 % [+23.13, +24.37] higher; S +0.21 % [+0.03, +0.36] higher; Sat 0.790 -> 1.752 %; peak T_a 104.3 -> 104.3 % of T_a,max
+PID     SLIP    E 0.2057 -> 0.3781 N.m, d +0.1723 [+0.1718, +0.1731] N.m, +83.78 % [+83.01, +84.55] higher; S +0.02 % [-0.08, +0.26] tie; Sat 0.773 -> 1.854 %; peak T_a 100.3 -> 100.3 % of T_a,max
+PID     WEAVE   E 0.1998 -> 0.1999 N.m, d +0.0001 [-0.0013, +0.0011] N.m, +0.04 % [-0.65, +0.54] tie; S -0.11 % [-0.32, +0.04] tie; Sat 0.032 -> 0.032 %; peak T_a 100.3 -> 100.3 % of T_a,max
+MapPID  STEADY  E 0.2498 -> 0.3083 N.m, d +0.0585 [+0.0577, +0.0593] N.m, +23.41 % [+22.83, +24.46] higher; S -0.05 % [-0.32, +0.25] tie; Sat 0.833 -> 1.726 %; peak T_a 104.3 -> 104.3 % of T_a,max
+MapPID  SLIP    E 0.1962 -> 0.3719 N.m, d +0.1757 [+0.1752, +0.1765] N.m, +89.58 % [+88.75, +91.54] higher; S -0.24 % [-0.33, -0.13] lower; Sat 0.783 -> 1.839 %; peak T_a 100.3 -> 100.3 % of T_a,max
+MapPID  WEAVE   E 0.2217 -> 0.2218 N.m, d +0.0001 [-0.0015, +0.0012] N.m, +0.03 % [-0.72, +0.51] tie; S +0.14 % [+0.04, +0.23] higher; Sat 0.028 -> 0.030 %; peak T_a 100.3 -> 100.3 % of T_a,max
+Pairs (4.12) per variant: DeltaE mean [min, max] rule | DeltaS mean [min, max] rule | ranking by mean E_RMS
+nom       STEADY  MapPID_vs_PID    E +0.09 [-0.55, +0.52] tie | S -8.90 [-9.69, -8.09] lower | PID < MapPID < Map
+nom       STEADY  MapPID_vs_Map    E -76.40 [-77.09, -75.88] lower | S +159.60 [+154.09, +163.97] higher | PID < MapPID < Map
+nom       STEADY  PID_vs_Map       E -76.42 [-76.96, -76.00] lower | S +184.97 [+181.35, +188.44] higher | PID < MapPID < Map
+nom       SLIP    MapPID_vs_PID    E -4.64 [-5.39, -3.84] lower | S -1.63 [-2.30, -1.05] lower | MapPID < PID < Map
+nom       SLIP    MapPID_vs_Map    E -71.54 [-72.04, -71.37] lower | S +137.68 [+134.15, +143.43] higher | MapPID < PID < Map
+nom       SLIP    PID_vs_Map       E -70.16 [-70.45, -69.99] lower | S +141.62 [+138.91, +146.69] higher | MapPID < PID < Map
+nom       WEAVE   MapPID_vs_PID    E +10.93 [+9.46, +12.11] higher | S -15.09 [-16.08, -14.23] lower | PID < MapPID < Map
+nom       WEAVE   MapPID_vs_Map    E -84.72 [-85.44, -84.26] lower | S +160.96 [+156.28, +162.88] higher | PID < MapPID < Map
+nom       WEAVE   PID_vs_Map       E -86.23 [-86.70, -85.96] lower | S +207.33 [+205.40, +210.14] higher | PID < MapPID < Map
+load_full STEADY  MapPID_vs_PID    E -0.10 [-0.48, +0.27] tie | S -9.14 [-10.02, -8.36] lower | MapPID < PID < Map
+load_full STEADY  MapPID_vs_Map    E -76.79 [-77.27, -76.38] lower | S +152.89 [+147.98, +156.85] higher | MapPID < PID < Map
+load_full STEADY  PID_vs_Map       E -76.76 [-77.17, -76.44] lower | S +178.34 [+174.65, +181.55] higher | MapPID < PID < Map
+load_full SLIP    MapPID_vs_PID    E -1.63 [-1.81, -1.43] lower | S -1.89 [-2.41, -1.20] lower | MapPID < PID < Map
+load_full SLIP    MapPID_vs_Map    E -60.71 [-61.00, -60.62] lower | S +150.17 [+147.24, +155.86] higher | MapPID < PID < Map
+load_full SLIP    PID_vs_Map       E -60.06 [-60.28, -59.97] lower | S +154.98 [+151.61, +160.30] higher | MapPID < PID < Map
+load_full WEAVE   MapPID_vs_PID    E +10.91 [+9.39, +12.10] higher | S -14.87 [-15.75, -14.01] lower | PID < MapPID < Map
+load_full WEAVE   MapPID_vs_Map    E -84.31 [-85.16, -83.86] lower | S +162.07 [+157.24, +164.13] higher | PID < MapPID < Map
+load_full WEAVE   PID_vs_Map       E -85.86 [-86.43, -85.57] lower | S +207.86 [+205.32, +210.50] higher | PID < MapPID < Map
+Hold windows (seed 99999 counts): eps classes below/within/above/outside 1-5 N.m, max |eps| all seeds; fast T_s peak classes below/within/above, max peak; max |change| pts and N.m; change classes
+Map     nom       n=18 eps 15/1/2/0 max 32.30 % | fast 18/0/0 max 0.004 N.m | change max 56.96 pts 1.2836 N.m, classes 13/0/5/0
+Map     load_full n=18 eps 13/0/5/0 max 83.64 % | fast 18/0/0 max 0.005 N.m | change max 56.96 pts 1.2836 N.m, classes 13/0/5/0
+PID     nom       n=18 eps 18/0/0/0 max 1.12 % | fast 18/0/0 max 0.016 N.m | change max 0.11 pts 0.0025 N.m, classes 18/0/0/0
+PID     load_full n=18 eps 18/0/0/0 max 1.10 % | fast 18/0/0 max 0.017 N.m | change max 0.11 pts 0.0025 N.m, classes 18/0/0/0
+MapPID  nom       n=18 eps 18/0/0/0 max 1.08 % | fast 18/0/0 max 0.012 N.m | change max 0.35 pts 0.0117 N.m, classes 18/0/0/0
+MapPID  load_full n=18 eps 18/0/0/0 max 1.06 % | fast 18/0/0 max 0.013 N.m | change max 0.35 pts 0.0117 N.m, classes 18/0/0/0
+Hold windows where the change load_full - nom has the same sign at all seeds (rule 5.1), with mean change:
+  Map     STEADY:v25a0p15l     Tref 1.47 N.m eps -0.03 -> +6.53 %, change +6.56 pts [+6.53, +6.60] higher, JND 14.3-17.4 %, fast peak 0.002 -> 0.002 N.m
+  Map     STEADY:v25a0p25r     Tref 1.72 N.m eps +9.53 -> +66.30 %, change +56.78 pts [+56.58, +56.96] higher, JND 14.0-17.0 %, fast peak 0.003 -> 0.005 N.m
+  Map     STEADY:v45a0p15l     Tref 1.99 N.m eps +0.86 -> +4.87 %, change +4.01 pts [+4.00, +4.02] higher, JND 13.7-16.7 %, fast peak 0.002 -> 0.002 N.m
+  Map     STEADY:v45a0p25r     Tref 2.29 N.m eps +1.21 -> +6.95 %, change +5.73 pts [+5.72, +5.74] higher, JND 13.3-16.3 %, fast peak 0.002 -> 0.002 N.m
+  Map     STEADY:v45a0p35l     Tref 2.51 N.m eps +32.30 -> +83.64 %, change +51.34 pts [+51.34, +51.34] higher, JND 13.1-16.0 %, fast peak 0.004 -> 0.004 N.m
+  Map     STEADY:v65a0p15r     Tref 2.36 N.m eps -0.02 -> +3.37 %, change +3.39 pts [+3.37, +3.39] higher, JND 13.2-16.2 %, fast peak 0.002 -> 0.002 N.m
+  Map     STEADY:v65a0p25l     Tref 2.72 N.m eps -0.02 -> +5.67 %, change +5.69 pts [+5.68, +5.70] higher, JND 12.8-15.7 %, fast peak 0.002 -> 0.002 N.m
+  Map     STEADY:v65a0p35r     Tref 2.97 N.m eps +10.78 -> +51.90 %, change +41.13 pts [+41.13, +41.13] higher, JND 12.5-15.4 %, fast peak 0.003 -> 0.003 N.m
+  Map     STEADY:v85a0p15l     Tref 2.67 N.m eps -0.05 -> +3.70 %, change +3.75 pts [+3.74, +3.75] higher, JND 12.9-15.8 %, fast peak 0.001 -> 0.001 N.m
+  Map     STEADY:v85a0p25r     Tref 3.03 N.m eps +0.04 -> +4.31 %, change +4.27 pts [+4.27, +4.28] higher, JND 12.5-15.3 %, fast peak 0.001 -> 0.001 N.m
+  Map     STEADY:v85a0p38l     Tref 3.31 N.m eps +19.26 -> +56.97 %, change +37.71 pts [+37.71, +37.71] higher, JND 12.1-14.9 %, fast peak 0.003 -> 0.003 N.m
+  Map     SLIP:ramp_hi         Tref 2.92 N.m eps -0.01 -> +3.85 %, change +3.86 pts [+3.85, +3.86] higher, JND 12.6-15.5 %, fast peak 0.001 -> 0.001 N.m
+  Map     SLIP:ramp_lo         Tref 2.11 N.m eps +2.79 -> +7.77 %, change +4.98 pts [+4.97, +4.98] higher, JND 13.5-16.5 %, fast peak 0.002 -> 0.002 N.m
+  Map     SLIP:stair_ref       Tref 2.80 N.m eps +0.25 -> +19.35 %, change +19.10 pts [+19.07, +19.11] higher, JND 12.7-15.6 %, fast peak 0.002 -> 0.002 N.m
+  Map     SLIP:stair_m0p5      Tref 2.79 N.m eps -1.52 -> +3.86 %, change +5.38 pts [+5.37, +5.40] higher, JND 12.7-15.6 %, fast peak 0.002 -> 0.002 N.m
+  Map     SLIP:stair_m0p33     Tref 2.77 N.m eps -6.42 -> -0.27 %, change +6.14 pts [+6.14, +6.15] higher, JND 12.8-15.7 %, fast peak 0.001 -> 0.002 N.m
+  Map     SLIP:stair_m0p24     Tref 2.48 N.m eps -13.94 -> -11.05 %, change +2.89 pts [+2.89, +2.89] higher, JND 13.1-16.0 %, fast peak 0.002 -> 0.002 N.m
+  Map     SLIP:pud_ref         Tref 2.97 N.m eps -0.01 -> +4.36 %, change +4.37 pts [+4.36, +4.37] higher, JND 12.5-15.4 %, fast peak 0.002 -> 0.002 N.m
+  PID     STEADY:v25a0p15l     Tref 1.47 N.m eps -0.32 -> -0.30 %, change +0.02 pts [+0.00, +0.03] higher, JND 14.3-17.4 %, fast peak 0.011 -> 0.011 N.m
+  PID     STEADY:v25a0p25r     Tref 1.72 N.m eps -0.10 -> -0.10 %, change +0.01 pts [-0.00, +0.02] tie, JND 14.0-17.0 %, fast peak 0.005 -> 0.005 N.m
+  PID     STEADY:v45a0p15l     Tref 1.99 N.m eps +0.08 -> +0.07 %, change -0.00 pts [-0.04, +0.01] tie, JND 13.7-16.7 %, fast peak 0.007 -> 0.007 N.m
+  PID     STEADY:v45a0p25r     Tref 2.29 N.m eps -0.12 -> -0.13 %, change -0.01 pts [-0.11, +0.05] tie, JND 13.3-16.3 %, fast peak 0.008 -> 0.009 N.m
+  PID     STEADY:v45a0p35l     Tref 2.51 N.m eps -0.02 -> -0.01 %, change +0.01 pts [-0.00, +0.03] tie, JND 13.1-16.0 %, fast peak 0.004 -> 0.004 N.m
+  PID     STEADY:v65a0p15r     Tref 2.36 N.m eps -0.11 -> -0.10 %, change +0.01 pts [-0.02, +0.05] tie, JND 13.2-16.2 %, fast peak 0.008 -> 0.008 N.m
+  PID     STEADY:v65a0p25l     Tref 2.72 N.m eps -0.01 -> -0.00 %, change +0.01 pts [-0.04, +0.05] tie, JND 12.8-15.7 %, fast peak 0.010 -> 0.009 N.m
+  PID     STEADY:v65a0p35r     Tref 2.97 N.m eps -0.03 -> -0.03 %, change +0.01 pts [-0.01, +0.03] tie, JND 12.5-15.4 %, fast peak 0.005 -> 0.004 N.m
+  PID     STEADY:v85a0p15l     Tref 2.67 N.m eps -0.42 -> -0.42 %, change +0.00 pts [-0.09, +0.03] tie, JND 12.9-15.8 %, fast peak 0.016 -> 0.017 N.m
+  PID     STEADY:v85a0p25r     Tref 3.03 N.m eps -0.08 -> -0.08 %, change +0.00 pts [-0.02, +0.02] tie, JND 12.5-15.3 %, fast peak 0.008 -> 0.008 N.m
+  PID     STEADY:v85a0p38l     Tref 3.31 N.m eps -0.03 -> -0.02 %, change +0.01 pts [-0.01, +0.04] tie, JND 12.1-14.9 %, fast peak 0.004 -> 0.004 N.m
+  PID     SLIP:ramp_hi         Tref 2.92 N.m eps -0.00 -> +0.01 %, change +0.02 pts [-0.01, +0.07] tie, JND 12.6-15.5 %, fast peak 0.009 -> 0.009 N.m
+  PID     SLIP:ramp_lo         Tref 2.11 N.m eps +0.24 -> +0.23 %, change -0.01 pts [-0.03, +0.01] tie, JND 13.5-16.5 %, fast peak 0.009 -> 0.009 N.m
+  PID     SLIP:stair_ref       Tref 2.80 N.m eps -0.25 -> -0.25 %, change +0.00 pts [-0.01, +0.02] tie, JND 12.7-15.6 %, fast peak 0.006 -> 0.006 N.m
+  PID     SLIP:stair_m0p5      Tref 2.79 N.m eps -0.15 -> -0.15 %, change +0.00 pts [-0.01, +0.01] tie, JND 12.7-15.6 %, fast peak 0.007 -> 0.007 N.m
+  PID     SLIP:stair_m0p33     Tref 2.76 N.m eps -0.02 -> -0.02 %, change +0.01 pts [-0.01, +0.04] tie, JND 12.8-15.7 %, fast peak 0.008 -> 0.008 N.m
+  PID     SLIP:stair_m0p24     Tref 2.48 N.m eps +0.13 -> +0.12 %, change -0.00 pts [-0.03, +0.03] tie, JND 13.1-16.0 %, fast peak 0.009 -> 0.011 N.m
+  PID     SLIP:pud_ref         Tref 2.97 N.m eps -0.08 -> -0.08 %, change -0.00 pts [-0.01, +0.01] tie, JND 12.5-15.4 %, fast peak 0.011 -> 0.010 N.m
+  MapPID  STEADY:v25a0p15l     Tref 1.47 N.m eps -0.31 -> -0.29 %, change +0.02 pts [+0.01, +0.02] higher, JND 14.3-17.4 %, fast peak 0.008 -> 0.008 N.m
+  MapPID  STEADY:v25a0p25r     Tref 1.72 N.m eps -0.09 -> -0.07 %, change +0.02 pts [-0.00, +0.04] tie, JND 14.0-17.0 %, fast peak 0.004 -> 0.004 N.m
+  MapPID  STEADY:v45a0p15l     Tref 1.99 N.m eps +0.03 -> +0.04 %, change +0.00 pts [-0.03, +0.01] tie, JND 13.7-16.7 %, fast peak 0.005 -> 0.005 N.m
+  MapPID  STEADY:v45a0p25r     Tref 2.29 N.m eps -0.10 -> -0.12 %, change -0.02 pts [-0.13, +0.04] tie, JND 13.3-16.3 %, fast peak 0.007 -> 0.007 N.m
+  MapPID  STEADY:v45a0p35l     Tref 2.51 N.m eps -0.04 -> -0.01 %, change +0.03 pts [+0.01, +0.05] higher, JND 13.1-16.0 %, fast peak 0.004 -> 0.004 N.m
+  MapPID  STEADY:v65a0p15r     Tref 2.36 N.m eps -0.11 -> -0.10 %, change +0.00 pts [-0.03, +0.04] tie, JND 13.2-16.2 %, fast peak 0.006 -> 0.006 N.m
+  MapPID  STEADY:v65a0p25l     Tref 2.72 N.m eps -0.01 -> +0.01 %, change +0.02 pts [-0.03, +0.04] tie, JND 12.8-15.7 %, fast peak 0.007 -> 0.007 N.m
+  MapPID  STEADY:v65a0p35r     Tref 2.97 N.m eps -0.04 -> -0.00 %, change +0.04 pts [+0.02, +0.06] higher, JND 12.5-15.4 %, fast peak 0.003 -> 0.003 N.m
+  MapPID  STEADY:v85a0p15l     Tref 2.67 N.m eps -0.42 -> -0.41 %, change +0.00 pts [-0.09, +0.04] tie, JND 12.9-15.8 %, fast peak 0.012 -> 0.013 N.m
+  MapPID  STEADY:v85a0p25r     Tref 3.03 N.m eps -0.08 -> -0.07 %, change +0.00 pts [-0.03, +0.03] tie, JND 12.5-15.3 %, fast peak 0.006 -> 0.005 N.m
+  MapPID  STEADY:v85a0p38l     Tref 3.31 N.m eps -0.04 -> +0.29 %, change +0.33 pts [+0.29, +0.35] higher, JND 12.1-14.9 %, fast peak 0.004 -> 0.004 N.m
+  MapPID  SLIP:ramp_hi         Tref 2.92 N.m eps -0.07 -> -0.05 %, change +0.01 pts [-0.03, +0.06] tie, JND 12.6-15.5 %, fast peak 0.008 -> 0.008 N.m
+  MapPID  SLIP:ramp_lo         Tref 2.11 N.m eps +0.23 -> +0.22 %, change -0.01 pts [-0.03, +0.01] tie, JND 13.5-16.5 %, fast peak 0.007 -> 0.007 N.m
+  MapPID  SLIP:stair_ref       Tref 2.80 N.m eps -0.24 -> -0.23 %, change +0.01 pts [-0.01, +0.02] tie, JND 12.7-15.6 %, fast peak 0.005 -> 0.007 N.m
+  MapPID  SLIP:stair_m0p5      Tref 2.79 N.m eps -0.16 -> -0.15 %, change +0.00 pts [-0.01, +0.01] tie, JND 12.7-15.6 %, fast peak 0.006 -> 0.006 N.m
+  MapPID  SLIP:stair_m0p33     Tref 2.76 N.m eps -0.05 -> -0.04 %, change +0.00 pts [-0.02, +0.03] tie, JND 12.8-15.7 %, fast peak 0.006 -> 0.006 N.m
+  MapPID  SLIP:stair_m0p24     Tref 2.48 N.m eps +0.12 -> +0.12 %, change -0.00 pts [-0.03, +0.03] tie, JND 13.1-16.0 %, fast peak 0.008 -> 0.008 N.m
+  MapPID  SLIP:pud_ref         Tref 2.97 N.m eps -0.11 -> -0.11 %, change -0.00 pts [-0.01, +0.01] tie, JND 12.5-15.4 %, fast peak 0.006 -> 0.006 N.m
+Fast part of T_s over 2-100 s (report only), max over seeds: RMS, peak | mean over seeds: E_RMS (1 ms), share of e_T^2 at T_a,max or within 1 s after, E_RMS without those samples, time share of those samples
+  Map     STEADY  nom       RMS 0.1034 peak 0.910 N.m | E 1.0585 N.m, share 0.0 %, E without 1.0585 N.m, time 0.00 %
+  Map     STEADY  load_full RMS 0.1124 peak 1.146 N.m | E 1.3279 N.m, share 0.0 %, E without 1.3279 N.m, time 0.00 %
+  Map     SLIP    nom       RMS 0.1261 peak 4.360 N.m | E 0.6895 N.m, share 0.0 %, E without 0.6895 N.m, time 0.00 %
+  Map     SLIP    load_full RMS 0.1587 peak 5.578 N.m | E 0.9467 N.m, share 0.0 %, E without 0.9467 N.m, time 0.00 %
+  Map     WEAVE   nom       RMS 0.2583 peak 2.702 N.m | E 1.4510 N.m, share 0.0 %, E without 1.4510 N.m, time 0.00 %
+  Map     WEAVE   load_full RMS 0.2538 peak 2.703 N.m | E 1.4136 N.m, share 0.0 %, E without 1.4136 N.m, time 0.00 %
+  PID     STEADY  nom       RMS 0.0743 peak 0.787 N.m | E 0.2496 N.m, share 81.5 %, E without 0.1104 N.m, time 5.34 %
+  PID     STEADY  load_full RMS 0.0783 peak 0.808 N.m | E 0.3086 N.m, share 87.7 %, E without 0.1130 N.m, time 8.61 %
+  PID     SLIP    nom       RMS 0.0758 peak 2.153 N.m | E 0.2057 N.m, share 84.2 %, E without 0.0832 N.m, time 3.58 %
+  PID     SLIP    load_full RMS 0.1027 peak 3.195 N.m | E 0.3781 N.m, share 95.2 %, E without 0.0841 N.m, time 3.91 %
+  PID     WEAVE   nom       RMS 0.1545 peak 1.830 N.m | E 0.1998 N.m, share 13.6 %, E without 0.1891 N.m, time 3.50 %
+  PID     WEAVE   load_full RMS 0.1560 peak 1.829 N.m | E 0.1999 N.m, share 13.8 %, E without 0.1890 N.m, time 3.50 %
+  MapPID  STEADY  nom       RMS 0.0761 peak 0.767 N.m | E 0.2498 N.m, share 81.0 %, E without 0.1121 N.m, time 5.44 %
+  MapPID  STEADY  load_full RMS 0.0803 peak 0.812 N.m | E 0.3083 N.m, share 87.6 %, E without 0.1136 N.m, time 8.74 %
+  MapPID  SLIP    nom       RMS 0.0719 peak 1.910 N.m | E 0.1962 N.m, share 81.0 %, E without 0.0870 N.m, time 3.60 %
+  MapPID  SLIP    load_full RMS 0.1002 peak 2.998 N.m | E 0.3719 N.m, share 94.7 %, E without 0.0874 N.m, time 3.89 %
+  MapPID  WEAVE   nom       RMS 0.1644 peak 1.917 N.m | E 0.2217 N.m, share 12.4 %, E without 0.2104 N.m, time 2.68 %
+  MapPID  WEAVE   load_full RMS 0.1658 peak 1.917 N.m | E 0.2218 N.m, share 14.2 %, E without 0.2092 N.m, time 3.50 %

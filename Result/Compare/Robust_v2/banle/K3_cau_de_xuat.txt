@@ -1,0 +1,16 @@
+Câu đề xuất của khung ROBUST (K3) cho các mục khác; khung THESIS ghép, không chép nguyên văn nếu không hợp mạch. Số lấy từ Result/Compare/Robust_v2/Robust2_case_sum.csv, Robust2_hold.csv, Robust2_rank.csv.
+
+Mục 1.6.2 (phạm vi), thêm một gạch đầu dòng:
+@@L13 - Độ nhạy theo thông số xe chỉ được khảo sát cho một nguyên nhân: xe chở đầy năm người (mục 4.8). Bộ điều khiển, bảng mô-men lái mục tiêu và bảng $T_{a,max}$ giữ theo xe danh định.
+
+Mục 6.1 (kết luận), thêm một câu sau ý so sánh ba bộ:
+Khi xe chở đầy năm người, thứ tự so sánh của ba bộ giữ nguyên; độ lệch khi giữ cua của Map tăng tới 83.64 %, còn của PID và MapPID vẫn dưới 1.10 % (mục 4.8).
+
+Mục 6.2, thay hạn chế thứ ba:
+Thứ ba, độ nhạy theo thông số xe mới được khảo sát cho một nguyên nhân là chở đầy năm người (mục 4.8), với vị trí người ngồi giả định và không tính hành lý. Áp suất lốp và ma sát cột lái chưa được thử vì luận văn không tìm được số đo công bố cho hai quan hệ đó. Khi chở đầy, sai số của PID và MapPID tăng chủ yếu lúc động cơ chạm $T_{a,max}$, vì bảng $T_{a,max}$ được tính cho xe danh định. Luận văn cũng chưa chạy trên xe khác, vì bản đồ, bảng mô-men lái mục tiêu và bốn tham số của nhánh PID được chỉnh lại cho từng xe (mục 3.5.3).
+
+Mục 6.2, hạn chế thứ tư: giữ câu về $t_0$, $e_c$ (luận văn tự chọn khi không có số đo nên không có khoảng có nguồn để thử).
+
+Tài liệu mới (đánh dấu [MỚI] trong K3_donhay.txt; khung THESIS đánh số):
+[MỚI: EU 1230/2012] European Commission, "Commission Regulation (EU) No 1230/2012 of 12 December 2012 implementing Regulation (EC) No 661/2009 ... with regard to type-approval requirements for masses and dimensions of motor vehicles and their trailers," Official Journal of the European Union, L 353, 2012, Annex I, Part A, point 2.6.2. CHƯA ĐỌC TẠI BẢN GỐC: người dùng kiểm trước khi ghép.
+[MỚI: FMVSS 138] U.S. National Highway Traffic Safety Administration, "Federal Motor Vehicle Safety Standard No. 138, Tire pressure monitoring systems," 49 CFR 571.138, S4.2(a). Đã đọc qua bản của Legal Information Institute (law.cornell.edu).

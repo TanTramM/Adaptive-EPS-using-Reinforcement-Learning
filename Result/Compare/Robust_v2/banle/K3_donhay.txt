@@ -1,0 +1,66 @@
+4.8. Độ nhạy theo tải của xe
+
+Các mục 4.4 đến 4.7 dùng một bộ thông số xe (Bảng 3.2). Mục này chạy lại ba kịch bản khi xe chở đầy người. Ba bộ điều khiển giữ đúng tham số của Bảng 4.2. Bảng mô-men lái mục tiêu, bảng $T_{a,max}$, mô hình cảm biến, ba kịch bản và năm seed 99995 đến 99999 cũng giữ nguyên. Như vậy mọi khác biệt so với các mục trước đến từ thông số xe.
+
+4.8.1. Biến thể chở đầy tải
+
+Mỗi biến thể là một nguyên nhân xảy ra khi dùng xe. Mọi đại lượng mà nguyên nhân đó chạm tới đổi cùng lúc theo công thức vật lý; không đổi từng đại lượng riêng lẻ. Biến thể được chạy là xe chở năm người. Mỗi người tính 75 kg, đặt tại điểm chuẩn của ghế [MỚI: EU 1230/2012]. Hai người ngồi hàng trước, đặt cách cầu trước $x_1=1.10$ m, tức ngay tại trọng tâm của xe danh định. Ba người ngồi hàng sau, đặt cách cầu trước $x_2=2.00$ m. Hai vị trí này là giả định của luận văn, vì [16] không cho kích thước khoang xe. Hành lý không được tính.
+
+Chiều dài cơ sở $L=l_f+l_r$ không đổi. Khối lượng thêm $\Delta m_k$ đặt tại $x_k$ được xem là chất điểm trên trục dọc. Khối lượng, vị trí trọng tâm và mô-men quán tính mới là
+
+(4.13)  m' = m + sum_k dm_k,   l_f' = (m*l_f + sum_k dm_k*x_k)/m',   l_r' = L - l_f'
+[ m'=m+\sum_k\Delta m_k,\qquad l_f'=\frac{m\,l_f+\sum_k\Delta m_k\,x_k}{m'},\qquad l_r'=L-l_f' ]
+
+(4.14)  I_z' = I_z + m*(l_f' - l_f)^2 + sum_k dm_k*(x_k - l_f')^2
+[ I_z'=I_z+m\,(l_f'-l_f)^2+\sum_k\Delta m_k\,(x_k-l_f')^2 ]
+
+Tải đứng của mỗi cầu tăng theo (4.13), nên độ cứng góc trượt của lốp cũng tăng. Luận văn dùng quan hệ giữa độ cứng góc trượt và tải đứng của Magic Formula, phương trình (4.E25) của [17] khi góc camber bằng không:
+
+(4.15)  K(F_z) = sin( p_Ky4 * atan( F_z/(p_Ky2*F_z0) ) )
+[ K(F_z)=\sin\!\left(p_{Ky4}\arctan\frac{F_z}{p_{Ky2}F_{z0}}\right) ]
+
+(4.16)  C_alpha' = C_alpha * K(F_z')/K(F_z)
+[ C_{\alpha}'=C_{\alpha}\,\frac{K(F_z')}{K(F_z)} ]
+
+trong đó $F_z$ là tải đứng tĩnh của một bánh. Các hệ số $p_{Ky2}=2.130$, $p_{Ky4}=2$ và $F_{z0}=4000$ N lấy từ bộ thông số của lốp 205/60R15 ở 2.2 bar (Bảng A3.1 của [17]). Phương trình (4.16) dùng tỉ số, nên xe danh định giữ đúng giá trị của Bảng 3.2. Bảng 4.7 liệt kê các giá trị.
+
+Bảng 4.7: Thông số của xe danh định và xe chở đầy (năm người, 375 kg). Các đại lượng khác của Bảng 3.2 không đổi.
+Đại lượng | Danh định | Chở đầy | Nguồn
+$m$ (kg) | 1573 | 1948 | (4.13)
+$l_f$ (m) | 1.10 | 1.204 | (4.13)
+$l_r$ (m) | 1.58 | 1.476 | (4.13)
+$I_z$ (kg·m²) | 2873 | 3034 | (4.14)
+$C_{\alpha f}$ (N/rad) | 160000 | 172181 | (4.15), (4.16)
+$C_{\alpha r}$ (N/rad) | 160000 | 196863 | (4.15), (4.16)
+
+Hai nguyên nhân khác đã được xét nhưng không chạy. Áp suất lốp có mốc thiếu 25 % so với mức khuyến nghị, là ngưỡng bật đèn cảnh báo theo [MỚI: FMVSS 138]. Tuy vậy luận văn không tìm được hệ số đo của quan hệ giữa áp suất và độ cứng góc trượt. Ma sát của cột lái theo nhiệt độ và thời gian sử dụng cũng không có số đo công bố. Hai nguyên nhân này được ghi ở phần hạn chế (mục 6.2).
+
+4.8.2. Kết quả
+
+Bảng 4.8 so chỉ tiêu toàn kịch bản của hai xe. Cột cuối là tỉ lệ thời gian lệnh trợ lực nằm ở giới hạn ($|T_a|\ge0.98\,T_{a,max}$). Một chênh lệch được gọi là khác khi cùng dấu ở cả năm seed (mục 4.7).
+
+Bảng 4.8: $E_{RMS}$ của ba bộ trên xe danh định và xe chở đầy, trung bình năm seed. Thay đổi tính theo (4.12) cho từng seed; trong ngoặc là giá trị nhỏ nhất và lớn nhất trên năm seed.
+Kịch bản | Bộ | Danh định (N·m) | Chở đầy (N·m) | Thay đổi (%) | Thời gian ở $T_{a,max}$ (%)
+STEADY | Map | 1.0585 | 1.3279 | +25.45 (+25.43 đến +25.48) | 0.00 → 0.00
+STEADY | PID | 0.2496 | 0.3086 | +23.64 (+23.13 đến +24.37) | 0.79 → 1.75
+STEADY | MapPID | 0.2498 | 0.3083 | +23.41 (+22.83 đến +24.46) | 0.83 → 1.73
+SLIP | Map | 0.6895 | 0.9467 | +37.30 (+37.29 đến +37.33) | 0.00 → 0.00
+SLIP | PID | 0.2057 | 0.3781 | +83.78 (+83.01 đến +84.55) | 0.77 → 1.85
+SLIP | MapPID | 0.1962 | 0.3719 | +89.58 (+88.75 đến +91.54) | 0.78 → 1.84
+WEAVE | Map | 1.4510 | 1.4136 | −2.58 (−2.58 đến −2.58) | 0.00 → 0.00
+WEAVE | PID | 0.1998 | 0.1999 | +0.04 (−0.65 đến +0.54) | 0.03 → 0.03
+WEAVE | MapPID | 0.2217 | 0.2218 | +0.03 (−0.72 đến +0.51) | 0.03 → 0.03
+
+Ở STEADY và SLIP, $E_{RMS}$ của cả ba bộ tăng ở cả năm seed. Ở WEAVE, Map giảm 2.58 %, còn PID và MapPID ngang. Hai bộ có nhánh phản hồi tăng nhiều hơn Map ở SLIP, nhưng phần tăng đó tập trung ở một chỗ. Ở hai kịch bản này, thời gian ở giới hạn trợ lực tăng hơn gấp đôi. Nếu bỏ các mẫu đang ở giới hạn và 1 s ngay sau đó, $E_{RMS}$ của PID chỉ đổi từ 0.1104 lên 0.1130 N·m ở STEADY và từ 0.0832 lên 0.0841 N·m ở SLIP. Với MapPID, hai con số tương ứng là 0.1121 lên 0.1136 N·m và 0.0870 lên 0.0874 N·m. Khi chở đầy, các mẫu đó chiếm 95.2 % tổng bình phương sai số của PID ở SLIP và 94.7 % của MapPID. Vậy phần tăng của $E_{RMS}$ ở PID và MapPID đến từ các lúc nhu cầu trợ lực vượt $T_{a,max}$. Bảng $T_{a,max}$ được tính cho xe danh định (3.17) và giữ nguyên ở xe chở đầy. Map không chạm giới hạn ở cả hai xe.
+
+Hình 4.6a cho thấy độ lệch ở 18 cửa sổ giữ: 11 cửa sổ của STEADY và 7 cửa sổ có góc lái giữ nguyên của SLIP. Với Map, $\epsilon_w$ tăng ở cả 18 cửa sổ, cùng dấu ở cả năm seed, tức vô-lăng nặng thêm so với xe danh định. Mức tăng vượt dải ngưỡng phân biệt của [26] ở năm cửa sổ. Ở 25 km/h, 0.25 g, độ lệch tăng từ 9.53 lên 66.30 %. Ở 45 km/h, 0.35 g, nó tăng từ 32.30 lên 83.64 %. Ở 65 km/h, 0.35 g và 85 km/h, 0.38 g, độ lệch tăng từ 10.78 lên 51.90 % và từ 19.26 lên 56.97 %. Cửa sổ thứ năm là mức $\mu=0.8$ đầu thang hệ số bám của SLIP, tăng từ 0.25 lên 19.35 %. Kết quả này phù hợp với cấu trúc của Map. Bản đồ chỉ nhận $T_s$ và $v$, nên nó không biết tải cầu trước đã tăng từ 9097 lên 10525 N, còn mô-men lái mục tiêu vẫn theo bảng của xe danh định.
+
+PID và MapPID giữ độ lệch ở mức nhỏ trên cả hai xe. Trên năm seed của xe chở đầy, $|\epsilon_w|$ lớn nhất là 1.10 % với PID và 1.06 % với MapPID. Thay đổi lớn nhất so với xe danh định là 0.11 điểm phần trăm với PID và 0.35 điểm với MapPID, đều dưới dải ngưỡng phân biệt. Phần nhanh của $T_s$ (lọc cao qua 5 Hz như $S$) trong các cửa sổ giữ có đỉnh không quá 0.017 N·m với PID, 0.013 N·m với MapPID và 0.005 N·m với Map. Cả ba đều dưới mốc 0.2 N·m của [7].
+
+[Hình 4.6: Ba bộ trên xe danh định và xe chở đầy. (a) Trị tuyệt đối của độ lệch có dấu $\epsilon_w$ ở 18 cửa sổ giữ, trung bình năm seed; dải xám là ngưỡng phân biệt của [26] nội suy theo $|T_{ref}|$. (b) $E_{RMS}$ toàn kịch bản, trung bình năm seed; dấu chéo là $E_{RMS}$ khi bỏ các mẫu ở $T_{a,max}$ và 1 s sau đó. | Result/Compare/Robust_v2/Robust2_load_full.png@15.0]
+
+So sánh giữa các bộ không đổi chiều. Ở STEADY, MapPID và PID ngang nhau trên cả hai xe. Ở SLIP, MapPID bám tốt hơn PID ở cả năm seed: 4.64 % trên xe danh định và 1.63 % trên xe chở đầy. Khi chở đầy, chênh lệch đó là 0.0062 N·m. Ở WEAVE, MapPID bám kém hơn PID 10.93 % trên xe danh định và 10.91 % trên xe chở đầy. $S$ của MapPID thấp hơn của PID ở cả ba kịch bản trên cả hai xe, từ 1.89 đến 14.87 % khi chở đầy. Map có $E_{RMS}$ lớn nhất trong mọi trường hợp.
+
+4.8.3. Nhận xét
+
+Khi xe chở đầy năm người, các kết luận so sánh của mục 4.7 giữ nguyên. Map nhạy với tải nhất: ở các mức đánh lái mạnh, vô-lăng của Map nặng hơn mục tiêu từ 51.90 đến 83.64 %, vượt xa dải ngưỡng phân biệt. Nhánh phản hồi của PID và MapPID bù được thay đổi này khi lái giữ cua. Với cả hai bộ, sai số còn lại tăng chủ yếu khi động cơ chạm $T_{a,max}$. Đây là giới hạn của bảng $T_{a,max}$ tính cho xe danh định, không phải của luật điều khiển. Kết quả chỉ bao một nguyên nhân với vị trí người ngồi giả định. Áp suất lốp, ma sát cột lái và xe khác chưa được khảo sát (mục 6.2).

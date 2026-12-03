@@ -1,0 +1,25 @@
+Các nhận xét dưới đây là dành cho bản mix
+- câu 31, mô ment tự lựa là gì, nghe kì quá cân nhắn paraphase lại câu này hoặc bỏ luôn
+- câu 42 cần phải thích dự trữ ổn định là gì, hoặc paraphase lại các nói khác cho dễ hiểu
+- câu 61 sao lưng chừng vậy, paraphase lại cách nói khác 
+- câu 63, người ta gọi là HIL chứ không ai nói HILS cả, cân nhắc viết lại câu này 
+- câu 82, phần của ta cũng không chứng minh được PID có vượt trội hơn so với mappid hay không, cân nhắc bỏ ý này hoặc tìm cách nói khác 
+- câu 86, tại sao phải giữ bản đồ, khi chỉ bộ điều khiển pid thôi cũng chỉ hoàn thành được công việc so với mappid mà 
+- 106 phải nói sơ là do người viết tự thiết kế calib ra sao, để calib thôi ngta không hiểu, nhưng không quá chi tiết để không bị trùng ở chương 3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

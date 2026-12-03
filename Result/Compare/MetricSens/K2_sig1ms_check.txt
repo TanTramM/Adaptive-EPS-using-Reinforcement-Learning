@@ -1,0 +1,6 @@
+K2 1 ms signal check, 2026-12-02 22:58, seeds 99995-99999
+files missing: 0 of 45
+every tenth 1 ms sample vs Cases_ssw 10 ms file: max |difference| 0 (all 45 files)
+vs Cases_ssw_1ms (17 files that exist): max |difference| 0
+E_RMS from 1 ms vs metrics table: max relative difference 3.14e-15; S: 2.53e-15
+[metric_perception] signal check PASS: no further export needed

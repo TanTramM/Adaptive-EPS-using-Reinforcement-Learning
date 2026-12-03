@@ -2,6 +2,7 @@
 
 Thay báo cáo đêm 30/11 (cách chia cũ: phép chặn trên máy tính). Bản cũ còn ở `Desktop/Adaptive-EPS_backup_2026-12-01_PIL_truoc_ban3/docs/` (PC).
 ECU: bộ điều khiển điện tử trên xe. MIL: mô phỏng toàn bộ trong Simulink. Kế hoạch: `KeHoach_PIL.md` mục 11.
+**02/12: mục 5.2 đã rút gọn còn 5 trang (bỏ quét trễ và câu giải thích ở mục 3.5). Câu đề xuất cho các phần khác ở `CauCanSua_LuanVan.md`, thay mục 6.2 dưới đây.**
 
 ## 1. Kết quả chính
 

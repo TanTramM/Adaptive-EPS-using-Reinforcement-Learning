@@ -1,0 +1,77 @@
+4.3. Kịch bản và chỉ tiêu đánh giá
+
+4.3.1. Ba kịch bản đánh giá
+
+Ba bộ được chấm trên ba kịch bản dài 100 s, khác kịch bản CALIB (Bảng 4.4). STEADY (giữ cua ổn định) giữ hệ số bám $\mu=0.8$ và đặt 11 mức đánh lái ở bốn vận tốc. SLIP (đổi vận tốc và hệ số bám) có hai đoạn đổi vận tốc khi đang cua, một thang giảm hệ số bám theo từng bậc và một vũng nước dài 2 s. WEAVE (lái liên tục) có đánh lái quanh tâm, hai lần chuyển làn, chu kỳ lái ngắn dần và đánh lái liên tục ở hệ số bám thấp.
+
+@@W 14 17 69
+Bảng 4.4: Các đoạn của ba kịch bản đánh giá. Gia tốc ngang danh nghĩa chỉ dùng để sinh góc vô-lăng đặt; gia tốc ngang thực và $T_{ref}$ do đối tượng quyết định. Ba kịch bản có 11, 12 và 8 cửa sổ chấm.
+Kịch bản | Đoạn | Điều kiện đặt
+STEADY | 11 mức giữ cua | Đường khô; vận tốc 25, 45, 65 và 85 km/h; gia tốc ngang danh nghĩa từ 0.15 đến 0.38 g về độ lớn; mỗi mức gồm 1 s vào, 4 s giữ, 1 s trả và 1 s đi thẳng
+SLIP | Giảm và tăng tốc | Từ 90 xuống 45 km/h trong 13 s, giữ 3 s, tăng lại 90 km/h trong 13 s; $\mu=0.8$; góc theo bảng cân bằng đường khô ở 0.20 g
+SLIP | Thang hệ số bám | 60 km/h, góc ứng với −0.30 g; $\mu$ lần lượt 0.8, 0.5, 0.33, 0.24 rồi về 0.8; mỗi mức giữ 5 s, chấm 2 s cuối của mức
+SLIP | Vũng nước | 80 km/h, góc ứng với +0.25 g; $\mu$ giảm từ 0.8 xuống 0.2 trong 2 s
+WEAVE | Quanh tâm | 95 km/h, 0.05 g, chu kỳ 5 s, bốn chu kỳ, đường khô
+WEAVE | Chuyển làn đôi | 80 km/h, 0.20 g, chu kỳ 2.5 s, hai lần giống nhau; lần hai có vũng $\mu=0.2$ dài 0.4 s ngay sau đỉnh đánh lái
+WEAVE | Chu kỳ ngắn dần | 70 km/h, 0.10 g, chu kỳ 3.3333, 1.2500 và 0.6667 s
+WEAVE | Hệ số bám thấp | 60 km/h, 0.15 g, $\mu=0.3$, chu kỳ 1.3333 s, tám chu kỳ
+
+Góc vô-lăng được đặt trước và như nhau cho cả ba bộ, nên cả ba chạy trên cùng một đầu vào, đối tượng, giới hạn trợ lực và mô hình cảm biến. Khi hệ số bám giảm trong lúc góc giữ nguyên, gia tốc ngang thực và mô-men lái mục tiêu đổi theo lực mà lốp còn tạo được, nên hệ số bám đổi cả phản lực mặt đường lẫn $T_{ref}$. Các đồ thị theo thời gian vẽ từ bản ghi 10 ms của lần chạy seed 99999. Map đại diện cho bản đồ đã có trên xe (mục 4.2.5), nên độ lệch lớn của nó ở các mục sau cho biết giới hạn của cấu trúc này khi hệ số bám và tải đổi.
+
+Năm seed là 99995 đến 99999, chung cho ba bộ và tách khỏi năm seed 99990 đến 99994 của CALIB. Kết quả báo dưới dạng trung bình và độ lệch chuẩn mẫu ($n-1$, $n=5$). Năm lần chạy chỉ khác nhau ở chuỗi nhiễu, nên độ lệch chuẩn đo độ nhạy với nhiễu cảm biến của một xe, không phải độ nhạy với xe khác. Ba bộ nhận cùng chuỗi nhiễu ở mỗi seed, nên hiệu của hai bộ được tính riêng cho từng seed để loại phần nhiễu chung.
+
+4.3.2. Chỉ tiêu bám và chỉ tiêu ồn
+
+Các tham số được chọn theo cả độ bám và độ ồn ($J=\bar R\,\bar S$, mục 4.2.4). Phần đánh giá vì vậy cũng dùng hai trục này, cho mọi kịch bản. Sai số bám trên cả kịch bản được đo bằng căn của trung bình bình phương sai số bám mô-men $e_T$ (3.13), bỏ 2 s đầu:
+
+(4.10)  E_RMS = sqrt( (1/|I|)*sum over k in I of e_T[k]^2 ),  I = {k: 2 s <= t_k <= 100 s}
+[ E_{RMS}=\sqrt{\frac{1}{|\mathcal I|}\sum_{k\in\mathcal I}e_T[k]^2},\qquad \mathcal I=\{k:2\,\mathrm{s}\le t_k\le100\,\mathrm{s}\} ]
+
+trong đó $|\mathcal I|$ là số mẫu được chấm. Khác với $R$ của CALIB (4.2), $E_{RMS}$ không chia cho độ lớn mục tiêu và có đơn vị N·m, để so được trực tiếp giữa ba kịch bản và với mô-men lái mục tiêu 1.0 đến 3.4 N·m (Bảng 2.1).
+
+$E_{RMS}$ trộn sai lệch xác lập với sai lệch quá độ. Vì vậy ở các cửa sổ mà mô-men lái mục tiêu có trung bình khác không và giữ nguyên chiều, luận văn báo thêm độ lệch tương đối có dấu:
+
+(4.11)  eps_w = 100*sgn(mean_w T_ref)*mean_w(e_T)/mean_w(|T_ref|)
+[ \epsilon_w=100\,\operatorname{sgn}\paren{\operatorname{mean}_w T_{ref}}\frac{\operatorname{mean}_w(e_T)}{\operatorname{mean}_w(|T_{ref}|)} ]
+
+Đây là tỉ số của (4.5) nhưng giữ dấu và tính riêng từng cửa sổ: $\epsilon_w>0$ nghĩa là mô-men thanh xoắn lớn hơn mức yêu cầu, người lái thấy vô-lăng nặng hơn; $\epsilon_w<0$ nghĩa là nhẹ hơn, tức trợ lực nhiều hơn mức mặt đường đòi hỏi. Luận văn gọi các cửa sổ này là cửa sổ giữ. Có 18 cửa sổ giữ: 11 cửa sổ của STEADY và bảy cửa sổ của SLIP (ở 90 km/h trước khi giảm tốc, ở 45 km/h giữa hai đoạn đổi vận tốc, bốn mức của thang hệ số bám và trước vũng nước). WEAVE không có cửa sổ giữ. Ở các cửa sổ có đảo chiều lái, trung bình có dấu có thể che sai lệch ngược dấu, nên các cửa sổ đó được đánh giá bằng RMS trong cửa sổ.
+
+Độ ồn $S$ giữ định nghĩa (4.3) và (4.4) nhưng tính trên khoảng 2 đến 100 s. $S$ đo trên mô-men trợ lực $T_a$, còn người lái không cảm nhận $T_a$ trực tiếp. Tay người lái giữ vô-lăng, nên đại lượng người lái cảm nhận là mô-men thanh xoắn $T_s$. Góc vô-lăng được đặt trước, nên dao động của cột lái do $T_a$ gây ra hiện ra ở $T_s$. Luận văn vì vậy báo thêm phần nhanh của $T_s$: $T_s$ qua cùng bộ lọc (4.3) với hằng số thời gian $\tau_S$, rồi lấy phần dư như (4.4). Phần nhanh này tính từ bản ghi 1 ms, cùng chu kỳ với $S$. Phần dư của cả $T_a$ lẫn $T_s$ gồm dao động do nhiễu cảm biến và phản ứng với những lần đảo chiều lái nhanh. Do đó $S$ nhỏ hơn không tự nó có nghĩa là bám tốt hơn hay cảm giác lái êm hơn.
+
+4.3.3. Cách đọc một chênh lệch
+
+Chênh lệch tương đối của một chỉ tiêu $E$ giữa hai bộ A và B được tính theo
+
+(4.12)  Delta(A,B) = 100*(E_A - E_B)/E_B
+[ \Delta(A,B)=100\,\frac{E_A-E_B}{E_B} ]
+
+và âm nghĩa là A có chỉ tiêu nhỏ hơn B. Mỗi chênh lệch được đọc bằng hai câu hỏi. Câu hỏi thứ nhất là chênh lệch có do chuỗi nhiễu hay không. (4.12) được tính riêng cho từng seed. Hai bộ được gọi là khác nhau khi chênh lệch cùng dấu ở cả năm seed; khi dấu đổi giữa các seed, hai bộ được gọi là ngang nhau. Quy tắc này không nói chênh lệch lớn hay nhỏ. Câu hỏi thứ hai là người lái có thể nhận ra chênh lệch đó không. Luận văn trả lời câu này bằng mốc riêng cho từng trục, không đặt thêm một ngưỡng phần trăm.
+
+Với độ bám, mốc là ngưỡng phân biệt (JND) của mô-men vô-lăng do [26] đo. Ở 1 N·m, ngưỡng là 14.8 % khi mô-men theo chiều kim đồng hồ và 18 % khi ngược chiều; ở 5 N·m là 10.2 % và 12.7 %. Luận văn nội suy tuyến tính hai cận này theo trung bình $|T_{ref}|$ của cửa sổ và không ngoại suy ra ngoài 1 đến 5 N·m. Mô-men lái mục tiêu của luận văn, 1.0 đến 3.4 N·m, nằm trong dải đo. Ở cửa sổ giữ, hiệu $\epsilon_w$ của hai bộ được so trực tiếp với dải ngưỡng, vì đó là một mức mô-men kéo dài, đúng loại kích thích [26] đo. Một chênh lệch dưới cận dưới là dưới ngưỡng, giữa hai cận là trong dải, trên cận trên là vượt ngưỡng. Ở cửa sổ có đảo chiều lái và trên cả kịch bản, hiệu $E_{RMS}$ chia cho trung bình $|T_{ref}|$ chỉ là chỉ báo, vì nó là trung bình theo thời gian, không phải một mức mô-men giữ. Thí nghiệm của [26] đo mô-men tĩnh khi người lái không lái, nên mốc này chỉ để tham khảo.
+
+Với độ ồn, luận văn không tìm được ngưỡng cảm nhận đo bằng thí nghiệm cho dao động mô-men vô-lăng. Mốc tham khảo là hai mức mà nhóm Lee dùng cho dao động mô-men tay: dưới 0.2 N·m [7] và dưới 0.3 N·m [2]. Đó là mức các tác giả đặt khi chỉnh bộ điều khiển, không phải ngưỡng cảm nhận. Hai nguồn không nói biên độ đo theo đỉnh hay hiệu dụng, cũng không nói dải tần. Luận văn vì vậy báo cả RMS và đỉnh của phần nhanh của $T_s$, và xếp loại theo đỉnh. Việc xếp loại chỉ làm ở 18 cửa sổ giữ. Ngoài các cửa sổ đó, phần nhanh của $T_s$ chứa cả phản ứng với lệnh lái nhanh, nên chỉ được báo số.
+
+Cách chuẩn hóa sai số bám khi đánh giá không đổi kết luận. Nếu chia $E_{RMS}$ của mỗi bộ cho trung bình $|T_{ref}|$ của chính lần chạy đó thay vì dùng N·m, cả 102 phép so (ba cặp bộ, 31 cửa sổ và ba kịch bản) giữ nguyên kết luận khác hay ngang.
+
+4.7. Tổng hợp và so sánh kết quả
+
+Bảng 4.7 đặt các chênh lệch toàn kịch bản cạnh mốc của mục 4.3.3. Hình 4.6 vẽ chênh lệch ở từng cửa sổ giữ.
+
+Bảng 4.7: Chênh lệch giữa các bộ và mốc cảm nhận, trung bình năm seed. $\Delta E_{RMS}$ là hiệu tuyệt đối A − B trên cả kịch bản. Mốc là cận dưới của ngưỡng phân biệt [26] nhân với trung bình $|T_{ref}|$ của kịch bản; ở WEAVE trung bình này là 0.72 N·m, dưới dải đo, nên không có mốc. Cột cửa sổ giữ là hiệu $|\epsilon_w|$ lớn nhất trong 18 cửa sổ và xếp loại của nó. $\Delta S$ và chênh lệch phần nhanh của $T_s$ tính theo (4.12). Mọi chênh lệch cùng dấu ở cả năm seed, trừ ô ghi "ngang".
+Kịch bản | So sánh | $\Delta E_{RMS}$ (N·m) | Mốc (N·m) | Cửa sổ giữ: $\max|\Delta\epsilon_w|$ (điểm %) | $\Delta S$ (%) | Phần nhanh của $T_s$ (%)
+STEADY | MapPID − PID | +0.0002 (ngang) | 0.211 | 0.04, dưới ngưỡng | −8.90 | +1.36
+SLIP | MapPID − PID | −0.0095 | 0.276 | 0.06, dưới ngưỡng | −1.63 | −5.40
+WEAVE | MapPID − PID | +0.0219 | − | − | −15.09 | +5.91
+STEADY | MapPID − Map | −0.8087 | 0.211 | 32.34, vượt ngưỡng | +159.60 | −28.34
+SLIP | MapPID − Map | −0.4933 | 0.276 | 14.06, trong dải | +137.68 | −43.43
+WEAVE | MapPID − Map | −1.2293 | − | − | +160.96 | −37.28
+
+Giữa MapPID và PID, mọi chênh lệch về bám đều nhỏ hơn nhiều ngưỡng phân biệt. Ở 18 cửa sổ giữ, $\epsilon_w$ của hai bộ chênh nhau không quá 0.062 điểm phần trăm, khoảng 1/190 cận dưới của ngưỡng. Ở 16 trong 18 cửa sổ đó, chênh lệch đổi dấu giữa các seed. Trên cả kịch bản SLIP, MapPID bám tốt hơn PID ở cả năm seed, nhưng chênh lệch chỉ 0.0095 N·m, khoảng 1/29 mốc. Ở WEAVE, MapPID kém PID 0.0219 N·m ở cả năm seed. Luận văn không xếp loại chênh lệch này, vì mô-men lái mục tiêu trung bình nằm dưới dải đo của [26]. Trong các cửa sổ có đảo chiều lái, chênh lệch lớn nhất là 0.060 N·m ở chu kỳ 0.67 s của WEAVE. Nó bằng 5.56 % mô-men lái mục tiêu trung bình của cửa sổ, khoảng 0.38 lần cận dưới của ngưỡng, và chỉ là chỉ báo.
+
+Giữa MapPID và Map, chênh lệch ở cửa sổ giữ vượt ngưỡng phân biệt ở hai cửa sổ của STEADY: 32.34 điểm phần trăm ở 45 km/h, 0.35 g và 19.30 điểm ở 85 km/h, 0.38 g. Ở mức $\mu=0.24$ của SLIP, chênh lệch là 14.06 điểm, nằm trong dải ngưỡng. 15 cửa sổ còn lại dưới ngưỡng. Trên cả kịch bản, $E_{RMS}$ của MapPID thấp hơn Map 0.81 N·m ở STEADY và 0.49 N·m ở SLIP, gấp 3.8 và 1.8 lần mốc. PID so với Map cho kết quả cùng chiều và cùng cỡ (Hình 4.6a).
+
+[Hình 4.6: Chênh lệch giữa các bộ ở 18 cửa sổ giữ, năm seed 99995 đến 99999. (a) Trị tuyệt đối hiệu $\epsilon_w$ của hai bộ, trung bình năm seed; dải xám là ngưỡng phân biệt của [26] nội suy theo $|T_{ref}|$. (b) Đỉnh phần nhanh của $T_s$ (lọc cao qua như $S$) của từng bộ, lớn nhất trên năm seed; hai đường ngang là mốc 0.2 N·m [7] và 0.3 N·m [2]. | Result/Compare/MetricSens/K2_perception.png@15.0]
+
+Thứ tự về độ ồn của $S$ không chuyển sang mô-men tay. $S$ của MapPID thấp hơn PID ở cả ba kịch bản (Bảng 4.6). Phần nhanh của $T_s$ của MapPID lại cao hơn PID 1.36 % ở STEADY và 5.91 % ở WEAVE, và chỉ thấp hơn ở SLIP, 5.40 %. Map có $S$ nhỏ nhất, nhưng phần nhanh của $T_s$ của nó lớn nhất: MapPID thấp hơn Map từ 28.34 đến 43.43 %. Với PID và MapPID, RMS phần nhanh của $T_s$ trên cả kịch bản bằng 0.13 đến 0.21 lần $S$; với Map là 0.52 đến 0.89 lần. Các số toàn kịch bản này gồm cả phản ứng với lệnh lái nhanh và với bước hệ số bám, nên chỉ được báo.
+
+Ở 18 cửa sổ giữ, đỉnh phần nhanh của $T_s$ không quá 0.0164 N·m với PID, 0.0122 N·m với MapPID và 0.0037 N·m với Map (Hình 4.6b). Cả ba nhỏ hơn mốc 0.2 N·m của [7] hơn mười lần. Như vậy khi giữ cua, độ ồn ở vô-lăng của cả ba bộ đều dưới mốc. Chênh lệch $S$ giữa MapPID và PID có thật theo quy tắc năm seed, nhưng các số trên không cho thấy người lái nhận ra được nó.

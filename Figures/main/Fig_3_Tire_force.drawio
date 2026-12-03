@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="Page-1" id="fig">
-        <mxGraphModel dx="980" dy="1127" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="690" background="light-dark(#ffffff, #121212)" math="1" shadow="0">
+        <mxGraphModel dx="701" dy="571" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="690" background="light-dark(#ffffff, #121212)" math="1" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -36,11 +36,11 @@
                 <mxCell id="c17" edge="1" parent="bDj24OdNmeXK_fZ1W6w2-4" style="endArrow=block;startArrow=none;endFill=1;startFill=1;html=1;rounded=0;strokeColor=#222222;strokeWidth=2.4;fontSize=40;" value="">
                     <mxGeometry relative="1" as="geometry">
                         <mxPoint x="344.9964093538354" y="339.6109260777222" as="sourcePoint"/>
-                        <mxPoint x="427.0934536757152" y="543.9111494382468" as="targetPoint"/>
+                        <mxPoint x="250" y="143" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="c18" parent="bDj24OdNmeXK_fZ1W6w2-4" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#222222;fontSize=40;fontFamily=Times New Roman;" value="`F_(yf)(alpha_f,mu)`" vertex="1">
-                    <mxGeometry height="56.84875780466772" width="288.9815960130168" x="459.9371972271265" y="526.1512421953323" as="geometry"/>
+                    <mxGeometry height="56.84875780466772" width="288.9815960130168" x="29.99719722712649" y="113.00124219533234" as="geometry"/>
                 </mxCell>
                 <mxCell id="c19" parent="bDj24OdNmeXK_fZ1W6w2-4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#222222;strokeColor=#222222;fontSize=40;" value="" vertex="1">
                     <mxGeometry height="14.21218945116693" width="13.135527091500764" x="338.42864580808504" y="332.5048313521387" as="geometry"/>

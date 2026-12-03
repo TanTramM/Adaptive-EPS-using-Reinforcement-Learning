@@ -1,6 +1,6 @@
 # Kế hoạch và hiện trạng luận văn
 
-**Cập nhật lần cuối: 02/12/2026 00:12** (chi tiết ở mục 7).
+**Cập nhật lần cuối: 02/12/2026 23:20** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
@@ -58,6 +58,13 @@ C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đ�
 
 | Ngày giờ | Khung | Thay đổi |
 |---|---|---|
+| 02/12/2026 23:20 | COMMON | Chương 1 viết lại theo ý người dùng: thêm dẫn nhập dưới 1.1, nối câu liền mạch (9 trang); dựng lại `ch1.docx/.pdf`; chưa ghép cả quyển, chưa commit. |
+| 02/12/2026 23:03 | ROBUST | K2 xong: bản lẻ `Result/Compare/Robust_v2/banle/K2_phuongphap.txt` (mục 4.3 mới: hai trục bám và ồn, quy tắc năm seed, mốc JND [26] và mốc 0.2/0.3 N·m [7], [2]; phần thêm cho 4.7 với Bảng 4.7, Hình 4.6) và `banle/K2_cau_de_xuat.txt`; số ở `Result/Compare/MetricSens/`. MapPID và PID chênh dưới 0.062 điểm % ở cửa sổ giữ (khoảng 1/190 ngưỡng); Map lệch vượt hoặc trong dải ngưỡng ở ba cửa sổ. Ghép K2 làm số bảng, hình của K3 dời +1. Chờ khung THESIS ghép. |
+| 02/12/2026 01:42 | ROBUST | K3-7 xong: bản lẻ mục 4.8 ở `Result/Compare/Robust_v2/banle/K3_donhay.txt` (chở đầy năm người; thứ tự so sánh ba bộ giữ nguyên; Map lệch giữ cua tới 83.64 %; PID, MapPID tăng sai số chủ yếu khi chạm $T_{a,max}$ danh định), câu đề xuất cho 1.6.2, 6.1, 6.2 ở `banle/K3_cau_de_xuat.txt`. Chờ khung THESIS ghép; nguồn EU 1230/2012 chờ người dùng kiểm. |
+| 02/12/2026 01:40 | ROBUST | K3-5, K3-6 xong: chạy đủ 5 seed, R1-R3 đạt; bảng tổng hợp và hình ở `Result/Compare/Robust_v2/`. Đang viết bản lẻ (K3-7). |
+| 02/12/2026 00:39 | ROBUST | K3-4 đạt (R1 trùng `Cases_ssw`, lệch 0); K3-5 đang chạy seed 99995-99998 trên PC. |
+| 02/12/2026 00:19 | ROBUST | K3-3, K3-4: mã `robust2_*.m`, R0 đạt; đang chạy seed 99999 để kiểm R1. |
+| 02/12/2026 00:14 | ROBUST | K3-2: người dùng duyệt bảng giá trị K3; chỉ chạy `load_full` (chở 5 người); bỏ áp suất lốp, ma sát cột lái, tổ hợp xấu, ghi là giới hạn. |
 | 02/12/2026 00:12 | COMMON | K1: người dùng chốt phương án B cho mục 5.2; cập nhật mục 2 và dòng K1; commit hiện trạng. |
 | 02/12/2026 00:10 | COMMON | K2: ghi khung ROBUST đang làm (người dùng báo). |
 | 02/12/2026 00:10 | ROBUST | K3-1: tìm nguồn bảng 3.2, bản nháp `Result/Compare/Robust_v2/Robust2_ranges.csv`; ma sát cột lái không có nguồn (bỏ, ghi giới hạn); chờ người dùng quyết vị trí tải, áp suất lốp và duyệt (K3-2). |

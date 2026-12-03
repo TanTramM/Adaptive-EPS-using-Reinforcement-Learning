@@ -40,8 +40,8 @@ Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Bám mô-men lái m
 ## Bố cục đã chốt (29/11)
 Đóng góp đứng ngay trước cấu trúc luận văn; mọi mục khác đứng trước đóng góp. 1.4 ba khoảng trống, 1.8 ba đóng góp trỏ về khoảng trống (đóng góp thứ ba củng cố phép so sánh của đóng góp thứ hai).
 
-## Văn phong (thầy góp ý 29/11)
-Câu ngắn, một ý một câu, không lặp ý giữa 1.4, 1.5, 1.6 và 1.8. "Không cần ước lượng hệ số bám" chỉ nêu ở bài toán (1.4) và đóng góp (1.8); "bốn tham số" chỉ nêu ở 1.8.
+## Văn phong (sửa 02/12)
+Thầy góp ý 29/11 là dài dòng; bản rút gọn 29/11 lại cắt câu vụn, người dùng không nhận (02/12). Cách viết hiện tại: câu đủ ý, nối bằng quan hệ nguyên nhân, tương phản, hệ quả; không lặp ý giữa các mục; mỗi mục mở sao cho người mới đọc hiểu được (1.1 có hai đoạn dẫn nhập trước 1.1.1). "Không cần ước lượng hệ số bám" chỉ nêu ở bài toán (1.4) và đóng góp (1.8); "bốn tham số" chỉ nêu ở 1.8.
 
 ## Biến thể câu không có PIL (dùng nếu bỏ mục 5.2)
 - 1.6.2, gạch đầu dòng thứ nhất: "Bộ điều khiển được đánh giá bằng mô phỏng. Luận văn chưa thử trên vi điều khiển, trên hệ lái thật hay xe thật."
@@ -52,3 +52,6 @@ Câu ngắn, một ý một câu, không lặp ý giữa 1.4, 1.5, 1.6 và 1.8. 
 
 ## Việc còn lại
 - Phản biện B12: đoạn về nhóm ước lượng giới hạn bám từ mô-men lái chưa viết (cần nguồn đã đọc).
+
+## Số câu tạm (02/12)
+`ch1.txt`, `ch1.docx`, `ch1.pdf` đang có số câu ‹1›-‹131› để người dùng góp ý. PHẢI gỡ (mẫu "‹n› ") trước khi ghép vào `luanvan` và nộp.

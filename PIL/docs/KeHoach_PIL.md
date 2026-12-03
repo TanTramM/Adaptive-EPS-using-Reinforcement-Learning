@@ -487,6 +487,7 @@ Người dùng trả lời 01/12: chạy, tự sửa lỗi; máy đang mở ứn
 - 01/12/2026 10:45 bản 2 (chia giống ECU); 11:30 bản 3 (thêm hai luồng cảm biến gửi liên tục, bỏ chờ từng bước, bỏ đoạn động cơ và chu kỳ cập nhật). 
 - 01/12 11:05-11:40: B1 đạt (T_a,max trên C trùng khối Simulink: số kép 0, số đơn 1.3e-6 N·m; bước ECU số kép lệch MIL tối đa 4.6e-12 N·m); B2 đạt (0 lỗi, 0 cảnh báo, nạp; 60 s mỗi bộ không lỡ nhịp, không mất khung; chế độ cũ trùng từng bit); B3, B4 đạt (v, a_y chỉ đổi đúng nhịp 10 ms; MIL đối chứng D = 0 trùng MIL gốc, sai khác 0); B5 đạt sau khi thêm lần chạy bỏ đầu phiên. Bắt đầu B6.
 - 01/12 11:32-12:09: B6 xong (15 lần; 2 lần bị loại do máy tính khựng, đo lại đạt). B7: chip lệch số thực kép tối đa 1.4e-3 N·m trên 1 501 408 nhịp. B8: E_RMS so MIL +0.09 đến +5.5 %, so MIL có trễ đo được -1.6 đến +0.2 %. B9: viết lại 5.2 (8 trang, 0 lỗi). B10: báo cáo `PIL/docs/BaoCao_RT_SoBo.md`. R4 lệch dự kiến: máy tính đếm 163 bước (9 lần chính) lệnh vượt giới hạn tính từ v mới nhất, vì chip chặn theo v nó đang có; chip không vượt giới hạn của chính nó. Chưa: video, commit.
+- 02/12: rút mục 5.2 còn 5 trang theo ba câu (kịp 1 ms, lệnh đúng, trễ có đổi so sánh không); bỏ Bảng 5.8, Hình 5.6; thêm `count_pil_saturation.m` (số nhịp chạm giới hạn, chống bão hòa, từ log đã đo). Câu cần sửa ở phần khác: `PIL/docs/CauCanSua_LuanVan.md`. Cấu trúc 5.2 ở 11.7 là bản cũ.
 
 ### 11.9 Các yếu tố có thể làm MIL lệch HIL và xe thật (giữ nguyên từ 11.0b bản cũ, 29/11; 5.2.6 dùng)
 

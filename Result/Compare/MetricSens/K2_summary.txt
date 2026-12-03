@@ -1,0 +1,110 @@
+K2 summary, 2026-12-02 22:58, seeds 99995-99999; sources K2_perception.csv, K2_noise.csv, K2_choices.csv
+Whole case: pair, case, mean|T_ref|, dE N.m mean [min, max], (4.12) % mean [min, max], dE as % of |T_ref|, rule, JND lo %, ratio | Delta S % [min, max] rule | Delta fast T_s RMS % [min, max] rule | d peak fast T_s
+  MapPID_vs_PID  STEADY  Tref 1.479 | dE +0.0002 [-0.0013, +0.0013] N.m, +0.09 % [-0.55, +0.52], +0.02 % of Tref, tie, JND 14.2 %, ratio 0.001 | dS -8.90 [-9.69, -8.09] lower | dfTs +1.36 [+0.13, +2.38] higher | dpeak +0.0002 tie
+  MapPID_vs_PID  SLIP    Tref 2.024 | dE -0.0095 [-0.0110, -0.0079] N.m, -4.64 % [-5.39, -3.84], -0.47 % of Tref, lower, JND 13.6 %, ratio 0.035 | dS -1.63 [-2.30, -1.05] lower | dfTs -5.40 [-6.18, -4.69] lower | dpeak -0.2395 lower
+  MapPID_vs_PID  WEAVE   Tref 0.716 | dE +0.0219 [+0.0183, +0.0247] N.m, +10.93 % [+9.46, +12.11], +3.05 % of Tref, higher, JND NaN %, ratio NaN | dS -15.09 [-16.08, -14.23] lower | dfTs +5.91 [+5.31, +6.39] higher | dpeak +0.0590 higher
+  MapPID_vs_Map  STEADY  Tref 1.485 | dE -0.8087 [-0.8154, -0.8039] N.m, -76.40 % [-77.09, -75.88], -54.24 % of Tref, lower, JND 14.2 %, ratio 3.809 | dS +159.60 [+154.09, +163.97] higher | dfTs -28.34 [-31.01, -26.40] lower | dpeak -0.1779 lower
+  MapPID_vs_Map  SLIP    Tref 2.028 | dE -0.4933 [-0.4968, -0.4922] N.m, -71.54 % [-72.04, -71.37], -24.26 % of Tref, lower, JND 13.6 %, ratio 1.782 | dS +137.68 [+134.15, +143.43] higher | dfTs -43.43 [-44.37, -42.95] lower | dpeak -2.4847 lower
+  MapPID_vs_Map  WEAVE   Tref 0.718 | dE -1.2293 [-1.2397, -1.2227] N.m, -84.72 % [-85.44, -84.26], -170.82 % of Tref, lower, JND NaN %, ratio NaN | dS +160.96 [+156.28, +162.88] higher | dfTs -37.28 [-37.96, -36.36] lower | dpeak -0.8954 lower
+  PID_vs_Map     STEADY  Tref 1.485 | dE -0.8089 [-0.8140, -0.8052] N.m, -76.42 % [-76.96, -76.00], -54.26 % of Tref, lower, JND 14.2 %, ratio 3.810 | dS +184.97 [+181.35, +188.44] higher | dfTs -29.31 [-31.10, -27.97] lower | dpeak -0.1781 lower
+  PID_vs_Map     SLIP    Tref 2.028 | dE -0.4837 [-0.4858, -0.4826] N.m, -70.16 % [-70.45, -69.99], -23.80 % of Tref, lower, JND 13.6 %, ratio 1.747 | dS +141.62 [+138.91, +146.69] higher | dfTs -40.20 [-40.71, -39.81] lower | dpeak -2.2452 lower
+  PID_vs_Map     WEAVE   Tref 0.718 | dE -1.2512 [-1.2580, -1.2473] N.m, -86.23 % [-86.70, -85.96], -173.85 % of Tref, lower, JND NaN %, ratio NaN | dS +207.33 [+205.40, +210.14] higher | dfTs -40.78 [-41.14, -40.18] lower | dpeak -0.9545 lower
+Hold windows: pair, window, |T_ref|, eps A, eps B, d eps pts [min, max], d e N.m, rule, JND band, class, ratio to JND lo
+  MapPID_vs_PID  STEADY  v25a0p15l    Tref 1.47 | eps -0.31 vs -0.32 | d +0.009 [-0.092, +0.067] pts, +0.0001 N.m, tie | JND 14.3-17.4 % -> below, ratio 0.0038
+  MapPID_vs_PID  STEADY  v25a0p25r    Tref 1.72 | eps -0.09 vs -0.10 | d +0.015 [-0.034, +0.042] pts, +0.0003 N.m, tie | JND 14.0-17.0 % -> below, ratio 0.0021
+  MapPID_vs_PID  STEADY  v45a0p15l    Tref 1.99 | eps +0.03 vs +0.08 | d -0.043 [-0.110, +0.009] pts, -0.0009 N.m, tie | JND 13.7-16.7 % -> below, ratio 0.0034
+  MapPID_vs_PID  STEADY  v45a0p25r    Tref 2.29 | eps -0.10 vs -0.12 | d +0.022 [-0.057, +0.096] pts, +0.0005 N.m, tie | JND 13.3-16.3 % -> below, ratio 0.0038
+  MapPID_vs_PID  STEADY  v45a0p35l    Tref 2.51 | eps -0.04 vs -0.02 | d -0.017 [-0.065, +0.044] pts, -0.0004 N.m, tie | JND 13.1-16.0 % -> below, ratio 0.0029
+  MapPID_vs_PID  STEADY  v65a0p15r    Tref 2.36 | eps -0.11 vs -0.11 | d +0.007 [-0.008, +0.028] pts, +0.0002 N.m, tie | JND 13.2-16.2 % -> below, ratio 0.0008
+  MapPID_vs_PID  STEADY  v65a0p25l    Tref 2.72 | eps -0.01 vs -0.01 | d +0.007 [-0.026, +0.037] pts, +0.0002 N.m, tie | JND 12.8-15.7 % -> below, ratio 0.0017
+  MapPID_vs_PID  STEADY  v65a0p35r    Tref 2.97 | eps -0.04 vs -0.03 | d -0.011 [-0.029, +0.011] pts, -0.0003 N.m, tie | JND 12.5-15.4 % -> below, ratio 0.0015
+  MapPID_vs_PID  STEADY  v85a0p15l    Tref 2.67 | eps -0.42 vs -0.42 | d +0.004 [-0.080, +0.118] pts, +0.0001 N.m, tie | JND 12.9-15.8 % -> below, ratio 0.0053
+  MapPID_vs_PID  STEADY  v85a0p25r    Tref 3.03 | eps -0.08 vs -0.08 | d +0.006 [-0.038, +0.028] pts, +0.0002 N.m, tie | JND 12.5-15.3 % -> below, ratio 0.0017
+  MapPID_vs_PID  STEADY  v85a0p38l    Tref 3.31 | eps -0.04 vs -0.03 | d -0.011 [-0.021, +0.015] pts, -0.0004 N.m, tie | JND 12.1-14.9 % -> below, ratio 0.0014
+  MapPID_vs_PID  SLIP    ramp_hi      Tref 2.92 | eps -0.07 vs -0.00 | d -0.062 [-0.140, -0.002] pts, -0.0018 N.m, lower | JND 12.6-15.5 % -> below, ratio 0.0049
+  MapPID_vs_PID  SLIP    ramp_lo      Tref 2.11 | eps +0.23 vs +0.24 | d -0.004 [-0.031, +0.021] pts, -0.0001 N.m, tie | JND 13.5-16.5 % -> below, ratio 0.0014
+  MapPID_vs_PID  SLIP    stair_ref    Tref 2.80 | eps -0.24 vs -0.25 | d +0.010 [-0.015, +0.038] pts, +0.0003 N.m, tie | JND 12.7-15.6 % -> below, ratio 0.0014
+  MapPID_vs_PID  SLIP    stair_m0p5   Tref 2.79 | eps -0.16 vs -0.15 | d -0.007 [-0.028, +0.016] pts, -0.0002 N.m, tie | JND 12.7-15.6 % -> below, ratio 0.0010
+  MapPID_vs_PID  SLIP    stair_m0p33  Tref 2.76 | eps -0.05 vs -0.02 | d -0.022 [-0.050, +0.011] pts, -0.0006 N.m, tie | JND 12.8-15.7 % -> below, ratio 0.0021
+  MapPID_vs_PID  SLIP    stair_m0p24  Tref 2.48 | eps +0.12 vs +0.13 | d -0.002 [-0.052, +0.039] pts, -0.0000 N.m, tie | JND 13.1-16.0 % -> below, ratio 0.0017
+  MapPID_vs_PID  SLIP    pud_ref      Tref 2.97 | eps -0.11 vs -0.08 | d -0.030 [-0.056, -0.001] pts, -0.0009 N.m, lower | JND 12.5-15.4 % -> below, ratio 0.0024
+  MapPID_vs_Map  STEADY  v25a0p15l    Tref 1.47 | eps -0.31 vs -0.03 | d -0.280 [-1.063, +0.483] pts, -0.0041 N.m, tie | JND 14.3-17.4 % -> below, ratio 0.0379
+  MapPID_vs_Map  STEADY  v25a0p25r    Tref 1.72 | eps -0.09 vs +9.53 | d -9.616 [-10.149, -9.302] pts, -0.1657 N.m, lower | JND 14.0-17.0 % -> below, ratio 0.6884
+  MapPID_vs_Map  STEADY  v45a0p15l    Tref 1.99 | eps +0.03 vs +0.86 | d -0.825 [-0.937, -0.749] pts, -0.0164 N.m, lower | JND 13.7-16.7 % -> below, ratio 0.0603
+  MapPID_vs_Map  STEADY  v45a0p25r    Tref 2.29 | eps -0.10 vs +1.21 | d -1.312 [-1.406, -1.276] pts, -0.0301 N.m, lower | JND 13.3-16.3 % -> below, ratio 0.0986
+  MapPID_vs_Map  STEADY  v45a0p35l    Tref 2.51 | eps -0.04 vs +32.30 | d -32.336 [-32.394, -32.281] pts, -0.8107 N.m, lower | JND 13.1-16.0 % -> above, ratio 2.4749
+  MapPID_vs_Map  STEADY  v65a0p15r    Tref 2.36 | eps -0.11 vs -0.02 | d -0.090 [-0.185, +0.054] pts, -0.0021 N.m, tie | JND 13.2-16.2 % -> below, ratio 0.0085
+  MapPID_vs_Map  STEADY  v65a0p25l    Tref 2.72 | eps -0.01 vs -0.02 | d +0.010 [-0.078, +0.199] pts, +0.0003 N.m, tie | JND 12.8-15.7 % -> below, ratio 0.0055
+  MapPID_vs_Map  STEADY  v65a0p35r    Tref 2.97 | eps -0.04 vs +10.78 | d -10.820 [-10.951, -10.706] pts, -0.3212 N.m, lower | JND 12.5-15.4 % -> below, ratio 0.8632
+  MapPID_vs_Map  STEADY  v85a0p15l    Tref 2.67 | eps -0.42 vs -0.05 | d -0.365 [-0.444, -0.326] pts, -0.0098 N.m, lower | JND 12.9-15.8 % -> below, ratio 0.0284
+  MapPID_vs_Map  STEADY  v85a0p25r    Tref 3.03 | eps -0.08 vs +0.04 | d -0.116 [-0.271, -0.043] pts, -0.0035 N.m, lower | JND 12.5-15.3 % -> below, ratio 0.0093
+  MapPID_vs_Map  STEADY  v85a0p38l    Tref 3.31 | eps -0.04 vs +19.26 | d -19.300 [-19.368, -19.231] pts, -0.6383 N.m, lower | JND 12.1-14.9 % -> above, ratio 1.5893
+  MapPID_vs_Map  SLIP    ramp_hi      Tref 2.92 | eps -0.07 vs -0.01 | d -0.055 [-0.179, +0.054] pts, -0.0016 N.m, tie | JND 12.6-15.5 % -> below, ratio 0.0066
+  MapPID_vs_Map  SLIP    ramp_lo      Tref 2.11 | eps +0.23 vs +2.79 | d -2.562 [-2.633, -2.510] pts, -0.0540 N.m, lower | JND 13.5-16.5 % -> below, ratio 0.1894
+  MapPID_vs_Map  SLIP    stair_ref    Tref 2.80 | eps -0.24 vs +0.25 | d -0.487 [-0.535, -0.397] pts, -0.0136 N.m, lower | JND 12.7-15.6 % -> below, ratio 0.0383
+  MapPID_vs_Map  SLIP    stair_m0p5   Tref 2.79 | eps -0.16 vs -1.52 | d +1.359 [+1.280, +1.443] pts, +0.0380 N.m, higher | JND 12.7-15.6 % -> below, ratio 0.1067
+  MapPID_vs_Map  SLIP    stair_m0p33  Tref 2.76 | eps -0.05 vs -6.42 | d +6.371 [+6.288, +6.447] pts, +0.1762 N.m, higher | JND 12.8-15.7 % -> below, ratio 0.4989
+  MapPID_vs_Map  SLIP    stair_m0p24  Tref 2.48 | eps +0.12 vs -13.94 | d +14.063 [+13.871, +14.143] pts, +0.3485 N.m, higher | JND 13.1-16.0 % -> within, ratio 1.0735
+  MapPID_vs_Map  SLIP    pud_ref      Tref 2.97 | eps -0.11 vs -0.01 | d -0.099 [-0.132, -0.073] pts, -0.0029 N.m, lower | JND 12.5-15.4 % -> below, ratio 0.0079
+  PID_vs_Map     STEADY  v25a0p15l    Tref 1.47 | eps -0.32 vs -0.03 | d -0.288 [-1.104, +0.575] pts, -0.0042 N.m, tie | JND 14.3-17.4 % -> below, ratio 0.0417
+  PID_vs_Map     STEADY  v25a0p25r    Tref 1.72 | eps -0.10 vs +9.53 | d -9.631 [-10.176, -9.344] pts, -0.1660 N.m, lower | JND 14.0-17.0 % -> below, ratio 0.6895
+  PID_vs_Map     STEADY  v45a0p15l    Tref 1.99 | eps +0.08 vs +0.86 | d -0.782 [-0.914, -0.639] pts, -0.0155 N.m, lower | JND 13.7-16.7 % -> below, ratio 0.0572
+  PID_vs_Map     STEADY  v45a0p25r    Tref 2.29 | eps -0.12 vs +1.21 | d -1.335 [-1.421, -1.241] pts, -0.0306 N.m, lower | JND 13.3-16.3 % -> below, ratio 0.1003
+  PID_vs_Map     STEADY  v45a0p35l    Tref 2.51 | eps -0.02 vs +32.30 | d -32.319 [-32.402, -32.252] pts, -0.8103 N.m, lower | JND 13.1-16.0 % -> above, ratio 2.4736
+  PID_vs_Map     STEADY  v65a0p15r    Tref 2.36 | eps -0.11 vs -0.02 | d -0.097 [-0.187, +0.056] pts, -0.0023 N.m, tie | JND 13.2-16.2 % -> below, ratio 0.0090
+  PID_vs_Map     STEADY  v65a0p25l    Tref 2.72 | eps -0.01 vs -0.02 | d +0.003 [-0.114, +0.199] pts, +0.0001 N.m, tie | JND 12.8-15.7 % -> below, ratio 0.0069
+  PID_vs_Map     STEADY  v65a0p35r    Tref 2.97 | eps -0.03 vs +10.78 | d -10.809 [-10.962, -10.677] pts, -0.3208 N.m, lower | JND 12.5-15.4 % -> below, ratio 0.8623
+  PID_vs_Map     STEADY  v85a0p15l    Tref 2.67 | eps -0.42 vs -0.05 | d -0.370 [-0.481, -0.247] pts, -0.0099 N.m, lower | JND 12.9-15.8 % -> below, ratio 0.0287
+  PID_vs_Map     STEADY  v85a0p25r    Tref 3.03 | eps -0.08 vs +0.04 | d -0.122 [-0.298, -0.005] pts, -0.0037 N.m, lower | JND 12.5-15.3 % -> below, ratio 0.0098
+  PID_vs_Map     STEADY  v85a0p38l    Tref 3.31 | eps -0.03 vs +19.26 | d -19.289 [-19.351, -19.246] pts, -0.6380 N.m, lower | JND 12.1-14.9 % -> above, ratio 1.5884
+  PID_vs_Map     SLIP    ramp_hi      Tref 2.92 | eps -0.00 vs -0.01 | d +0.007 [-0.124, +0.131] pts, +0.0002 N.m, tie | JND 12.6-15.5 % -> below, ratio 0.0079
+  PID_vs_Map     SLIP    ramp_lo      Tref 2.11 | eps +0.24 vs +2.79 | d -2.557 [-2.617, -2.531] pts, -0.0539 N.m, lower | JND 13.5-16.5 % -> below, ratio 0.1891
+  PID_vs_Map     SLIP    stair_ref    Tref 2.80 | eps -0.25 vs +0.25 | d -0.497 [-0.565, -0.422] pts, -0.0139 N.m, lower | JND 12.7-15.6 % -> below, ratio 0.0390
+  PID_vs_Map     SLIP    stair_m0p5   Tref 2.79 | eps -0.15 vs -1.52 | d +1.366 [+1.299, +1.445] pts, +0.0381 N.m, higher | JND 12.7-15.6 % -> below, ratio 0.1072
+  PID_vs_Map     SLIP    stair_m0p33  Tref 2.76 | eps -0.02 vs -6.42 | d +6.394 [+6.313, +6.467] pts, +0.1768 N.m, higher | JND 12.8-15.7 % -> below, ratio 0.5006
+  PID_vs_Map     SLIP    stair_m0p24  Tref 2.48 | eps +0.13 vs -13.94 | d +14.065 [+13.861, +14.189] pts, +0.3485 N.m, higher | JND 13.1-16.0 % -> within, ratio 1.0737
+  PID_vs_Map     SLIP    pud_ref      Tref 2.97 | eps -0.08 vs -0.01 | d -0.069 [-0.110, -0.027] pts, -0.0020 N.m, lower | JND 12.5-15.4 % -> below, ratio 0.0055
+Hold windows MapPID_vs_PID: 18 windows, classes below 18, within 0, above 0, outside 1-5 N.m 0; rule higher 0 lower 2 tie 16; max |d eps| 0.062 pts; max ratio 0.0053
+Dynamic windows MapPID_vs_PID: 13 windows; |dE| as % of |T_ref| max 5.56; ratio to JND lo max 0.378 (indicator only); rule higher 6 lower 7 tie 0
+Hold windows MapPID_vs_Map: 18 windows, classes below 15, within 1, above 2, outside 1-5 N.m 0; rule higher 3 lower 11 tie 4; max |d eps| 32.336 pts; max ratio 2.4749
+Dynamic windows MapPID_vs_Map: 13 windows; |dE| as % of |T_ref| max 195.25; ratio to JND lo max 13.278 (indicator only); rule higher 0 lower 13 tie 0
+Hold windows PID_vs_Map: 18 windows, classes below 15, within 1, above 2, outside 1-5 N.m 0; rule higher 3 lower 11 tie 4; max |d eps| 32.319 pts; max ratio 2.4736
+Dynamic windows PID_vs_Map: 13 windows; |dE| as % of |T_ref| max 200.80; ratio to JND lo max 13.655 (indicator only); rule higher 0 lower 13 tie 0
+Noise: controller, case, S on T_a mean, fast T_s RMS mean, peak max (whole case); hold windows: peak max, Lee classes
+  Map     STEADY  S 0.1982 | fast T_s RMS 0.1032 peak 0.910 N.m (whole, report only) | hold: peak max 0.0037 N.m, below 11 within 0 above 0
+  Map     SLIP    S 0.2028 | fast T_s RMS 0.1260 peak 4.360 N.m (whole, report only) | hold: peak max 0.0023 N.m, below 7 within 0 above 0
+  Map     WEAVE   S 0.2896 | fast T_s RMS 0.2582 peak 2.702 N.m (whole, report only)
+  PID     STEADY  S 0.5649 | fast T_s RMS 0.0729 peak 0.787 N.m (whole, report only) | hold: peak max 0.0164 N.m, below 11 within 0 above 0
+  PID     SLIP    S 0.4900 | fast T_s RMS 0.0753 peak 2.153 N.m (whole, report only) | hold: peak max 0.0106 N.m, below 7 within 0 above 0
+  PID     WEAVE   S 0.8900 | fast T_s RMS 0.1529 peak 1.830 N.m (whole, report only)
+  MapPID  STEADY  S 0.5146 | fast T_s RMS 0.0739 peak 0.767 N.m (whole, report only) | hold: peak max 0.0122 N.m, below 11 within 0 above 0
+  MapPID  SLIP    S 0.4820 | fast T_s RMS 0.0713 peak 1.910 N.m (whole, report only) | hold: peak max 0.0083 N.m, below 7 within 0 above 0
+  MapPID  WEAVE   S 0.7557 | fast T_s RMS 0.1620 peak 1.917 N.m (whole, report only)
+Choice normalisation: 0 of 102 pair x window comparisons change their rule
+Choice selection Map     tie_pct=1         face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     tie_pct=3         face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     tie_pct=5         face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     a=0.5             face safe R_tb 118.5919 S_tb 0.1100 e_rel 218.64 PM 45.47 changed 1 
+Choice selection Map     a=1               face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     a=2               face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     erel_max_pct=5    face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     erel_max_pct=10   face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection Map     erel_max_pct=15   face safe R_tb 12.0719 S_tb 0.4397 e_rel 26.24 PM 45.49 changed 0 
+Choice selection PID     tie_pct=1         face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     tie_pct=3         face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     tie_pct=5         face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     a=0.5             face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     a=1               face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     a=2               face full R_tb 2.5943 S_tb 1.0282 e_rel 1.98 PM 44.77 changed 1 
+Choice selection PID     erel_max_pct=5    face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     erel_max_pct=10   face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection PID     erel_max_pct=15   face full R_tb 3.2241 S_tb 0.7782 e_rel 2.09 PM 50.78 changed 0 
+Choice selection MapPID  tie_pct=1         face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  tie_pct=3         face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  tie_pct=5         face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  a=0.5             face full R_tb 3.4680 S_tb 0.6845 e_rel 2.69 PM 42.68 changed 1 
+Choice selection MapPID  a=1               face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  a=2               face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  erel_max_pct=5    face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  erel_max_pct=10   face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 
+Choice selection MapPID  erel_max_pct=15   face full R_tb 2.5330 S_tb 0.7953 e_rel 1.81 PM 39.04 changed 0 

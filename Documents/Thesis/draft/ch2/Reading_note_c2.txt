@@ -1,0 +1,21 @@
+Các nhận xét dưới đây là dành cho bản mix
+- phần dẫn nhập từ câu 1 tới 3, không cần, vào thẳng 2.1
+- tôi đã vẽ lại hình 2.2, đây là link, xem đúng chưa (C:\Users\Admin\OneDrive\Desktop\git\Adaptive-EPS-using-Reinforcement-Learning\Figures\main\Fig_3_Tire_force.png)
+- phần giải thích tại sao không vi phân sai số D chưa rõ, chưa dễ hiểu, cân nhắc viết lại 
+- Tử số chính là T_z của cầu trước, nhưng ký hiệu T_z không xuất hiện nên người đọc không nối được hai phương trình. Tôi đề xuất sửa (2.13) thành:
+$$T_r = \frac{T_z}{n_{st}} = \frac{F_{yf}\,(e_c + t_p)}{n_{st}}$$
+- 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
