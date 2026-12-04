@@ -10,11 +10,16 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 170 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 172 commit)
 
 
-### 2026-12-04 (PC 1)
+### 2026-12-05 (PC 1)
 
+- 01:51 f1be1db2 [PC] Luan van ban trinh thay (ch1-ch6 mix, Tom tat/Abstract, build_thesis), quet do nhay K3b (metrics, tom tat), hinh ch2/ch3, nhat ky cac khung
+
+### 2026-12-04 (PC 2)
+
+- 00:55 8e278b87 [PC] repo_history updated
 - 00:54 9c57e26d [PC] Chapters 1-3 claude/gemini/mix drafts, chapter 2 figures for Eqs. 2.11-2.12 and caster, zero trail sentences; PIL saturation count and notes; K2 metric sensitivity and Robust_v2 results; session logs
 
 ### 2026-12-02 (PC 1)
@@ -323,3 +328,4 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - 2026-11-29 12:56 [laptop] 2026-11-29 [laptop]: luan van tai cau truc (draft theo chuong, dung bang tools/build_thesis.py); ban sao luu laptop den 29/11 trong backup/*.zip
 - 2026-11-29 13:29 [laptop] 2026-11-29 [laptop]: Documents/Shared gom lai thanh kehoach, quytac, phanbien, tiendo; file ke hoach cu xoa va tom tat trong Shared/tiendo/TienDo.md
 - 2026-12-04 00:55 [PC] Robust_v2 (including raw 1 ms signals, about 0.9 GB) and MetricSens results in Result/Compare; chapter drafts in Documents/Thesis/draft
+- 2026-12-05 01:51 [PC] Dung luanvan (98 trang) bang tools/build_thesis.py --docs. Tin hieu tho quet K3b (t0_*, ec_*) con tren PC, chua commit.
