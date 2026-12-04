@@ -1,0 +1,42 @@
+Các nhận xét dưới đây là dành cho bản mix
+1. bỏ mục dẫn nhập, vào thẳng 3.1
+2. cần nhắc bỏ hình 3.2, trông nó ai mà không có nhiều ý nghĩa
+3. rà soát lại các chương, chỗ nào có đề cập CAN thì ta nên bỏ, vì ta chạy PIL qua UART, thầy sẽ hỏi 
+4. câu 25, tại sao bỏ, bỏ có tác hại gì, nếu là hạn chế thì phải nêu
+5. ở mục 3.1.2 có nhất thiết phải nêu a_sl là bao nhêi không, ví dụ câu 26, 
+6. câu 43 ta đã chạy gì đâu mà có số chi tiết nhu vậy ở phần này
+7. đoạn 3.1.4 nhìn dư thừa quá, ta đã có cái bảng rồi, giữ lại những í giải thích cái ta chọn thôi 
+8. 3.2.1 trông cũng dài , cân nhắc rút gọn 
+9. phần giải thích tại sao cần K trong bản đồ gây khó hiểu , giải thích bước tạo ra bản đồ, rồi K đóng vai trò giì trong bản đồ đó 
+10. cần nhắc bỏ hình 3.4 luôn, trông nó cũng AI mà không có nhiều ý nghĩa, cân nhắc chèn hình khác 
+11. giải thích ngắn gọn dễ hiểu hơn lại khâu sớm trễ pha, cái nào qua trước, qua sau, bớt công thức toán hocvj lại, dùng dạng đơn giản thôi 
+12. sao 2.6 2.7 nó trùng trùng phần 3.3 3.4 vậy, cân nhắc cách trình bày khác 
+13. tại sao lại có phần 3.3.4, cân nhắc rút gọn hoặc bỏ luôn được không 
+ 
+
+
+
+
+
+
+
+
+
+
+
+====================================================================================================
+TRẢ LỜI (Claude, 04/12/2026) - chỉ trả lời, chưa sửa ch3_mix
+====================================================================================================
+1. Đồng ý bỏ ‹1›–‹3›. Chương 2 mix cũng vào thẳng 2.1, nên bỏ thì ch2 và ch3 thống nhất. Lưu ý: hôm 02/12 bạn có nói mở chương bằng dẫn nhập; nếu bỏ thì nên áp dụng chung cho mọi chương (ch4 trở đi cũng vào thẳng mục đầu) cho đồng bộ.
+2. Đồng ý bỏ Hình 3.2. Ý vật lý của nó (μ giảm thì lực ngang và vệt khí nén cùng co, nên T_r tụt) đã có ở Hình 2.3, 2.4 mới của chương 2 và ở Hình 3.5 (mục 3.3.4). Bỏ hình thì bỏ luôn ‹32›–‹34› và các số góc trong ‹26› (xem câu 5).
+3. Nên sửa, nhưng hiểu đúng chỗ: CAN trong ch3 (‹4›, ‹52›) nói về xe thật (v, a_y từ ESC trên xe), không nói về đường truyền PIL. Rủi ro là thầy hỏi "PIL có chạy CAN không?". Đề xuất: thay "qua mạng CAN" bằng "qua mạng truyền thông của xe", giữ giả định chu kỳ 10 ms; bỏ dòng CAN trong danh mục viết tắt (others.txt) nếu không còn chỗ nào dùng; ở chương 5 (PIL) nói rõ dữ liệu giữa máy tính và STM32 đi qua UART và đây là khác biệt so với xe thật. Đã rà: chỉ ch3 (‹4›, ‹52›) và others.txt có chữ CAN.
+4. ‹25› bỏ bốn thứ: độ dịch gốc (lốp lệch, xe tự kéo lệch khi đi thẳng), biến thiên tải (chuyển tải khi cua), góc camber, trượt dọc (phanh hoặc tăng tốc khi cua). Lý do: không có số đo cho xe mẫu, và phạm vi luận văn là chạy đều tốc độ, ≤0.4 g. Tác hại: (a) không chuyển tải nên đỉnh lực ngang cầu trước hơi cao hơn thực, T_r tụt muộn hơn một chút khi gần giới hạn bám, tức mô hình ước lượng hơi THẤP mức trợ lực thừa; (b) không xét được phanh hoặc tăng tốc khi đang cua (trượt kết hợp làm giảm thêm lực ngang và mô-men tự lựa); (c) không có lực kéo lệch khi đi thẳng. Chiều của hiện tượng trợ lực thừa không đổi. Đây đúng là hạn chế: nên thêm một câu nêu lý do và hệ quả ngay sau ‹25›, và đưa vào danh sách hạn chế ở 6.2 (chuyển tải đã nằm trong giả thiết ‹37›, nên gộp chung).
+5. Không cần. α_sl chỉ cần để giải thích vì sao chặn t_p ≥ 0, và chương 2 mới đã giải thích việc chặn này (câu ‹38a›–‹38b›). Đề xuất gom ‹26›–‹28› thành một câu: "(3.2) là (2.12) có thêm phép chặn t_p ≥ 0 như đã nêu ở mục 2.3.3". Các số 7.8°/2.9° và 6.3°/2.4° chỉ có ý nghĩa khi còn Hình 3.2; bỏ hình thì bỏ số.
+6. Đúng, chỗ này chưa có gì để dẫn số: số trong ‹43› không phải mô phỏng mà tính tĩnh từ chính các phương trình mô hình (giống cách tính Hình 3.5), nhưng đặt ở 3.1 thì người đọc chưa biết tính thế nào, lại dẫn trước T_ref của 3.2.1. Cùng số này (7.64 → 6.59 N·m) đã dùng lại ở ‹149›. Đề xuất: bỏ số ở ‹43›, giữ ‹42› định tính (T_r giảm nhiều hơn T_a thì T_s giảm, vô-lăng nhẹ); con số đưa vào chỗ phân tích tĩnh (3.3.4 hoặc phần còn lại của nó, xem câu 13).
+7. Đồng ý. Giữ: ‹56› (thông số [2] nhận dạng ở trạng thái buông vô-lăng, khác điều kiện của luận văn), ‹59› (C, E là bộ giả định của Pacejka, không phải lốp thật), ‹60› (vì sao n_st = 16 và đối chiếu [18]), ‹61› (t_0, e_c do luận văn chọn), ‹65› (cột lái tắt dần chậm, tỉ số cản 0.17, vì mục 3.4.1 dẫn lại ý này). Bỏ: ‹54›, ‹55›, ‹57› (lặp số trong bảng), ‹58› rút về ghi chú "2 × 80 000" đã có trong bảng, ‹63›–‹64› (ma sát cản dính, không dùng ở đâu sau). Phần còn lại khoảng 4-5 câu.
+8. Đồng ý rút. Giữ: ‹66›–‹68› và (3.11), (3.12) (làm từ Bảng 2.1 thế nào), ‹71›–‹72› (không cần biết μ, đây là ý quan trọng). Gộp ‹70› vào ‹67› (một mệnh đề "các bổ sung này là của luận văn"). Hai giới hạn ‹73›–‹79›: rút còn hai câu (bảng là tĩnh nhưng dùng làm giá trị đặt tức thời; a_y đo bị ảnh hưởng bởi dốc ngang mặt đường, ví dụ 2 % → 0.02 g → T_ref 0.24–0.72 N·m), phần giải thích dài đưa về 6.2. Ví dụ dốc ngang nên giữ vì đó là câu hội đồng dễ hỏi nhất về việc dùng a_y.
+9. Đồng ý, đã trả lời ở lượt trước. Đề xuất trình bày theo ba bước: (1) tính ngược từ bảng mục tiêu: tại mỗi (v, a_y) đường khô, T_s = T_ref và T_a = T_r − T_ref, được dãy điểm (T_s, T_a); (2) nối các điểm và thêm vùng chết; (3) vai trò K_max: khi chạy, T_s đo vào bản đồ, T_a ra lại làm đổi T_s, nên độ dốc bản đồ chính là độ lợi vòng kín; dãy điểm tính ngược đòi độ dốc 7.87–16.22, quá dốc thì nhiễu bị nhân lên và dễ dao động, nên chặn độ dốc ở K_max; cái giá là vùng bị chặn cấp thiếu trợ lực (vô-lăng nặng hơn mục tiêu). Nói rõ: K_max không tạo ra bản đồ, nó chỉ là trần độ dốc; và đây là K_max, khác K (độ cứng thanh xoắn).
+10. Đồng ý bỏ Hình 3.4 hiện tại (ba vận tốc, khó đọc). Đề xuất thay bằng MỘT hình minh họa đúng ý câu 9, tại một vận tốc (60 km/h): các điểm tính ngược (T_ref, T_r − T_ref) là chấm, bản đồ sau khi chặn là đường liền, vùng chết tô xám, đoạn bị chặn ghi độ dốc K_max, phần hụt giữa chấm và đường tô nhạt kèm chú thích "thiếu trợ lực". Vẽ bằng MATLAB, đen trắng đọc được. Hình 3.5 (T_s xác lập theo μ) quyết định cùng câu 13.
+11. Đồng ý. Viết lại theo thứ tự tín hiệu: T_s đo → bản đồ ra M → khâu sớm pha → khâu trễ pha → khâu giới hạn → động cơ. Sớm pha: cộng thêm phần theo tốc độ thay đổi của M (giống một khâu vi phân nhỏ), giúp vòng kín bớt dao động vì cột lái tắt dần kém. Trễ pha: làm mượt, giảm khuếch đại nhiễu ở tần số cao; chậm hơn khâu sớm pha nhưng vẫn nhanh hơn thao tác lái (chu kỳ 0.5 s). Cả hai có độ lợi tĩnh bằng 1, nên khi xác lập không làm đổi giá trị bản đồ. Công thức chỉ cần MỘT dạng chung τ_out·ẏ + y = τ_in·ẋ + x, kèm một câu: sớm pha có τ_in > τ_out, trễ pha có τ_in < τ_out. Bỏ đoạn đối chiếu z_j, p_j.
+12. Đúng là trùng. Nguyên nhân: ch2 viết dạng tổng quát (bản đồ tuyến tính của Lee, PID sách giáo khoa và ba cải tiến) còn ch3 viết lại phần áp dụng kèm lặp lý do. Đề xuất phân vai rõ: ch2 chỉ nói NGUYÊN LÝ và nguồn (độ dốc bản đồ = độ lợi vòng, vì sao cần khâu bù, PID gồm gì, vì sao c = 0, lọc khâu D, chống bão hòa), có thể bỏ bớt công thức; ch3 chỉ nói CẤU HÌNH của luận văn (công thức đúng như cài đặt, ký hiệu của bài toán EPS) và dẫn ngược "xem mục 2.x" thay vì giải thích lại. Cụ thể: khâu bù viết công thức một lần ở ch3 (dạng đơn giản như câu 11), ch2 chỉ mô tả bằng lời; PID giữ (2.19) ở ch2, ba cải tiến ở ch2 bằng lời và trích trang, công thức cài đặt chỉ ở 3.4.2. Phương án khác là dời hẳn 2.6, 2.7 vào ch3 (ch2 chỉ còn mô hình xe), nhưng không khuyên vì chương cơ sở lý thuyết sẽ thiếu phần điều khiển.
+13. Không nên bỏ hẳn: 3.3.4 là lập luận chứng minh Map luôn còn sai lệch ΔT_r/(1+s) khi μ giảm, tức lý do phải thêm nhánh phản hồi có tích phân (MapPID), và 3.7 dẫn lại kết quả này. Nhưng nên rút còn khoảng một phần ba: giữ (3.24) điểm cân bằng, một công thức kết quả ΔT_s = ΔT_r/(1+s), một câu kết luận (s ≤ K_max hữu hạn nên không triệt tiêu được), một ví dụ số (60 km/h, 0.3 g, μ 0.8 → 0.35, lấy số từ ‹43›/‹149›) và câu ‹155› nối sang PID. Bỏ: phân biệt độ dốc trung bình và cục bộ ((3.25)–(3.27) gộp còn một), ‹152› (cái giá về nhiễu, đã nói ở phần K_max), ‹153›–‹154› (thiếu trợ lực đường khô, đã nói ở phần K_max và hình mới câu 10). Hình 3.5 có thể giữ vì nó là hình duy nhất cho thấy trợ lực thừa ở trạng thái tĩnh; nếu muốn gọn hơn nữa thì bỏ hình và chỉ giữ ví dụ số.

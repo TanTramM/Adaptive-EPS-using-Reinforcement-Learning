@@ -6,6 +6,11 @@ function out = robust2_variants(name)
 %                                        workspace), assign A in the base workspace, then run load_derived (F_zf, F_zr follow m, l_f, l_r).
 %   P     = robust2_variants('payload')  struct with the payload items and the tyre constants used below (for robust2_check and the report)
 %
+%   robust2_variants('sweep') returns the eight trail variants of section 7 of the plan (04/12/2026): the pneumatic trail t_0
+%   (t0_*) or the caster trail e_c = e_p0 - t_0 (ec_*) is scaled by -50, -25, +25, +50 %, one quantity at a time:
+%       t0_*:  t_0' = f t_0,  e_p0' = e_c + t_0'          ec_*:  e_p0' = f e_c + t_0,  t_0 unchanged
+%   Everything else, every table and every controller parameter stays nominal.
+%
 %   Only one variant was approved (user, 02/12/2026, K3-2): load_full = 5 occupants of 75 kg (EU Reg. 1230/2012, Annex I Part A, 2.6.2:
 %   75 kg per passenger located at the R point), front row (2) at x = 1.10 m and rear row (3) at x = 2.00 m behind the front axle
 %   (assumption of the thesis), no luggage. The wheelbase L = l_f + l_r is kept. With the payload items (dm_k at x_k):
@@ -20,9 +25,18 @@ function out = robust2_variants(name)
 
 P.items = [150, 1.10; 225, 2.00];     % [mass kg, x m behind the front axle]: 2 x 75 kg front row, 3 x 75 kg rear row
 P.pKy2 = 2.130; P.pKy4 = 2; P.Fz0 = 4000;
+sweep = {'t0_m50', 't0_m25', 't0_p25', 't0_p50', 'ec_m50', 'ec_m25', 'ec_p25', 'ec_p50'};
 if nargin == 0, out = {'nom', 'load_full'}; return; end
 switch name
     case 'payload', out = P; return;
+    case 'sweep', out = sweep; return;
+    case sweep
+        f = 1 + str2double(name(5:6)) / 100;
+        if name(4) == 'm', f = 2 - f; end
+        t0 = evalin('base', 't_0'); ec = evalin('base', 'e_p0') - t0;
+        if name(1) == 't', out = {'t_0', f * t0; 'e_p0', ec + f * t0};
+        else, out = {'e_p0', f * ec + t0}; end
+        return;
     case 'nom', out = cell(0, 2); return;
     case 'load_full'
     otherwise, error('robust2_variants: unknown variant %s', name);

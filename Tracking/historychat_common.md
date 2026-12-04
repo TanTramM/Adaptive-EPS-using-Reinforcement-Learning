@@ -1594,3 +1594,64 @@ GHI TRƯỚC KHI TRẢ LỜI. Chỉ tư vấn, không sửa file. Căn cứ: bui
 ### Lượt 324 - [common] Commit và push toàn bộ (04/12/2026 00:55)
 - Người dùng: "commit và push hết lên". Chạy tools/sync_repo.sh trên main: gồm commit 8c200939 chưa push, bản claude/gemini/mix chương 1-3, hình chương 2, file Reading_note (chỉ đưa vào git, không sửa), PIL, K2 MetricSens, Robust_v2 (có cả 90 file tín hiệu 1 ms, khoảng 0.9 GB) và nhật ký các khung. MATLAB đang mở nhưng không có file kết quả nào đổi trong 15 phút gần nhất.
 - Kiểm: ls-remote không đăng nhập bị từ chối (repo riêng tư). Kho git đã khoảng 4.2 GiB trước lần này.
+
+### Lượt 325 - [common] Đặt K2, K3, PIL ở mục nào (04/12/2026)
+- Chỉ trả lời, không sửa file. Đề xuất: K2 vào Chương 4 (thước cảm nhận và quy tắc 5 seed ở 4.3, bảng chênh lệch so với ngưỡng cảm nhận ở 4.7); K3 thành mục 4.8 mới "Độ nhạy theo thông số xe" (kết luận chương thành 4.9), không đưa vào Chương 5 vì vẫn là mô phỏng; PIL giữ 5.2 cạnh 5.1 (Golf). Lưu ý: K3 hiện chỉ có biến thể tải (load_full), khung ROBUST Lượt 25-26 đang bàn thêm trail, caster; 6.1, 6.2 cần sửa theo cả ba.
+
+### Lượt 326 - [common] Giải thích khâu vi phân lấy theo T_s đo (04/12/2026)
+- Chỉ trả lời, không sửa file: e_T = T_s,m - T_ref; đạo hàm của e gồm đạo hàm T_ref, mà T_ref tra từ v, a_y đo có bước lượng tử (0.01 g, cập nhật 10 ms) nên nhảy 0.12-0.36 N.m mỗi nấc, qua khâu D thành xung; lọc chỉ giới hạn độ cao xung N*Kp. Đặt c = 0.
+
+### Lượt 327 - [common] Vì sao PID truyền thống dùng sai số (04/12/2026)
+- Chỉ trả lời. Đã đọc Astrom tr.73-74 (PDF tr.79-80): dạng sai số là dạng chuẩn gọn; "c is normally chosen equal to zero", ngoại lệ vòng trong của điều khiển tầng (giá trị đặt mượt). Vậy c = 0 là thực hành thông thường, không phải đóng góp riêng.
+
+### Lượt 328 - [common] Ch3: vì sao bản đồ tính ngược mà vẫn có K_max (04/12/2026)
+- Chỉ trả lời, chưa sửa chương. Đã đọc ch3_mix mục 3.3.1-3.3.2 và Reading_note_c3.txt (chỉ đọc).
+- Ý trả lời: (3.18)-(3.19) chỉ cho các điểm hiệu chỉnh (điểm cân bằng); độ dốc nối các điểm lớn (7.87-16.22) mà độ dốc là độ lợi vòng kín qua T_s, nên (3.20) chặn trần K_max, đổi lại thiếu trợ lực ở vùng bị chặn.
+- Đã đề xuất đoạn viết lại cho câu 116-119; chờ người dùng đồng ý mới sửa.
+
+### Lượt 329 - [common] Trả lời 13 ghi chú Reading_note_c3 (04/12/2026)
+- Người dùng bảo trả lời và ghi phần trả lời xuống cuối Reading_note_c3.txt (được phép rõ lần này); chưa sửa ch3_mix.
+- Ý chính: bỏ dẫn nhập, Hình 3.2, Hình 3.4 (thay bằng hình một vận tốc minh họa tính ngược + chặn K_max); CAN ở ch3 là xe thật, đổi thành "mạng truyền thông của xe", ch5 nói rõ UART; ‹25› là hạn chế (chuyển tải, trượt dọc, camber, độ dịch gốc), thêm câu và vào 6.2; bỏ số α_sl, số ‹43›; rút 3.1.4, 3.2.1; khâu bù viết một dạng chung; ch2 nói nguyên lý, ch3 nói cấu hình; 3.3.4 giữ nhưng rút còn 1/3.
+
+### Lượt 330 - [common] Ch3 mix lần 2 từ bản Gemini mới (04/12/2026)
+- Sao lưu mix cũ: Desktop/Adaptive-EPS_backup_2026-12-04_ch3_truoc_mix2. Dựng lại ch3_mix.txt/docx/pdf từ ch3_gemini.txt (22:12) bằng scratchpad/mix_ch3b.py, 165 câu đánh số, 6 hình, PDF 19 trang, 0 lỗi; luanvan.txt không đổi (md5).
+- Sửa 10 chỗ: chuyển tải "có thể" ước lượng thấp; "(phân tích chi tiết ở mục 6.2)" -> "(mục 6.2)"; "công suất động cơ thương mại" -> "khả năng mô-men của một động cơ thật"; [1] chỉ nói đặc tính thiết kế cho bám cao và tải lớn; đề mục 3.3.2 bỏ ký hiệu toán; điểm cuối ứng với a_y,lim(v) chứ không luôn 0.4 g; câu ví dụ 5.46/7.02; PID "đủ dùng cho nhiều bài toán" (Astrom tr.1); sụt bám "tác động như nhiễu tải"; bỏ "luôn"/"thương mại" ở câu cộng chồng [7].
+- Hình 3.3 mới (Gemini có chú thích nhưng chưa có ảnh): tools/make_fig_thesis_ch3_mapsteps.m -> Documents/Thesis/figures/Hinh_3_3_Map_60.png; thêm 4 nhãn vào tools/make_fig_thesis_ch3_labels.json. Số kiểm: điểm cuối 60 km/h T_s 2.900, T_a,cal 7.017, bản đồ 5.461.
+- Treo: mục 6.2 chưa có ý dốc ngang mặt đường (ch3 dẫn tới); others.txt còn dòng viết tắt CAN; số mục 4.2/4.2.4/4.2.5 cho K_max chưa thống nhất (có từ trước).
+
+### Lượt 331 - [common] Ch4 mix từ bản Gemini (04/12/2026)
+- Đổi tên ch4.txt/docx/pdf -> ch4_claude.* (như ch1-ch3; ch4.md giữ). Dựng ch4_mix.txt/docx/pdf từ ch4_gemini.txt (22:44) bằng scratchpad/mix_ch4.py: 196 câu đánh số, 5 hình, 6 bảng, PDF 21 trang, 0 lỗi; luanvan.txt không đổi (md5).
+- Số liệu, bảng, tham chiếu phương trình theo đánh số ch3 mới đều khớp bản cũ. Sửa 11 chỗ nói quá: "tái lập tuyệt đối"; "kiểm chứng" -> "đánh giá"; "gấp hai đến ba lần" -> "khoảng 2.0 đến 2.6 lần" (13.82-17.70 chia 6.77); "độ tĩnh" -> "độ êm"; "khớp hoàn toàn" -> "phù hợp"; "rơi vào giữa khoảng" -> "nằm trong khoảng"; bỏ cơ chế "khi vượt ngưỡng vùng chết" (luận văn không tách nguyên nhân); "vượt trội hoàn toàn"; "quan trọng hơn là" (không tách được nguyên nhân ở WEAVE); "chứng tỏ ... chặt chẽ"; "khẳng định".
+- Lưu ý: build_thesis đọc chN/chN.txt, nay ch1-ch4 đều không còn file đó; dựng luanvan cần chọn bản trước.
+
+### Lượt 332 - [common] Ch5 mix từ bản Gemini (04/12/2026)
+- Đổi tên ch5.txt/docx/pdf -> ch5_claude.* (ch5.md, ch5_1/, ch5_2/ giữ nguyên; ch5_1, ch5_2 đã có thay đổi chưa commit lúc 22:14-22:15, không phải do khung này). Dựng ch5_mix.txt/docx/pdf từ ch5_gemini.txt (22:20, gộp 5.1 và 5.2 vào một file) bằng scratchpad/mix_ch5.py: 131 câu, 5 hình, PDF 13 trang, 0 lỗi; luanvan.txt không đổi.
+- Số liệu Gemini khớp ch5_1, ch5_2 hiện tại (15.1 µs, 1.5 %). Sửa 18 chỗ: các chữ "chứng minh", "khẳng định", "hoàn toàn", "tuyệt đối", "rõ rệt", "trung thực", "quan trọng hơn"; "kiểm chứng thực nghiệm" -> "xác thực" (so với số đo xe thật); "giảm gần mười lần" -> "khoảng tám lần" (0.50/0.059 = 8.5); "truyền hai chiều qua UART" -> "truyền hai chiều" (1.47 ms gồm cả USB-UART và máy tính); câu kết "khẳng định tính đúng đắn" -> "cho thấy mã tính đúng lệnh và kịp thời gian thực trong các điều kiện đã thử".
+- Lưu ý: kết luận 5.3 trong ch5_claude.txt còn số cũ (13.2 µs, 1.32 %, 0.083 %), không khớp ch5_2 mới.
+
+### Lượt 333 - [common] Ghép luận văn từ ch1-ch5 bản mix, bỏ trang nhiệm vụ (04/12/2026)
+- Người dùng: chỉnh script, ghép toàn bộ ch1-5 thành luanvan, bỏ phần nhiệm vụ luận văn (của thầy, tự thêm sau).
+- tools/build_thesis.py: đọc chN_mix.txt (bảng SOURCES), bỏ số câu, bỏ trang nhiệm vụ khi ghép (others.txt giữ nguyên), không còn ch6/ch5_1/ch5_2, không sinh docx/pdf từng chương; --docs chỉ dựng luanvan (và others nếu --only others). Chạy: tools/build_thesis.py --docs.
+- luanvan.txt/docx/pdf: 92 trang, Word 0 vấn đề, 29 tài liệu (bỏ nháp 27, 28, 30). Đã đọc ảnh 12 trang đầu. Sao lưu: Desktop/Adaptive-EPS_backup_2026-12-04_luanvan_truoc_ghep_ch1_5.
+- Treo: không có ch6 nên còn 6 chỗ "mục 6.2" và 2 chỗ "Chương 6" trỏ vào chỗ trống; danh mục viết tắt còn CAN; Tóm tắt, Abstract chưa rà theo bản mix.
+
+### Lượt 334 - [common] Kiểm tra ch6_gemini (05/12/2026)
+- Chỉ kiểm tra, chưa sửa file, chưa tạo ch6_mix. So ch6_gemini.txt (04/12 23:45) với ch6.txt cũ, ch3-ch5 mix.
+- Đúng: số liệu khớp ch4, ch5 mix; số phương trình theo ch3 mới ((3.24), (3.33)); mục 5.2 đã theo RT mới (15.1 µs, trễ 2.1-2.8 ms), sửa được chỗ sai của ch6 cũ (13.2 µs, 0.083 %, "chờ từng bước").
+- Cần sửa (đề xuất): +32.3 % "do trần độ dốc" -> "phần lớn do" (tĩnh 29.47 %); "bốn thành phần phụ" mà chỉ kể ba; "phụ thuộc hoàn toàn"; "chưa được huấn luyện" -> "chưa được chọn với"; "kiểm chứng" -> "xác thực" ở 6.2 thứ tư và 6.3 hướng 1; "khẳng định vai trò"; "giàu tiềm năng" (RL); "được tối ưu" -> "được chọn tham số".
+- Treo: ngưỡng trợ lực ngược 0.5 N·m và tỉ lệ 4-24 % chỉ có ở ch6, ch3 3.5.2 dẫn tới "mục 6.2", ch4 không định nghĩa/không có số; cần nguồn csv.
+
+### Lượt 335 - [common] Ch6 mix và ghép luận văn ch1-ch6 (05/12/2026)
+- Đổi tên ch6.txt/docx/pdf -> ch6_claude.* (ch6.md giữ). Dựng ch6_mix.txt/docx/pdf từ ch6_gemini.txt bằng scratchpad/mix_ch6.py: 10 chỗ thay (8 ý đã đề xuất ở Lượt 334; xác thực sửa 3 chỗ), 67 câu, PDF 6 trang, 0 lỗi.
+- tools/build_thesis.py: thêm ch6 vào SOURCES. Dựng lại luanvan (--docs): 98 trang, Word 0 vấn đề, 30 tài liệu (bỏ nháp 27, 30), không còn số câu; mục 6.2 và Chương 6 nay có đích. Sao lưu: Desktop/Adaptive-EPS_backup_2026-12-05_luanvan_truoc_ghep_ch6.
+- Còn treo: ngưỡng trợ lực ngược 0.5 N·m và tỉ lệ 4-24 % chỉ ở ch6, ch4 không có số và csv nguồn chưa đối chiếu; danh mục viết tắt còn CAN; Tóm tắt, Abstract chưa rà theo bản mix.
+
+### Lượt 336 - [common] Bỏ trợ lực ngược và CAN, rà Tóm tắt/Abstract, dựng bản trình thầy (05/12/2026)
+- Người dùng: bỏ hết số trợ lực ngược và CAN; rà, sửa Tóm tắt/Abstract; gen bản hoàn chỉnh trình thầy.
+- Trợ lực ngược: ch3_mix câu 147 bỏ vế "tỉ lệ thời gian ... mục 6.2" (giữ ý dấu âm của T_a); ch6_mix bỏ câu 47 (0.5 N·m, 4-24 %, 2.2 %), bỏ "ngưỡng 0.5 N·m" ở câu 45 và vế "thêm ràng buộc hoặc thành phần phạt ... trợ lực ngược chiều" ở hướng thứ hai. luanvan không còn chữ "trợ lực ngược".
+- others.txt: bỏ dòng CAN, thêm RT (dùng 14 lần ở ch5). Tóm tắt và Abstract viết lại theo ch4, ch5 mix: thêm câu ba bộ chạy thời gian thực trên vi điều khiển giữ thứ tự sai số bám; câu đối chiếu số đo đổi thành "ủng hộ mô hình lốp và thân xe, cột lái, lốp bão hòa, đường trơn chưa được xác thực"; Abstract 300 -> 249 từ.
+- luanvan.txt/docx/pdf: 98 trang, Word 0 vấn đề, 30 tài liệu; đã xem ảnh trang Abstract và danh mục viết tắt. ch3_mix.docx/pdf và ch6_mix.docx/pdf lẻ chưa dựng lại (txt đã sửa). Sao lưu: Desktop/Adaptive-EPS_backup_2026-12-05_truoc_ban_trinh_thay. Chưa commit.
+
+### Lượt 337 - [common] Commit và push tất cả (05/12/2026)
+- Người dùng: commit và push tất cả. Chạy tools/sync_repo.sh (gồm cả thay đổi của các khung khác đang chưa commit).
+- KHÔNG commit tín hiệu thô của đợt quét K3b (Result/Compare/Robust_v2/t0_*, ec_*: *_sig_*.csv và sig1ms/, khoảng 4 GB; repo đã nặng 4.18 GiB, một lần push GitHub giới hạn 2 GB). Loại bằng .git/info/exclude (chỉ trên PC này); metrics và file tóm tắt vẫn commit. Chờ người dùng quyết có đưa tín hiệu thô lên hay không.

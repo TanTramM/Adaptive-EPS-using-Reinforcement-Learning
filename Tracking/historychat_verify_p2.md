@@ -3,9 +3,9 @@
 ## TRẠNG THÁI HIỆN TẠI
 
 - **Gói K1 (phép đo xong 01/12):** chip chạy phần điều khiển của ECU, T_s 1 ms, v và a_y 10 ms, không ai chờ ai. 15 lần 100 s không lỡ nhịp (1 501 408 nhịp); trễ TB 2.1-2.8 ms, lớn nhất 6 ms; chip lệch số kép tối đa 0.0014 N·m; E_RMS so MIL +0.09 đến +5.5 %, so MIL có trễ không quá 1.7 %; thứ hạng E giữ, S giữ trừ PID/MapPID ở SLIP (cách 1 %, đảo 1/3 lần).
-- **Chờ người dùng:** duyệt 5.2 bản 4 (hạn nộp tối 03/12); đưa `PIL/docs/CauCanSua_LuanVan.md` cho khung luận văn (ch5.txt 5.3, ch6, Phụ lục B còn câu cũ); commit (chưa commit thay đổi 02/12); video board.
+- **Chờ người dùng:** duyệt 5.2 bản 5 (04/12); đưa `PIL/docs/CauCanSua_LuanVan.md` cho khung luận văn (ch5.txt 5.3, ch6, Phụ lục B còn câu cũ); commit (thay đổi 04/12 chưa commit); video board.
 - **Kết quả cũ, chỉ để tra:** `PIL/results/rt/` (bản 1), `PIL/results/sweep/` (quét trễ, không còn trong luận văn).
-- **Mục 5.2** `Documents/Thesis/draft/ch5/ch5_2/` (bản 4, 02/12: 5 trang, 4 đề mục, Hình 5.2-5.5, Bảng 5.4-5.6, CHƯA duyệt): số `tools/make_tables_thesis_pil_ecu.py` và `PIL/matlab/count_pil_saturation.m`; hình `tools/make_fig_thesis_pil_ecu.m`. Build ghi đè `luanvan.txt`, phải sao lưu và chép lại. Không nhắc kích thước gói tin, CRC, baud. Bản 3 (8 trang) ở commit 8c200939.
+- **Mục 5.2** `Documents/Thesis/draft/ch5/ch5_2/` (bản 5, 04/12: 5 trang, câu liền mạch, 4 đề mục, Hình 5.2-5.5, Bảng 5.4-5.6, CHƯA duyệt): số `tools/make_tables_thesis_pil_ecu.py` và `PIL/matlab/count_pil_saturation.m`; hình `tools/make_fig_thesis_pil_ecu.m`. 04/12 `build_thesis.py` dừng vì không còn `draft/ch1/ch1.txt`; dựng 5.2 thẳng bằng `txt2docx.py --thesis` + `docx2pdf_word.py`. Khi build chung chạy lại được thì nó ghi đè `luanvan.txt`, phải giữ lại. Không nhắc kích thước gói tin, CRC, baud. Bản 3 (8 trang) ở commit 8c200939.
 - **PIL chờ từng bước (25/11):** số đo còn ở `PIL/results/`, KeHoach_PIL 5.4; đã BỎ khỏi luận văn.
 - **Board** đang chạy firmware 01/12 11:14 (chế độ ECU và hai chế độ cũ; Flash 24 264, RAM 3 292 byte); Flash gốc `PIL/docs/backup/board_flash_original.bin` (không trong git), nạp lại trước khi trả; chỉ nối TX/RX, không GND.
 - **Treo:** đo PD13 bằng dụng cụ ngoài; sơ đồ `PIL/docs/SoDo_PIL.drawio` (cũ, đề xuất vẽ lại, chờ bảo); MATLAB sập heap corruption chưa rõ nguyên nhân (đợt 01/12 không gặp); tín hiệu MIL ở `D:/tmp/pil_rt` (PC, ngoài repo).
@@ -114,3 +114,13 @@ Nén lần cuối: Lượt 61. Bản đầy đủ trước khi nén: `Desktop/Ad
 ### Lượt 67 (2026-12-03 22:19, PC) - Người dùng: "tóm gọn lại những gì đã chạy ở bước này, phần nào trả lời câu hỏi gì, tại sao làm như vậy"
 - Chỉ trả lời, không sửa file nào ngoài nhật ký. `ch5_2.txt` không đổi từ 02/12 00:21 (pdf được dựng lại 02/12 23:26 ngoài khung này).
 - Thấy ở COMMON Lượt 309: ch6 (6.1 thứ sáu, 6.2 thứ tám) vẫn còn câu PIL cũ; câu thay ở `PIL/docs/CauCanSua_LuanVan.md`.
+
+### Lượt 68 (2026-12-04 22:02, PC) - Người dùng: "đã chạy các phần đến đâu rồi, gồm những phần nào đã chạy, trả lời được câu hỏi gì"
+- Chỉ trả lời, không sửa file nào ngoài nhật ký. Thấy: commit 9c57e26d (04/12 00:54) đã gồm phần đếm chạm giới hạn; `ch5.txt` và `ch6.txt` vẫn còn câu PIL cũ (13.2 µs, 0.083 %).
+
+### Lượt 69 (2026-12-04 22:10-22:20, PC) - Người dùng: "viết lại md cho phần này, gen lại word và pdf luôn sao cho hợp lí"
+- Viết lại `ch5_2.md` (ba câu hỏi, trả lời, bằng chứng, giới hạn; các phép đã chạy; cách dựng; việc còn lại).
+- Sửa lời `ch5_2.txt`: nối câu rời thành câu đủ ý, thêm dẫn nhập 5.2.1 chỉ mục trả lời từng câu, dời Hình 5.2 lên sau đoạn nhắc tới. So tự động: không mất số nào, chỉ thêm các số mục. Bản trước ở scratchpad `ch52_0412/` (bản 4 cũng ở commit 9c57e26d).
+- Dựng docx/pdf: 5 trang, 0 lỗi, đã xem ảnh cả 5 trang. `build_thesis.py` dừng ở bước ghép (thiếu `draft/ch1/ch1.txt`, chương 1-3 đang tách bản claude/gemini/mix) nên dựng thẳng; `luanvan.txt` không đổi (sha256 24d4a98e...). Báo khung luận văn: build chung hiện không chạy được.
+- Đã kiểm: mục 3.3-3.5, Bảng 3.1 (v, a_y 10 ms) còn đúng ở ch3_mix và ch3_gemini. COMMON Lượt 329: ch5 nói rõ UART (5.2 đã ghi), CAN chỉ là xe thật.
+- Chưa commit.

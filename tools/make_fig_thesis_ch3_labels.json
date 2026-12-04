@@ -11,5 +11,9 @@
   "legend_ref": "mô-men mục tiêu T_{ref}",
   "dTr_label": "\\Delta T_r = ",
   "dTs_label": "\\Delta T_s = ",
-  "unit_Nm": " N·m"
+  "unit_Nm": " N·m",
+  "legend_cal_pts": "điểm tính ngược (T_{ref}, T_r - T_{ref})",
+  "legend_map_line": "bản đồ sau khi chặn độ dốc",
+  "shortfall": "phần thiếu trợ lực",
+  "slope_label": "độ dốc K_{max} = "
 }

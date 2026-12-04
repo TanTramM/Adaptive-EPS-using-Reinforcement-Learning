@@ -207,7 +207,66 @@ Mục này thay mục 4 (lịch cũ đã trễ) cho phần K3 và sửa các ch�
 
 ### 6.3. Không làm
 
-Không chọn lại bộ điều khiển, không sửa bảng mô-men lái mục tiêu, $T_{a,max}$, model, `.json`, `run_cases.m`; không đổi $t_0$, $e_c$; không chạy "xe khác"; không thêm biến thể ngoài bảng 3.2 đã duyệt.
+Không chọn lại bộ điều khiển, không sửa bảng mô-men lái mục tiêu, $T_{a,max}$, model, `.json`, `run_cases.m`; không đổi $t_0$, $e_c$; không chạy "xe khác"; không thêm biến thể ngoài bảng 3.2 đã duyệt. (Riêng "không đổi $t_0$, $e_c$" bỏ cho mục 7, xem 5.10.)
+
+### 5.10. Quét $t_0$, $e_c$ (K3 mở rộng) — ĐÃ CHỐT 04/12/2026 21:35
+
+Người dùng nhận xét K3 chỉ có biến thể chở người thì chưa đủ; cái quan trọng là trail và caster. Chốt: bỏ phần "không đổi $t_0$, $e_c$" của 5.3 (phần còn lại của 5.3 giữ); tải giữ đúng biến thể `load_full` đã chạy, không làm quá tải; $t_0$ và $e_c$ quét ở −50, −25, +25, +50 % quanh danh định, mỗi lần đổi một đại lượng. Kế hoạch ở mục 7.
+
+## 7. K3 mở rộng: quét trail lốp $t_0$ và trail caster $e_c$ (viết 04/12/2026 21:35, CHƯA CHẠY)
+
+### 7.1. Câu hỏi và lý do chọn
+
+Câu hỏi: mỗi bộ điều khiển chịu được cánh tay đòn mô-men tự hồi lệch bao nhiêu so với giá trị đã dùng khi chỉnh, trước khi sai lệch giữ cua vượt ngưỡng đã dùng khi chọn ($e_{rel,max}=10\%$)?
+
+Lý do chọn hai đại lượng (lý lẽ của luận văn, viết trong bản lẻ): khi giữ cua, mô-men phản lực về cột lái xấp xỉ $(t_0+e_c)F_{yf}$ cộng ma sát; bản đồ của Map và bảng mô-men lái mục tiêu cố định nên không biết cánh tay đòn đã đổi, còn khâu tích phân của PID, MapPID có thể kéo sai lệch về 0 cho tới khi động cơ chạm $T_{a,max}$. Lee 2018 [2] tr. 7 xếp pneumatic trail và mechanical trail vào nhóm bất định chính của EPS (cơ sở chọn đại lượng, không có khoảng số). Hai đại lượng không trùng vai: trong Plant $t_0$ co lại theo góc trượt và $\mu$, $e_c=e_{p0}-t_0$ không đổi (`load_derived.m`), nên $t_0$ tác động mạnh ở cua nhẹ trên mặt khô, $e_c$ ở cua mạnh và mặt trơn. Tải (đổi $F_{yf}$) đã có ở `load_full`.
+
+Cách đọc mức ±25, ±50 %: đường độ nhạy và phép thử căng, KHÔNG phải dải thực tế của xe; bản lẻ phải nói rõ điều này. Điểm có căn cứ vật lý chỉ đánh dấu lên đường nếu đọc được nguồn tại bản gốc (7.3, bước K3b-5).
+
+### 7.2. Biến thể
+
+| Tên | Đổi | $t_0$ (m) | $e_c$ (m) | $e_{p0}=e_c+t_0$ (m) |
+|---|---|---|---|---|
+| nom | (đã chạy) | 0.025 | 0.023 | 0.048 |
+| t0_m50 | $t_0$ × 0.50 | 0.0125 | 0.023 | 0.0355 |
+| t0_m25 | $t_0$ × 0.75 | 0.01875 | 0.023 | 0.04175 |
+| t0_p25 | $t_0$ × 1.25 | 0.03125 | 0.023 | 0.05425 |
+| t0_p50 | $t_0$ × 1.50 | 0.0375 | 0.023 | 0.0605 |
+| ec_m50 | $e_c$ × 0.50 | 0.025 | 0.0115 | 0.0365 |
+| ec_m25 | $e_c$ × 0.75 | 0.025 | 0.01725 | 0.04225 |
+| ec_p25 | $e_c$ × 1.25 | 0.025 | 0.02875 | 0.05375 |
+| ec_p50 | $e_c$ × 1.50 | 0.025 | 0.0345 | 0.0595 |
+| load_full | (đã chạy, giữ nguyên) | 0.025 | 0.023 | 0.048 |
+
+Gán trong base workspace: `t_0` và `e_p0` (biến `e_c` do `load_derived` tính lại). Giữ danh định mọi thứ khác: $m$, $l_f$, $l_r$, $I_z$, độ cứng lốp, cột lái, động cơ, bảng $T_{d,ref}$, bảng $T_{a,max}$ (`ref.json`; `make_ta_max.m` có dùng $t_0$ nhưng chỉ chạy khi dựng bảng, không chạy lại), bảng và tham số của ba bộ điều khiển.
+
+### 7.3. Các bước
+
+| Bước | Việc | Đầu ra | Điều kiện qua bước |
+|---|---|---|---|
+| K3b-0 | Người dùng chốt (5.10) | dòng chốt ở 5.10 | xong 04/12 21:35 |
+| K3b-1 | Thêm tám biến thể vào `robust2_variants.m` (danh sách mặc định vẫn trả `nom`, `load_full` để không đổi lượt K3 cũ; thêm `robust2_variants('sweep')` trả tám tên); grep lại các `load_*.m` của PRSM và ba bộ: chỉ `load_derived` dùng $t_0$, $e_{p0}$ | mã | grep đúng như trên (nếu có nơi khác tính từ $t_0$, $e_{p0}$ thì dừng, hỏi người dùng) |
+| K3b-2 | R0: với từng biến thể, biến trong workspace đúng bảng 7.2 (lệch < 1e-12), `e_c` sau `load_derived` đúng cột $e_c$, mọi biến khác trùng danh định; R1 nhắc lại: chạy `nom` seed 99999 cho Map, chỉ tiêu trùng `Robust_v2/nom` (lệch 0); chạy thử `ec_p50` seed 99999 một bộ | `Robust2_sweep_R0.txt` | R0, R1 đạt |
+| K3b-3 | Chạy 8 biến thể × 3 bộ × 5 seed 99995-99999 (theo 5.8) = 120 lượt, mỗi lượt STEADY, SLIP, WEAVE và tín hiệu 1 ms; ba tiến trình nền trên PC (mỗi tiến trình một bộ), TEMP và bộ đệm ổ D như 5.6; `Simulink.sdi.clear` sau mỗi lần `sim`; seed 99999 chạy trước cho mọi biến thể | `Result/Compare/Robust_v2/<biến thể>/` (khoảng 0.5 GB mỗi biến thể, tổng khoảng 4 GB; nằm trong repo trên ổ C, còn khoảng 140 GB) | R2 (mỗi biến thể khác `nom`), R3 (đủ kịch bản, cửa sổ, seed); lỗi mô phỏng lẻ ghi lại và chạy tiếp. Ước khoảng 4-5 giờ máy |
+| K3b-4 | Tổng hợp bằng mã `robust2_summarize` mở rộng (giữ nguyên đầu ra K3 cũ cho `load_full`): cho mỗi biến thể cùng các số như K3 (ε_w ở 18 cửa sổ giữ, $E_{RMS}$ ba kịch bản, quy tắc 5.1, thứ hạng, xếp loại JND [26], phần nhanh $T_s$, tỉ lệ thời gian ở $T_{a,max}$); thêm bảng độ nhạy và một hình | `Robust2_sweep.csv`, `Robust2_sweep_summary.txt`, `Robust2_sweep.png` | mọi số sinh từ csv |
+| K3b-5 | (song song với K3b-3) Tìm nguồn để đánh dấu điểm vật lý: công thức trail khí nén theo vết tiếp xúc ở mô hình chổi (Pacejka, chương 3, cần số trang, phương trình) cho $t_0$ theo tải và áp suất; dung sai góc caster của hãng hoặc sách cho $e_c$ | thêm dòng vào `Robust2_ranges.csv` | đọc tại bản gốc; không có thì không đánh dấu, ghi giới hạn |
+| K3b-6 | Viết thêm vào bản lẻ `banle/K3_donhay.txt` (mục 4.8): đoạn lý do chọn, bảng 7.2 rút gọn, hình, kết luận cả khi MapPID kém; cập nhật `banle/K3_cau_de_xuat.txt` | bản lẻ | mọi số có trong csv; văn gọn, không chẻ câu vụn |
+| K3b-7 | Cập nhật file này (mục 5, 7, nhật ký), `KeHoach_LuanVan.md` mục 7 (ngày giờ), nhật ký ROBUST; commit chỉ khi người dùng bảo | | sau mỗi bước |
+
+Quy tắc đọc kết quả (đặt trước khi chạy):
+- Mỗi bộ, mỗi đại lượng, mỗi chiều: mức đầu tiên trong {25, 50 %} mà $|\varepsilon_w|$ lớn nhất trên 18 cửa sổ giữ vượt 10 % ở ít nhất một seed là "biên"; không vượt ở 50 % thì báo "chịu được tới ±50 %". Mức cách nhau 25 % nên biên chỉ đọc theo khoảng (ví dụ "giữa 25 và 50 %"), không nội suy.
+  **Sửa 04/12/2026 21:49 (trước khi đọc kết quả quét; chỉ dựa trên số xe danh định đã có):** xe danh định của Map đã vượt 10 % ở 4/18 cửa sổ giữ (STEADY 45 km/h 0.35 g 32.3 %, 65 km/h 0.35 g 10.8 %, 85 km/h 0.38 g 19.2 %, SLIP stair_m0p24 −13.9 %), vì mốc $e_{rel,max}$ chỉ định nghĩa cho cua giữ 0.1-0.3 g trên đường khô. Biên vì vậy đọc trên 8 cửa sổ STEADY có $|a_y|\le 0.25$ g (xe danh định: cả ba bộ dưới 10 %, Map cao nhất 9.4 %); 10 cửa sổ còn lại (0.35-0.38 g và SLIP) báo giá trị lớn nhất theo mức lệch, không xếp biên.
+- So hai bộ ở mỗi biến thể theo 5.1 (cùng dấu cả 5 seed); độ lớn chênh lệch đọc bằng JND [26] (2.1) và mốc 0.2/0.3 N·m cho phần nhanh của $T_s$ (5.7), như K3.
+- Tỉ lệ thời gian ở $T_{a,max}$ báo kèm, vì đó là chỗ khâu tích phân hết tác dụng.
+- Mô phỏng không chạy hết (lỗi bộ giải) ghi là "không chạy xong" kèm thông báo lỗi, không tự diễn giải là mất ổn định.
+
+Hình (một hình, MATLAB): hai cột ($t_0$, $e_c$); hàng (a) $|\varepsilon_w|$ lớn nhất trên 18 cửa sổ giữ theo % lệch, ba bộ, trung bình 5 seed với vạch min-max, đường ngang 10 %; hàng (b) $E_{RMS}$ của ba kịch bản tương đối `nom` theo % lệch. Điểm vật lý của K3b-5 (nếu có nguồn) đánh dấu bằng vạch đứng.
+
+### 7.4. Giới hạn ghi trong bài
+
+- ±25, ±50 % là mức quét, không phải dải đo trên xe; chỉ những điểm có nguồn ở K3b-5 mới gọi là "có thể xảy ra".
+- Mỗi lần đổi một đại lượng; $t_0$ thực tế đổi cùng tải và áp suất, $e_c$ đổi cùng góc caster, độ cứng lốp không đổi theo.
+- `load_full` giữ $t_0$ danh định (đã chạy, không sửa); độ cứng lốp, ma sát cột lái không quét (không có nguồn khoảng, xem 5.9).
 
 ## Nhật ký thay đổi
 
@@ -225,3 +284,5 @@ Không chọn lại bộ điều khiển, không sửa bảng mô-men lái mục
 - 02/12/2026 01:40: khung ROBUST, K3-5 xong (30 lượt, 0 lỗi; R1 PASS 15/15, R2 và R3 PASS: `Robust2_R1.txt`, `Robust2_R23.txt`). K3-6 xong: `robust2_summarize.m` sinh `Robust2_case.csv`, `Robust2_case_sum.csv`, `Robust2_rank.csv`, `Robust2_hold.csv`, `Robust2_hold_sum.csv`, `Robust2_fast_case.csv`, `Robust2_summary.txt`, hình `Robust2_load_full.png` (a: ε_w ở 18 cửa sổ giữ với dải JND [26]; b: E_RMS có và không có các mẫu ở T_a,max và 1 s sau). Đỉnh phần nhanh của T_s ở cửa sổ giữ đều dưới 0.02 N·m nên chỉ báo bằng số, không vẽ.
 - 02/12/2026 01:42: khung ROBUST, K3-7 xong: bản lẻ `banle/K3_donhay.txt` (khoảng 1580 từ, dựng thử bằng txt2docx không lỗi) và `banle/K3_cau_de_xuat.txt`; mọi số lấy từ `Robust2_case_sum.csv`, `Robust2_rank.csv`, `Robust2_hold.csv`, `Robust2_hold_sum.csv`, `Robust2_fast_case.csv`, `Robust2_R0.txt`.
 - 02/12/2026 23:03: khung ROBUST, K2 xong: kiểm 45 tệp 1 ms (PASS, không xuất thêm), `metric_perception.m`, kết quả ở `Result/Compare/MetricSens/`, bản lẻ `banle/K2_phuongphap.txt` và `banle/K2_cau_de_xuat.txt`. Phát hiện: thứ tự của $S$ (trên $T_a$) không chuyển sang phần nhanh của $T_s$ (MapPID cao hơn PID ở STEADY, WEAVE; Map có $S$ nhỏ nhất nhưng phần nhanh của $T_s$ lớn nhất).
+- 04/12/2026 21:35: khung ROBUST, Lượt 30: người dùng chốt 5.10 (bỏ "không đổi $t_0$, $e_c$"; tải giữ `load_full`, không quá tải; $t_0$, $e_c$ quét ±25, ±50 %); thêm mục 7 (kế hoạch K3b-0 đến K3b-7, quy tắc đọc kết quả, hình, giới hạn). Chưa chạy.
+- 04/12/2026 21:49: khung ROBUST, K3b-1 (thêm tám biến thể vào `robust2_variants.m`, phép kiểm `R0sweep`, `R23sweep` vào `robust2_check.m`; chỉ `load_derived` dùng $t_0$, $e_{p0}$ lúc chạy); sửa quy tắc đọc biên ở 7.3 (lý do ghi tại đó); sửa chỗ ghi nhầm ổ chứa kết quả.

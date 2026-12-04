@@ -72,7 +72,7 @@ CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 
 2.3.3. Vệt khí nén và cánh tay đòn hiệu dụng
 
-‹31› Cánh tay đòn mà lực ngang bánh trước tác dụng lên trục quay đứng của bánh gồm hai thành phần: thành phần cơ khí $e_c$ sinh ra do góc đặt trụ đứng (góc caster, được coi là hằng số) và vệt khí nén (pneumatic trail) $t_p$. ‹32› Vệt khí nén là khoảng cách từ tâm vùng tiếp xúc tới điểm đặt hợp lực ngang và co ngắn dần khi lốp bắt đầu trượt. ‹33› Hai thành phần này và mô-men mà lực ngang tạo ra quanh trục quay đứng được thể hiện trên Hình 2.3. ‹34› Li và cộng sự [1, PT (3) và (4)] biểu diễn mô-men tự lựa bằng tích lực ngang với tổng hai thành phần cánh tay đòn, trong đó vệt khí nén giảm theo $\tan\alpha$. ‹35› Viết theo ký hiệu của luận văn ($e_c$ ứng với $e_m$, vệt khí nén ban đầu $t_0$ tại góc trượt bằng $0$ ứng với $e_{p0}$, độ cứng góc trượt $C_\alpha$ ứng với $k_\alpha$ và tải $F_z$ ứng với $W$ trong [1]):
+‹31› Cánh tay đòn mà lực ngang bánh trước tác dụng lên trục quay đứng của bánh gồm hai thành phần: thành phần cơ khí $e_c$ sinh ra do góc đặt trụ đứng (góc caster, được coi là hằng số) và vệt khí nén (pneumatic trail) $t_p$. ‹32› Vệt khí nén là khoảng cách từ tâm vùng tiếp xúc tới điểm đặt hợp lực ngang và co ngắn dần khi lốp bắt đầu trượt. ‹33› Hai thành phần này, mô-men mà lực ngang tạo ra quanh trục quay đứng và sự thay đổi của chúng theo góc trượt được thể hiện trên Hình 2.3. ‹34› Li và cộng sự [1, PT (3) và (4)] biểu diễn mô-men tự lựa bằng tích lực ngang với tổng hai thành phần cánh tay đòn, trong đó vệt khí nén giảm theo $\tan\alpha$. ‹35› Viết theo ký hiệu của luận văn ($e_c$ ứng với $e_m$, vệt khí nén ban đầu $t_0$ tại góc trượt bằng $0$ ứng với $e_{p0}$, độ cứng góc trượt $C_\alpha$ ứng với $k_\alpha$ và tải $F_z$ ứng với $W$ trong [1]):
 
 (2.11)  T_z = F_y*(e_c + t_p)
 [ T_z=F_y\paren{e_c+t_p} ]
@@ -80,22 +80,20 @@ CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 (2.12)  t_p = t_0 - sgn(alpha)*t_0*C_alpha*tan(alpha)/(3*mu*F_z)
 [ t_p=t_0-\operatorname{sgn}(\alpha)\,\frac{t_0\,C_\alpha\tan\alpha}{3\mu F_z} ]
 
-[Hình 2.3: ‹36› Cánh tay đòn của lực ngang quanh trục quay đứng của bánh trước, nhìn từ trên (minh họa, không theo tỉ lệ). Hình dạng vùng bám và vùng trượt theo mô hình lốp dạng lông bàn chải [17]. | Documents/Thesis/figures/Hinh_2_PT211_canh_tay_don_drawio.png@13]
+‹37› Từ (2.12) thấy rằng vệt khí nén giảm khi góc trượt tăng, tốc độ giảm càng nhanh khi hệ số bám $\mu$ càng nhỏ, và triệt tiêu tại góc trượt hoàn toàn thỏa $\abs{\tan\alpha}=3\mu F_z/C_\alpha$. ‹38› Chính sự co ngắn của cánh tay đòn này làm cho mô-men tự lựa bắt đầu giảm trước cả khi lực ngang đạt tới đỉnh [17]. ‹38a› Biểu thức (2.12) chỉ dùng tới góc trượt hoàn toàn nói trên, vì vượt quá góc này nó cho $t_p$ âm. ‹38b› Theo mô hình lốp dạng lông bàn chải, góc mà cả vết tiếp xúc bắt đầu trượt có cùng biểu thức đó, và từ góc này trở đi mô-men tự lựa của lốp cùng vệt khí nén đều bằng $0$ [17, PT (3.9), (3.12a) và (3.13a), tr. 98]; vì vậy luận văn lấy $t_p=0$ trong vùng này, khi đó cánh tay đòn chỉ còn thành phần cơ khí $e_c$, đúng như phép chặn trong (3.2) ở mục 3.1.2. ‹39› Hình 2.3 so sánh vị trí điểm đặt lực và cánh tay đòn tại hai góc trượt.
 
-‹37› Từ (2.12) thấy rằng vệt khí nén giảm khi góc trượt tăng, tốc độ giảm càng nhanh khi hệ số bám $\mu$ càng nhỏ, và triệt tiêu tại góc trượt hoàn toàn thỏa $\abs{\tan\alpha}=3\mu F_z/C_\alpha$. ‹38› Chính sự co ngắn của cánh tay đòn này làm cho mô-men tự lựa bắt đầu giảm trước cả khi lực ngang đạt tới đỉnh [17]. ‹38a› Biểu thức (2.12) chỉ dùng tới góc trượt hoàn toàn nói trên, vì vượt quá góc này nó cho $t_p$ âm. ‹38b› Theo mô hình lốp dạng lông bàn chải, góc mà cả vết tiếp xúc bắt đầu trượt có cùng biểu thức đó, và từ góc này trở đi mô-men tự lựa của lốp cùng vệt khí nén đều bằng $0$ [17, PT (3.9), (3.12a) và (3.13a), tr. 98]; vì vậy luận văn lấy $t_p=0$ trong vùng này, khi đó cánh tay đòn chỉ còn thành phần cơ khí $e_c$, đúng như phép chặn trong (3.2) ở mục 3.1.2. ‹39› Hình 2.4 minh họa sự dịch chuyển của điểm đặt lực khi góc trượt tăng.
-
-[Hình 2.4: ‹40› Vệt khí nén ở góc trượt rất nhỏ (a) và ở góc trượt lớn hơn (b). Vị trí điểm đặt lực vẽ theo (2.12), hình dạng vùng bám và vùng trượt theo mô hình lông bàn chải [17]; độ biến dạng được phóng đại. | Documents/Thesis/figures/Hinh_2_PT212_vat_ly_drawio.png@14.5]
+[Hình 2.3: ‹40› Cánh tay đòn của lực ngang quanh trục quay đứng của bánh trước ở hai góc trượt. Hình nhìn từ trên. $A$ là giao điểm của trục quay đứng với mặt đường, $P$ là tâm vết tiếp xúc, $\Delta$ là phần bị trừ khỏi $t_0$ trong (2.12). Điểm đặt lực vẽ theo (2.12), hình dạng vùng bám và vùng trượt theo mô hình lốp dạng lông bàn chải [17]; hình không theo tỉ lệ. | Documents/Thesis/figures/Hinh_2_canh_tay_don_drawio.png@11]
 
 2.3.4. Mô-men phản lực mặt đường
 
-‹41› Mô-men tự lựa $T_z$ của cầu trước (tính theo (2.11) với lực ngang $F_{yf}$) được truyền ngược từ trục quay đứng của bánh xe về trục lái dưới thông qua cơ cấu bánh răng – thanh răng. ‹42› Trục quay đứng này nghiêng về phía sau một góc caster, tạo nên thành phần $e_c$ của cánh tay đòn như trên Hình 2.5. ‹43› Khi bỏ qua tổn hao ma sát bên trong cặp ăn khớp, định luật bảo toàn công suất cho mô-men phản lực quy đổi bằng mô-men tự lựa tại bánh chia cho tỉ số truyền lái:
+‹41› Mô-men tự lựa $T_z$ của cầu trước (tính theo (2.11) với lực ngang $F_{yf}$) được truyền ngược từ trục quay đứng của bánh xe về trục lái dưới thông qua cơ cấu bánh răng – thanh răng. ‹42› Trục quay đứng này nghiêng về phía sau một góc caster, tạo nên thành phần $e_c$ của cánh tay đòn như trên Hình 2.4. ‹43› Khi bỏ qua tổn hao ma sát bên trong cặp ăn khớp, định luật bảo toàn công suất cho mô-men phản lực quy đổi bằng mô-men tự lựa tại bánh chia cho tỉ số truyền lái:
 
 (2.13)  T_r = T_z/n_st = F_yf*(e_c + t_p)/n_st
 [ T_r=\frac{T_z}{n_{st}}=\frac{F_{yf}\paren{e_c+t_p}}{n_{st}} ]
 
 ‹44› Trong (2.13), hệ số bám $\mu$ tác động đồng thời lên cả hai thừa số: đỉnh lực ngang tỉ lệ với $\mu$ theo (2.10), còn vệt khí nén ngắn lại nhanh hơn khi $\mu$ nhỏ theo (2.12). ‹45› Cơ chế tác động kép này truyền trực tiếp sự suy giảm độ bám mặt đường về cột lái và giải thích bản chất vật lý của việc lực cản lái tụt mạnh trên đường trơn như đã phân tích ở mục 1.2.
 
-[Hình 2.5: ‹46› Góc caster và thành phần cơ khí $e_c$ của cánh tay đòn, nhìn từ bên phải xe (góc và chiều dài được phóng đại). | Documents/Thesis/figures/Hinh_2_Caster_thuc.png@12.5]
+[Hình 2.4: ‹46› Góc caster và thành phần cơ khí $e_c$ của cánh tay đòn, nhìn từ bên phải xe (góc và chiều dài được phóng đại). | Documents/Thesis/figures/Hinh_2_Caster_thuc.png@12.5]
 
 2.4. Mô hình động lực học ngang một vết
 

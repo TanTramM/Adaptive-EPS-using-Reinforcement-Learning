@@ -1,7 +1,10 @@
 # Nhật ký khung THESIS (chỉnh sửa nội dung luận văn theo góp ý của thầy)
 
-## TRẠNG THÁI HIỆN TẠI (2026-12-04, sau Lượt 42)
+## TRẠNG THÁI HIỆN TẠI (2026-12-04, sau Lượt 46)
 
+- **04/12 (Lượt 46):** Chương 2 mix chỉ còn bốn hình: Hình 2.3 là hình gộp hai khung `figures/Hinh_2_canh_tay_don_drawio.png` (script `tools/make_fig_thesis_ch2_eqs_drawio.py`), hình caster thành 2.4; `luanvan.pdf` 34 trang.
+- **04/12 (Lượt 44):** `draft/ch2/` có thêm bản chép các hình Chương 2 kèm `.drawio` (người dùng yêu cầu, ngoại lệ của quy tắc bốn file); nguồn hình mà luận văn dùng vẫn ở `Documents/Thesis/figures/` và `Figures/main/`, sinh lại hình thì phải chép lại.
+- **04/12 (Lượt 43):** `Documents/Thesis/luanvan.txt/.docx/.pdf` hiện là bản ghép phần đầu + `ch1_mix` + `ch2_mix` (35 trang), đè bản sáu chương; bản cũ ở `Desktop/Adaptive-EPS_backup_2026-12-04_luanvan_truoc_ghep_ch1_ch2/`. `tools/build_thesis.py` mặc định không chạy được vì `draft/ch1..ch3/` không còn `<tên>.txt` (chỉ còn bản claude, gemini, mix).
 - **Vị trí các file của khung THESIS (sau khi người dùng gom md về `Documents/Shared/`):**
   - Nhật ký này: `Tracking/historychat_thesis.md` (chỉ file này; không còn bản nào khác trong `Tracking/`).
   - Kế hoạch chung của luận văn: `Documents/Shared/kehoach/KeHoach_LuanVan.md`; phản biện: `Documents/Shared/phanbien/PhanBien_LuanVan.md`; quy tắc viết luận văn: gộp trong `Tracking/CLAUDE.md`.
@@ -76,4 +79,22 @@ Nén lần cuối: Lượt 40. Bản đầy đủ trước khi nén: `Desktop/Ad
 - Chỉ trả lời, không sửa file. (1) Dẫn nhập câu 1-3 của `ch2_mix.txt`: đồng ý bỏ câu 1 (liệt kê lại mục lục); câu 3 nói "phần điều chỉnh của luận văn ở Chương 3" là ý thầy yêu cầu tách lý thuyết người khác và phần của mình, đề xuất giữ một câu hoặc chuyển vào 1.9; nếu bỏ hết thì bỏ đồng loạt ở các chương khác cho thống nhất.
 - (2) Hình 2.2 mới `Figures/main/Fig_3_Tire_force.png` (03/12 23:10): đúng; F_yf vuông góc mặt phẳng bánh và hướng về phía bánh đang chỉ khi alpha_f > 0, khớp PT (2.5) và Rajamani (đã đo: hướng mũi tên khoảng 115°, mặt phẳng bánh khoảng 27°). Việc treo 1 về chiều F_yf coi như xong phần hình. Nhưng `ch2_mix.txt` vẫn trỏ `Documents/Thesis/figures/Hinh_2_3_Tire_force.png` (13/11, ảnh cũ, khác file); `Fig_3_Tire_force.pdf` còn bản 06/11.
 - (3) Đoạn trọng số giá trị đặt ở 2.7.2 (câu 69-74): khó hiểu vì chỉ nêu "vọt xung điều khiển" mà không giải thích; đề xuất viết lại theo bốn ý (giá trị đặt đổi theo bậc, đạo hàm của bậc là xung lớn; c = 0 thì khâu vi phân chỉ thấy đầu ra đo vốn biến thiên liên tục nhờ quán tính; P và I vẫn nhận đủ sai lệch nên độ chính xác xác lập và khả năng khử nhiễu tải không đổi; lý do riêng của luận văn về T_ref lượng tử để ở 3.4.2). Lưu ý dấu sai lệch ở Ch2 (y_sp - y) ngược với e_T = T_s - T_ref ở Ch3.
+
+### Lượt 43 (2026-12-04, PC) - Người dùng: "hiện tại c11 và 2 đã xong, bạn ghép thành luận văn trước 2 chương đó với abstract và mục lục trước"
+- Dựng bằng script tạm (scratchpad `ghep12.py`, dùng hàm của `tools/build_thesis.py`): phần đầu (bìa đến danh mục ký hiệu, gồm Tóm tắt, Abstract, mục lục) + `ch1_mix.txt` + `ch2_mix.txt`, bỏ số câu ‹n›; đánh lại số tài liệu theo thứ tự trích. Ra `Documents/Thesis/luanvan.*`, 35 trang, Word 0 vấn đề; đã xem từng trang, không còn ký hiệu số câu. Không sửa file nguồn trong draft. Chưa kèm danh mục tài liệu tham khảo (chỉ ghép đúng phần người dùng nêu; Lời cam đoan có nhắc danh mục này). Danh mục viết tắt, ký hiệu còn mục của Chương 3-6. Chưa commit.
+
+### Lượt 44 (2026-12-04, PC) - Người dùng: "trong 3 hình có cái này, bỏ cái khung bo tròn màu xám đi, gen lại bản mix và luanvan pdf, đồng thời trong draft, copy hình của chương đó bỏ vào thư mục ch<> luôn, kể cả file drawio"
+- Bỏ khung vết tiếp xúc ở ba chỗ (Hình 2.3 một, Hình 2.4 hai) trong `tools/make_fig_thesis_ch2_eqs_drawio.py` (script do khung COMMON viết, Lượt 322); sinh lại hai `.drawio` và hai PNG `_drawio`. Bản MATLAB (không dùng trong luận văn) giữ nguyên.
+- Dựng lại `ch2_mix.docx/.pdf` (11 trang, 0 vấn đề, chữ không đổi) và `luanvan.docx/.pdf` (35 trang, 0 vấn đề).
+- Chép vào `draft/ch2/`: Hinh_2_2_Column.png + Fig_2_Column.drawio; Fig_3_Tire_force.png/.drawio; Hinh_2_PT211_canh_tay_don_drawio.png + .drawio; Hinh_2_PT212_vat_ly_drawio.png + .drawio; Hinh_2_Caster_thuc.png + Hinh_2_Caster.drawio (drawio này là bản vẽ sơ đồ, ảnh thực sinh bằng MATLAB `tools/make_fig_thesis_ch2_trail.m`).
+- Sao lưu trước khi sửa: `Desktop/Adaptive-EPS_backup_2026-12-04_truoc_bo_khung_vet/`. Chưa commit.
+
+### Lượt 45 (2026-12-04, PC) - Người dùng: "bạn thấy ta nên gộp hình 2.3 và 2.4 không, sao tôi thấy trùng lặp quá, nếu gộp thì làm ntn"
+- Chỉ trả lời, không sửa file hình hay chữ. Đề xuất gộp thành một Hình 2.3 hai khung xếp dọc, thẳng cột P và A: (a) góc trượt rất nhỏ, (b) góc trượt lớn hơn; mỗi khung có F_y, t_p, e_c, e_c+t_p; khung (b) thêm Delta; bỏ công thức (2.12) in trong hình, hai dòng mô tả và dòng sgn. Chữ: sửa câu 33, 36, 39, 40; Hình 2.5 thành 2.4 (chỉ ch2_mix nhắc). Chờ người dùng đồng ý.
+
+### Lượt 46 (2026-12-04, PC) - Người dùng: "đồng ý, gộp đi, gen lại bản mix và luanvan pdf"
+- Viết lại `tools/make_fig_thesis_ch2_eqs_drawio.py` chỉ sinh `Hinh_2_canh_tay_don.drawio` và `_drawio.png`: hai khung xếp dọc (a) góc trượt rất nhỏ, (b) lớn hơn; thẳng cột P, A; mỗi khung có F_y, t_p, t_0, e_c, e_c+t_p, T_z; khung (b) có Delta.
+- `ch2_mix.txt`: sửa câu 31-33 (dẫn Hình 2.3), câu 39; bỏ hai khối hình cũ, thêm một khối đặt sau câu 39 (nhãn ‹40›, số ‹36› không còn); Hình 2.5 thành 2.4.
+- Dựng lại `ch2_mix` (11 trang) và `luanvan` (34 trang), Word 0 vấn đề, đã xem trang có hình.
+- `draft/ch2/`: thay bốn bản chép PT211, PT212 bằng bản chép hình gộp. Bốn file PT211, PT212 trong `figures/` giữ lại, không còn dùng. Sao lưu: `Desktop/Adaptive-EPS_backup_2026-12-04_truoc_gop_hinh23_24/`. Chưa commit.
 

@@ -5,6 +5,9 @@ function ok = robust2_check(what, seeds)
 %                                  (load_<ctrl>, assign, load_derived), against an independent computation from data/params.json
 %                                  (relative error < 1e-12); every other plant variable must equal the nominal value
 %   robust2_check('R1', 99999)     nom/<ctrl>_metrics_<sens>.csv equal to Result/Controllers/<ctrl>/Cases_ssw/<ctrl>_metrics_<sens>.csv
+%   robust2_check('R0sweep')       as R0 for the eight trail variants of section 7; the expected t_0, e_p0, e_c are typed from the
+%                                  table of section 7.2 of the plan. Writes Robust2_sweep_R0.txt.
+%   robust2_check('R23sweep', seeds)  R2: every trail variant differs from nom (whole-case RMS e_T); R3: files complete
 %   robust2_check('R23', seeds)    R2: load_full differs from nom (whole-case RMS e_T) for every controller and seed;
 %                                  R3: every variant, controller, seed has the metrics csv (3 cases, all windows) and the three 1 ms csv
 scriptDir = fileparts(mfilename('fullpath'));
@@ -18,7 +21,11 @@ ctrls = {'Map', 'PID', 'MapPID'}; loader = struct('Map', 'load_map', 'PID', 'loa
 lines = {sprintf('%s robust2_check %s', datestr(now, 'yyyy-mm-dd HH:MM'), what)};
 ok = true;
 switch what
-    case 'R0'
+    case {'R0', 'R0sweep'}
+        % name, t_0 [m], e_p0 [m] (section 7.2 of the plan)
+        tab = {'t0_m50', 0.0125, 0.0355; 't0_m25', 0.01875, 0.04175; 't0_p25', 0.03125, 0.05425; 't0_p50', 0.0375, 0.0605; ...
+               'ec_m50', 0.025, 0.0365; 'ec_m25', 0.025, 0.04225; 'ec_p25', 0.025, 0.05375; 'ec_p50', 0.025, 0.0595};
+        if strcmp(what, 'R0'), vlist = robust2_variants(); else, vlist = robust2_variants('sweep'); end
         raw = jsondecode(fileread(fullfile(modelDir, 'shared', 'data', 'params.json')));
         nomv = struct();
         for blk = {'cum1', 'cum2', 'cum3'}
@@ -30,8 +37,10 @@ switch what
         vars = fieldnames(nomv)'; vars = [vars, {'F_zf', 'F_zr', 'e_c'}];
         P = robust2_variants('payload');
         for ic = 1:numel(ctrls)
-            for vn = robust2_variants()
+            for vn = vlist
                 ex = nomv;
+                it = strcmp(tab(:, 1), vn{1});
+                if any(it), ex.t_0 = tab{it, 2}; ex.e_p0 = tab{it, 3}; end
                 if strcmp(vn{1}, 'load_full')        % independent re-computation of section 3.2 of the plan
                     L = nomv.l_f + nomv.l_r; M2 = nomv.m + sum(P.items(:, 1));
                     lf2 = (nomv.m * nomv.l_f + P.items(:, 1)' * P.items(:, 2)) / M2;
@@ -72,12 +81,13 @@ switch what
                 lines{end+1} = sprintf('%-7s %s max relative difference %.3g %s', ctrls{ic}, sens, d, ternary(pass, 'OK', 'FAIL')); %#ok<AGROW>
             end
         end
-    case 'R23'
+    case {'R23', 'R23sweep'}
+        if strcmp(what, 'R23'), others = {'load_full'}; else, others = robust2_variants('sweep'); end
         cases = {'STEADY', 'SLIP', 'WEAVE'};
         for ic = 1:numel(ctrls)
             for s = seeds
                 sens = sensor_tag(s); r = struct();
-                for vn = robust2_variants()
+                for vn = [{'nom'}, others]
                     f = fullfile(rootDir, vn{1}, sprintf('%s_metrics_%s.csv', ctrls{ic}, sens));
                     miss = ~isfile(f);
                     for c = cases, miss = miss || ~isfile(fullfile(rootDir, vn{1}, 'sig1ms', sprintf('%s_%s_sig1ms_%s.csv', ctrls{ic}, c{1}, sens))); end
@@ -86,16 +96,19 @@ switch what
                     if ~all(ismember(cases, M.Case)) || any(isnan(M.RMS_eT_Nm)), lines{end+1} = sprintf('R3 %-7s %-10s %s INCOMPLETE', ctrls{ic}, vn{1}, sens); ok = false; end %#ok<AGROW>
                     r.(vn{1}) = M.RMS_eT_Nm(strcmp(M.Window, 'whole case'));
                 end
-                differ = all(abs(r.load_full - r.nom) > 0);
-                ok = ok && differ;
-                lines{end+1} = sprintf('R2 %-7s %s RMS e_T nom %s load_full %s %s', ctrls{ic}, sens, mat2str(r.nom', 5), mat2str(r.load_full', 5), ternary(differ, 'OK', 'FAIL')); %#ok<AGROW>
+                for vn = others
+                    differ = all(abs(r.(vn{1}) - r.nom) > 0);
+                    ok = ok && differ;
+                    lines{end+1} = sprintf('R2 %-7s %s RMS e_T nom %s %s %s %s', ctrls{ic}, sens, mat2str(r.nom', 5), vn{1}, mat2str(r.(vn{1})', 5), ternary(differ, 'OK', 'FAIL')); %#ok<AGROW>
+                end
             end
         end
     otherwise
-        error('robust2_check: what must be R0, R1 or R23');
+        error('robust2_check: what must be R0, R0sweep, R1, R23 or R23sweep');
 end
 lines{end+1} = sprintf('[robust2_check] %s %s', what, ternary(ok, 'PASS', 'FAIL'));
-fid = fopen(fullfile(rootDir, sprintf('Robust2_%s.txt', what)), 'w'); fprintf(fid, '%s\n', lines{:}); fclose(fid);
+out = strrep(strrep(what, 'R0sweep', 'sweep_R0'), 'R23sweep', 'sweep_R23');
+fid = fopen(fullfile(rootDir, sprintf('Robust2_%s.txt', out)), 'w'); fprintf(fid, '%s\n', lines{:}); fclose(fid);
 fprintf('%s\n', lines{:});
 end
 

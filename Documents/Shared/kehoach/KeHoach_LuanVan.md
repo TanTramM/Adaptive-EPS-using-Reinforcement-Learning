@@ -1,6 +1,6 @@
 # Kế hoạch và hiện trạng luận văn
 
-**Cập nhật lần cuối: 02/12/2026 23:20** (chi tiết ở mục 7).
+**Cập nhật lần cuối: 04/12/2026 21:56** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
@@ -58,6 +58,8 @@ C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đ�
 
 | Ngày giờ | Khung | Thay đổi |
 |---|---|---|
+| 04/12/2026 21:56 | ROBUST | K3 mở rộng đang chạy: R0, R1 đạt (xe danh định chạy lại lệch 0), đã khởi 120 lượt quét t_0, e_c; sửa quy tắc đọc biên (chỉ 8 cửa sổ giữ cua đường khô ≤ 0.25 g) trước khi đọc kết quả quét. |
+| 04/12/2026 21:36 | ROBUST | K3 mở rộng: lên kế hoạch quét trail lốp t_0 và trail caster e_c ở ±25, ±50 % (8 biến thể × 3 bộ × 5 seed), tải giữ biến thể chở 5 người đã chạy; kế hoạch ở `KeHoach_DoNhay_K2K3.md` mục 5.10 và 7. Chưa chạy. |
 | 02/12/2026 23:20 | COMMON | Chương 1 viết lại theo ý người dùng: thêm dẫn nhập dưới 1.1, nối câu liền mạch (9 trang); dựng lại `ch1.docx/.pdf`; chưa ghép cả quyển, chưa commit. |
 | 02/12/2026 23:03 | ROBUST | K2 xong: bản lẻ `Result/Compare/Robust_v2/banle/K2_phuongphap.txt` (mục 4.3 mới: hai trục bám và ồn, quy tắc năm seed, mốc JND [26] và mốc 0.2/0.3 N·m [7], [2]; phần thêm cho 4.7 với Bảng 4.7, Hình 4.6) và `banle/K2_cau_de_xuat.txt`; số ở `Result/Compare/MetricSens/`. MapPID và PID chênh dưới 0.062 điểm % ở cửa sổ giữ (khoảng 1/190 ngưỡng); Map lệch vượt hoặc trong dải ngưỡng ở ba cửa sổ. Ghép K2 làm số bảng, hình của K3 dời +1. Chờ khung THESIS ghép. |
 | 02/12/2026 01:42 | ROBUST | K3-7 xong: bản lẻ mục 4.8 ở `Result/Compare/Robust_v2/banle/K3_donhay.txt` (chở đầy năm người; thứ tự so sánh ba bộ giữ nguyên; Map lệch giữ cua tới 83.64 %; PID, MapPID tăng sai số chủ yếu khi chạm $T_{a,max}$ danh định), câu đề xuất cho 1.6.2, 6.1, 6.2 ở `banle/K3_cau_de_xuat.txt`. Chờ khung THESIS ghép; nguồn EU 1230/2012 chờ người dùng kiểm. |

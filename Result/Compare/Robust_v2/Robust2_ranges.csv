@@ -15,3 +15,5 @@ DROPPED_tire_press,PPY1 PPY2,-,-0.6249 -0.0654,-,"MathWorks Simscape demo tire f
 DROPPED_tire_press,C_alpha_f,160000,183344,N/rad,computed (factor 1.1459),-,DROPPED (no measured pressure coefficients)
 DROPPED_tire_press,C_r,160000,182752,N/rad,computed (factor 1.1422),-,DROPPED (no measured pressure coefficients)
 col,T_f,2,-,N.m,no source found for friction vs temperature or ageing (web search: patents and forums only),-,DROP (limitation)
+sweep_mark,t0_pneumatic_trail_brush,a/3,a/3,m,"Pacejka, Tyre and Vehicle Dynamics: Eq. (3.13) p. 98 (t -> a/3 at small slip); Eq. (9.207) and Table 9.3 pp. 461-462 (contact half length a vs wheel load, 205/60R15, 2.2 bar, flat plate)",read in References/Tyre and Vehicle Dynamics.pdf,MARK_ONLY_not_simulated
+sweep_mark,e_c_caster_tolerance,-,-,-,no source read; not marked on the figure,none,NOT_USED
