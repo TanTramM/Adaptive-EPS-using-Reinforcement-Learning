@@ -1,6 +1,6 @@
 # Kế hoạch và hiện trạng luận văn
 
-**Cập nhật lần cuối: 04/12/2026 21:56** (chi tiết ở mục 7).
+**Cập nhật lần cuối: 06/12/2026 19:50** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
@@ -32,6 +32,7 @@ Dựng: `C:/Users/ADMIN/anaconda3/python.exe -I -X utf8 tools/build_thesis.py` (
 
 | Gói | Góp ý | Trạng thái | Nơi ghi chi tiết | Vào luận văn |
 |---|---|---|---|---|
+| 06/12/2026 19:50 | THESIS (laptop) | Sửa Tóm tắt và Abstract theo `Documents/Thesis/GopYCuaThay.txt` (tra bản đồ thay "đổi", bỏ "người lái nhận trợ lực", nêu mục đích nhánh PID, "Map thuần", "mô hình xe đạp", "tuy nhiên độ ồn", gộp câu 8 và 9 kèm số 15.1 µs, 0.025-0.029 g); bỏ trang "Công trình được hoàn thành tại" khỏi `others.txt`; thêm thư mục `draft/abstract/` (txt đánh số câu, md dàn ý, docx, pdf; bản duyệt, nguồn vẫn là `others.txt`). `luanvan` 112 trang, Word 0 vấn đề, 0 chú thích tách. Chưa commit. |
 | K1 | Vi điều khiển chưa chạy thời gian thực, đo thời gian trên chip | chip chạy phần điều khiển của ECU theo thời gian thực, đo xong 01/12; 02/12 người dùng chốt giữ 5.2, làm gọn khoảng 5 trang và sửa sáu điểm tự phản biện (VERIFY_P2 Lượt 65), hạn tối 03/12; chưa sửa; bỏ 5.2 chỉ khi không kịp (xét 04/12) | `PIL/docs/KeHoach_PIL.md` mục 11, `draft/ch5/ch5_2/ch5_2.md` | 5.2 |
 | K2 | Phương pháp đánh giá, chênh lệch có ý nghĩa không | đã chốt phần chính 29/11; khung ROBUST đang làm (người dùng báo 02/12) | `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md` | thay mục 4.3 |
 | K3 | Độ nhạy theo thông số xe, khoảng có nguồn | kế hoạch chạy K3-0 đến K3-8 thêm 01/12 (mục 6 của file chi tiết); đề xuất PC và năm seed, chờ người dùng chốt; chưa tìm nguồn, chưa chạy | như trên | mục mới trước kết luận Chương 4 |
@@ -58,6 +59,8 @@ C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đ�
 
 | Ngày giờ | Khung | Thay đổi |
 |---|---|---|
+| 05/12/2026 09:37 | THESIS (laptop) | Theo thầy: giãn dòng 1.5 (`txt2docx.py --thesis`), chú thích hình, bảng không bị tách và không vắt trang (keep-together); dời Bảng 1.1, 4.2, 4.4, Hình 3.1, 4.4, 4.5, 5.3, 5.5 để bớt khoảng trống. `luanvan` 113 trang, Word 0 vấn đề, kiểm trong Word: 0 chú thích bị tách. Quy tắc ghi vào `Tracking/CLAUDE.md`. Chưa commit. |
+| 05/12/2026 09:20 | THESIS (laptop) | K3 ghép bản ngắn: mục 4.8 "Độ nhạy theo thông số xe" trong `ch4_mix.txt` (chở đầy, $t_0$, $e_c$ ±25, ±50 %; Bảng 4.7; số tính từ `Result/Compare/Robust_v2/<biến thể>/*_metrics_*.csv`, không cần tín hiệu thô), kết luận chương thành 4.9; sửa câu trỏ ở ch1 (1.9), ch3, ch4 (4.3, 4.7), ch6 (6.1, 6.2 thứ ba, thứ tư). Dựng lại `luanvan` (101 trang, Word 0 vấn đề) và bốn bản mix lẻ. Chưa commit. |
 | 04/12/2026 21:56 | ROBUST | K3 mở rộng đang chạy: R0, R1 đạt (xe danh định chạy lại lệch 0), đã khởi 120 lượt quét t_0, e_c; sửa quy tắc đọc biên (chỉ 8 cửa sổ giữ cua đường khô ≤ 0.25 g) trước khi đọc kết quả quét. |
 | 04/12/2026 21:36 | ROBUST | K3 mở rộng: lên kế hoạch quét trail lốp t_0 và trail caster e_c ở ±25, ±50 % (8 biến thể × 3 bộ × 5 seed), tải giữ biến thể chở 5 người đã chạy; kế hoạch ở `KeHoach_DoNhay_K2K3.md` mục 5.10 và 7. Chưa chạy. |
 | 02/12/2026 23:20 | COMMON | Chương 1 viết lại theo ý người dùng: thêm dẫn nhập dưới 1.1, nối câu liền mạch (9 trang); dựng lại `ch1.docx/.pdf`; chưa ghép cả quyển, chưa commit. |

@@ -38,7 +38,7 @@ CHƯƠNG 1. TỔNG QUAN
 
 1.3. Tình hình nghiên cứu
 
-‹43› Các công trình liên quan đến bài toán nâng cao chất lượng điều khiển EPS và khắc phục sai lệch trợ lực khi mặt đường thay đổi có thể chia thành ba hướng chính: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và điều khiển phản hồi mô-men lái. ‹44› Chín công trình tiêu biểu cùng hạn chế của từng nghiên cứu đối với bài toán của luận văn được tổng hợp trong Bảng 1.1 ở cuối mục, bao gồm cả nhận xét do chính các tác giả nêu và đánh giá của luận văn.
+‹43› Các công trình liên quan đến bài toán nâng cao chất lượng điều khiển EPS và khắc phục sai lệch trợ lực khi mặt đường thay đổi có thể chia thành ba hướng chính: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và điều khiển phản hồi mô-men lái. ‹44› Chín công trình tiêu biểu cùng hạn chế của từng nghiên cứu đối với bài toán của luận văn được tổng hợp trong Bảng 1.1, bao gồm cả nhận xét do chính các tác giả nêu và đánh giá của luận văn.
 
 1.3.1. Hiệu chỉnh trợ lực theo điều kiện mặt đường
 
@@ -62,6 +62,12 @@ CHƯƠNG 1. TỔNG QUAN
 
 ‹65› Có thể thấy hai công trình [8] và [7] thay thế hoàn toàn bản đồ trợ lực bằng bộ điều khiển phản hồi, làm mất phần trợ lực nền của bản đồ đã hiệu chỉnh trên đường khô. ‹66› Ngược lại, công trình [4] giữ đường đặc tính nhưng lại bám theo chính đầu ra của đường đặc tính đó thay vì một mô-men lái mục tiêu độc lập.
 
+1.4. Khoảng trống nghiên cứu
+
+‹77› Đối chiếu các công trình đã khảo sát ở mục 1.3 với bài toán trợ lực thừa phân tích tại mục 1.2, luận văn nhận diện ba khoảng trống nghiên cứu.
+
+‹78› Thứ nhất là về thông tin mặt đường. ‹79› Các phương pháp hiệu chỉnh trợ lực đều cần thêm một khâu nhận dạng mặt đường hoặc ước lượng hệ số bám [1,10,11,13], trong khi các phương pháp điều khiển mờ và mờ nơ-ron [14,15] chưa nhắm trực tiếp vào sai lệch mô-men do biến đổi mặt đường gây ra.
+
 @@W 15 13 28 18 26
 Bảng 1.1: ‹67› Các công trình liên quan và hạn chế đối với bài toán của luận văn
 Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối với bài toán
@@ -74,12 +80,6 @@ Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối v�
 ‹74› Zhao và cộng sự (2011) [4] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu; không xét hệ số bám
 ‹75› Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HIL | Lực thanh răng danh định từ lốp tuyến tính; thay bản đồ
 ‹76› Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Bám mô-men lái mục tiêu lập từ lực thanh răng; thiết kế miền tần số; bộ quan sát nhiễu | Mô phỏng và thử trên xe đang đỗ | Thử trên xe đứng yên; thay bản đồ
-
-1.4. Khoảng trống nghiên cứu
-
-‹77› Đối chiếu các công trình đã khảo sát ở mục 1.3 với bài toán trợ lực thừa phân tích tại mục 1.2, luận văn nhận diện ba khoảng trống nghiên cứu.
-
-‹78› Thứ nhất là về thông tin mặt đường. ‹79› Các phương pháp hiệu chỉnh trợ lực đều cần thêm một khâu nhận dạng mặt đường hoặc ước lượng hệ số bám [1,10,11,13], trong khi các phương pháp điều khiển mờ và mờ nơ-ron [14,15] chưa nhắm trực tiếp vào sai lệch mô-men do biến đổi mặt đường gây ra.
 
 ‹80› Thứ hai là về vai trò của bản đồ trợ lực sẵn có. ‹81› Điều khiển phản hồi mô-men lái có mục tiêu rõ ràng và đủ khả năng khử sai lệch xác lập, nhưng các nghiên cứu đã khảo sát hoặc bám theo mô-men do chính bản đồ yêu cầu [4], hoặc thay thế hoàn toàn bản đồ [7,8]. ‹82› Trong phạm vi tài liệu đã khảo sát, luận văn chưa thấy một thiết kế vừa bảo toàn bản đồ và khâu bù đã hiệu chỉnh, vừa bổ sung phản hồi theo một mô-men lái mục tiêu độc lập với bản đồ.
 
@@ -133,6 +133,6 @@ Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối v�
 @@L13 - ‹121› <b>Chương 1. ‹122› Tổng quan:</b> giới thiệu EPS, hiện tượng trợ lực thừa, tổng quan nghiên cứu, khoảng trống, mục tiêu, đối tượng, phạm vi, phương pháp và đóng góp.
 @@L13 - ‹123› <b>Chương 2. ‹124› Cơ sở lý thuyết:</b> trình bày nền tảng lý thuyết về động lực học cột lái, lốp, thân xe, mô-men lái mong muốn, bản đồ trợ lực và bộ điều khiển PID.
 @@L13 - ‹125› <b>Chương 3. ‹126› Mô hình hóa hệ thống và đề xuất bộ điều khiển MapPID:</b> xây dựng mô hình hệ thống, mô-men lái mục tiêu, ba bộ điều khiển và cấu trúc MapPID.
-@@L13 - ‹127› <b>Chương 4. ‹128› Mô phỏng và đánh giá:</b> trình bày quy trình hiệu chỉnh tham số và đánh giá so sánh ba bộ điều khiển bằng mô phỏng.
+@@L13 - ‹127› <b>Chương 4. ‹128› Mô phỏng và đánh giá:</b> trình bày quy trình hiệu chỉnh tham số, đánh giá so sánh ba bộ điều khiển bằng mô phỏng và độ nhạy của kết quả theo thông số xe.
 @@L13 - ‹129› <b>Chương 5. ‹130› Thực nghiệm kiểm chứng:</b> xác thực một phần mô hình với số đo xe thật và kiểm chứng chạy ba bộ điều khiển trên vi điều khiển.
 @@L13 - ‹131› <b>Chương 6. ‹132› Kết luận và hướng phát triển:</b> tổng kết kết quả, phân tích hạn chế và đề xuất hướng phát triển.

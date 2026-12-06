@@ -412,7 +412,7 @@ def add_bookmark(p, name, bid):
     p._p.append(e)
 
 
-CAPTION_NUM = re.compile(r'^(Hình|Bảng)\s+((?:[A-Z]\.)?\d+(?:\.\d+)?)\s*[:.]\s*(.*)$')      # '5.3' in a chapter, 'A.1' in an appendix
+CAPTION_NUM = re.compile(r'^(Hình|Bảng|Figure|Table)\s+((?:[A-Z]\.)?\d+(?:\.\d+)?)\s*[:.]\s*(.*)$')      # '5.3' in a chapter, 'A.1' in an appendix
 FIRST_SENTENCE = re.compile(r'\.\s+(?=\S)')
 
 
@@ -446,7 +446,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     normal = doc.styles['Normal']
     set_font(normal, 13)
     pf = normal.paragraph_format
-    pf.line_spacing = 1.15 if paper else 1.3; pf.space_after = Pt(6); pf.space_before = Pt(0)
+    pf.line_spacing = 1.15 if paper else (1.5 if thesis else 1.3); pf.space_after = Pt(6); pf.space_before = Pt(0)   # thesis: 1.5 lines (advisor, 05/12/2026)
     for lvl, size in ((1, 16), (2, 14), (3, 13)):
         st = doc.styles['Heading %d' % lvl]
         set_font(st, size, bold=True)
@@ -464,7 +464,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     tabcap = re.compile(r'^\s*((?:Bảng|Table)\s+(?:[A-Z]\.)?\d+[.:].*)$')
     figcap = re.compile(r'^\s*\[((?:Hình|Figure)\s+(?:[A-Z]\.)?\d+[.:].*)\]\s*$')
 
-    t_h1 = re.compile(r'^(CHƯƠNG\s+\d+\.\s+.+|TÀI LIỆU THAM KHẢO|PHỤ LỤC.*|DANH MỤC CÔNG TRÌNH.*|LÝ LỊCH TRÍCH NGANG)$')
+    t_h1 = re.compile(r'^(CHƯƠNG\s+\d+\.\s+.+|CHAPTER\s+\d+\.\s+.+|REFERENCES|TÀI LIỆU THAM KHẢO|PHỤ LỤC.*|DANH MỤC CÔNG TRÌNH.*|LÝ LỊCH TRÍCH NGANG)$')
     t_h2 = re.compile(r'^(?:\d+|[A-Z])\.\d+\.\s+\S.*$')                # '5.3. Title' and, in an appendix, 'A.1. Title'
     t_h3 = re.compile(r'^(?:\d+|[A-Z])\.\d+\.\d+\.\s+\S.*$')
     t_ref = re.compile(r'^\[\d+\]\s+\S')
@@ -480,6 +480,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             st_ = doc.styles.add_style(nm, WD_STYLE_TYPE.PARAGRAPH); st_.base_style = normal
             set_font(st_, sz_, bold=bold_); st_.font.italic = ital_
             st_.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            st_.paragraph_format.keep_together = True              # a caption is never split over two pages
         for nm, ind, bold_ in (('toc 1', 0.0, True), ('toc 2', 0.7, False), ('toc 3', 1.4, False)):      # Word's built-in styles of the table of contents
             st_ = doc.styles.add_style(nm, WD_STYLE_TYPE.PARAGRAPH); st_.base_style = normal
             set_font(st_, 13, bold=bold_)
@@ -501,7 +502,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             mn_ = CAPTION_NUM.match(cap_)
             if mn_:
                 kind_, num_ = mn_.group(1), mn_.group(2)
-                bm_ = 'cap%s_%s' % ('H' if kind_ == 'Hình' else 'B', num_.replace('.', '_'))
+                bm_ = 'cap%s_%s' % ('H' if kind_ in ('Hình', 'Figure') else 'B', num_.replace('.', '_'))
                 bm_of[(kind_, num_)] = bm_
                 caps.append((kind_, num_, short_caption(mn_.group(3)), bm_))
     bm_id = [100]
@@ -512,7 +513,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
         mn = CAPTION_NUM.match(text)
         if not (thesis and mn):
             return
-        p.style = doc.styles['CaptionFig' if mn.group(1) == 'Hình' else 'CaptionTab']
+        p.style = doc.styles['CaptionFig' if mn.group(1) in ('Hình', 'Figure') else 'CaptionTab']
         bm_id[0] += 1
         add_bookmark(p, bm_of[(mn.group(1), mn.group(2))], bm_id[0])
 
@@ -520,7 +521,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
         """A grid table (first row = header); the text of every cell may hold $latex$."""
         if caption:
             cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            cap.paragraph_format.keep_with_next = True
+            cap.paragraph_format.keep_with_next = True; cap.paragraph_format.keep_together = True   # caption stays whole and on the page of the table
             add_rich(cap, caption, 12, italic=True)
             tag_caption(cap, caption)
         ncol = max(len(r_) for r_ in rows)
@@ -738,6 +739,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                     e.set(qn('w:space'), '40'); e.set(qn('w:color'), '808080'); bdr.append(e)
                 pPr.append(bdr)
             cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            cap.paragraph_format.keep_together = True              # the picture keeps with this caption (box keep_with_next), the caption stays whole
             add_rich(cap, caption, 12, italic=True)
             tag_caption(cap, caption)
             i += 1; continue

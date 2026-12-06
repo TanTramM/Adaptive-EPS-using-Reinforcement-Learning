@@ -19,32 +19,6 @@ BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG Đ
 @@SP 4
 @@C13 Thành phố HỒ CHÍ MINH, tháng 12 năm 2026
 
-@@SECTION plain
-@@C14 CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI
-@@C14 TRƯỜNG ĐẠI HỌC BÁCH KHOA – ĐHQG-HCM
-@@SP 1
-@@L13 Cán bộ hướng dẫn khoa học: <b>TS. Phùng Thanh Huy</b>
-@@C12 (Ghi rõ họ, tên, học hàm, học vị và chữ ký)
-@@SP 1
-@@L13 Cán bộ chấm nhận xét 1: [điền]
-@@C12 (Ghi rõ họ, tên, học hàm, học vị và chữ ký)
-@@SP 1
-@@L13 Cán bộ chấm nhận xét 2: [điền]
-@@C12 (Ghi rõ họ, tên, học hàm, học vị và chữ ký)
-@@SP 1
-@@L13 Luận văn thạc sĩ được bảo vệ tại Trường Đại học Bách Khoa – ĐHQG-HCM ngày [điền] tháng [điền] năm 2026.
-@@SP 1
-@@L13 Thành phần Hội đồng đánh giá Luận văn thạc sĩ gồm:
-@@L13 (Ghi rõ họ, tên, học hàm, học vị của Hội đồng chấm bảo vệ Luận văn thạc sĩ)
-@@L13 1. Chủ tịch: [điền]
-@@L13 2. Thư kí: [điền]
-@@L13 3. Phản biện 1: [điền]
-@@L13 4. Phản biện 2: [điền]
-@@L13 5. Ủy viên: [điền]
-@@SP 1
-@@L13 Xác nhận của Chủ tịch Hội đồng đánh giá Luận văn thạc sĩ và Trưởng khoa quản lý ngành sau khi luận văn đã được sửa chữa.
-@@SP 1
-@@TWOCOL <b>CHỦ TỊCH HỘI ĐỒNG</b> || <b>TRƯỞNG KHOA [điền tên khoa]</b>
 @@SECTION front
 @@H LỜI CẢM ƠN
 
@@ -60,11 +34,11 @@ Tôi xin cảm ơn quý thầy cô Trường Đại học Bách khoa, Đại h�
 
 @@H TÓM TẮT LUẬN VĂN THẠC SĨ
 
-Trong hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái (C-EPS), bộ điều khiển thông thường dùng một bản đồ trợ lực để đổi mô-men thanh xoắn và vận tốc xe thành mô-men trợ lực. Bản đồ không có mô-men lái mục tiêu để bám, nên khi hệ số bám giữa lốp và mặt đường giảm, nó chỉ bù một phần lượng giảm của mô-men phản lực. Tăng độ dốc làm vòng điều khiển kém ổn định và khuếch đại nhiễu cảm biến, vì vậy trên mặt đường trơn người lái nhận trợ lực thừa. Luận văn đề xuất MapPID, một nhánh PID mắc song song với bản đồ trợ lực và khâu bù sớm – trễ pha đã có. Nhánh PID bám mô-men lái mục tiêu tính từ vận tốc xe và gia tốc ngang đo được trên xe, nên không cần ước lượng hệ số bám và không phải sửa bản đồ. Trên mô hình phi tuyến liên kết cột lái, lốp và thân xe một vết, ba bộ Map, PID và MapPID được chọn tham số theo cùng một quy tắc trên mặt Pareto của sai số bám và độ ồn mô-men trợ lực, rồi được đánh giá dưới nhiễu cảm biến trên ba kịch bản mô phỏng khác với kịch bản hiệu chỉnh. MapPID giảm sai số bám của Map từ 3.5 đến 6.5 lần với cái giá là độ ồn mô-men trợ lực tăng; so với PID đứng một mình, MapPID cho độ ồn thấp hơn nhưng không bám tốt hơn một cách nhất quán. Ba bộ cũng chạy được thời gian thực trên vi điều khiển với thứ tự sai số bám không đổi. Số đo của một xe trên đường khô ủng hộ mô hình lốp và thân xe, còn cột lái, vùng lốp bão hòa và mặt đường trơn chưa được xác thực; các kết luận thuộc một xe mô phỏng.
+Trong hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái (C-EPS), bộ điều khiển thông thường tra một bản đồ trợ lực theo mô-men thanh xoắn và vận tốc xe để xác định mô-men trợ lực. Bản đồ không có mô-men lái mục tiêu để bám, nên khi hệ số bám giữa lốp và mặt đường giảm, nó chỉ bù một phần lượng giảm của mô-men phản lực. Tăng độ dốc của bản đồ làm vòng điều khiển kém ổn định và khuếch đại nhiễu cảm biến, nên trên mặt đường trơn động cơ vẫn cấp trợ lực thừa, vô-lăng nhẹ hơn cần thiết. Luận văn đề xuất MapPID: mắc song song một nhánh PID với bản đồ trợ lực và khâu bù sớm – trễ pha đã có để kéo mô-men thanh xoắn về mô-men lái mục tiêu. Mô-men này tính từ vận tốc xe và gia tốc ngang đo trên xe, nên không cần ước lượng hệ số bám và không phải sửa bản đồ. Trên mô hình phi tuyến gồm cột lái, lốp và thân xe theo mô hình xe đạp, ba bộ Map thuần (chỉ gồm bản đồ), PID và MapPID được chọn tham số theo cùng một quy tắc trên mặt Pareto của sai số bám và độ ồn mô-men trợ lực, rồi đánh giá dưới nhiễu cảm biến trên ba kịch bản khác kịch bản hiệu chỉnh. MapPID giảm sai số bám của Map thuần từ 3.5 đến 6.5 lần, tuy nhiên độ ồn mô-men trợ lực tăng; so với PID đứng một mình, MapPID cho độ ồn thấp hơn nhưng không bám tốt hơn một cách nhất quán. Ba bộ chạy được theo thời gian thực trên vi điều khiển với thứ tự sai số bám không đổi (bước tính lâu nhất 15.1 µs trong chu kỳ 1 ms); số đo của một xe trên đường khô ủng hộ mô hình lốp và thân xe (sai số hiệu dụng của gia tốc ngang 0.025 đến 0.029 g sau khi nhận dạng độ cứng lốp), còn cột lái, lốp bão hòa và mặt đường trơn chưa được xác thực nên kết luận thuộc một xe mô phỏng.
 
 @@H ABSTRACT
 
-In column-type electric power steering (C-EPS), a conventional controller converts torsion-bar torque and vehicle speed into assist torque through an assist map. The map has no target steering torque to follow, so when tire–road friction falls, it compensates only part of the drop in the road reaction torque. A steeper map would destabilize the loop and amplify sensor noise, so the driver receives too much assist on slippery roads. This thesis proposes MapPID, a PID branch connected in parallel with the assist map and lead-lag compensator. The branch tracks a target steering torque computed from the measured vehicle speed and lateral acceleration, so it needs no friction estimate and leaves the map unchanged. On a nonlinear model of the steering column, the tires and a single-track vehicle body, Map, PID and MapPID were tuned with one common rule on the Pareto front of tracking error and assist-torque noise. They were then evaluated under sensor noise in three simulation scenarios separate from the calibration scenario. MapPID reduces the tracking error of Map by a factor of 3.5 to 6.5, at the cost of higher assist-torque noise; compared with PID alone, it gives lower noise but does not track better in every case. The three controllers also run in real time on a microcontroller with the same ranking by tracking error. Dry-road measurements from one vehicle support the tire and body model, but the steering column, saturated tires and low friction remain unvalidated, and the conclusions apply to one simulated vehicle.
+In column-type electric power steering (C-EPS), a conventional controller sets the assist torque from an assist map of torsion-bar torque and vehicle speed. The map has no target steering torque to follow, so when tire–road friction falls it compensates only part of the drop in road reaction torque. A steeper map destabilizes the loop and amplifies sensor noise, so on slippery roads the motor still gives excess assist and the wheel feels too light. This thesis proposes MapPID, which adds a PID branch in parallel with the existing map and lead-lag compensator to pull the torsion-bar torque toward a target steering torque. The target comes from measured vehicle speed and lateral acceleration, so no friction estimate is needed. On a nonlinear model of the steering column, tires and a bicycle-model vehicle body, the plain Map, PID and MapPID were tuned with one rule on the Pareto front of tracking error and assist-torque noise, then tested under sensor noise in three new scenarios. MapPID reduces the tracking error of the plain Map by a factor of 3.5 to 6.5, but its assist-torque noise is higher; compared with PID alone, it is quieter but does not always track better. The three controllers run in real time on a microcontroller with the same ranking (longest step 15.1 µs of a 1 ms period), and dry-road data from one vehicle support the tire and body model (RMS lateral-acceleration error 0.025 to 0.029 g after identifying tire stiffness), whereas the steering column, saturated tires and low friction remain unvalidated, so the conclusions apply to one simulated vehicle.
 
 @@H LỜI CAM ĐOAN
 
@@ -218,7 +192,7 @@ Bên cạnh mặt đường, mô-men phản hồi tại tay lái còn chịu tá
 
 1.3. Tình hình nghiên cứu
 
-Các công trình liên quan đến bài toán nâng cao chất lượng điều khiển EPS và khắc phục sai lệch trợ lực khi mặt đường thay đổi có thể chia thành ba hướng chính: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và điều khiển phản hồi mô-men lái. Chín công trình tiêu biểu cùng hạn chế của từng nghiên cứu đối với bài toán của luận văn được tổng hợp trong Bảng 1.1 ở cuối mục, bao gồm cả nhận xét do chính các tác giả nêu và đánh giá của luận văn.
+Các công trình liên quan đến bài toán nâng cao chất lượng điều khiển EPS và khắc phục sai lệch trợ lực khi mặt đường thay đổi có thể chia thành ba hướng chính: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và điều khiển phản hồi mô-men lái. Chín công trình tiêu biểu cùng hạn chế của từng nghiên cứu đối với bài toán của luận văn được tổng hợp trong Bảng 1.1, bao gồm cả nhận xét do chính các tác giả nêu và đánh giá của luận văn.
 
 1.3.1. Hiệu chỉnh trợ lực theo điều kiện mặt đường
 
@@ -242,6 +216,12 @@ Một nhánh nghiên cứu khác không bám mô-men do bản đồ yêu cầu m
 
 Có thể thấy hai công trình [8] và [7] thay thế hoàn toàn bản đồ trợ lực bằng bộ điều khiển phản hồi, làm mất phần trợ lực nền của bản đồ đã hiệu chỉnh trên đường khô. Ngược lại, công trình [3] giữ đường đặc tính nhưng lại bám theo chính đầu ra của đường đặc tính đó thay vì một mô-men lái mục tiêu độc lập.
 
+1.4. Khoảng trống nghiên cứu
+
+Đối chiếu các công trình đã khảo sát ở mục 1.3 với bài toán trợ lực thừa phân tích tại mục 1.2, luận văn nhận diện ba khoảng trống nghiên cứu.
+
+Thứ nhất là về thông tin mặt đường. Các phương pháp hiệu chỉnh trợ lực đều cần thêm một khâu nhận dạng mặt đường hoặc ước lượng hệ số bám [1,10,11,13], trong khi các phương pháp điều khiển mờ và mờ nơ-ron [14,15] chưa nhắm trực tiếp vào sai lệch mô-men do biến đổi mặt đường gây ra.
+
 @@W 15 13 28 18 26
 Bảng 1.1: Các công trình liên quan và hạn chế đối với bài toán của luận văn
 Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối với bài toán
@@ -254,12 +234,6 @@ Nguyen và cộng sự (2025) [15] | Điều khiển mờ nơ-ron | ANFIS kết 
 Zhao và cộng sự (2011) [3] | Phản hồi mô-men lái | PID bám mô-men trợ lực do đường đặc tính yêu cầu; chỉnh động đường đặc tính | Mô phỏng và thử trên xe | Bám mô-men do bản đồ yêu cầu; không xét hệ số bám
 Lee và cộng sự (2018) [8] | Phản hồi mô-men lái | Điều khiển trượt thích nghi bám mô-men lái mục tiêu | Mô phỏng CarSim và HIL | Lực thanh răng danh định từ lốp tuyến tính; thay bản đồ
 Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Bám mô-men lái mục tiêu lập từ lực thanh răng; thiết kế miền tần số; bộ quan sát nhiễu | Mô phỏng và thử trên xe đang đỗ | Thử trên xe đứng yên; thay bản đồ
-
-1.4. Khoảng trống nghiên cứu
-
-Đối chiếu các công trình đã khảo sát ở mục 1.3 với bài toán trợ lực thừa phân tích tại mục 1.2, luận văn nhận diện ba khoảng trống nghiên cứu.
-
-Thứ nhất là về thông tin mặt đường. Các phương pháp hiệu chỉnh trợ lực đều cần thêm một khâu nhận dạng mặt đường hoặc ước lượng hệ số bám [1,10,11,13], trong khi các phương pháp điều khiển mờ và mờ nơ-ron [14,15] chưa nhắm trực tiếp vào sai lệch mô-men do biến đổi mặt đường gây ra.
 
 Thứ hai là về vai trò của bản đồ trợ lực sẵn có. Điều khiển phản hồi mô-men lái có mục tiêu rõ ràng và đủ khả năng khử sai lệch xác lập, nhưng các nghiên cứu đã khảo sát hoặc bám theo mô-men do chính bản đồ yêu cầu [3], hoặc thay thế hoàn toàn bản đồ [7,8]. Trong phạm vi tài liệu đã khảo sát, luận văn chưa thấy một thiết kế vừa bảo toàn bản đồ và khâu bù đã hiệu chỉnh, vừa bổ sung phản hồi theo một mô-men lái mục tiêu độc lập với bản đồ.
 
@@ -313,7 +287,7 @@ Nội dung chính của luận văn gồm sáu chương.
 @@L13 - <b>Chương 1. Tổng quan:</b> giới thiệu EPS, hiện tượng trợ lực thừa, tổng quan nghiên cứu, khoảng trống, mục tiêu, đối tượng, phạm vi, phương pháp và đóng góp.
 @@L13 - <b>Chương 2. Cơ sở lý thuyết:</b> trình bày nền tảng lý thuyết về động lực học cột lái, lốp, thân xe, mô-men lái mong muốn, bản đồ trợ lực và bộ điều khiển PID.
 @@L13 - <b>Chương 3. Mô hình hóa hệ thống và đề xuất bộ điều khiển MapPID:</b> xây dựng mô hình hệ thống, mô-men lái mục tiêu, ba bộ điều khiển và cấu trúc MapPID.
-@@L13 - <b>Chương 4. Mô phỏng và đánh giá:</b> trình bày quy trình hiệu chỉnh tham số và đánh giá so sánh ba bộ điều khiển bằng mô phỏng.
+@@L13 - <b>Chương 4. Mô phỏng và đánh giá:</b> trình bày quy trình hiệu chỉnh tham số, đánh giá so sánh ba bộ điều khiển bằng mô phỏng và độ nhạy của kết quả theo thông số xe.
 @@L13 - <b>Chương 5. Thực nghiệm kiểm chứng:</b> xác thực một phần mô hình với số đo xe thật và kiểm chứng chạy ba bộ điều khiển trên vi điều khiển.
 @@L13 - <b>Chương 6. Kết luận và hướng phát triển:</b> tổng kết kết quả, phân tích hạn chế và đề xuất hướng phát triển.
 
@@ -510,8 +484,6 @@ Trong mô hình tổng thể, bộ điều khiển trợ lực được đặt t
 
 Phần còn lại là đối tượng điều khiển (plant), đóng vai trò môi trường mô phỏng thay thế xe thật để đánh giá và so sánh các bộ điều khiển. Như minh họa ở Hình 3.1, đối tượng gồm ba khối liên kết vòng kín: cột lái, lốp và thân xe. Khối cột lái nhận góc vô-lăng $\theta_1$ do người lái đặt và mô-men trợ lực $T_a$ từ động cơ để tính mô-men thanh xoắn $T_s$ và góc trục lái dưới $\theta_2$ dẫn động bánh trước. Khối lốp nhận góc $\theta_2$ cùng vận tốc $v$, hệ số bám $\mu$ và trạng thái chuyển động thân xe để sinh ra các lực ngang $F_{yf}$, $F_{yr}$ và mô-men phản lực $T_r$ truyền ngược về cột lái. Khối thân xe nhận lực ngang hai cầu để tính gia tốc ngang $a_y$, tốc độ quay quanh trục đứng $\gamma$ và góc trượt hông $\beta$; hai trạng thái $\beta$, $\gamma$ quay lại cập nhật góc trượt của lốp. Nhờ vòng liên kết vật lý này, mọi thay đổi của hệ số bám $\mu$ đều phản ánh trực tiếp lên mô-men tại vô-lăng.
 
-[Hình 3.1: Sơ đồ khối của đối tượng. Đối tượng gồm cột lái, lốp và thân xe hai bậc tự do; đầu vào là góc vô-lăng $\theta_1$, mô-men trợ lực $T_a$, vận tốc $v$ và hệ số bám $\mu$. | Documents/Thesis/figures/Hinh_2_1_Plant.png]
-
 3.1.2. Liên kết cột lái, lốp và thân xe
 
 Khối cột lái kế thừa các phương trình (2.1) và (2.2), bổ sung thành phần ma sát khô của các cặp bánh răng truyền động:
@@ -520,6 +492,8 @@ Khối cột lái kế thừa các phương trình (2.1) và (2.2), bổ sung th
 [ J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2-T_f\tanh\paren{c\,\dot\theta_2} ]
 
 So với mô hình của Lee và cộng sự [2], phương trình (3.1) có ba điểm điều chỉnh. Thứ nhất, ma sát khô được xấp xỉ trơn bằng $T_f\tanh(c\dot\theta_2)$ thay cho hàm ma sát Coulomb gián đoạn trong [2] nhằm đảm bảo ổn định khi giải số, với hệ số $c=100$ s/rad do luận văn chọn (ma sát đạt 96 % biên độ $T_f$ tại $\abs{\dot\theta_2}=0.02$ rad/s). Thứ hai, mô-men phản lực $T_r$ được tính từ mô hình lốp phi tuyến thay vì giả thiết tỉ lệ tuyến tính với góc cột lái, cho phép xét ảnh hưởng của hệ số bám. Thứ ba, góc vô-lăng $\theta_1$ được đặt làm đầu vào trực tiếp nên quán tính và hệ số cản của vô-lăng không xuất hiện trong phương trình. Lý do chọn góc vô-lăng làm đầu vào là nếu đặt mô-men tay người lái làm đầu vào, mô-men thanh xoắn ở trạng thái xác lập sẽ bằng đúng mô-men đặt và không chịu ảnh hưởng của mô-men trợ lực, làm che khuất hiện tượng cần khảo sát. Đổi lại, mô hình xem người lái như một nguồn góc cứng tuyệt đối không có phản xạ hiệu chỉnh theo cảm giác lái; giới hạn này đã nêu ở mục 1.6.2.
+
+[Hình 3.1: Sơ đồ khối của đối tượng. Đối tượng gồm cột lái, lốp và thân xe hai bậc tự do; đầu vào là góc vô-lăng $\theta_1$, mô-men trợ lực $T_a$, vận tốc $v$ và hệ số bám $\mu$. | Documents/Thesis/figures/Hinh_2_1_Plant.png]
 
 Khối lốp đưa thông tin mặt đường về cột lái qua hai cơ chế là giới hạn lực ngang và sự co ngắn cánh tay đòn hiệu dụng. Lực ngang mỗi cầu tính theo công thức Magic Formula (2.9), (2.10) tại tải tĩnh (2.7), (2.8) với cùng hệ số bám $\mu$ cho hai cầu, tức $D_i=\mu F_{zi}$ và $B_i=C_{\alpha i}/(C\,D_i)$ với $i\in\{f,r\}$. Luận văn chỉ giữ phần trượt ngang thuần túy ở tải tĩnh và lược bỏ bốn thành phần phụ của dạng tổng quát (4.49) trong [18] gồm độ dịch gốc, biến thiên tải trọng, góc nghiêng bánh xe (camber) và trượt dọc, do không có bộ số đo thực nghiệm cho một xe mẫu cụ thể và phạm vi đề tài giới hạn ở chế độ chạy đều tốc độ với gia tốc ngang không quá 0.4 g. Cách rút gọn này mang theo ba hạn chế: bỏ qua chuyển tải ngang khi vào cua nên đỉnh lực ngang cầu trước có thể cao hơn thực tế và $T_r$ sụt muộn hơn gần giới hạn bám, tức mức trợ lực thừa ở vùng này có thể bị ước lượng thấp; không mô tả được chế độ phanh hoặc tăng tốc trong khúc cua nơi trượt dọc kết hợp làm giảm thêm lực ngang và mô-men tự lựa; và không xét lực kéo lệch khi đi thẳng. Dù vậy, chiều biến thiên của hiện tượng trợ lực thừa không thay đổi (các hạn chế này được tổng hợp ở mục 6.2).
 
@@ -534,7 +508,7 @@ Khối lốp đưa thông tin mặt đường về cột lái qua hai cơ chế 
 (3.4)  T_r = (e_eff/n_st)*F_yf
 [ T_r=\frac{e_{eff}}{n_{st}}\,F_{yf} ]
 
-Phép chặn $t_p\ge 0$ cùng hai kích thước $t_0$, $e_c$ là lựa chọn của luận văn (không thuộc [1]); do thiếu số đo góc caster và vệt khí nén của một xe cụ thể, $t_0$ và $e_c$ được chọn cố định (Bảng 3.2) và chỉ ảnh hưởng độ lớn mức giảm mô-men khi mất bám chứ không làm đổi chiều biến thiên.
+Phép chặn $t_p\ge 0$ cùng hai kích thước $t_0$, $e_c$ là lựa chọn của luận văn (không thuộc [1]); do thiếu số đo góc caster và vệt khí nén của một xe cụ thể, $t_0$ và $e_c$ được chọn cố định (Bảng 3.2) và chỉ ảnh hưởng độ lớn mức giảm mô-men khi mất bám chứ không làm đổi chiều biến thiên; ảnh hưởng của hai giá trị này đến kết quả so sánh được khảo sát ở mục 4.8.
 
 Khối thân xe áp dụng mô hình một vết (2.14)–(2.16) với hai biến trạng thái $\beta$, $\gamma$, sử dụng lực ngang phi tuyến Magic Formula thay cho quan hệ tuyến tính của Rajamani [17] để phản ánh giới hạn bám $\mu F_z$ khi lốp trượt:
 
@@ -942,6 +916,8 @@ Hình 4.1 biểu diễn hai mặt Pareto của cả ba bộ điều khiển. Ở
 
 Bảng 4.2 liệt kê bộ tham số của ba thiết kế được chọn theo tiêu chí (4.9) và quy tắc phân định hòa. Sáu hàng đầu tiên trùng khít giữa Map và MapPID thể hiện rõ việc giữ nguyên hoàn toàn bản đồ và khâu bù khi hiệu chỉnh nhánh song song; hệ số chống bão hòa $K_{aw}$ ở cả PID và MapPID tuân theo (3.30). Giá trị $K_{max}=6.77$ thấp hơn độ dốc tự nhiên lớn nhất ở toàn bộ 17 mức vận tốc (mục 3.3.2).
 
+Cần ghi nhận rằng thời gian vi phân $T_d$ của cả hai bộ PID và MapPID (đều cỡ 23.3 ms) nằm sát cận dưới 20 ms của miền tìm kiếm, do đó kết quả tối ưu phụ thuộc có điều kiện vào biên tìm kiếm đã chọn. Bảng 4.3 tổng hợp các chỉ tiêu tương ứng trên kịch bản CALIB.
+
 @@W 34 22 22 22
 Bảng 4.2: Tham số của các thiết kế được chọn. Dấu gạch là không áp dụng.
 Tham số | Map | PID | MapPID
@@ -959,8 +935,6 @@ $K_i$ ($\mathrm{s}^{-1}$) | - | 84.9 | 86.7
 $K_d$ (s) | - | 0.0677 | 0.0485
 $\tau_f$ (ms) | - | 1.21 | 1.64
 $K_{aw}$ ($\mathrm{s}^{-1}$) | - | 35.4 | 42.3
-
-Cần ghi nhận rằng thời gian vi phân $T_d$ của cả hai bộ PID và MapPID (đều cỡ 23.3 ms) nằm sát cận dưới 20 ms của miền tìm kiếm, do đó kết quả tối ưu phụ thuộc có điều kiện vào biên tìm kiếm đã chọn. Bảng 4.3 tổng hợp các chỉ tiêu tương ứng trên kịch bản CALIB.
 
 @@W 34 22 22 22
 Bảng 4.3: Chỉ tiêu của các thiết kế được chọn trên CALIB. Trung bình và độ lệch lớn nhất tính trên năm seed, các tỉ số nhiễu loạn tính ở seed 99990.
@@ -981,6 +955,8 @@ Một câu hỏi quan trọng đặt ra là vì sao sai lệch giữ cua 26.2 % 
 
 Ba thiết kế đã cố định ở Bảng 4.2 được đem đánh giá trên ba kịch bản hoàn toàn độc lập với CALIB, mỗi kịch bản dài 100 s (Bảng 4.4), nhằm đánh giá mức cải thiện sai số bám và cái giá về độ ồn khi vận tốc, thao tác đánh lái và hệ số bám thay đổi. Kịch bản STEADY (quay vòng ổn định) giữ mặt đường khô $\mu=0.8$ và đặt 11 mức đánh lái giữ yên ở bốn vận tốc. Kịch bản SLIP (thay đổi vận tốc và hệ số bám) kết hợp hai đoạn giảm rồi tăng tốc khi đang vào cua, một thang giảm hệ số bám theo từng bậc và một vũng nước dài 2 s. Kịch bản WEAVE (đánh lái liên tục) thử thách khả năng bám động qua bốn chế độ: đánh lái quanh tâm, hai lần chuyển làn đôi, các chuỗi sin có chu kỳ rút ngắn dần và đánh lái liên tục trên mặt đường bám thấp.
 
+Cả ba bộ điều khiển cùng nhận một hồ sơ góc vô-lăng đặt trước trên cùng đối tượng xe, giới hạn trợ lực và mô hình cảm biến. Khi hệ số bám mặt đường giảm trong lúc góc vô-lăng giữ nguyên, lực ngang mà lốp tạo được giảm xuống khiến cả gia tốc ngang thực, mô-men phản lực mặt đường lẫn mô-men lái mục tiêu $T_{ref}$ cùng biến đổi đồng thời. Các đồ thị đáp ứng theo thời gian trong chương được vẽ từ chuỗi dữ liệu trích mẫu mỗi 10 ms ở seed 99999. Các mục 4.4 đến 4.7 thực hiện trên một bộ thông số xe duy nhất, còn ảnh hưởng của thông số xe được xét riêng ở mục 4.8; việc đối chiếu mô hình này với dữ liệu đo xe thực sẽ trình bày ở Chương 5.
+
 @@W 14 17 69
 Bảng 4.4: Các đoạn của ba kịch bản đánh giá. Gia tốc ngang danh nghĩa chỉ dùng để sinh góc vô-lăng đặt; gia tốc ngang thực và $T_{ref}$ do đối tượng quyết định. Ba kịch bản có 11, 12 và 8 cửa sổ chấm.
 Kịch bản | Đoạn | Điều kiện đặt
@@ -992,8 +968,6 @@ WEAVE | Quanh tâm | 95 km/h, 0.05 g, chu kỳ 5 s, bốn chu kỳ, đường kh
 WEAVE | Chuyển làn đôi | 80 km/h, 0.20 g, chu kỳ 2.5 s, hai lần giống nhau; lần hai có vũng $\mu=0.2$ dài 0.4 s ngay sau đỉnh đánh lái
 WEAVE | Chu kỳ ngắn dần | 70 km/h, 0.10 g, chu kỳ 3.3333, 1.2500 và 0.6667 s
 WEAVE | Hệ số bám thấp | 60 km/h, 0.15 g, $\mu=0.3$, chu kỳ 1.3333 s, tám chu kỳ
-
-Cả ba bộ điều khiển cùng nhận một hồ sơ góc vô-lăng đặt trước trên cùng đối tượng xe, giới hạn trợ lực và mô hình cảm biến. Khi hệ số bám mặt đường giảm trong lúc góc vô-lăng giữ nguyên, lực ngang mà lốp tạo được giảm xuống khiến cả gia tốc ngang thực, mô-men phản lực mặt đường lẫn mô-men lái mục tiêu $T_{ref}$ cùng biến đổi đồng thời. Các đồ thị đáp ứng theo thời gian trong chương được vẽ từ chuỗi dữ liệu trích mẫu mỗi 10 ms ở seed 99999. Cần lưu ý toàn bộ phép đánh giá ở đây thực hiện trên một bộ thông số xe duy nhất; việc đối chiếu mô hình này với dữ liệu đo xe thực sẽ trình bày ở Chương 5.
 
 Mỗi kịch bản được mô phỏng lặp trên năm chuỗi nhiễu cảm biến 99995 đến 99999, dùng chung cho cả ba bộ và tách biệt hoàn toàn với năm seed của CALIB. Các chỉ tiêu được báo cáo dưới dạng trung bình cộng kèm độ lệch chuẩn mẫu ($n-1$, với $n=5$). Vì năm lần chạy chỉ khác nhau ở chuỗi nhiễu, độ lệch chuẩn phản ánh độ nhạy với nhiễu cảm biến trên cùng một xe chứ không đại diện cho biến thiên giữa các xe khác nhau. Nhờ cả ba bộ chịu cùng chuỗi nhiễu tại từng seed, độ chênh giữa hai bộ được tính theo từng cặp seed để triệt tiêu phần nhiễu chung (mục 4.7).
 
@@ -1042,17 +1016,17 @@ Trong hai đoạn thay đổi vận tốc ở nửa đầu kịch bản (Hình 4
 
 Sang đoạn thang giảm hệ số bám, hạn chế cốt lõi của bản đồ cố định lộ rõ: khi $\mu$ hạ từng bậc từ 0.8 xuống 0.5, 0.33 và 0.24, độ lệch có dấu của Map ngày càng âm mạnh, lần lượt là −1.52 %, −6.42 % và −13.94 % (Hình 4.4a). Hiện tượng này khớp đúng công thức (3.24): khi $\mu$ suy giảm kéo theo mô-men phản lực mặt đường giảm, bản đồ chỉ cắt bớt một phần trợ lực khiến $T_s$ tụt thấp hơn mục tiêu, gây ra cảm giác tay lái nhẹ bất thường (trợ lực thừa, mục 1.2). Tại bậc bám thấp nhất ($\mu=0.24$), mức lệch −13.94 % nằm trong khoảng ngưỡng phân biệt tham khảo 10.2 đến 18 % của [26]. Ngược lại, đường đáp ứng của PID và MapPID nằm chồng khít lên $T_{ref}$ qua mọi bậc bám với độ lệch nằm gọn trong ±0.16 %. Trên Hình 4.4b, có thể thấy rõ độ lớn mô-men trợ lực của hai bộ phản hồi nhỏ hơn (ít âm hơn) so với Map tại các bậc $\mu$ thấp, tức hệ thống đã chủ động rút bớt trợ lực đúng theo quan hệ xác lập (3.33).
 
-[Hình 4.4: Thang hệ số bám của SLIP. 60 km/h, góc vô-lăng ứng với −0.30 g, seed 99999: (a) mô-men thanh xoắn của ba bộ và mô-men lái mục tiêu, (b) mô-men trợ lực, (c) hệ số bám. Khi $\mu$ giảm theo bậc 0.8, 0.5, 0.33, 0.24, mô-men của Map nhẹ dần so với mục tiêu (trợ lực thừa), còn PID và MapPID về mục tiêu sau mỗi bậc; khi $\mu$ trở về 0.8 ở 66.5 s cả ba bộ lệch lớn, Map lệch nhiều nhất. $T_{ref}$ vẽ theo lần chạy của MapPID. | Documents/Thesis/figures/Hinh_5_4_SlipStair.png@14.0]
-
 Tại đoạn đi qua vũng nước dài 2 s ($\mu$ giảm từ 0.8 xuống 0.2 ở 80 km/h), độ lệch trung bình có dấu của Map đạt −12.56 %, trong khi PID chỉ là −0.84 % và MapPID là −0.51 % (với RMS cửa sổ lần lượt bằng 0.3836, 0.0875 và 0.0462 N·m, bao gồm cả quá độ nên không phải sai lệch xác lập). Đáng chú ý, xung sai lệch lớn nhất ở cả ba bộ lại xuất hiện ngay tại các thời điểm mặt đường phục hồi đột ngột về $\mu=0.8$ (66.5 s và 87 s): tại giây 87, $T_s$ của Map vọt tới 12.78 N·m so với mục tiêu 3.30 N·m, còn MapPID lên 6.69 N·m (Hình 4.3b); tương tự tại giây 66.5, cực trị đạt −8.19 N·m ở Map và −4.80 N·m ở MapPID. Một cách giải thích phù hợp với phân tích mục 3.5.2 là trong giai đoạn đường trơn khâu tích phân của PID và MapPID đã rút giảm trợ lực theo (3.33), nên khi mô-men phản lực mặt đường tăng vọt trở lại, trợ lực nhất thời bị thiếu hụt trong lúc khâu tích phân nạp lại; tuy nhiên luận văn chưa tiến hành thí nghiệm tách biệt để kiểm chứng cơ chế này. Tính trên toàn kịch bản SLIP, MapPID giảm $E_{RMS}$ của Map 3.51 lần, từ 0.6895 xuống còn 0.196 N·m (Bảng 4.5).
+
+[Hình 4.4: Thang hệ số bám của SLIP. 60 km/h, góc vô-lăng ứng với −0.30 g, seed 99999: (a) mô-men thanh xoắn của ba bộ và mô-men lái mục tiêu, (b) mô-men trợ lực, (c) hệ số bám. Khi $\mu$ giảm theo bậc 0.8, 0.5, 0.33, 0.24, mô-men của Map nhẹ dần so với mục tiêu (trợ lực thừa), còn PID và MapPID về mục tiêu sau mỗi bậc; khi $\mu$ trở về 0.8 ở 66.5 s cả ba bộ lệch lớn, Map lệch nhiều nhất. $T_{ref}$ vẽ theo lần chạy của MapPID. | Documents/Thesis/figures/Hinh_5_4_SlipStair.png@14.0]
 
 4.6. Kịch bản 3: Đánh lái liên tục
 
 Kịch bản WEAVE đánh giá đáp ứng động trên bốn chế độ đánh lái nối tiếp (Bảng 4.4), trải dài từ dao động chậm quanh tâm (chu kỳ 5 s) tới thao tác đánh lái nhanh (chu kỳ 0.67 s tại 70 km/h). Hình 4.5 thể hiện diễn biến mô-men thanh xoắn của ba bộ điều khiển.
 
-[Hình 4.5: Mô-men thanh xoắn và mô-men lái mục tiêu của ba bộ trong WEAVE. $T_s$ (đường liền) và $T_{ref}$ (nét đứt) của Map, PID và MapPID, seed 99999. Hai lần chuyển làn bắt đầu ở 30.0 và 34.5 s, các chu kỳ ngắn dần bắt đầu ở 48.0 s, và $\mu=0.3$ từ 66.0 s; vùng xám là các khoảng $\mu<0.8$ (vũng 0.4 s ở 35.3 s và đoạn từ 66.0 s). (a) Cả kịch bản. (b) Phóng đại lần chuyển làn thứ hai, từ 33 đến 39 s. | Documents/Thesis/figures/Hinh_4_8_WEAVE.png@14.5]
-
 Trên toàn kịch bản này, Map không thể tái tạo dạng sóng của mô-men lái mục tiêu định nghĩa ở mục 3.2.1 (Hình 4.5a). Ngay ở đoạn đánh lái nhẹ quanh tâm có đỉnh mục tiêu 1.46 N·m, mô-men của Map đã vọt lên 2.59 N·m và biến thiên theo các bậc gãy đi sớm hơn mục tiêu. Dù đồ thị thời gian không tách riêng từng nguyên nhân, đặc trưng của một bản đồ có vùng chết kết hợp độ dốc cao (mục 3.3.2) có xu hướng làm trợ lực đổi theo bậc. Ngược lại, cả PID và MapPID đều bám sát dạng mục tiêu xuyên suốt kịch bản, chỉ xuất hiện các dao động nhỏ tăng dần khi chu kỳ đánh lái bị rút ngắn.
+
+[Hình 4.5: Mô-men thanh xoắn và mô-men lái mục tiêu của ba bộ trong WEAVE. $T_s$ (đường liền) và $T_{ref}$ (nét đứt) của Map, PID và MapPID, seed 99999. Hai lần chuyển làn bắt đầu ở 30.0 và 34.5 s, các chu kỳ ngắn dần bắt đầu ở 48.0 s, và $\mu=0.3$ từ 66.0 s; vùng xám là các khoảng $\mu<0.8$ (vũng 0.4 s ở 35.3 s và đoạn từ 66.0 s). (a) Cả kịch bản. (b) Phóng đại lần chuyển làn thứ hai, từ 33 đến 39 s. | Documents/Thesis/figures/Hinh_4_8_WEAVE.png@14.5]
 
 Khi tần số đánh lái tăng lên ở đoạn 70 km/h (chu kỳ giảm lần lượt từ 3.3333 s xuống 1.2500 s và 0.6667 s), sai số bám tăng đều ở cả ba bộ: RMS của $e_T$ qua ba cửa sổ là 1.71, 2.35 và 2.64 N·m đối với Map; 0.169, 0.276 và 0.462 N·m đối với PID; và 0.182, 0.309 và 0.522 N·m đối với MapPID. MapPID vẫn thấp hơn Map nhiều nhưng bám kém PID một khoảng ngày càng rõ, với độ chênh tương đối (4.12) tính theo cặp seed tăng từ +7.8 % lên +11.9 % rồi +13.0 %. Xu hướng MapPID có RMS cao hơn PID cũng duy trì ở đoạn quanh tâm (+10.5 %), đoạn hệ số bám thấp (+9.0 %) và hai lần chuyển làn đôi khi tính trọn chu kỳ 2.5 s (+6.1 % và +2.2 %). Cần lưu ý rằng cửa sổ 0.67 s tương ứng tần số 1.5 Hz, cao hơn kích thích sin nhanh nhất trong CALIB (chu kỳ 1 s), nghĩa là cả hai bộ đều đang vận hành ngoài dải tần số đã dùng để hiệu chỉnh (mục 6.2).
 
@@ -1088,13 +1062,45 @@ STEADY | +0.09 ± 0.42 (−0.55; +0.52) | −8.90 ± 0.68 (−9.69; −8.09)
 SLIP | −4.64 ± 0.55 (−5.39; −3.84) | −1.63 ± 0.48 (−2.30; −1.05)
 WEAVE | +10.93 ± 1.06 (+9.46; +12.11) | −15.09 ± 0.67 (−16.08; −14.23)
 
-Dữ liệu theo cặp ở Bảng 4.6 cho thấy mức nhất quán trước nhiễu cảm biến: với $E_{RMS}$, độ chênh đổi dấu qua các seed ở STEADY nên hai bộ được xem là ngang nhau, còn ở SLIP MapPID thấp hơn PID ở cả năm seed và ở WEAVE cao hơn PID ở cả năm seed. Với chỉ tiêu độ ồn $S$, MapPID thấp hơn PID ở mọi seed trên cả ba kịch bản; tuy nhiên tại SLIP mức chênh chỉ là 1.6 %, cùng cỡ với độ lệch chuẩn tương đối giữa các seed của bản thân mỗi bộ (1.2 % ở PID và 1.5 % ở MapPID), nên khác biệt về $S$ ở kịch bản này rất nhỏ. Cần nhấn mạnh lại rằng năm seed chỉ thay đổi nhiễu đo trên cùng một mô hình xe, nên phép so theo cặp chỉ xác nhận tính ổn định của thứ hạng trước nhiễu cảm biến chứ chưa kiểm chứng tính bất biến khi thay đổi thông số xe.
+Dữ liệu theo cặp ở Bảng 4.6 cho thấy mức nhất quán trước nhiễu cảm biến: với $E_{RMS}$, độ chênh đổi dấu qua các seed ở STEADY nên hai bộ được xem là ngang nhau, còn ở SLIP MapPID thấp hơn PID ở cả năm seed và ở WEAVE cao hơn PID ở cả năm seed. Với chỉ tiêu độ ồn $S$, MapPID thấp hơn PID ở mọi seed trên cả ba kịch bản; tuy nhiên tại SLIP mức chênh chỉ là 1.6 %, cùng cỡ với độ lệch chuẩn tương đối giữa các seed của bản thân mỗi bộ (1.2 % ở PID và 1.5 % ở MapPID), nên khác biệt về $S$ ở kịch bản này rất nhỏ. Cần nhấn mạnh lại rằng năm seed chỉ thay đổi nhiễu đo trên cùng một mô hình xe, nên phép so theo cặp chỉ xác nhận tính ổn định của thứ hạng trước nhiễu cảm biến; ảnh hưởng của thông số xe được xét ở mục 4.8.
 
-4.8. Kết luận chương
+4.8. Độ nhạy theo thông số xe
+
+Các mục 4.4 đến 4.7 dùng một bộ thông số xe (Bảng 3.2), và bản đồ của Map cùng bảng mô-men lái mục tiêu được dựng cho đúng bộ thông số đó. Mục này chạy lại ba kịch bản khi thông số xe thay đổi, trong khi tham số ba bộ điều khiển (Bảng 4.2), bảng mô-men lái mục tiêu (3.11), bảng $T_{a,max}$ (3.17), mô hình cảm biến và năm seed 99995 đến 99999 được giữ nguyên, nên mọi khác biệt so với Bảng 4.5 đến từ phần xe.
+
+Đại lượng được chọn theo cân bằng giữ cua: mô-men phản lực về cột lái tỉ lệ với lực ngang bánh trước và cánh tay đòn $e_c+t_p$ theo (3.4), nên luận văn đổi lần lượt từng thừa số của tích này. Lực ngang đổi theo tải qua biến thể chở đầy năm người, mỗi người 75 kg, hai người ngồi hàng trước cách cầu trước 1.10 m và ba người ngồi hàng sau cách cầu trước 2.00 m (vị trí do luận văn giả định). Xem mỗi người là một chất điểm trên trục dọc, xe chở đầy có $m=1948$ kg, $l_f=1.204$ m và $I_z=3034$ kg·m²; độ cứng góc trượt tăng theo tải đứng của từng cầu theo quan hệ (4.E25) và bộ hệ số của lốp 205/60R15 ở Bảng A3.1 của [18], thành 172181 N/rad ở cầu trước và 196863 N/rad ở cầu sau. Hai thành phần của cánh tay đòn, vệt khí nén ban đầu $t_0$ và thành phần cơ khí $e_c$, được nhân với 0.50, 0.75, 1.25 và 1.50, mỗi lần một đại lượng. Hai đại lượng này không trùng vai trò: theo (3.2), $t_p$ co lại khi góc trượt tăng hoặc $\mu$ giảm nên $t_0$ tác động mạnh ở cua nhẹ trên đường khô, còn $e_c$ giữ nguyên ở mọi điều kiện. Các mức ±25 và ±50 % là mức quét để đo độ nhạy, không phải dải đo trên xe. Để tham chiếu, mô hình chổi của [18, phương trình (3.13), tr. 98] với độ dài vết tiếp xúc theo tải [18, phương trình (9.207) và Bảng 9.3, tr. 461–462] cho thấy tải cầu trước khi chở đầy làm vệt khí nén tăng khoảng 9.9 %, tức nằm trong khoảng ±25 %; biến thể chở đầy vẫn giữ $t_0$ danh định.
+
+Bảng 4.7 tóm tắt kết quả. Độ lệch giữ cua được đọc trên tám cửa sổ của STEADY có gia tốc ngang danh nghĩa không quá 0.25 g, là phần của STEADY nằm trong dải 0.1 đến 0.3 g mà ngưỡng $e_{rel,max}\le10\%$ được đặt (mục 4.2.3); ở xe danh định cả ba bộ đều dưới 10 % trên tám cửa sổ này.
+
+@@W 22 13 13 13 13 13 13
+Bảng 4.7: Độ lệch giữ cua lớn nhất và sai số bám ở SLIP của ba bộ khi thông số xe thay đổi. $|\epsilon_w|_{max}$ là trị tuyệt đối lớn nhất của (4.11) trên tám cửa sổ giữ cua của STEADY có gia tốc ngang danh nghĩa không quá 0.25 g; $E_{RMS}$ của SLIP theo (4.10). Mọi số là trung bình trên năm seed.
+Biến thể | $|\epsilon_w|_{max}$ Map (%) | $|\epsilon_w|_{max}$ PID (%) | $|\epsilon_w|_{max}$ MapPID (%) | $E_{RMS}$ Map (N·m) | $E_{RMS}$ PID (N·m) | $E_{RMS}$ MapPID (N·m)
+Danh định | 9.53 | 0.70 | 0.64 | 0.6895 | 0.2057 | 0.1962
+Chở đầy | 66.30 | 0.69 | 0.62 | 0.9467 | 0.3781 | 0.3719
+$t_0$ −50 % | 13.69 | 0.70 | 0.64 | 0.6811 | 0.1051 | 0.1021
+$t_0$ −25 % | 6.42 | 0.70 | 0.64 | 0.6416 | 0.1334 | 0.1249
+$t_0$ +25 % | 54.27 | 0.70 | 0.64 | 0.8090 | 0.3056 | 0.2980
+$t_0$ +50 % | 99.53 | 0.70 | 0.64 | 1.0360 | 0.4139 | 0.4086
+$e_c$ −50 % | 13.41 | 0.70 | 0.64 | 0.6809 | 0.0927 | 0.0927
+$e_c$ −25 % | 6.30 | 0.70 | 0.64 | 0.5985 | 0.1175 | 0.1123
+$e_c$ +25 % | 55.60 | 0.70 | 0.64 | 0.9666 | 0.3874 | 0.3810
+$e_c$ +50 % | 102.15 | 0.70 | 0.64 | 1.3724 | 0.6198 | 0.6113
+
+Map nhạy với cả ba đại lượng. Ở xe danh định, độ lệch lớn nhất của Map trên tám cửa sổ là 9.53 %, đã sát ngưỡng 10 %, nên chỉ cần $t_0$ hoặc $e_c$ tăng 25 % là độ lệch vượt xa ngưỡng (54.27 % và 55.60 %); ở mức +50 % độ lệch lên tới 99.53 % và 102.15 %, còn khi chở đầy là 66.30 %. Các độ lệch này đều dương, tức vô-lăng nặng hơn mục tiêu. Khi hai đại lượng giảm, Map lệch về phía nhẹ hơn mục tiêu: dưới 10 % ở mức −25 % (6.42 % và 6.30 %) nhưng vượt ở mức −50 % (−13.69 % và −13.41 % tại 25 km/h, 0.15 g). Kết quả này phù hợp với cấu trúc của Map: bản đồ chỉ nhận $T_s$ và $v$, nên khi mô-men phản lực đổi do cánh tay đòn hoặc tải, phần chênh không được bù mà chia giữa động cơ và người lái theo (3.24).
+
+Ngược lại, độ lệch giữ cua của PID và MapPID gần như không đổi ở cả chín biến thể, lớn nhất 0.70 % và 0.64 % trên tám cửa sổ, phù hợp với vai trò của khâu tích phân trong (3.33). Ở các cửa sổ giữ cua mạnh hơn (0.35 đến 0.38 g) và các cửa sổ giữ của SLIP, độ lệch lớn nhất của hai bộ là 3.99 % và 3.40 % tại 85 km/h, 0.38 g khi $e_c$ tăng 50 %, trong khi con số tương ứng của Map là 117.78 % tại 45 km/h, 0.35 g.
+
+Dù vậy, $E_{RMS}$ toàn kịch bản của PID và MapPID tăng rõ khi $t_0$, $e_c$ hoặc tải tăng: ở STEADY tăng 56 đến 62 % tại mức +50 %, ở SLIP tăng khoảng ba lần khi $e_c$ tăng 50 % (Bảng 4.7). Vì độ lệch ở các cửa sổ giữ hầu như không đổi, phần tăng này nằm ở các đoạn quá độ, và đi kèm với thời gian lệnh trợ lực nằm ở giới hạn ($|T_a|\ge0.98\,T_{a,max}$) tăng từ khoảng 0.8 % ở xe danh định lên 6.1 đến 7.8 % ở STEADY và 1.1 đến 2.0 % ở SLIP tại mức +50 %. Bảng $T_{a,max}$ được tính từ nhu cầu (3.15), (3.17) của xe danh định; khi cánh tay đòn hoặc tải lớn hơn, $T_r$ và nhu cầu trợ lực tăng nên động cơ chạm giới hạn thường hơn, và trong lúc đó khâu tích phân không còn bù được sai lệch. Ở biến thể chở đầy, các mẫu nằm ở giới hạn và 1 s ngay sau đó chiếm 95.2 % tổng bình phương sai số của PID và 94.7 % của MapPID ở SLIP. Map không chạm giới hạn ở biến thể nào. Ở WEAVE, mọi biến thể chỉ đổi $E_{RMS}$ của PID và MapPID không quá 1.7 % và của Map không quá 6 %.
+
+Thứ tự so sánh của mục 4.7 giữ nguyên ở cả chín biến thể. Map có $E_{RMS}$ lớn nhất ở mọi kịch bản, gấp 2.2 đến 7.6 lần bộ tốt hơn trong hai bộ còn lại. Giữa MapPID và PID, theo quy tắc cùng dấu ở cả năm seed của mục 4.7, MapPID kém hơn PID 10.3 đến 11.5 % ở WEAVE trong mọi biến thể; ở SLIP, MapPID tốt hơn ở bảy biến thể và ngang PID ở hai biến thể giảm 50 %; ở STEADY, hai bộ ngang nhau, trừ biến thể $e_c$ giảm 50 % nơi MapPID kém hơn 1.51 %. Độ ồn $S$ của MapPID thấp hơn PID ở mọi biến thể và mọi kịch bản.
+
+Phép thử này đổi mỗi lần một đại lượng và giữ nguyên tham số bộ điều khiển cùng hai bảng $T_{ref}$, $T_{a,max}$. Trên xe thực, $t_0$ đổi cùng tải và áp suất lốp; độ cứng lốp, ma sát cột lái và áp suất lốp chưa được thử vì luận văn không tìm được số liệu công bố cho các quan hệ này (mục 6.2).
+
+4.9. Kết luận chương
 
 Chương 4 đã xây dựng và thực thi một quy trình hiệu chỉnh tham số thống nhất cho cả ba bộ điều khiển dựa trên kịch bản CALIB dài 140 s gồm 68 cửa sổ chấm điểm, ba chỉ tiêu đánh giá $R$, $S$ và $e_{rel}$, hệ ràng buộc tuyến tính và phi tuyến, chiến lược tìm kiếm từ lưới thô đến mịn và quy tắc chọn điểm cân bằng $J=\bar{R}\bar{S}$ trên mặt Pareto của năm seed chung. Kết quả hiệu chỉnh cho thấy PID và MapPID đều đạt yêu cầu sai lệch giữ cua $e_{rel,max}\le10\%$ (chọn trên mặt full), trong khi Map phải chọn trên mặt safe do ma sát khô làm cột lái hồi về cân bằng chậm hơn đoạn giữ 2 s và chiếm phần lớn sai lệch giữ cua 26.2 %; trên CALIB, MapPID đạt giá trị $\bar{R}$ và $J$ nhỏ nhất dù $\bar{S}$ cao hơn Map.
 
-Khi đánh giá trên ba kịch bản độc lập với năm chuỗi nhiễu mới, nhánh phản hồi mô-men song song của MapPID giúp giảm sai số bám $E_{RMS}$ của Map 4.24 lần ở STEADY, 3.51 lần ở SLIP và 6.54 lần ở WEAVE mà không cần sửa bản đồ sẵn có hay ước lượng hệ số bám, đánh đổi bằng việc $S$ tăng từ 0.20–0.29 N·m lên 0.48–0.76 N·m. So với PID độc lập, MapPID đạt $E_{RMS}$ tương đương ở STEADY, thấp hơn 4.6 % ở SLIP nhưng cao hơn 10.9 % ở WEAVE, đồng thời có độ ồn $S$ thấp hơn lần lượt 8.9 %, 1.6 % và 15.1 %. Toàn bộ kết quả trong chương gắn với một bộ thông số xe duy nhất; việc đối chiếu mô hình đối tượng với dữ liệu đo xe thực và kiểm chứng triển khai thời gian thực trên vi điều khiển được thực hiện tiếp ở Chương 5, còn các giới hạn nghiên cứu được tổng hợp tại mục 6.2.
+Khi đánh giá trên ba kịch bản độc lập với năm chuỗi nhiễu mới, nhánh phản hồi mô-men song song của MapPID giúp giảm sai số bám $E_{RMS}$ của Map 4.24 lần ở STEADY, 3.51 lần ở SLIP và 6.54 lần ở WEAVE mà không cần sửa bản đồ sẵn có hay ước lượng hệ số bám, đánh đổi bằng việc $S$ tăng từ 0.20–0.29 N·m lên 0.48–0.76 N·m. So với PID độc lập, MapPID đạt $E_{RMS}$ tương đương ở STEADY, thấp hơn 4.6 % ở SLIP nhưng cao hơn 10.9 % ở WEAVE, đồng thời có độ ồn $S$ thấp hơn lần lượt 8.9 %, 1.6 % và 15.1 %. Khi xe chở đầy hoặc $t_0$, $e_c$ đổi ±25 và ±50 %, thứ tự này giữ nguyên: độ lệch giữ cua của Map vượt 10 % ngay khi $t_0$ hoặc $e_c$ tăng 25 %, còn của PID và MapPID không quá 0.70 % ở các cửa sổ giữ cua đến 0.25 g; phần sai số tăng thêm của hai bộ này đi kèm thời gian động cơ chạm giới hạn $T_{a,max}$ tính cho xe danh định (mục 4.8). Ngoài phép thử độ nhạy này, các kết quả trong chương gắn với một bộ thông số xe duy nhất; việc đối chiếu mô hình đối tượng với dữ liệu đo xe thực và kiểm chứng triển khai thời gian thực trên vi điều khiển được thực hiện tiếp ở Chương 5, còn các giới hạn nghiên cứu được tổng hợp tại mục 6.2.
 
 CHƯƠNG 5. THỰC NGHIỆM KIỂM CHỨNG
 
@@ -1186,9 +1192,9 @@ Trên hệ thử, vi điều khiển đảm nhận đúng vai trò khối điề
 
 Mã nguồn C cho vi điều khiển được viết tay từ các phương trình sai phân tương ứng với các khối Simulink ở mục 3.3 đến 3.5, trong khi các bảng tra và hệ số điều khiển được xuất tự động từ tệp tham số của mô hình để tránh sai sót nhập liệu. Phần cứng sử dụng là vi điều khiển STM32F411VET6 (lõi ARM Cortex-M4, xung nhịp 100 MHz) trên bo mạch STM32F411E-Discovery, thực hiện tính toán bằng số thực đơn 32 bit, đối chiếu với số thực kép 64 bit trong Simulink. Máy tính giao tiếp với chip qua mạch chuyển đổi USB sang UART (Universal Asynchronous Receiver-Transmitter, bộ truyền nhận nối tiếp) dùng chip CP2102 nối vào hai chân PA2, PA3; một cáp USB thứ hai cắm vào mạch nạp ST-LINK trên bo mạch để cấp nguồn và nạp chương trình (Hình 5.3).
 
-[Hình 5.3: Bố trí thực tế của phép thử, gồm board STM32F411E-Discovery, cáp USB của ST-LINK và mạch CP2102 nối với chân PA2, PA3. | Figures/STM32_PIL.jpg@4.8]
-
 Luồng dữ liệu hai chiều tuân theo chu kỳ cập nhật cảm biến ở Bảng 3.1: máy tính gửi tín hiệu mô-men thanh xoắn đo $T_{s,m}$ mỗi 1 ms, còn vận tốc $v_m$ và gia tốc ngang $a_{y,m}$ mỗi 10 ms (trong đó chu kỳ 10 ms là giả định của mô hình). Tại mỗi ngắt định thời 1 ms, vi điều khiển lấy các giá trị đo mới nhất vừa nhận, tính toán và chặn lệnh trợ lực, rồi gửi trả máy tính kèm theo số thứ tự của các gói tín hiệu đầu vào đã sử dụng. Ở phía máy tính, mô hình được tích phân theo bước cố định 1 ms bằng bộ giải bậc ba (ode3) và nạp lệnh mới nhất vừa nhận vào khối động cơ trợ lực. Nhờ cơ chế gắn số thứ tự, trễ hiệu dụng $D$ của từng lệnh được đo chính xác bằng số bước từ thời điểm lấy mẫu $T_{s,m}$ tới khi lệnh tính từ mẫu đó thực sự được đưa vào đối tượng (Hình 5.4).
+
+[Hình 5.3: Bố trí thực tế của phép thử, gồm board STM32F411E-Discovery, cáp USB của ST-LINK và mạch CP2102 nối với chân PA2, PA3. | Figures/STM32_PIL.jpg@4.8]
 
 [Hình 5.4: Đường đi của một lệnh và trễ hiệu dụng $D$ (sơ đồ minh họa). | Documents/Thesis/figures/Hinh_PIL_HaiLuong.png@12.6]
 
@@ -1243,9 +1249,9 @@ WEAVE | MapPID | 0.2244 | 0.2363 | −0.05 | 0.759 | 0.801 | 0.0
 
 So với MIL không trễ trên toàn bộ 15 lần chạy, chế độ RT làm $E_{RMS}$ tăng thêm từ 0.09 đến 5.5 % và độ ồn $S$ tăng thêm từ 2.4 đến 12.5 %. Tuy nhiên, khi đưa đúng chuỗi trễ đã đo vào MIL, phần sai lệch còn lại thu hẹp mạnh: $E_{RMS}$ chỉ lệch không quá 1.7 % và $S$ không quá 2.6 %, ngoại trừ duy nhất trường hợp Map ở kịch bản STEADY có độ lệch $S$ bằng 5.6 % chưa xác định rõ nguyên nhân. Điều này cho thấy trễ vòng truyền giải thích phần lớn khác biệt giữa RT và MIL. Hình 5.5 minh họa trực quan kết quả trên với MapPID trong kịch bản WEAVE: hiệu mô-men trợ lực giữa RT và MIL không trễ có giá trị hiệu dụng 0.50 N·m kèm các xung lệch tới 8.5 N·m, nhưng khi so với MIL có trễ thì giá trị hiệu dụng giảm khoảng tám lần xuống còn 0.059 N·m và xung lớn nhất chỉ còn 0.92 N·m.
 
-[Hình 5.5: Hiệu mô-men trợ lực $\Delta T_a$ của MapPID trong WEAVE: RT trừ MIL không trễ (trên) và RT trừ MIL có trễ (dưới). | Documents/Thesis/figures/Hinh_PIL_SaiLechVongKin.png@12.6]
-
 Các kết luận so sánh ở mục 4.7 vẫn được bảo toàn khi chuyển sang chạy thời gian thực trên chip, chỉ xuất hiện một xê dịch rất nhỏ ở chỉ tiêu độ ồn $S$. Cụ thể, trong cả 15 lần chạy, Map luôn có sai số bám $E_{RMS}$ lớn nhất và độ ồn $S$ nhỏ nhất. Xếp hạng theo $E_{RMS}$ giống MIL ở mọi lần chạy: MapPID thấp hơn PID trong SLIP, cao hơn PID trong WEAVE và tương đương PID trong STEADY. Xét theo độ ồn $S$, MapPID vẫn thấp hơn PID ở STEADY và WEAVE; riêng ở kịch bản SLIP, độ ồn của hai bộ vốn chỉ cách nhau khoảng 1 % ở cả MIL lẫn RT nên thứ tự bị đảo ở một trong ba lần chạy, phù hợp với nhận xét ở mục 4.7 rằng chênh lệch giữa chúng tại kịch bản này không đáng kể. Độ lặp lại qua ba lần chạy SLIP của cùng một bộ điều khiển khá ổn định, với $E_{RMS}$ biến thiên không quá 1.7 % và $S$ không quá 1.9 %.
+
+[Hình 5.5: Hiệu mô-men trợ lực $\Delta T_a$ của MapPID trong WEAVE: RT trừ MIL không trễ (trên) và RT trừ MIL có trễ (dưới). | Documents/Thesis/figures/Hinh_PIL_SaiLechVongKin.png@12.6]
 
 Cũng cần nêu rõ phạm vi hiệu lực của kết luận trên: các nhận định này chỉ áp dụng cho mức trễ đo được trên hệ thử (trung bình 2.1 đến 2.8 ms, cực đại 6 ms) chứ chưa bao quát trường hợp trễ lớn hơn. Bên cạnh đó, vi điều khiển chỉ thực thi duy nhất tác vụ điều khiển trợ lực mà không phải chia sẻ tài nguyên với các tác vụ ECU khác, góc vô-lăng được đặt trước, còn đối tượng xe, cảm biến và động cơ vẫn là mô hình số; ngoài ra phép thử mới tiến hành trên một seed nhiễu, một bo mạch và một máy tính. Vì vậy, đây là bước kiểm chứng cài đặt thuật toán theo kiểu PIL chứ chưa phải thử nghiệm HIL (Hardware-In-the-Loop, phần cứng trong vòng) hay thử nghiệm trên xe thực.
 
@@ -1267,7 +1273,7 @@ Thứ hai, về thiết kế bộ điều khiển (mục 3.3 đến 3.5), luận
 
 Thứ ba, về hiệu chỉnh tham số (mục 4.2), cả ba bộ điều khiển được chọn tham số theo một quy trình thống nhất trên mặt Pareto giữa sai số bám $R$ và độ ồn mô-men trợ lực $S$ của kịch bản CALIB dài 140 s, dưới cùng tập năm seed nhiễu chung và cùng hệ ràng buộc tuyến tính, phi tuyến. Kết quả cho thấy PID và MapPID đạt sai lệch giữ cua lớn nhất lần lượt là 2.1 % và 1.8 % (thỏa ngưỡng 10 %), trong khi Map không có điểm nào vượt qua đồng thời điều kiện chính xác và độ bền vững nên phải chọn trên mặt safe với sai lệch giữ cua 26.2 %. Phép kiểm chứng đối chứng với ma sát khô cột lái bằng $0$ hạ sai lệch này xuống 6.0 %, xác nhận ma sát khô dạng $\tanh$ là nguyên nhân chi phối: dù không dịch chuyển điểm cân bằng xác lập, ma sát làm cột lái hồi về cân bằng chậm hơn đoạn giữ 2 s của cửa sổ đo (mục 4.2.5). Trên CALIB, MapPID đạt cả $\bar{R}$ lẫn tích cân bằng $J=\bar{R}\bar{S}$ nhỏ nhất trong ba bộ.
 
-Thứ tư, về đánh giá trên ba kịch bản độc lập với kịch bản hiệu chỉnh (mỗi kịch bản chạy năm seed mới, mục 4.4 đến 4.7), khi giữ nguyên bản đồ và khâu bù sẵn có, nhánh phản hồi của MapPID giảm sai số bám $E_{RMS}$ của Map 4.24 lần ở STEADY, 3.51 lần ở SLIP và 6.54 lần ở WEAVE mà không cần ước lượng hệ số bám. Trong khi đó, Map bộc lộ rõ giới hạn: lệch dương tới +32.3 % ở 45 km/h, 0.35 g, phần lớn do trần độ dốc của bản đồ (ngoài dải 0.1 đến 0.3 g của CALIB; trong dải đó lệch lớn nhất là 9.5 %), lệch âm −13.9 % khi $\mu=0.24$ (trợ lực thừa trên mặt trơn), và đổi dấu độ lệch theo chiều biến thiên vận tốc trong SLIP do ma sát cột lái. MapPID khống chế sai lệch trong vòng 0.43 % ở toàn bộ 11 cửa sổ của STEADY và trong ±0.16 % qua mọi bậc hệ số bám của SLIP, đánh đổi bằng việc độ ồn $S$ tăng từ 0.20–0.29 N·m ở Map lên 0.48–0.76 N·m. So với PID độc lập, MapPID đạt độ chính xác ngang nhau ở STEADY, bám tốt hơn 4.6 % ở SLIP nhưng kém hơn 10.9 % ở WEAVE, đồng thời giữ độ ồn $S$ thấp hơn ở cả ba kịch bản (lần lượt 8.9 %, 1.6 % và 15.1 %).
+Thứ tư, về đánh giá trên ba kịch bản độc lập với kịch bản hiệu chỉnh (mỗi kịch bản chạy năm seed mới, mục 4.4 đến 4.7), khi giữ nguyên bản đồ và khâu bù sẵn có, nhánh phản hồi của MapPID giảm sai số bám $E_{RMS}$ của Map 4.24 lần ở STEADY, 3.51 lần ở SLIP và 6.54 lần ở WEAVE mà không cần ước lượng hệ số bám. Trong khi đó, Map bộc lộ rõ giới hạn: lệch dương tới +32.3 % ở 45 km/h, 0.35 g, phần lớn do trần độ dốc của bản đồ (ngoài dải 0.1 đến 0.3 g của CALIB; trong dải đó lệch lớn nhất là 9.5 %), lệch âm −13.9 % khi $\mu=0.24$ (trợ lực thừa trên mặt trơn), và đổi dấu độ lệch theo chiều biến thiên vận tốc trong SLIP do ma sát cột lái. MapPID khống chế sai lệch trong vòng 0.43 % ở toàn bộ 11 cửa sổ của STEADY và trong ±0.16 % qua mọi bậc hệ số bám của SLIP, đánh đổi bằng việc độ ồn $S$ tăng từ 0.20–0.29 N·m ở Map lên 0.48–0.76 N·m. So với PID độc lập, MapPID đạt độ chính xác ngang nhau ở STEADY, bám tốt hơn 4.6 % ở SLIP nhưng kém hơn 10.9 % ở WEAVE, đồng thời giữ độ ồn $S$ thấp hơn ở cả ba kịch bản (lần lượt 8.9 %, 1.6 % và 15.1 %). Khi xe chở đầy năm người hoặc $t_0$, $e_c$ đổi ±25 và ±50 %, thứ tự so sánh này giữ nguyên; độ lệch giữ cua của Map vượt 10 % ngay khi $t_0$ hoặc $e_c$ tăng 25 %, còn của PID và MapPID không quá 0.70 % ở các cửa sổ giữ cua đến 0.25 g (mục 4.8).
 
 Thứ năm, về xác thực mô hình bằng dữ liệu đo công khai của một xe Volkswagen Golf VII trên đường khô (mục 5.1), kết quả trong dải 20 đến 100 km/h và 0.1 đến 0.4 g ủng hộ cấu trúc mô hình lốp kết hợp thân xe một vết của luận văn. Qua bốn cách chia tệp, sai số hiệu dụng của gia tốc ngang đạt 0.025 đến 0.029 g khi nhận dạng độ cứng lốp ngoài mẫu và 0.044 đến 0.051 g khi dùng bộ thông số mặc định của luận văn (với NRMSE của tốc độ quay quanh trục đứng từ 8 đến 12 %). Mô hình động học bỏ qua lốp cho sai số lớn hơn hẳn (67.5 % so với 20.6 % ở $a_y$), cho thấy vai trò cần thiết của thành phần lốp. Tuy nhiên, độ cứng góc trượt nhận dạng trên xe Golf chỉ bằng 40 % và 47 % bộ thông số của luận văn, cho thấy bộ thông số mô phỏng không đại diện cho chiếc xe thực này.
 
@@ -1283,9 +1289,9 @@ Thứ nhất, toàn bộ đánh giá bộ điều khiển được thực hiện
 
 Thứ hai, hồ sơ góc vô-lăng được đặt trước hoàn toàn mà không có mô hình người lái trong vòng kín, nên không phản ánh thao tác hiệu chỉnh chủ động của người điều khiển. Ngưỡng phân biệt JND của [26] được đo trong trạng thái tĩnh khi người lái không thực hiện thao tác cua, nên luận văn chỉ dùng làm mốc tham khảo và không thể suy diễn trực tiếp từ sai lệch mô-men nhỏ hơn sang cảm giác lái tốt hơn. Bên cạnh đó, việc dùng mô-men lái ưa thích theo gia tốc ngang làm giá trị đặt tức thời khiến chất lượng điều khiển phụ thuộc vào độ chính xác của đường đặc tính mục tiêu; tín hiệu $a_y$ trong thực tế chịu ảnh hưởng của độ dốc ngang mặt đường, góc lắc thân và độ lệch cảm biến vốn chưa mô hình hóa, đồng thời ở vùng gần giới hạn bám, việc giữ chặt mô-men theo gia tốc ngang thực có nguy cơ làm mờ đi tín hiệu nhẹ tay lái vốn giúp người lái nhận biết lốp sắp trượt (mục 3.2.1 và 3.5.2).
 
-Thứ ba, năm seed nhiễu ở Chương 4 chỉ khảo sát tính ổn định của kết quả trước nhiễu cảm biến trên một xe cố định. Độ nhạy của hiệu năng và thứ hạng ba bộ điều khiển trước biến thiên thông số xe (như khối lượng tải, độ cứng lốp hay ma sát cột lái) chưa được đánh giá định lượng; trên xe thực, bản đồ trợ lực, bảng mô-men mục tiêu và bốn tham số nhánh PID cần được hiệu chỉnh riêng cho từng dòng xe (mục 3.5.3).
+Thứ ba, năm seed nhiễu ở Chương 4 chỉ khảo sát tính ổn định của kết quả trước nhiễu cảm biến trên một xe cố định. Độ nhạy theo thông số xe mới được khảo sát cho ba đại lượng, mỗi lần đổi một đại lượng (chở đầy năm người với vị trí ngồi giả định, $t_0$ và $e_c$ ±25 và ±50 %, mục 4.8); các mức quét không phải dải đo trên xe, còn độ cứng lốp, ma sát cột lái và áp suất lốp chưa được thử vì thiếu số liệu công bố. Khi tải, $t_0$ hoặc $e_c$ tăng, sai số toàn kịch bản của PID và MapPID tăng cùng với thời gian động cơ chạm $T_{a,max}$, do bảng giới hạn này được tính cho xe danh định. Trên xe thực, bản đồ trợ lực, bảng mô-men mục tiêu và bốn tham số nhánh PID cần được hiệu chỉnh riêng cho từng dòng xe (mục 3.5.3).
 
-Thứ tư, phạm vi xác thực thực nghiệm bằng dữ liệu xe thật ở mục 5.1 còn hẹp: dữ liệu chỉ đến từ một chiếc xe trên đường khô và tập trung chủ yếu ở gia tốc ngang thấp (vùng trên 0.2 g chỉ có 44 s), nên chưa xác thực được phần phi tuyến bão hòa của lốp và điều kiện mặt đường bám thấp là nơi trợ lực thừa xảy ra. Độ cứng lốp nhận dạng trên xe Golf chỉ bằng 40 đến 47 % bộ thông số luận văn, trong khi thứ hạng ba bộ điều khiển ở vùng độ cứng thấp như vậy chưa được mô phỏng lại. Cả mô-men phản lực $T_r$ (với hai thông số tự chọn $e_c$, $t_0$ chưa khảo sát độ nhạy) lẫn phương trình cột lái đều nằm ngoài phạm vi xác thực do bộ dữ liệu thiếu tín hiệu mô-men trợ lực.
+Thứ tư, phạm vi xác thực thực nghiệm bằng dữ liệu xe thật ở mục 5.1 còn hẹp: dữ liệu chỉ đến từ một chiếc xe trên đường khô và tập trung chủ yếu ở gia tốc ngang thấp (vùng trên 0.2 g chỉ có 44 s), nên chưa xác thực được phần phi tuyến bão hòa của lốp và điều kiện mặt đường bám thấp là nơi trợ lực thừa xảy ra. Độ cứng lốp nhận dạng trên xe Golf chỉ bằng 40 đến 47 % bộ thông số luận văn, trong khi thứ hạng ba bộ điều khiển ở vùng độ cứng thấp như vậy chưa được mô phỏng lại. Cả mô-men phản lực $T_r$ (hai thông số tự chọn $e_c$, $t_0$ mới được khảo sát độ nhạy bằng mô phỏng ở mục 4.8) lẫn phương trình cột lái đều nằm ngoài phạm vi xác thực do bộ dữ liệu thiếu tín hiệu mô-men trợ lực.
 
 Thứ năm, đường giới hạn mô-men trợ lực $T_{a,max}(v)$ được tính từ nhu cầu giữ cua trên đường khô chứ không phản ánh đặc tính giới hạn của một động cơ EPS thương mại cụ thể [24]. Như đã thấy ở STEADY, riêng một đoạn quá độ chạm giới hạn tại giây thứ 9 đến 10 đã chiếm tới 81 % tổng bình phương sai lệch của PID và MapPID (mục 4.4); dù giới hạn này dùng chung cho cả ba bộ, độ lớn các chỉ tiêu toàn kịch bản ở những đoạn chạm trần phụ thuộc đáng kể vào cách thiết lập đường giới hạn.
 

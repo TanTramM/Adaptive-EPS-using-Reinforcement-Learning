@@ -8,8 +8,6 @@ CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MA
 
 ‹6› Phần còn lại là đối tượng điều khiển (plant), đóng vai trò môi trường mô phỏng thay thế xe thật để đánh giá và so sánh các bộ điều khiển. ‹7› Như minh họa ở Hình 3.1, đối tượng gồm ba khối liên kết vòng kín: cột lái, lốp và thân xe. ‹8› Khối cột lái nhận góc vô-lăng $\theta_1$ do người lái đặt và mô-men trợ lực $T_a$ từ động cơ để tính mô-men thanh xoắn $T_s$ và góc trục lái dưới $\theta_2$ dẫn động bánh trước. ‹9› Khối lốp nhận góc $\theta_2$ cùng vận tốc $v$, hệ số bám $\mu$ và trạng thái chuyển động thân xe để sinh ra các lực ngang $F_{yf}$, $F_{yr}$ và mô-men phản lực $T_r$ truyền ngược về cột lái. ‹10› Khối thân xe nhận lực ngang hai cầu để tính gia tốc ngang $a_y$, tốc độ quay quanh trục đứng $\gamma$ và góc trượt hông $\beta$; hai trạng thái $\beta$, $\gamma$ quay lại cập nhật góc trượt của lốp. ‹11› Nhờ vòng liên kết vật lý này, mọi thay đổi của hệ số bám $\mu$ đều phản ánh trực tiếp lên mô-men tại vô-lăng.
 
-[Hình 3.1: ‹12› Sơ đồ khối của đối tượng. Đối tượng gồm cột lái, lốp và thân xe hai bậc tự do; đầu vào là góc vô-lăng $\theta_1$, mô-men trợ lực $T_a$, vận tốc $v$ và hệ số bám $\mu$. | Documents/Thesis/figures/Hinh_2_1_Plant.png]
-
 3.1.2. Liên kết cột lái, lốp và thân xe
 
 ‹13› Khối cột lái kế thừa các phương trình (2.1) và (2.2), bổ sung thành phần ma sát khô của các cặp bánh răng truyền động:
@@ -18,6 +16,8 @@ CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MA
 [ J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2-T_f\tanh\paren{c\,\dot\theta_2} ]
 
 ‹14› So với mô hình của Lee và cộng sự [2], phương trình (3.1) có ba điểm điều chỉnh. ‹15› Thứ nhất, ma sát khô được xấp xỉ trơn bằng $T_f\tanh(c\dot\theta_2)$ thay cho hàm ma sát Coulomb gián đoạn trong [2] nhằm đảm bảo ổn định khi giải số, với hệ số $c=100$ s/rad do luận văn chọn (ma sát đạt 96 % biên độ $T_f$ tại $\abs{\dot\theta_2}=0.02$ rad/s). ‹16› Thứ hai, mô-men phản lực $T_r$ được tính từ mô hình lốp phi tuyến thay vì giả thiết tỉ lệ tuyến tính với góc cột lái, cho phép xét ảnh hưởng của hệ số bám. ‹17› Thứ ba, góc vô-lăng $\theta_1$ được đặt làm đầu vào trực tiếp nên quán tính và hệ số cản của vô-lăng không xuất hiện trong phương trình. ‹18› Lý do chọn góc vô-lăng làm đầu vào là nếu đặt mô-men tay người lái làm đầu vào, mô-men thanh xoắn ở trạng thái xác lập sẽ bằng đúng mô-men đặt và không chịu ảnh hưởng của mô-men trợ lực, làm che khuất hiện tượng cần khảo sát. ‹19› Đổi lại, mô hình xem người lái như một nguồn góc cứng tuyệt đối không có phản xạ hiệu chỉnh theo cảm giác lái; giới hạn này đã nêu ở mục 1.6.2.
+
+[Hình 3.1: ‹12› Sơ đồ khối của đối tượng. Đối tượng gồm cột lái, lốp và thân xe hai bậc tự do; đầu vào là góc vô-lăng $\theta_1$, mô-men trợ lực $T_a$, vận tốc $v$ và hệ số bám $\mu$. | Documents/Thesis/figures/Hinh_2_1_Plant.png]
 
 ‹20› Khối lốp đưa thông tin mặt đường về cột lái qua hai cơ chế là giới hạn lực ngang và sự co ngắn cánh tay đòn hiệu dụng. ‹21› Lực ngang mỗi cầu tính theo công thức Magic Formula (2.9), (2.10) tại tải tĩnh (2.7), (2.8) với cùng hệ số bám $\mu$ cho hai cầu, tức $D_i=\mu F_{zi}$ và $B_i=C_{\alpha i}/(C\,D_i)$ với $i\in\{f,r\}$. ‹22› Luận văn chỉ giữ phần trượt ngang thuần túy ở tải tĩnh và lược bỏ bốn thành phần phụ của dạng tổng quát (4.49) trong [17] gồm độ dịch gốc, biến thiên tải trọng, góc nghiêng bánh xe (camber) và trượt dọc, do không có bộ số đo thực nghiệm cho một xe mẫu cụ thể và phạm vi đề tài giới hạn ở chế độ chạy đều tốc độ với gia tốc ngang không quá 0.4 g. ‹23› Cách rút gọn này mang theo ba hạn chế: bỏ qua chuyển tải ngang khi vào cua nên đỉnh lực ngang cầu trước có thể cao hơn thực tế và $T_r$ sụt muộn hơn gần giới hạn bám, tức mức trợ lực thừa ở vùng này có thể bị ước lượng thấp; không mô tả được chế độ phanh hoặc tăng tốc trong khúc cua nơi trượt dọc kết hợp làm giảm thêm lực ngang và mô-men tự lựa; và không xét lực kéo lệch khi đi thẳng. ‹24› Dù vậy, chiều biến thiên của hiện tượng trợ lực thừa không thay đổi (các hạn chế này được tổng hợp ở mục 6.2).
 
@@ -32,7 +32,7 @@ CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MA
 (3.4)  T_r = (e_eff/n_st)*F_yf
 [ T_r=\frac{e_{eff}}{n_{st}}\,F_{yf} ]
 
-‹26› Phép chặn $t_p\ge 0$ cùng hai kích thước $t_0$, $e_c$ là lựa chọn của luận văn (không thuộc [1]); do thiếu số đo góc caster và vệt khí nén của một xe cụ thể, $t_0$ và $e_c$ được chọn cố định (Bảng 3.2) và chỉ ảnh hưởng độ lớn mức giảm mô-men khi mất bám chứ không làm đổi chiều biến thiên.
+‹26› Phép chặn $t_p\ge 0$ cùng hai kích thước $t_0$, $e_c$ là lựa chọn của luận văn (không thuộc [1]); do thiếu số đo góc caster và vệt khí nén của một xe cụ thể, $t_0$ và $e_c$ được chọn cố định (Bảng 3.2) và chỉ ảnh hưởng độ lớn mức giảm mô-men khi mất bám chứ không làm đổi chiều biến thiên; ảnh hưởng của hai giá trị này đến kết quả so sánh được khảo sát ở mục 4.8.
 
 ‹27› Khối thân xe áp dụng mô hình một vết (2.14)–(2.16) với hai biến trạng thái $\beta$, $\gamma$, sử dụng lực ngang phi tuyến Magic Formula thay cho quan hệ tuyến tính của Rajamani [16] để phản ánh giới hạn bám $\mu F_z$ khi lốp trượt:
 
