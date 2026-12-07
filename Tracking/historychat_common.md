@@ -1655,3 +1655,25 @@ GHI TRƯỚC KHI TRẢ LỜI. Chỉ tư vấn, không sửa file. Căn cứ: bui
 ### Lượt 337 - [common] Commit và push tất cả (05/12/2026)
 - Người dùng: commit và push tất cả. Chạy tools/sync_repo.sh (gồm cả thay đổi của các khung khác đang chưa commit).
 - KHÔNG commit tín hiệu thô của đợt quét K3b (Result/Compare/Robust_v2/t0_*, ec_*: *_sig_*.csv và sig1ms/, khoảng 4 GB; repo đã nặng 4.18 GiB, một lần push GitHub giới hạn 2 GB). Loại bằng .git/info/exclude (chỉ trên PC này); metrics và file tóm tắt vẫn commit. Chờ người dùng quyết có đưa tín hiệu thô lên hay không.
+
+### Lượt 338 - [common] Đọc phần laptop làm, cập nhật memory (06/12/2026)
+- Người dùng: đọc những phần laptop làm, cập nhật memory. Chỉ đọc (git log [laptop], historychat_thesis Lượt 47-49, KeHoach_LuanVan mục 7, GopYCuaThay.txt), không sửa file repo.
+- Laptop (05-06/12, commit 2626d3ca): mục 4.8 độ nhạy theo thông số xe (Bảng 4.7) và kết luận 4.9 trong ch4_mix; giãn dòng 1.5 và chú thích không tách khỏi hình, bảng (txt2docx, dời 8 khối hình/bảng); ch1_eng (bản tiếng Anh ch1); Tóm tắt, Abstract sửa theo sáu góp ý của thầy, thư mục draft/abstract/, bỏ trang "Công trình được hoàn thành tại"; luanvan 112 trang. Số trong 4.8 tính từ *_metrics_*.csv của Robust_v2 mà PC đã đẩy (tín hiệu thô không đẩy).
+- Memory: thêm project_luan-van-hien-trang, feedback_thay-gop-y-tom-tat, project_hai-may-pc-laptop; đánh dấu project_luan-van-chuong3 là lỗi thời; cập nhật MEMORY.md.
+
+### Lượt 339 - [common] Làm lại thư mục draft/abstract theo cấu trúc các chương (06/12/2026)
+- Người dùng: làm lại abstract từ others, sửa theo GopYCuaThay.txt, cấu trúc như các ch để Gemini làm bản của nó, xóa hết file cũ trong folder.
+- Sao lưu thư mục cũ: Desktop/Adaptive-EPS_backup_2026-12-06_abstract_truoc_lam_lai/. Lệnh xóa abstract/* bị chặn bởi kiểm tra an toàn của công cụ (không làm vòng qua); abstract.txt, abstract.docx, abstract.pdf cũ còn nguyên, người dùng tự xóa. abstract.md đã ghi đè.
+- Mới: abstract.md (dàn ý 8 câu, bảng góp ý và cách xử lý, nguồn số, việc còn lại), abstract_claude.txt/docx/pdf (2 trang, 0 vấn đề; số câu ‹n›, ‹En›). Chờ abstract_gemini.* rồi abstract_mix.*. others.txt chưa đổi. Tiếng Việt khoảng 361 từ, tiếng Anh 258 từ (vượt 250, ghi ở md). Chưa commit.
+
+### Lượt 340 - [common] Rà bản abstract_gemini, ghép abstract_mix (07/12/2026)
+- Người dùng: Gemini làm xong abstract, rà độ chính xác và chỗ lủng củng (câu 1), sửa thành bản mix.
+- abstract_mix.txt/docx/pdf (2 trang, 0 vấn đề), nền Gemini. Sửa: ‹1› lặp "trợ lực", thiếu "có động cơ đặt trên cột lái"; ‹2› "Do không bám…" thiếu chủ ngữ, chữ "bám" hai nghĩa; ‹3› nối ý "tăng độ dốc để bù thêm"; ‹5› "nên… giữ nguyên bản đồ" sai quan hệ nhân quả; ‹6› "ba kịch bản mới" thành khác kịch bản chọn tham số; ‹7› "không bám tốt hơn ở mọi kịch bản" dễ hiểu thành kém ở mọi kịch bản; ‹8› "thứ tự không đổi" thêm "như trong mô phỏng", "ủng hộ" thành "phù hợp với". Tiếng Anh sửa tương ứng (E1, E3-E8). Số kiểm ở ch5_mix ‹53›, ‹117›, bảng thời gian tính 15.1 µs.
+- Độ dài: VN 383 âm tiết, EN 273 từ (vượt 250). abstract.md cập nhật. others.txt chưa đổi, chưa commit.
+
+### Lượt 341 - [common] So bản Tóm tắt/Abstract trong others.txt với abstract_mix (07/12/2026)
+- Người dùng hỏi nên giữ bản cũ sửa theo ý thầy hay lấy bản mới. Bản trong others.txt (laptop sửa 2626d3ca) đã theo sáu góp ý của thầy; Gemini và mix dựng trên chính khung đó, nên hai bản cùng ý, khác ở chữ.
+- Khuyên lấy abstract_mix: sửa lặp 'trợ lực' câu 1, 'bám' hai nghĩa câu 2, quan hệ nhân quả sai câu 5, 'three new scenarios', 'same ranking' thiếu đối tượng so, 'ủng hộ'. Điểm bản cũ có mà mix bỏ: 'vô-lăng nhẹ hơn cần thiết' / 'the wheel feels too light' (hệ quả cảm giác lái; bỏ vì thầy nhắc người lái không nhận trợ lực, có thể thêm lại nếu người dùng muốn). Không sửa file nào.
+
+### Lượt 342 - [common] Commit và push toàn bộ để làm tiếp trên laptop (07/12/2026)
+- Người dùng bảo commit hết thay đổi. Gồm: thư mục draft/abstract mới (abstract_claude, abstract_gemini, abstract_mix, abstract.md; abstract.txt/docx/pdf cũ đã được người dùng xóa), ch1_eng.* đã xóa, Tracking/CLAUDE.md, GEMINI.md, Tracking/GEMINI_MEMORY.md, historychat_gemini.md, historychat_mail.md, nhật ký common. others.txt chưa đổi (chờ người dùng chốt bản mix).

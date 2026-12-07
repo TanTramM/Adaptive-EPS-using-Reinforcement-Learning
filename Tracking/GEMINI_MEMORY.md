@@ -1,0 +1,78 @@
+# GEMINI MEMORY — Adaptive C-EPS bằng Học tăng cường
+
+> **Cập nhật lần cuối:** 2026-12-06 23:28 (PC)  
+> **Quyền ghi:** **CHỈ GEMINI MỚI GHI VÀO FILE NÀY.** Khung Claude / trợ lý khác chỉ đọc, không sửa.  
+> **Nhật ký phiên đi kèm:** `Tracking/historychat_gemini.md`.
+
+---
+
+## 1. Thông tin chung & Bố trí hai máy (PC ↔ Laptop)
+
+- **Đề tài:** Luận văn Thạc sĩ (HCMUT, GVHD: TS. Phùng Thanh Huy, HV: Trầm Minh Tân) — *"Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi"* (`AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS`).
+- **Ngôn ngữ giao tiếp & tài liệu:** Tiếng Việt (trừ ký hiệu kỹ thuật, biến code `.m`, phần Abstract/bài báo tiếng Anh).
+- **Đồng bộ hai máy qua git (`main`):**
+  - **PC** (`C:\Users\Admin\OneDrive\Desktop\git\Adaptive-EPS-using-Reinforcement-Learning`): chạy mô phỏng MATLAB/Simulink nặng (đợt quét độ nhạy K3b `Robust_v2`), chạy PIL trên STM32F411, và là nơi Gemini tạo bộ `ch1_gemini`–`ch6_gemini`. Lưu ý git trên PC nằm ở `C:\Program Files\Git\cmd\git.exe` (không mặc định trong PATH PowerShell); Python ở `C:\Users\Admin\anaconda3\python.exe`.
+  - **Tín hiệu thô K3b (`Robust_v2/t0_*`, `ec_*`: `*_sig_*.csv` và `sig1ms/`, ~4 GB):** giữ cục bộ trên PC (đã loại qua `.git/info/exclude` vì giới hạn push 2 GB GitHub); các file `*_metrics_*.csv` và file tóm tắt đã đẩy lên git để laptop tính bảng độ nhạy không cần tín hiệu thô.
+  - **Laptop:** biên tập luận văn (`ch*_mix`), tích hợp K3 bản ngắn (`4.8`), chỉnh định dạng theo góp ý thầy, viết `ch1_eng`, sửa Tóm tắt/Abstract (`draft/abstract/`), xuất `luanvan.docx/.pdf`.
+- **Commit mới nhất trên `main`:**
+  - `f1be1db2` / `80b20a6f` (2026-12-05 01:51, `[PC]`): Bản trình thầy (`ch1`–`ch6` `_mix`, `build_thesis.py`, Tóm tắt/Abstract), quét độ nhạy K3b (metrics + tóm tắt), hình Ch. 2/Ch. 3, bản `ch1`–`ch6` `_gemini`.
+  - `2626d3ca` / `41c0514f` (2026-12-06 19:53, `[laptop]`): Mục `4.8` độ nhạy thông số xe (`Bảng 4.7`), giãn dòng 1.5 & giữ chú thích liền hình/bảng (`txt2docx.py`, dời 8 khối hình/bảng), `ch1_eng`, sửa Tóm tắt & Abstract theo `GopYCuaThay.txt`, bỏ trang `"Công trình được hoàn thành tại"`, tạo thư mục `draft/abstract/`, dựng `luanvan` 112 trang.
+
+---
+
+## 2. Hiện trạng luận văn (tính đến 2026-12-06)
+
+- **Bản chính trình thầy (`Documents/Thesis/luanvan.txt/.docx/.pdf`):** **112 trang**, Word 0 vấn đề, 0 chú thích bị tách, 30 tài liệu tham khảo IEEE (đánh số tự động từ số nháp trong `draft/others/others.txt`).
+- **Nguồn ghép (`tools/build_thesis.py`):** `SOURCES = {'ch1': 'ch1_mix', ..., 'ch6': 'ch6_mix'}` + `draft/others/others.txt` (tự động xóa nhãn câu `‹n›` và bỏ trang `NHIỆM VỤ LUẬN VĂN`).
+- **Cấu trúc các chương hiện hành trên bản `_mix` (sau đợt laptop 05–06/12):**
+  - **Phần đầu (`others.txt` + bản duyệt `draft/abstract/`):** Đã bỏ trang `"CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI"` (`@@SECTION plain`) → sau bìa là `Lời cảm ơn` (trang `i`). Tóm tắt và Abstract trong `draft/abstract/` tách theo cấu trúc `abstract_claude.*` (361/258 từ), `abstract_gemini.*` (329/244 từ, 8 câu `‹1›`–`‹8›` và `‹E1›`–`‹E8›`, đã áp dụng đủ 6 góp ý của thầy trong `GopYCuaThay.txt`), chờ ghép `abstract_mix.*` rồi chép vào nguồn thật `others.txt`.
+  - **Chương 1 (`ch1_mix`):** `ch1_mix` đã dời `Bảng 1.1` sau `‹78›` và cập nhật `1.9` nhắc độ nhạy thông số xe. (Bản dịch tiếng Anh `ch1_eng.txt/.docx/.pdf` do laptop tạo ngày 06/12 đã được xóa theo yêu cầu người dùng).
+  - **Chương 2 (`ch2_mix`):** Hình 2.2 dùng ảnh mới `Figures/main/Fig_3_Tire_force.png`; Hình 2.3 & 2.4 cũ đã gộp thành 1 Hình 2.3 mới (`Hinh_2_canh_tay_don_drawio.png`, bỏ khung xám vết tiếp xúc), Hình 2.5 cũ thành 2.4; bản chép hình + `.drawio` đặt thêm trong `draft/ch2/`. Đã giải thích rõ khâu vi phân `c=0` và cập nhật `(2.13)` có `T_z/n_st`.
+  - **Chương 3 (`ch3_mix`):** 33 phương trình `(3.1)`–`(3.33)`; đã xử lý 13 góp ý ở `Reading_note_c3.txt`, dời `Hình 3.1` sau `‹14›`, cập nhật câu trỏ ở `‹26›` nối sang độ nhạy `4.8`.
+  - **Chương 4 (`ch4_mix`):** Đã thêm mục **`4.8. Độ nhạy theo thông số xe`** (`Bảng 4.7`, 9 biến thể: chở đầy 5 người và `t_0`, `e_c` ở ±25 %, ±50 %; giữ nguyên tham số 3 bộ, `T_ref`, `T_a,max`, 5 seed 99995–99999); kết luận chương chuyển thành **`4.9. Kết luận chương`**. Đã dời `Bảng 4.2`, `Bảng 4.4`, `Hình 4.4`, `Hình 4.5`.
+    - *Kết quả chốt mục 4.8:* Trên 8 cửa sổ STEADY ≤ 0.25 g, `|ε_w|_max` của Map tăng từ `9.53 %` (danh định) lên `66.30 %` (chở đầy), `54.27 / 99.53 %` (`t_0` +25/+50 %), `55.60 / 102.15 %` (`e_c` +25/+50 %), và `-13.69 / -13.41 %` (ở -50 %); ngược lại PID ≤ `0.70 %` và MapPID ≤ `0.64 %` ở cả 9 biến thể (ở cửa sổ 0.35–0.38 g tối đa `3.99 / 3.40 %` vs Map `117.78 %`). `E_RMS` toàn kịch bản của PID/MapPID tăng khi tải/`t_0`/`e_c` tăng (+56–62 % STEADY ở +50 %, ~3× SLIP ở `e_c` +50 %) chủ yếu do tăng thời gian chạm giới hạn `T_a,max` danh định (chở đầy SLIP: mẫu chạm trần + 1 s sau chiếm `95.2 %` PID và `94.7 %` MapPID). WEAVE đổi ≤ `1.7 %` (PID/MapPID) và ≤ `6 %` (Map). Thứ tự so sánh mục 4.7 giữ nguyên ở cả 9 biến thể; `S` của MapPID thấp hơn PID ở mọi biến thể và mọi kịch bản.
+  - **Chương 5 (`ch5_mix`):** Gồm `5.1` (xác thực Golf VII JKK trên đường khô: `e_RMS` `a_y` = `0.025`–`0.029 g` nhận dạng ngoài mẫu, `0.044`–`0.051 g` thông số luận văn; `C_af`, `C_ar` = `40 %`, `47 %` thông số luận văn; mô hình động học NRMSE `67.5 %` vs `20.6 %`) và `5.2` (PIL thời gian thực `rt_ecu` trên STM32F411: 15 lần chạy / `1 501 408` nhịp không lỡ nhịp, tính+chặn tối đa `15.1 µs` trong chu kỳ `1 ms`, sai lệch cùng đầu vào `≤ 1.4×10⁻³ N·m`, trễ hiệu dụng trung bình `2.1`–`2.8 ms` / cực đại `6 ms`, thứ tự `E_RMS` giữ nguyên, `S` chỉ đảo `1/3` lần chạy SLIP nơi chênh ~`1 %`). Đã dời `Hình 5.3`, `Hình 5.5`.
+  - **Chương 6 (`ch6_mix`):** Đã cập nhật số liệu `5.2` thời gian thực (`rt_ecu`), bỏ câu lốp tuyến tính ở `6.1`, bổ sung tóm tắt `4.8` ở `6.1` (`‹15a›`) và cập nhật hạn chế `Thứ ba`, `Thứ tư` ở `6.2`.
+
+---
+
+## 3. Hiện trạng bộ bản `_gemini` (do Gemini tạo)
+
+- Đã hoàn thiện đủ 6 chương `ch1_gemini` đến `ch6_gemini` (`.txt`, `.docx`, `.pdf`) vào ngày 04/12/2026:
+  - `draft/ch1/ch1_gemini.*` (9 trang)
+  - `draft/ch2/ch2_gemini.*` (đã cập nhật theo `Reading_note_c2.txt`: bỏ dẫn đầu chương, Hình 2.2 mới, PT (2.13) có `T_z/n_st`, giải thích 4 ý `c=0`)
+  - `draft/ch3/ch3_gemini.*` (17 trang, đã áp dụng đủ 13 điểm `Reading_note_c3.txt`, 33 PT `(3.1)`–`(3.33)`, khung chờ `[Hình 3.3]` cho hình 60 km/h)
+  - `draft/ch4/ch4_gemini.*` (19 trang, đã khớp số PT Chương 3 mới; **chưa có mục 4.8 độ nhạy thông số xe** của đợt laptop 05/12 và chưa dựng lại theo giãn dòng 1.5 mới của `txt2docx.py`)
+  - `draft/ch5/ch5_gemini.*` (12 trang, đã gộp `5.1` + `5.2` và cập nhật `5.3` theo số liệu `rt_ecu`)
+  - `draft/ch6/ch6_gemini.*` (6 trang, đã cập nhật số liệu `5.2` `rt_ecu` và bỏ câu lốp tuyến tính; **chưa cập nhật dẫn chiếu mục 4.8** của đợt laptop 05/12)
+- Lưu ý: khi dựng lại bất kỳ bản `_gemini` nào từ 05/12 trở đi, `tools/txt2docx.py --thesis` đã tự động áp dụng **giãn dòng 1.5** và **keep-together** cho mọi chú thích hình/bảng!
+
+---
+
+## 4. Quy tắc & Góp ý bắt buộc phải nhớ
+
+### 4.1. Góp ý của GVHD (05–06/12/2026, `Documents/Thesis/GopYCuaThay.txt`)
+1. **Trang đầu:** Bỏ trang `"CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI"`; ngay sau bìa là `Lời cảm ơn`.
+2. **Định dạng luận văn:** Giãn dòng **1.5** (đã cài sẵn trong `txt2docx.py --thesis`); chú thích hình luôn nằm **dưới hình**, chú thích bảng **trên bảng**; **tuyệt đối không để chú thích tách khỏi hình/bảng hoặc vắt qua hai trang** (`keep_with_next` + `keep_together`); nếu bị đẩy gây khoảng trống lớn thì dời vị trí khối hình/bảng trong nguồn (sau lần nhắc đầu, không chen giữa câu dẫn và phương trình).
+3. **Văn phong Tóm tắt & Abstract:**
+   - Không dùng `"đổi"` cho bản đồ trợ lực và không trộn từ Anh–Việt (như *"từ map"*): dùng *"tra một bản đồ trợ lực theo mô-men thanh xoắn và vận tốc xe để xác định mô-men trợ lực"* / *"sets the assist torque from an assist map of..."*.
+   - Không nói *"người lái nhận trợ lực thừa"* (cột lái nhận, không phải người lái): dùng *"động cơ vẫn cấp trợ lực thừa, vô-lăng nhẹ hơn cần thiết"* / *"the motor still gives excess assist and the wheel feels too light"*.
+   - Phải nêu ngắn mục đích mắc song song nhánh PID: *"để kéo mô-men thanh xoắn về mô-men lái mục tiêu"*.
+   - Trong Tóm tắt/Abstract: đổi *"thân xe một vết"* → *"thân xe theo mô hình xe đạp"* (*"bicycle-model vehicle body"*); gọi *"Map thuần"* (*"plain Map"*, chỉ dùng ở Tóm tắt/Abstract, trong các chương vẫn gọi `Map`).
+   - Thay *"với cái giá là độ ồn"* → *"tuy nhiên độ ồn mô-men trợ lực tăng"* (*"but its assist-torque noise is higher"*).
+   - Gộp kết quả vi điều khiển và xác thực xe thực, dẫn chứng số cụ thể (`15.1 µs` trong chu kỳ `1 ms`, `0.025` đến `0.029 g`).
+
+### 4.2. Quy tắc biên tập & kỹ thuật chung của người dùng
+- **Không tự ý chạm bản của khung khác:** Chỉ sửa `*_gemini.*` (hoặc đúng file người dùng chỉ định); không sửa `*_mix.*`, `*_claude.*`, `Tracking/CLAUDE.md`, `Tracking/historychat_*.md` (ngoài `historychat_gemini.md`) khi chưa được yêu cầu.
+- **Văn phong bản `_gemini`:** Bỏ đoạn dẫn kiểu mục lục đầu chương (vào thẳng mục `X.1.`); mượt mà, tự nhiên, tránh dấu gạch dài `—` (dùng en-dash `–` cho cặp từ), không dùng từ `CAN` (dùng *"mạng truyền thông trên xe"*), dùng `$0$` cho số 0 đứng độc lập trong câu văn, không bịa số liệu hay trích dẫn, luôn giữ số trích dẫn nháp khớp `others.txt` trong file `.txt`.
+- **Kiểm tra sau khi xuất:** Luôn kiểm `problems: 0` từ `docx2pdf_word.py` và mở đọc trực quan các trang PDF (không gãy chú thích, không tràn bảng, công thức sạch).
+
+---
+
+## 5. Việc còn mở (tham khảo khi người dùng cần)
+
+- Duyệt bản Tóm tắt & Abstract mới (`draft/abstract/abstract.pdf`) — cân nhắc rút gọn nếu trường yêu cầu chặt ≤ 250 từ (hiện Việt ~368 từ, Anh ~262 từ).
+- Điền các ô `[điền]` ở bìa, nhiệm vụ, lý lịch trong `others.txt`.
+- Nếu người dùng muốn đồng bộ bản `_gemini` với đợt laptop 05–06/12: ghép mục `4.8` (`Bảng 4.7`) vào `ch4_gemini`, cập nhật câu trỏ ở `ch6_gemini`, và dựng lại toàn bộ `ch*_gemini` theo giãn dòng 1.5 mới.
+- Nếu cần sinh repo chia sẻ cho thầy (K4): loại `References/` (JKK không ghi giấy phép, PDF bản quyền) và `Tracking/`.
+- Khi trả board STM32: nạp lại Flash gốc `PIL/docs/backup/board_flash_original.bin`.
