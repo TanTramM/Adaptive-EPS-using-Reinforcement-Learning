@@ -226,7 +226,7 @@ def table(rows, header, widths=None):
 
 
 para('Progress report: the controllers on a commercial tyre model (MathWorks VDB)', bold=True, size=15)
-para('Tran Minh Tan, supervisor Dr. Phung Thanh Huy, HCMUT. Seed 99999, the same SSW cases (STEADY, SLIP, WEAVE) as in the paper.', italic=True, size=10)
+para('Tram Minh Tan, supervisor Dr. Phung Thanh Huy, HCMUT. Seed 99999, the same SSW cases (STEADY, SLIP, WEAVE) as in the paper.', italic=True, size=10)
 
 doc.add_heading('1. Why', level=2)
 para('The paper evaluates Map, PID and MapPID on a simplified Plant written by us: a Magic Formula lateral force and a linear pneumatic trail, eq. (17). '

@@ -266,7 +266,7 @@ def rng(vals):
 
 
 para('Báo cáo tiến độ tuần 14/11/2026: độ vững của kết quả và giải thích ca WEAVE', bold=True, size=15)
-para('HV Trần Minh Tân, GVHD TS. Phùng Thanh Huy, HCMUT. Ba ca SSW của bài báo (STEADY: giữ cua; SLIP: hệ số bám μ đổi khi đang cua; WEAVE: lái liên tục), '
+para('HV Trầm Minh Tân, GVHD TS. Phùng Thanh Huy, HCMUT. Ba ca SSW của bài báo (STEADY: giữ cua; SLIP: hệ số bám μ đổi khi đang cua; WEAVE: lái liên tục), '
      'cảm biến có nhiễu với seed 99999, một số phép có thêm 5 seed 99995-99999. Tham số ba bộ điều khiển giữ nguyên như trong bài báo.', italic=True, size=10)
 
 doc.add_heading('1. Tóm tắt', level=2)

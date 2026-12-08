@@ -464,7 +464,8 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     tabcap = re.compile(r'^\s*((?:Bảng|Table)\s+(?:[A-Z]\.)?\d+[.:].*)$')
     figcap = re.compile(r'^\s*\[((?:Hình|Figure)\s+(?:[A-Z]\.)?\d+[.:].*)\]\s*$')
 
-    t_h1 = re.compile(r'^(CHƯƠNG\s+\d+\.\s+.+|CHAPTER\s+\d+\.\s+.+|REFERENCES|TÀI LIỆU THAM KHẢO|PHỤ LỤC.*|DANH MỤC CÔNG TRÌNH.*|LÝ LỊCH TRÍCH NGANG)$')
+    t_h1 = re.compile(r'^(CHƯƠNG\s+\d+\.\s+.+|CHAPTER\s+\d+\.\s+.+|REFERENCES|TÀI LIỆU THAM KHẢO|PHỤ LỤC.*|APPENDIX\s+[A-Z]\..*|DANH MỤC CÔNG TRÌNH.*|'
+                      r'LIST OF PUBLICATIONS|LÝ LỊCH TRÍCH NGANG|CURRICULUM VITAE)$')
     t_h2 = re.compile(r'^(?:\d+|[A-Z])\.\d+\.\s+\S.*$')                # '5.3. Title' and, in an appendix, 'A.1. Title'
     t_h3 = re.compile(r'^(?:\d+|[A-Z])\.\d+\.\d+\.\s+\S.*$')
     t_ref = re.compile(r'^\[\d+\]\s+\S')
@@ -557,10 +558,10 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                 hdr = OxmlElement('w:tblHeader'); hdr.set(qn('w:val'), 'true'); trPr.append(hdr)
         doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
-    def list_of(kind):
+    def list_of(kinds):
         """Entries of the list of figures or tables: label, first sentence of the caption, dot leader, page number (PAGEREF field of the caption bookmark)."""
         for kind_, num_, title_, bm_ in caps:
-            if kind_ != kind:
+            if kind_ not in kinds:
                 continue
             p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             pf_ = p.paragraph_format
@@ -655,7 +656,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                 if cmd == 'TOC':
                     pf_ = doc.add_paragraph(); add_field(pf_, 'TOC \\o "1-3" \\h \\z \\u', '[Mục lục: cập nhật trường để hiện (F9)]')
                 else:
-                    list_of('Hình' if cmd == 'LOF' else 'Bảng')
+                    list_of(('Hình', 'Figure') if cmd == 'LOF' else ('Bảng', 'Table'))
             elif cmd == 'TAB':
                 rows = []; j = i + 1
                 while j < len(lines) and ' | ' in lines[j]:

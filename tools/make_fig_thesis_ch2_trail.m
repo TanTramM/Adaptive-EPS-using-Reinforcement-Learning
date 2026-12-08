@@ -6,9 +6,16 @@
 % Draw.io versions of the same two figures: make_fig_thesis_ch2_trail_drawio.py.
 %
 % Run: matlab -softwareopengl -batch "run('<repo>\tools\make_fig_thesis_ch2_trail.m')"
+% English labels (make_fig_thesis_ch2_trail_labels_eng.json), caster figure only, written to a chosen folder:
+%      matlab -softwareopengl -batch "figLang='eng'; figOut='<folder>'; run('<repo>\tools\make_fig_thesis_ch2_trail.m')"
 
 repoDir = fileparts(fileparts(mfilename('fullpath')));
 outDir = fullfile(repoDir, 'Documents', 'Thesis', 'figures');
+if exist('figLang', 'var') && strcmp(figLang, 'eng')
+    lab = jsondecode(fileread(fullfile(repoDir, 'tools', 'make_fig_thesis_ch2_trail_labels_eng.json'), 'Encoding', 'UTF-8'));
+    drawCaster(lab, fullfile(figOut, 'Hinh_2_Caster_thuc.png'));
+    return
+end
 lab = jsondecode(fileread(fullfile(repoDir, 'tools', 'make_fig_thesis_ch2_trail_labels.json'), 'Encoding', 'UTF-8'));
 drawCaster(lab, fullfile(outDir, 'Hinh_2_Caster_thuc.png'));
 drawFootprint(lab, fullfile(outDir, 'Hinh_2_VetKhiNen_thuc.png'));

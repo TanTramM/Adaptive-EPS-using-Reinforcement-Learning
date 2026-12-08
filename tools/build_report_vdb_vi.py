@@ -347,7 +347,7 @@ eS, eL1, eL2 = EVENT['STEADY'][0], EVENT['SLIP'][0], EVENT['SLIP'][1]
 fr = fit['fitted']
 
 para('Báo cáo tiến độ: chạy ba bộ điều khiển trên mô hình lốp thương mại (MathWorks VDB)', bold=True, size=15)
-para('HV Trần Minh Tân, GVHD TS. Phùng Thanh Huy, HCMUT. Ba ca SSW của bài báo (STEADY, SLIP, WEAVE), cảm biến có nhiễu với seed 99999; '
+para('HV Trầm Minh Tân, GVHD TS. Phùng Thanh Huy, HCMUT. Ba ca SSW của bài báo (STEADY, SLIP, WEAVE), cảm biến có nhiễu với seed 99999; '
      'tham số ba bộ điều khiển giữ nguyên như trong bài báo.', italic=True, size=10)
 
 doc.add_heading('1. Mục đích', level=2)

@@ -1,6 +1,6 @@
 # GEMINI MEMORY — Adaptive C-EPS bằng Học tăng cường
 
-> **Cập nhật lần cuối:** 2026-12-06 23:28 (PC)  
+> **Cập nhật lần cuối:** 2026-12-09 00:53 (PC)  
 > **Quyền ghi:** **CHỈ GEMINI MỚI GHI VÀO FILE NÀY.** Khung Claude / trợ lý khác chỉ đọc, không sửa.  
 > **Nhật ký phiên đi kèm:** `Tracking/historychat_gemini.md`.
 
@@ -8,7 +8,7 @@
 
 ## 1. Thông tin chung & Bố trí hai máy (PC ↔ Laptop)
 
-- **Đề tài:** Luận văn Thạc sĩ (HCMUT, GVHD: TS. Phùng Thanh Huy, HV: Trầm Minh Tân) — *"Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi"* (`AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS`).
+- **Đề tài:** Luận văn Thạc sĩ (HCMUT, GVHD: TS. Phùng Thanh Huy / Dr. Phung Thanh Huy, HV: **Trầm Minh Tân / Tram Minh Tan** — **họ Trầm / Tram, tuyệt đối KHÔNG viết Trần / Tran**; tiếng Anh không dùng đại từ chỉ giới tính cho GVHD) — *"Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi"* (`AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS`).
 - **Ngôn ngữ giao tiếp & tài liệu:** Tiếng Việt (trừ ký hiệu kỹ thuật, biến code `.m`, phần Abstract/bài báo tiếng Anh).
 - **Đồng bộ hai máy qua git (`main`):**
   - **PC** (`C:\Users\Admin\OneDrive\Desktop\git\Adaptive-EPS-using-Reinforcement-Learning`): chạy mô phỏng MATLAB/Simulink nặng (đợt quét độ nhạy K3b `Robust_v2`), chạy PIL trên STM32F411, và là nơi Gemini tạo bộ `ch1_gemini`–`ch6_gemini`. Lưu ý git trên PC nằm ở `C:\Program Files\Git\cmd\git.exe` (không mặc định trong PATH PowerShell); Python ở `C:\Users\Admin\anaconda3\python.exe`.
@@ -20,11 +20,17 @@
 
 ---
 
-## 2. Hiện trạng luận văn (tính đến 2026-12-06)
+## 2. Hiện trạng luận văn (tính đến 2026-12-08)
 
-- **Bản chính trình thầy (`Documents/Thesis/luanvan.txt/.docx/.pdf`):** **112 trang**, Word 0 vấn đề, 0 chú thích bị tách, 30 tài liệu tham khảo IEEE (đánh số tự động từ số nháp trong `draft/others/others.txt`).
+- **Bố cục HAI BẢN NGÔN NGỮ (tái cấu trúc 08/12/2026):** `Documents/Thesis/` chia thành `Documents/Thesis/viet/` (bản tiếng Việt đầy đủ `draft/` và `luanvan.*`, không đụng tới trừ khi yêu cầu) và `Documents/Thesis/eng/` (cùng cây thư mục, đang xây dựng bản luận văn tiếng Anh mới; trong `eng/draft/` có `0_phan_mo_dau/` cho Lời cảm ơn + Lời cam đoan hai ngôn ngữ và `abstract/` cho Tóm tắt + Abstract hai ngôn ngữ). Dựng toàn văn bằng `tools/build_thesis.py --lang viet|eng` (mặc định `viet`).
+- **Bản tiếng Anh đang triển khai (`Documents/Thesis/eng/draft/`):**
+  - `eng/draft/0_phan_mo_dau/`: đã hoàn tất `phan_mo_dau_claude.*`, `phan_mo_dau_gemini.*`, và **`phan_mo_dau_mix.*`** (4 trang).
+  - `eng/draft/abstract/`: đã làm lại bản thuần tiếng Anh (không đánh số câu, 1 đoạn ≤ 250 từ): `abstract_claude.*` (250 từ) và **`abstract_gemini.{txt,docx,pdf}`** (1 trang, **242 từ**, `problems: 0`), chờ ghép `abstract_mix.*`.
+  - `eng/draft/ch1/`: đã có `ch1_claude.*` (11 trang, 132 câu) và **`ch1_gemini.{txt,docx,pdf}`** (11 trang, 132 câu khớp 1–1, giữ đủ 5 chỉnh xác theo nguồn gốc của `ch1.md`, 0 chữ Việt, 0 từ AI bị cấm, `problems: 0`), chờ ghép `ch1_mix.*`.
+  - `eng/luanvan_eng.{txt,docx,pdf}`: đã có bản khung 30 trang từ `eng/draft/others/others.txt` + `0_phan_mo_dau` + `abstract` + `ch1` (`build_thesis.py --lang eng`).
+- **Bản tiếng Việt trình thầy (`Documents/Thesis/viet/luanvan.txt/.docx/.pdf`):** **112 trang**, Word 0 vấn đề, 0 chú thích bị tách, 30 tài liệu tham khảo IEEE, đã sửa sạch mọi chỗ `Trần/Tran` thành `Trầm/Tram` (kể cả `M. T. Tram` trong danh mục công trình).
 - **Nguồn ghép (`tools/build_thesis.py`):** `SOURCES = {'ch1': 'ch1_mix', ..., 'ch6': 'ch6_mix'}` + `draft/others/others.txt` (tự động xóa nhãn câu `‹n›` và bỏ trang `NHIỆM VỤ LUẬN VĂN`).
-- **Cấu trúc các chương hiện hành trên bản `_mix` (sau đợt laptop 05–06/12):**
+- **Cấu trúc các chương hiện hành trên bản `_mix` trong `viet/draft/`:**
   - **Phần đầu (`others.txt` + bản duyệt `draft/abstract/`):** Đã bỏ trang `"CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI"` (`@@SECTION plain`) → sau bìa là `Lời cảm ơn` (trang `i`). Tóm tắt và Abstract trong `draft/abstract/` tách theo cấu trúc `abstract_claude.*` (361/258 từ), `abstract_gemini.*` (329/244 từ, 8 câu `‹1›`–`‹8›` và `‹E1›`–`‹E8›`, đã áp dụng đủ 6 góp ý của thầy trong `GopYCuaThay.txt`), chờ ghép `abstract_mix.*` rồi chép vào nguồn thật `others.txt`.
   - **Chương 1 (`ch1_mix`):** `ch1_mix` đã dời `Bảng 1.1` sau `‹78›` và cập nhật `1.9` nhắc độ nhạy thông số xe. (Bản dịch tiếng Anh `ch1_eng.txt/.docx/.pdf` do laptop tạo ngày 06/12 đã được xóa theo yêu cầu người dùng).
   - **Chương 2 (`ch2_mix`):** Hình 2.2 dùng ảnh mới `Figures/main/Fig_3_Tire_force.png`; Hình 2.3 & 2.4 cũ đã gộp thành 1 Hình 2.3 mới (`Hinh_2_canh_tay_don_drawio.png`, bỏ khung xám vết tiếp xúc), Hình 2.5 cũ thành 2.4; bản chép hình + `.drawio` đặt thêm trong `draft/ch2/`. Đã giải thích rõ khâu vi phân `c=0` và cập nhật `(2.13)` có `T_z/n_st`.

@@ -1,32 +1,55 @@
 # Nhật ký khung THESIS (chỉnh sửa nội dung luận văn theo góp ý của thầy)
 
-## TRẠNG THÁI HIỆN TẠI (2026-12-04, sau Lượt 46)
+## TRẠNG THÁI HIỆN TẠI (2026-12-09 01:05, sau Lượt 53)
 
-- **04/12 (Lượt 46):** Chương 2 mix chỉ còn bốn hình: Hình 2.3 là hình gộp hai khung `figures/Hinh_2_canh_tay_don_drawio.png` (script `tools/make_fig_thesis_ch2_eqs_drawio.py`), hình caster thành 2.4; `luanvan.pdf` 34 trang.
-- **04/12 (Lượt 44):** `draft/ch2/` có thêm bản chép các hình Chương 2 kèm `.drawio` (người dùng yêu cầu, ngoại lệ của quy tắc bốn file); nguồn hình mà luận văn dùng vẫn ở `Documents/Thesis/figures/` và `Figures/main/`, sinh lại hình thì phải chép lại.
-- **04/12 (Lượt 43):** `Documents/Thesis/luanvan.txt/.docx/.pdf` hiện là bản ghép phần đầu + `ch1_mix` + `ch2_mix` (35 trang), đè bản sáu chương; bản cũ ở `Desktop/Adaptive-EPS_backup_2026-12-04_luanvan_truoc_ghep_ch1_ch2/`. `tools/build_thesis.py` mặc định không chạy được vì `draft/ch1..ch3/` không còn `<tên>.txt` (chỉ còn bản claude, gemini, mix).
-- **Vị trí các file của khung THESIS (sau khi người dùng gom md về `Documents/Shared/`):**
-  - Nhật ký này: `Tracking/historychat_thesis.md` (chỉ file này; không còn bản nào khác trong `Tracking/`).
-  - Kế hoạch chung của luận văn: `Documents/Shared/kehoach/KeHoach_LuanVan.md`; phản biện: `Documents/Shared/phanbien/PhanBien_LuanVan.md`; quy tắc viết luận văn: gộp trong `Tracking/CLAUDE.md`.
-  - Luận văn: nguồn duy nhất `Documents/Thesis/draft/<others|ch1..ch4|ch5/ch5_1|ch5/ch5_2|ch6>/<tên>.md .txt .docx .pdf` (ví dụ `draft/ch4/ch4.md` là kế hoạch Chương 4, `draft/ch4/ch4.txt` là nội dung); bản cả quyển `Documents/Thesis/luanvan.docx/.pdf` do `tools/build_thesis.py` sinh.
-- **Luận văn tái cấu trúc (Lượt 35):** `tools/build_thesis.py` dựng cả quyển (`--docs`, `--only ch1,luanvan` để xuất một phần). Không dựng bằng script v2/v3 cũ (đã xóa).
-- **Khung THESIS làm phần chữ:** T1, T2, T3 xong (Lượt 33-34); còn T4 (đề mục Chương 5, 6, phụ lục), T5 (ghép K1-K4, 02-04/12), T6 (rà soát cuối), T7 (nhãn chữ trong hình, tùy người dùng). Bản lẻ khung khác nộp phải viết vào thư mục chương tương ứng.
-- **Kết quả đã chốt:** Chương 4 không còn mục 4.8 (bỏ theo Lượt 23-24); Chương 5 có 5.1 (xác thực bằng Golf và IONIQ, nay theo cách Golf) và 5.2 (PIL); PIL có thể bị bỏ hoặc đưa làm nền theo lời thầy, chờ người dùng quyết sau 4/12 (Lượt 29-30).
-- Commit: Lượt 37-39 đã commit trên laptop (`3c1b979` và các commit sau); Lượt 40 chỉ sửa nhật ký này, chưa commit.
+### BÀN GIAO CHO KHUNG CHAT MỚI (đọc phần này trước)
+
+**Vai trò:** khung THESIS, sửa và ghép nội dung luận văn thạc sĩ (HCMUT; học viên Trầm Minh Tân, họ TRẦM; GVHD TS. Phùng Thanh Huy). Đề tài: bù trợ lực cho C-EPS khi mặt đường thay đổi, ba bộ Map, PID, MapPID (không còn RL). Hạn nộp 11/12, hạn cứng 14/12/2026. Trả lời người dùng bằng tiếng Việt; mở dự án ở GỐC repo.
+
+**VAI TRÒ MỚI (người dùng chốt 09/12 00:47):** khung OVERALL (`Tracking/historychat_overall.md`) viết bản `_claude` trong `eng/`; Gemini sẽ viết bản `_gemini` sau đó. Khung THESIS (này) CHỈ làm bản `_mix` và hiệu chỉnh sau khi Gemini xong (giữ `_gemini` làm nền, sửa chỗ nói quá hoặc sai nguồn, kiểm số và trích dẫn ở `References/` và `Result/`; humanizer chỉ khi được bảo). KHÔNG viết `_claude`, KHÔNG dựng `luanvan_eng` khi chưa có `_gemini`, và không ghi vào `eng/` khi khung OVERALL đang làm.
+
+**CẬP NHẬT 01:05 (Lượt 53):** đã có `abstract/abstract_mix.*` (nền Gemini, 248 từ), `others/others.txt` tạo lại từ bản sao lưu (Acknowledgements, Abstract, Declaration chỉ tiếng Anh; phần mở đầu lấy `phan_mo_dau_claude` vì Gemini không làm phần này), `luanvan_eng.*` 13 trang (chưa có chương nào, danh mục tài liệu trống). Đã commit và push.
+
+**HIỆN TRẠNG `eng/` (đo 09/12 00:47):** khung OVERALL đã xóa toàn bộ file `eng/` lúc 00:44 (không sao lưu, theo lệnh người dùng) và đang viết lại `_claude`: đĩa có `eng/draft/0_phan_mo_dau/phan_mo_dau_claude.txt` và `eng/draft/abstract/abstract_claude.txt` (00:46). Chưa có `ch1`, `ch2`, `others.txt`, `luanvan_eng.*`; Chương 3-6 chưa có. Mọi kết luận trước đây về `ch1_mix`, `luanvan_eng` 30 trang và `abstract_mix` đã LỖI THỜI. Bản sao lưu còn lại: `Desktop/Adaptive-EPS_backup_2026-12-09_eng_truoc_viet_lai/` (trước đợt viết lại, có `ch1_mix`, `abstract_mix` cũ và Tóm tắt, cảm ơn, cam đoan tiếng Việt mới nhất).
+
+**CẢNH BÁO cũ (đo 09/12 00:40, đã xử lý một phần):** ĐANG có một khung khác viết lại bản tiếng Anh. Lúc 00:31 họ sao lưu toàn bộ `eng/` ra `Desktop/Adaptive-EPS_backup_2026-12-09_eng_truoc_viet_lai/`, rồi gỡ `ch1_gemini.*`, `ch1_mix.*`, `abstract_gemini.*`, `abstract_mix.*` khỏi `eng/draft/`; `ch1_claude.txt`, `abstract_claude.txt` đang được sửa, `ch2_claude.txt` mới viết (00:38). `ch1_mix` của Lượt 50 còn nguyên trong bản sao lưu đó (`draft/ch1/`). `eng/luanvan_eng.*` trên đĩa là bản 00:31 dựng từ `ch1_mix`; dựng lại bây giờ sẽ lấy `ch1_claude`. TRƯỚC KHI ghi gì vào `eng/`: đọc lượt mới nhất của `historychat_common.md` (và gemini), hỏi người dùng khung nào đang giữ `eng/`; không tự chép `ch1_mix` về.
+
+**Quy tắc làm việc (người dùng đã chốt):**
+- Chỉ làm khi được bảo; câu hỏi hay đề xuất thì chỉ trả lời. Chỉ commit, push khi được bảo (dùng `bash tools/sync_repo.sh` ghi nhật ký trước).
+- Chỉ ghi `Tracking/historychat_thesis.md`; nhật ký khung khác chỉ đọc (đầu mỗi lần làm đọc 1 lượt mới nhất của khung liên quan). Cuối mỗi lượt thêm "Lượt N"; nén khi N - "Nén lần cuối" >= 10.
+- Không ghi, xóa file ghi chú của người dùng (`Reading_note*`, `GopYCuaThay.txt`). Không sửa tay docx sinh ra. Không đổi `_claude`, `_gemini` khi làm `_mix`. Sao lưu ra Desktop trước khi sửa hàng loạt.
+- "Viết" phần luận văn mới = tiếng Anh ở `Documents/Thesis/eng/` (`_claude` trước, Gemini sau). Humanizer chỉ khi được bảo; ngoại lệ luận văn ở `Documents/Shared/kehoach/KeHoach_SkillVanPhong.md`.
+- Mix = giữ văn Gemini làm nền, chỉ sửa chỗ nói quá, sai nguồn (và humanizer khi được bảo). Mọi claim, số liệu kiểm ở `References/` hoặc `Result/`.
+- Văn luận văn: gọn là bỏ ý lặp, không chẻ câu vụn; đề mục là cụm danh từ; không viện "trước hay sau khi thấy kết quả"; không nói quá điều dữ liệu hỗ trợ; Tóm tắt không trộn Anh-Việt.
+- Tài liệu, sản phẩm cho người khác đọc: mở câu trả lời bằng một dòng "Viết cho: ...".
+
+**Lệnh và công cụ:**
+- Dựng: `PYTHONIOENCODING=utf-8 C:/Users/Admin/anaconda3/python.exe -I -X utf8 tools/build_thesis.py --lang eng|viet --docs` (cần Word). Dựng một chương lẻ: import `build_thesis` với `--lang`, gọi `assemble()`, ghi `@@SECTION body` + `parts['chN']` ra file tạm rồi `render(t, docx, pdf, False)`.
+- Cú pháp nguồn: mỗi đoạn một dòng, `$latex$`, `[Figure n: chú thích | đường dẫn@cm]`, bảng `|`, `@@W`, `@@L13 - `, số câu ‹n› (công cụ tự gỡ). Script có LaTeX hay chuỗi có gạch ngược viết bằng công cụ Write, không heredoc.
+- Python in tiếng Việt cần `PYTHONIOENCODING=utf-8` và không dùng `-I` một mình (thêm `-X utf8`).
+
+- **Hai bản ngôn ngữ (người dùng chốt 08/12):** `Documents/Thesis/viet/` (draft/ + `luanvan.*`) và `Documents/Thesis/eng/` (draft/ + `luanvan_eng.*`); `Documents/Thesis/draft/` và `luanvan.*` cũ đã xóa (còn trong git và `Desktop/Adaptive-EPS_backup_2026-12-08_Thesis_truoc_don`). Dựng: `tools/build_thesis.py --lang viet|eng [--docs] [--only ...]`; bản eng: chương chưa có `_mix` thì dùng `_gemini` rồi `_claude`; ba phần hai ngôn ngữ (cảm ơn, tóm tắt, cam đoan) ghép vào `eng/draft/others/others.txt` bằng `@@INCLUDE`. Mỗi phần có `_claude`, `_gemini`, `_mix` (.txt/.docx/.pdf) cùng `<phần>.md`; mix = nền Gemini, sửa chỗ nói quá hoặc sai nguồn, humanizer chỉ khi được bảo.
+- **Bản eng (cập nhật 00:47):** không còn `luanvan_eng.*` trên đĩa (đã xóa cùng `eng/`). Lượt 50 từng dựng 30 trang, nay lỗi thời. Chương 1-6 và Tóm tắt/cảm ơn/cam đoan bản eng đều phải làm lại theo `_claude` (OVERALL) rồi `_gemini` (Gemini), THESIS hiệu chỉnh `_mix` sau đó.
+- **Bản viet:** sáu chương từ `viet/draft/chN/chN_mix.txt` + `others.txt`, 112 trang (Lượt 49 laptop), giãn dòng 1.5, không chú thích bị tách; Chương 2 có bốn hình (Hình 2.3 gộp hai khung, Lượt 46); `draft/ch2/` có bản chép hình kèm `.drawio`; mục 4.8 độ nhạy bản ngắn (Lượt 47 laptop).
+- **Vị trí file:** nhật ký này `Tracking/historychat_thesis.md`; kế hoạch chung `Documents/Shared/kehoach/KeHoach_LuanVan.md` (mỗi lần sửa ghi dd/mm/yyyy HH:MM); phản biện `Documents/Shared/phanbien/PhanBien_LuanVan.md`; quy tắc viết luận văn trong `Tracking/CLAUDE.md`.
+- **Việc của khung:** T4 (đề mục Chương 5, 6, phụ lục), T6 (rà soát cuối), T7 (nhãn chữ trong hình, tùy người dùng). Hạn 11/12 nộp, 14/12 cứng.
+- Commit: từ Lượt 40 tới nay chưa commit thay đổi nào của khung này (laptop và PC); chỉ commit khi người dùng bảo.
 
 ### VIỆC TREO (nhắc lại để không quên)
 
-1. Sửa hình SAU KHI thầy xem (người dùng chốt Lượt 13): Hình 2.2 vẽ mũi tên F_yf ngược chiều khi alpha_f > 0 (phải hướng về phía bánh đang chỉ), cùng ảnh với `Figures/main/Fig_3_Tire_force.png`; nhãn "Motor" còn trong Hình 1.1, 2.1 và các sơ đồ vòng kín Chương 3 (thuật ngữ mới là "động cơ"). Nhãn "cả chuỗi" của Hình 4.2-4.5 đã đổi (Lượt 21).
-2. Các ô [điền] của người dùng: chuyên ngành, mã ngành, ngày giao và hoàn thành nhiệm vụ, ngày sinh, nơi sinh, địa chỉ, quá trình đào tạo, tên khoa, hội đồng; công trình chưa công bố có đưa vào danh mục hay không (`pubs.txt` có một bản thảo JSTT).
-3. Phụ lục A và Bảng B.2 lấy từ `draft/v2/luanvan_v1.txt` (chưa đối chiếu hết từng ô với csv); Phụ lục B viết theo mã nguồn hiện tại, chưa chạy thử từng tên script.
-4. Đề mục Chương 5, 6 và phụ lục khác mục lục duyệt ngày 26/11 (mục lục đầy đủ ở `Documents/Thesis/temp_tracking/LuanvanTong` dòng 688-800); K5 có thể đổi bố cục Chương 1.
-5. Phản biện giả định còn chạm Chương 1-3, người dùng chưa yêu cầu: B1, B2 (mục tiêu tính từ a_y đo; bảng xác lập dùng làm mục tiêu động), B3 (Map không bù ma sát), B6 (xóa tín hiệu cảnh báo mất bám) trong `Documents/Thesis/PhanBien_LuanVan.md`.
-6. Câu lịch sử ngưỡng e_rel 5 % lên 10 % đã bỏ khỏi 4.2.3; nếu hội đồng hỏi thì trả lời đúng: ngưỡng nâng trước lần tìm cuối, cả ba bộ tìm lại.
-7. Máy: PC Python `C:/Users/Admin/anaconda3/python.exe`, laptop `C:/Users/ADMIN/anaconda3/python.exe` (DESKTOP-KH7N3BB); Word cần để dựng PDF; MATLAB R2023a có `toolbox/sldrt` (chưa kiểm giấy phép).
+1. Sửa hình SAU KHI thầy xem (người dùng chốt Lượt 13): nhãn "Motor" còn trong Hình 1.1, 2.1 và các sơ đồ vòng kín Chương 3 (thuật ngữ mới là "động cơ"). Chiều F_yf ở Hình 2.2 đã đúng (Lượt 42), nhưng phải kiểm `ch2_mix.txt` trỏ đúng ảnh mới.
+2. Các ô [điền] của người dùng: chuyên ngành, mã ngành, ngày giao và hoàn thành nhiệm vụ, ngày sinh, nơi sinh, địa chỉ, quá trình đào tạo, tên khoa, hội đồng; công trình chưa công bố có đưa vào danh mục hay không.
+3. Phụ lục A và Bảng B.2 chưa đối chiếu hết từng ô với csv; Phụ lục B chưa chạy thử từng tên script.
+4. Đề mục Chương 5, 6 và phụ lục khác mục lục duyệt ngày 26/11.
+5. Phản biện còn chạm Chương 1-3, người dùng chưa yêu cầu: B1, B2, B3, B6 trong `PhanBien_LuanVan.md`.
+6. Câu lịch sử ngưỡng e_rel 5 % lên 10 % đã bỏ khỏi 4.2.3; nếu hội đồng hỏi: ngưỡng nâng trước lần tìm cuối, cả ba bộ tìm lại.
+7. Máy: PC Python `C:/Users/Admin/anaconda3/python.exe`, laptop `C:/Users/ADMIN/anaconda3/python.exe`; Word cần để dựng PDF.
+8. Bản viet Chương 1 chưa sửa năm chỗ cố ý khác bản eng (liệt kê ở `eng/draft/ch1/ch1.md`) và các chỗ sửa nội dung của `ch1_mix` eng (‹5›, ‹34›, ‹56›, ‹64›...) nếu bản viet cũng mắc; `viet/draft/others/others.txt` còn địa chỉ JTEKT [5] cũ.
+9. Năm chỗ trống 4.2-6.7 dòng cuối trang ở bản viet (Hình 2.3, Bảng 3.3, 4.7, 5.5, B.2), không dời được mà không phá mạch.
 
 ## BẢN NÉN
 
-Nén lần cuối: Lượt 40. Bản đầy đủ trước khi nén: `Desktop/Adaptive-EPS_backup_2026-11-29_historychat_thesis_truoc_nen_luot40/` (PC); bản nén trước: `Desktop/Adaptive-EPS_backup_2026-11-29_historychat_thesis/` (laptop, Lượt 30).
+Nén lần cuối: Lượt 50. Bản đầy đủ trước khi nén: `Desktop/Adaptive-EPS_backup_2026-12-09_historychat_thesis/` (PC); các bản trước: `..._2026-11-29_historychat_thesis_truoc_nen_luot40/` (PC, Lượt 40), `..._2026-11-29_historychat_thesis/` (laptop, Lượt 30).
 
 - Lượt 1-3: đọc repo, nhật ký, md luận văn; nhận góp ý của thầy (bỏ chữ "đặt vấn đề", "lí do chọn đề tài" ở đề mục, không bỏ nội dung; chuẩn hóa thuật ngữ; lý thuyết của người khác vào chương 2, phần của mình vào chương 3 và 4; 4+5 gộp thành mô phỏng, 6 thành thực nghiệm). Người dùng ở máy công ty không vào được GitHub: gửi file kết quả lên khung chat.
 - Lượt 4-8: phân tích, đề xuất thứ tự việc; yêu cầu tách rõ lý thuyết và phần mình làm, đề mục tự nhiên, chuyên nghiệp, không đặt câu hỏi, tham khảo luận văn thạc sĩ Bách khoa; bản 7 chương bị chê quá dài. Lỗi: lần đầu không search khi được gợi ý tham khảo luận văn mẫu.
@@ -42,62 +65,13 @@ Nén lần cuối: Lượt 40. Bản đầy đủ trước khi nén: `Desktop/Ad
 - Lượt 31-32 (29/11, laptop): phân tích gộp K2 và K3 (cùng câu hỏi kết luận có vững không); chốt khung này chỉ làm phần chữ, chưa làm kế hoạch chờ người dùng.
 - Lượt 33-34 (29/11, laptop): làm T1-T3: phân loại EPS trong ch1 1.1.1 (nguồn Mehrabi, Lee 2018, JTEKT), viết lại Chương 1 (1.1-1.4 gồm ba khoảng trống, 1.5 mục tiêu, 1.6 phạm vi, 1.7 phương pháp, 1.8 đóng góp đặt ngay trước cấu trúc, 1.9 cấu trúc); B1, B2, B3, B6, B9, B16 viết vào các mục liên quan; đối tượng nghiên cứu chuyển lên trước đóng góp.
 - Lượt 35 (29/11, laptop): tái cấu trúc luận văn theo thư mục chương (`draft/<thư mục>/<tên>.md .txt .docx .pdf`), xóa bản tạm `_vx`, `Verification/`, `image_to_add/`, `temp_tracking/`, các bản luận văn cũ; gom tài liệu phụ vào `others`; quy tắc viết luận văn gộp vào `Tracking/CLAUDE.md`; xóa script dựng cũ; `luanvan.txt` ghép ra trùng khít bản trước.
+- Lượt 36-39 (29/11, laptop): zip 21 bản sao lưu của laptop vào `backup/Adaptive-EPS_backups_laptop_den_2026-11-29.zip` (61.6 MB, kiểm SHA-256; bản sao lưu PC không có trong zip); dọn `Documents/Shared/` thành `kehoach/` (QuyChuan_PhuongPhap.md, KeHoach_SSW.txt, KeHoach_DoNhay_K2K3.md, KeHoach_LuanVan.md), `phanbien/PhanBien_LuanVan.md`, `quytac/JSTT_Rules.md`, `tiendo/TienDo.md` (tóm tắt 17 + 13 file đã xóa); References.txt vào `draft/others/others.md`; comment trong code còn nhắc tên file cũ. Commit trên laptop (Lượt 39, chưa push lúc đó).
+- Lượt 40 (29/11, PC): tìm lại file của khung sau khi gom md; nén nhật ký lần trước.
+- Lượt 41-42 (03-04/12, PC, chỉ đọc và trả lời): đánh giá hiện trạng theo mtime (việc 01-03/12 ở ch1-ch3 do người dùng và khung khác làm); trả lời `Reading_note_c2.txt`: bỏ câu dẫn liệt kê mục lục, Hình 2.2 mới đúng chiều F_yf (nhưng `ch2_mix.txt` còn trỏ ảnh cũ), đề xuất viết lại đoạn trọng số giá trị đặt 2.7.2 theo bốn ý; lưu ý dấu sai lệch Ch2 (y_sp - y) ngược e_T = T_s - T_ref ở Ch3.
+- Lượt 43-46 (04/12, PC): ghép phần đầu + `ch1_mix` + `ch2_mix` thành luận văn tạm (35 trang, script scratchpad); bỏ khung vết tiếp xúc màu xám trong hình Chương 2 (`tools/make_fig_thesis_ch2_eqs_drawio.py`), chép hình Chương 2 kèm `.drawio` vào `draft/ch2/`; gộp Hình 2.3 và 2.4 thành một hình hai khung xếp dọc `Hinh_2_canh_tay_don` ((a) góc trượt rất nhỏ, (b) lớn hơn, có Delta), sửa câu 31-33, 39 của `ch2_mix`, Hình 2.5 thành 2.4; luận văn 34 trang. Sao lưu: `Desktop/Adaptive-EPS_backup_2026-12-04_truoc_bo_khung_vet/`, `..._truoc_gop_hinh23_24/`.
+- Ngoài nhật ký này (06-08/12, laptop và khung khác): laptop dựng sáu chương 112 trang; người dùng tách `Documents/Thesis/viet/` và `eng/` (08/12); khung COMMON (Lượt 343-349) dựng `eng/` với `abstract_mix`, `phan_mo_dau_mix`, `ch1_claude`; Gemini viết `ch1_gemini` (09/12 00:23).
 
 ## NHẬT KÝ NGUYÊN VĂN
-
-### Lượt 36 (2026-11-29, laptop) - Người dùng: "gom hết backup từ trước đến giờ, zip thành một file sao cho nhẹ nhất mà vẫn đủ khi unzip, tạo thư mục backup trong repo, copy zip vào; xong commit và push hết mọi thay đổi"
-- `backup/Adaptive-EPS_backups_laptop_den_2026-11-29.zip` (61.6 MB, deflate mức 9, mở được bằng Windows): 21 bản sao lưu `Desktop/Adaptive-EPS_backup*` của LAPTOP (339 file, 74.5 MB, kiểm SHA-256 từng file khớp). Bản sao lưu trên PC (Desktop máy PC) KHÔNG có trong zip này. LZMA chỉ nhỏ thêm khoảng 3 MB mà Windows không mở được nên không dùng. Bản gốc trên Desktop giữ nguyên.
-- Commit toàn bộ thay đổi trong repo (gồm file của các khung khác) bằng `tools/sync_repo.sh`.
-
-### Lượt 37 (2026-11-29, laptop) - Người dùng: "cấu trúc lại folder shared, bỏ cái không dùng, ba folder kế hoạch, phản biện, tiến độ, gom md và file theo logic đó, outdate thì xóa"; trả lời: chuyển file K2K3 ngay; xóa và ghi tóm tắt tiến độ; gom quy chuẩn và phương pháp vào một md, phản biện gộp vào file md trong Documents (Thesis), tài liệu tham khảo chuyển vào draft/others
-- `Documents/Shared/` còn: `kehoach/` (QuyChuan_PhuongPhap.md = QuyChuan.txt + PhuongPhap_TimThamSo.txt nguyên văn trong hai khối text; KeHoach_SSW.txt; KeHoach_DoNhay_K2K3.md) và `tiendo/TienDo.md` (tóm tắt 17 file kế hoạch đã xóa). Không tạo folder phanbien vì PhanBien.txt đã gộp (nguyên văn) vào cuối `Documents/Thesis/PhanBien_LuanVan.md`.
-- References.txt chép nguyên văn vào `draft/others/others.md` (giữ quy tắc bốn file mỗi thư mục).
-- Cập nhật `Tracking/CLAUDE.md` (cây thư mục, đường dẫn quy chuẩn, ghi chú các file đã xóa), đường dẫn K2K3 trong `KeHoach_LuanVan.md` và `ch4.md`. Comment trong code vẫn nhắc tên file cũ (không sửa). Khung độ nhạy cần được báo đường dẫn mới. Chưa commit.
-
-### Lượt 38 (2026-11-29, laptop) - Người dùng: "quét repo, move tất cả những file có tính chất tương tự như kế hoạch, rule, bỏ vào shared"; trả lời: chỉ chuyển JSTT_Rules (CLAUDE.md giữ ở Tracking/); chuyển kế hoạch và phản biện của luận văn (tài liệu PIL giữ ở PIL/docs); ghi chú cũ xóa và tóm tắt vào TienDo
-- Chuyển: `Documents/Shared/quytac/JSTT_Rules.md`, `Shared/kehoach/KeHoach_LuanVan.md`, `Shared/phanbien/PhanBien_LuanVan.md`.
-- Xóa 13 file (bảy `Notes/Controllers/DieuKhien_*.txt`, KeHoach_Map2_Dense.md, Paper/Outline/dan_y_04, 05, history 3D_modelling_plan.txt và MAPPID_LAPTOP.md, tools/handoff README); tóm tắt thêm vào `Shared/tiendo/TienDo.md`. Cập nhật đường dẫn trong CLAUDE.md, kế hoạch luận văn, draft md; quy tắc đặt file kế hoạch bộ điều khiển mới nay là `Documents/Shared/kehoach/DieuKhien_<Ctrl>.md`. Comment trong code và json vẫn nhắc tên file cũ. Giữ: PIL/docs, `LyThuyet_Map.txt`, Outline 00-06, nhật ký, draft/*.md. Chưa commit.
-
-### Lượt 39 (2026-11-29, laptop) - Người dùng: "commit đi"
-- Commit toàn bộ thay đổi của Lượt 37, 38 (dọn và gom `Documents/Shared`), gồm cả nhật ký khung độ nhạy đang sửa. Chỉ commit, chưa push. Lượt 40 phải nén nhật ký (nén lần cuối: Lượt 30).
-
-### Lượt 40 (2026-11-29, PC) - Người dùng: "đọc lại repo, tôi đã move các file md về 1 thư mục share rồi, tìm lại file history và md của bạn"
-- Tìm lại: nhật ký ở `Tracking/historychat_thesis.md`; kế hoạch Chương 4 ở `Documents/Thesis/draft/ch4/ch4.md` (nội dung `draft/ch4/ch4.txt`); kế hoạch luận văn và phản biện đã nằm ở `Documents/Shared/kehoach/` và `Documents/Shared/phanbien/`. Không có bản md riêng nào khác của khung này.
-- Nén nhật ký: Lượt 40 - 30 = 10, đã nén trong lượt này (Lượt 26-35 vào BẢN NÉN, giữ nguyên văn Lượt 36-40, hợp nhất TRẠNG THÁI, VIỆC TREO giữ nguyên). Sao lưu trước khi nén: `Desktop/Adaptive-EPS_backup_2026-11-29_historychat_thesis_truoc_nen_luot40/`.
-- Lưu ý: các ghi chép PC của phiên 27-28/11 (ch4 bản PC, quyết định 4.8, dựng C1-C4) đã được bản laptop gom vào BẢN NÉN ở Lượt 16-24; không có nhật ký PC riêng cần đọc lại.
-
-### Lượt 41 (2026-12-03 23:48, PC) - Người dùng: "đọc và đánh giá lại tôi đang làm gì, đang làm tới đâu, dựa theo thời gian modify file và time trong nhật ký để xác định status"
-
-- Chỉ đọc, không sửa file luận văn. Kết luận: nhật ký này KHÔNG ghi gì từ 29/11 đến nay, nên việc 01-03/12 không thuộc khung này trong nhật ký; các file `draft/ch1|ch2|ch3/*_claude|_gemini|_mix.txt` và `Reading_note_c1/c2.txt` (02-03/12) do người dùng làm, khung ghi là COMMON hay ROBUST/VERIFY_P2 tùy file.
-- Hiện trạng theo mtime: `luanvan.pdf` 02/12 23:27, `luanvan.txt` 03/12 00:13 (txt mới hơn pdf, chưa dựng lại); ch1 mới nhất `ch1_mix.txt` 03/12 23:03 (sau reading note c1 22:55); ch2 `Reading_note_c2` 03/12 23:20 nhận xét bản mix 00:13; ch3 chưa có reading note, `ch3_mix.txt` 03/12 00:30.
-- Kế hoạch `KeHoach_LuanVan.md` cập nhật 02/12 23:20 nhưng mục 3 vẫn ghi K3 "chưa chạy" trong khi nhật ký ROBUST ghi K3-7 xong 02/12 01:42: cần sửa. K1 (PIL, 5.2) hạn 03/12 tối, chưa thấy sửa trong nhật ký VERIFY_P2 (lượt mới nhất 03/12 22:19).
-- Việc của khung này còn mở: ghép Chương 1 mới và các chương chọn bản mix vào `luanvan.*`; Tóm tắt, Abstract; rà soát cuối; ch6 còn câu PIL cũ (COMMON Lượt 309). Hạn: 04/12 quyết định 5.2 và ghép; 11/12 nộp; 14/12 hạn cuối.
-- Chưa commit.
-
-### Lượt 42 (2026-12-04, PC) - Người dùng: "đánh giá và trả lời cho tôi các note trong Reading_note_c2.txt, chưa sửa gì"
-
-- Chỉ trả lời, không sửa file. (1) Dẫn nhập câu 1-3 của `ch2_mix.txt`: đồng ý bỏ câu 1 (liệt kê lại mục lục); câu 3 nói "phần điều chỉnh của luận văn ở Chương 3" là ý thầy yêu cầu tách lý thuyết người khác và phần của mình, đề xuất giữ một câu hoặc chuyển vào 1.9; nếu bỏ hết thì bỏ đồng loạt ở các chương khác cho thống nhất.
-- (2) Hình 2.2 mới `Figures/main/Fig_3_Tire_force.png` (03/12 23:10): đúng; F_yf vuông góc mặt phẳng bánh và hướng về phía bánh đang chỉ khi alpha_f > 0, khớp PT (2.5) và Rajamani (đã đo: hướng mũi tên khoảng 115°, mặt phẳng bánh khoảng 27°). Việc treo 1 về chiều F_yf coi như xong phần hình. Nhưng `ch2_mix.txt` vẫn trỏ `Documents/Thesis/figures/Hinh_2_3_Tire_force.png` (13/11, ảnh cũ, khác file); `Fig_3_Tire_force.pdf` còn bản 06/11.
-- (3) Đoạn trọng số giá trị đặt ở 2.7.2 (câu 69-74): khó hiểu vì chỉ nêu "vọt xung điều khiển" mà không giải thích; đề xuất viết lại theo bốn ý (giá trị đặt đổi theo bậc, đạo hàm của bậc là xung lớn; c = 0 thì khâu vi phân chỉ thấy đầu ra đo vốn biến thiên liên tục nhờ quán tính; P và I vẫn nhận đủ sai lệch nên độ chính xác xác lập và khả năng khử nhiễu tải không đổi; lý do riêng của luận văn về T_ref lượng tử để ở 3.4.2). Lưu ý dấu sai lệch ở Ch2 (y_sp - y) ngược với e_T = T_s - T_ref ở Ch3.
-
-### Lượt 43 (2026-12-04, PC) - Người dùng: "hiện tại c11 và 2 đã xong, bạn ghép thành luận văn trước 2 chương đó với abstract và mục lục trước"
-- Dựng bằng script tạm (scratchpad `ghep12.py`, dùng hàm của `tools/build_thesis.py`): phần đầu (bìa đến danh mục ký hiệu, gồm Tóm tắt, Abstract, mục lục) + `ch1_mix.txt` + `ch2_mix.txt`, bỏ số câu ‹n›; đánh lại số tài liệu theo thứ tự trích. Ra `Documents/Thesis/luanvan.*`, 35 trang, Word 0 vấn đề; đã xem từng trang, không còn ký hiệu số câu. Không sửa file nguồn trong draft. Chưa kèm danh mục tài liệu tham khảo (chỉ ghép đúng phần người dùng nêu; Lời cam đoan có nhắc danh mục này). Danh mục viết tắt, ký hiệu còn mục của Chương 3-6. Chưa commit.
-
-### Lượt 44 (2026-12-04, PC) - Người dùng: "trong 3 hình có cái này, bỏ cái khung bo tròn màu xám đi, gen lại bản mix và luanvan pdf, đồng thời trong draft, copy hình của chương đó bỏ vào thư mục ch<> luôn, kể cả file drawio"
-- Bỏ khung vết tiếp xúc ở ba chỗ (Hình 2.3 một, Hình 2.4 hai) trong `tools/make_fig_thesis_ch2_eqs_drawio.py` (script do khung COMMON viết, Lượt 322); sinh lại hai `.drawio` và hai PNG `_drawio`. Bản MATLAB (không dùng trong luận văn) giữ nguyên.
-- Dựng lại `ch2_mix.docx/.pdf` (11 trang, 0 vấn đề, chữ không đổi) và `luanvan.docx/.pdf` (35 trang, 0 vấn đề).
-- Chép vào `draft/ch2/`: Hinh_2_2_Column.png + Fig_2_Column.drawio; Fig_3_Tire_force.png/.drawio; Hinh_2_PT211_canh_tay_don_drawio.png + .drawio; Hinh_2_PT212_vat_ly_drawio.png + .drawio; Hinh_2_Caster_thuc.png + Hinh_2_Caster.drawio (drawio này là bản vẽ sơ đồ, ảnh thực sinh bằng MATLAB `tools/make_fig_thesis_ch2_trail.m`).
-- Sao lưu trước khi sửa: `Desktop/Adaptive-EPS_backup_2026-12-04_truoc_bo_khung_vet/`. Chưa commit.
-
-### Lượt 45 (2026-12-04, PC) - Người dùng: "bạn thấy ta nên gộp hình 2.3 và 2.4 không, sao tôi thấy trùng lặp quá, nếu gộp thì làm ntn"
-- Chỉ trả lời, không sửa file hình hay chữ. Đề xuất gộp thành một Hình 2.3 hai khung xếp dọc, thẳng cột P và A: (a) góc trượt rất nhỏ, (b) góc trượt lớn hơn; mỗi khung có F_y, t_p, e_c, e_c+t_p; khung (b) thêm Delta; bỏ công thức (2.12) in trong hình, hai dòng mô tả và dòng sgn. Chữ: sửa câu 33, 36, 39, 40; Hình 2.5 thành 2.4 (chỉ ch2_mix nhắc). Chờ người dùng đồng ý.
-
-### Lượt 46 (2026-12-04, PC) - Người dùng: "đồng ý, gộp đi, gen lại bản mix và luanvan pdf"
-- Viết lại `tools/make_fig_thesis_ch2_eqs_drawio.py` chỉ sinh `Hinh_2_canh_tay_don.drawio` và `_drawio.png`: hai khung xếp dọc (a) góc trượt rất nhỏ, (b) lớn hơn; thẳng cột P, A; mỗi khung có F_y, t_p, t_0, e_c, e_c+t_p, T_z; khung (b) có Delta.
-- `ch2_mix.txt`: sửa câu 31-33 (dẫn Hình 2.3), câu 39; bỏ hai khối hình cũ, thêm một khối đặt sau câu 39 (nhãn ‹40›, số ‹36› không còn); Hình 2.5 thành 2.4.
-- Dựng lại `ch2_mix` (11 trang) và `luanvan` (34 trang), Word 0 vấn đề, đã xem trang có hình.
-- `draft/ch2/`: thay bốn bản chép PT211, PT212 bằng bản chép hình gộp. Bốn file PT211, PT212 trong `figures/` giữ lại, không còn dùng. Sao lưu: `Desktop/Adaptive-EPS_backup_2026-12-04_truoc_gop_hinh23_24/`. Chưa commit.
-
 
 ### Lượt 47 (2026-12-05 09:00-09:20, laptop) - Người dùng: "đọc lịch sử, xem pc đã làm gì, update context"; "bản của pc là latest... không sửa file nào"; "có cần bản độ nhạy không?"; "ok làm bản ngắn, viết mục độ nhạy cho chương 4, ghép vào luận văn luôn"
 - Đọc: laptop kéo main tới `80b20a6` (bản PC là chuẩn). Bản trình thầy ghép từ `draft/chN/chN_mix.txt` + `others.txt` bằng `tools/build_thesis.py --docs` (bỏ số câu, bỏ trang nhiệm vụ). Lỗi của tôi: lần đọc đầu đã ghi nhật ký khi người dùng chỉ bảo đọc; đã hoàn lại.
@@ -125,3 +99,27 @@ Nén lần cuối: Lượt 40. Bản đầy đủ trước khi nén: `Desktop/Ad
 - `others.txt`: viết lại Tóm tắt và Abstract theo sáu góp ý của thầy (xem `draft/abstract/abstract.md` bảng góp ý và cách xử lý); thêm số 15.1 µs trong chu kỳ 1 ms (5.2.2) và 0.025-0.029 g (5.1.4, sau nhận dạng độ cứng lốp) vào câu 8 gộp; "Map thuần" chỉ dùng ở hai đoạn này. Bỏ khối `@@SECTION plain` (trang "Công trình được hoàn thành tại"), sau bìa là Lời cảm ơn (trang i). Tiếng Việt 368 từ (trước 324), tiếng Anh 262 từ (trước 249), vượt mức 250: ghi ở md.
 - Thư mục mới `draft/abstract/` (ngoại lệ của quy tắc bốn file, người dùng yêu cầu): `abstract.txt` (BẢN CHÉP đánh số câu, sinh bằng scratchpad `num_abs.py` từ `others.txt`), `abstract.md`, `abstract.docx`, `abstract.pdf`. Nguồn thật vẫn là `others.txt`; sửa xong phải sinh lại thư mục này. Xóa PDF tạm `others/tomtat_danhso.pdf` (của tôi, đã thay bằng thư mục mới).
 - Dựng lại `luanvan` (112 trang, Word 0 vấn đề, 0 chú thích bị tách; bìa rồi Lời cảm ơn) và `others`. Sao lưu: `Desktop/Adaptive-EPS_backup_2026-12-06_truoc_sua_tomtat/`. `KeHoach_LuanVan.md` mục 7 thêm dòng 06/12 19:50. Chưa commit. Không động tới file chưa theo dõi của người dùng (`GopYCuaThay.txt`, `ch1_eng.txt`, `tomtat_gemini.txt`).
+
+### Lượt 50 (2026-12-09 00:20-00:35, PC) - Người dùng: "đọc repo để viết cách viết luận văn, kiểm tra lại ch1 do gemini viết và dùng humanizer để chỉnh sửa lại, tạo ra bản mix và ghép vô luanvan_eng"
+- Hiểu "đọc repo để viết cách viết luận văn" là nắm quy ước viết bản eng (CLAUDE.md, `eng/draft/ch1/ch1.md`, `KeHoach_SkillVanPhong.md`, nhật ký COMMON Lượt 343-349, Gemini, HUMANIZER), không viết tài liệu hướng dẫn mới.
+- Kiểm `ch1_gemini.txt` với `ch1_claude.txt` (đã đối chiếu nguồn): sửa nội dung 12 chỗ (‹5› lighter theo [4], ‹27›, ‹34› "over-steer" sai thuật ngữ, ‹37› high-friction road, ‹56›/‹73› robustness theo [15], ‹64› disturbance observer trong mọi phương án của [7], ‹87›, ‹94› helps to eliminate, ‹95›, ‹99› bỏ "real-time", ‹112› tire stiffness, ‹113› bỏ "Hand-written"); bảng chi tiết ở `eng/draft/ch1/ch1.md`.
+- Humanizer (skill `humanizer:humanizer`, ngoại lệ luận văn theo KeHoach_SkillVanPhong): bỏ Moreover, furthermore, Taken together, By contrast, Even so, More broadly, Conversely, Subsequently, Motivated by, merits, resolve; tách câu dồn dấu chấm phẩy và dấu hai chấm mở danh sách; giữ gạch nối trong thuật ngữ, nhãn đậm, bị động có chủ ý.
+- Tạo `eng/draft/ch1/ch1_mix.txt` (không sửa `_gemini`, `_claude`); script scratchpad `check_mix.py` xác nhận 132 nhãn, trích dẫn, tham chiếu mục, dòng bảng và hình khớp bản Gemini. Dựng `ch1_mix.docx/.pdf` (11 trang, số tài liệu theo bản ghép, scratchpad `mix_render.py`) và `luanvan_eng.txt/.docx/.pdf` bằng `build_thesis.py --lang eng --docs` (30 trang, Word 0 vấn đề, không còn ‹›, đã xem trang Hình 1.1 và Bảng 1.1, chú thích không tách).
+- Cập nhật `eng/draft/ch1/ch1.md`. Không sửa `KeHoach_LuanVan.md`. Nén nhật ký trong lượt này (50 - 40 = 10): Lượt 36-46 vào BẢN NÉN, giữ nguyên văn Lượt 47, 48, 49, 49, 50; sao lưu `Desktop/Adaptive-EPS_backup_2026-12-09_historychat_thesis/`. Chưa commit.
+
+### Lượt 51 (2026-12-09 00:36-00:40, PC) - Người dùng: "bạn có file md tracking riêng không, chưa có thì viết cho đầy đủ, để tôi tiếp tục khung chat này bằng 1 khung chat khác, kèm prompt"
+- Bổ sung mục BÀN GIAO vào đầu TRẠNG THÁI (vai trò, quy tắc, lệnh, hiện trạng) và đưa prompt trong chat.
+- Phát hiện một khung khác đang viết lại `eng/` (sao lưu 00:31, gỡ `_gemini`, `_mix` của ch1 và abstract); không động vào file của họ. Chưa commit.
+
+### Lượt 52 (2026-12-09 00:41-00:47, PC) - Người dùng: "cập nhật lại historychat_thesis.md theo hiện trạng, tôi đang kêu khung kia làm bản claude, việc của bạn là hiệu chỉnh sau khi gemini làm xong thôi"
+- Đọc `historychat_overall.md` (Lượt 1-3: viết lại ch1, ch2, abstract; Lượt 3 xóa toàn bộ `eng/` lúc 00:44 không sao lưu) và đo đĩa: `eng/` nay chỉ có `phan_mo_dau_claude.txt` và `abstract_claude.txt` (00:46).
+- Ghi vào nhật ký này: vai trò mới (THESIS chỉ làm `_mix` sau khi Gemini xong), hiện trạng `eng/`, và đánh dấu các kết luận cũ về `ch1_mix`, `luanvan_eng` 30 trang là lỗi thời. Không sửa file nào khác, không dựng, không commit.
+- Nén: chưa đến hạn (Lượt 52 - Nén lần cuối Lượt 50 = 2).
+
+### Lượt 53 (2026-12-09 00:58-01:05, PC) - Người dùng: "gemini đã xong, xem có bị viết quá gì không, dùng humanizer kiểm tra bản tiếng Anh, sửa cho tự nhiên, làm bản mix, gen luanvan_eng gồm phần mở đầu và abstract; xong commit và push hết, push xong kiểm tra đã lên remote rồi shutdown máy"
+- Đọc lượt mới nhất: OVERALL Lượt 4 (viết lại `phan_mo_dau_claude` chỉ tiếng Anh, khớp từng câu bản Việt; `abstract_claude` mới), Gemini Lượt 14 (chỉ viết `abstract_gemini`, không làm phần mở đầu).
+- Kiểm `abstract_gemini` với `viet` ch4 ‹181›, ‹226›, ‹227› và ch5 ‹117›, ‹124›, ‹127›: số đúng. Chỗ nói chưa chuẩn: "A steeper map weakens" (sửa "would weaken"), "three separate scenarios" (thành "new", tức không dùng khi chỉnh), "quieter but not more accurate in every case" (thành "quieter in all three but less accurate in the weaving one", đúng ‹227›). Humanizer (skill `humanizer:humanizer`): không có tương phản giả, câu chốt, gạch dài; giữ gạch nối thuật ngữ. `check_repeat.py` chỉ còn "body" (thuật ngữ). 248 từ.
+- Tạo `eng/draft/abstract/abstract_mix.txt/.docx/.pdf` (1 trang, 0 vấn đề); sửa `abstract.md`. Không làm `phan_mo_dau_mix` vì không có bản Gemini (công cụ tự lùi về `_claude`).
+- `eng/draft/others/` không còn (OVERALL xóa): chép `others.txt`, `others.md` từ `Desktop/Adaptive-EPS_backup_2026-12-09_eng_truoc_viet_lai/`, đổi ba dòng `@@INCLUDE` sang chỉ tiêu đề tiếng Anh. Dựng `build_thesis.py --lang eng --docs --only others,luanvan`: `luanvan_eng.*` 13 trang, 0 vấn đề, không sót nhãn, không có chữ Tran.
+- Commit, push toàn bộ thay đổi trong repo bằng `tools/sync_repo.sh` (gồm cả các thư mục `Documents/Thesis/eng/`, `viet/` chưa từng vào git, submodule `humanizer` đã stage sẵn, nhật ký các khung khác); kiểm remote rồi tắt máy theo lệnh.
+

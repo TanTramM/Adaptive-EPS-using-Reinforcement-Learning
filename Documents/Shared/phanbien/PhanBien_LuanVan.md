@@ -63,7 +63,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 
 ### A3. Họ tên và tên đề tài
 - **CẬP NHẬT 2026-11-20 (Lượt 16):** thầy chốt tên tiếng Việt là phương án 1 ("Điều khiển trợ lực lái điện cột lái theo mô-men lái mục tiêu khi hệ số bám mặt đường thay đổi") và bảo chỉnh tên tiếng Anh. Luận văn đã dùng tên mới ở bìa và trang nhiệm vụ; tên tiếng Anh là bản dịch sát tên Việt do mình đề xuất, chờ thầy duyệt. Gạch đầu dòng dưới đây về tên đề tài cũ không còn đúng; vấn đề họ tên vẫn còn.
-- Bìa, lời cam đoan, danh mục công trình và lý lịch ghi "Trần Minh Tân". Ghi chú làm việc gần đây ghi họ "Trầm". Cần đối chiếu căn cước hoặc quyết định giao đề tài rồi sửa thống nhất mọi chỗ.
+- ĐÃ SỬA 08/12/2026: họ của học viên là Trầm (tiếng Anh Tram), không phải Trần. Bìa, lời cam đoan, danh mục công trình và lý lịch đã đổi theo; người dùng xác nhận.
 - Tên trên bìa ("Trợ lực lái điện cột lái với nhánh phản hồi mô-men ghép song song bản đồ trợ lực") khác tên đăng ký, vốn có "học tăng cường". Nếu đơn điều chỉnh tên (hạn 27/11) chưa được duyệt, hội đồng sẽ hỏi.
 
 ---

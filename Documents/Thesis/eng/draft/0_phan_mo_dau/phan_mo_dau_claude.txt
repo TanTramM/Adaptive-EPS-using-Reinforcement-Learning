@@ -1,0 +1,26 @@
+@@SECTION front
+@@H ACKNOWLEDGEMENTS
+
+I would like to express my deep gratitude to Dr. Phung Thanh Huy, who directly supervised me, set the direction of the research and gave me comments throughout the work on this thesis.
+
+I would like to thank the lecturers of Ho Chi Minh City University of Technology, Vietnam National University Ho Chi Minh City, for teaching me and for providing the conditions for my studies. I would also like to thank my family and friends, who encouraged me while I was studying and completing this thesis.
+
+@@R Student
+
+@@SP 3
+
+@@R Tram Minh Tan
+
+@@H DECLARATION
+
+I declare that this thesis is my own research work, carried out under the supervision of Dr. Phung Thanh Huy. The simulation results and data presented in the thesis are truthful and were produced by me, except for the measurements from the public dataset cited in Chapter 5. The formulas and parameters taken from published sources are fully cited in the list of references, and every value that I chose myself is clearly stated as a choice of this thesis. Part of the content of this thesis appears in a manuscript written jointly by my supervisor and me (see the list of scientific publications at the end of the thesis).
+
+I take full responsibility for this declaration.
+
+@@R Ho Chi Minh City,                    2026
+
+@@R Student
+
+@@SP 3
+
+@@R Tram Minh Tan

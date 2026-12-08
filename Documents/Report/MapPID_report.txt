@@ -1,7 +1,7 @@
 ========================================================================================================================
 Over-assist mitigation in column-type electric power steering: assist map versus PID torque feedback (progress report, 2026-10-10)
 ========================================================================================================================
-Master thesis progress report, HCMUT. Student: Tran Minh Tan. Supervisor: Dr. Phung Thanh Huy. This report summarizes the model, the evaluation method, the two controllers that are planned for a first paper (an assist map, Map, which is the industrial baseline, and a PID controller that tracks a reference steering torque; PI is shown as the intermediate step), the results obtained so far and the open issues. All numbers are generated from the simulation result files; the code is in MATLAB/Simulink R2023a.
+Master thesis progress report, HCMUT. Student: Tram Minh Tan. Supervisor: Dr. Phung Thanh Huy. This report summarizes the model, the evaluation method, the two controllers that are planned for a first paper (an assist map, Map, which is the industrial baseline, and a PID controller that tracks a reference steering torque; PI is shown as the intermediate step), the results obtained so far and the open issues. All numbers are generated from the simulation result files; the code is in MATLAB/Simulink R2023a.
 
 ------------------------------------------------------------------------------------------------------------------------
 1. Problem

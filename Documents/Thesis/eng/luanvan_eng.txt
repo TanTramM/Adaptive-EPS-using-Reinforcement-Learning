@@ -1,0 +1,173 @@
+============================================================================================================================================================================================
+AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS
+============================================================================================================================================================================================
+
+@@SECTION cover
+@@BORDER
+@@SP 1
+@@C14 VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY
+@@CB14 HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY
+@@SP 4
+@@C14 TRAM MINH TAN
+@@SP 3
+@@TITLE16
+@@SP 2
+@@L13 Major: [to be filled in from the thesis assignment decision]
+@@L13 Major code: [to be filled in from the thesis assignment decision]
+@@SP 1
+@@CB14 MASTER'S THESIS
+@@SP 4
+@@C13 HO CHI MINH CITY, December 2026
+
+@@SECTION front
+@@H ACKNOWLEDGEMENTS
+
+I would like to express my deep gratitude to Dr. Phung Thanh Huy, who directly supervised me, set the direction of the research and gave me comments throughout the work on this thesis.
+
+I would like to thank the lecturers of Ho Chi Minh City University of Technology, Vietnam National University Ho Chi Minh City, for teaching me and for providing the conditions for my studies. I would also like to thank my family and friends, who encouraged me while I was studying and completing this thesis.
+
+@@R Student
+
+@@SP 3
+
+@@R Tram Minh Tan
+
+@@H ABSTRACT
+
+In column-type electric power steering (C-EPS), a conventional controller reads assist torque from a map of torsion-bar torque and vehicle speed. Because it has no target steering torque, the map offsets only part of the drop in road reaction torque when tire–road friction falls. A steeper map would weaken closed-loop stability and amplify sensor noise, so on slippery roads the motor still supplies excess assist. This thesis proposes MapPID, which places a proportional–integral–derivative (PID) branch in parallel with the existing map and lead–lag compensator to pull torsion-bar torque toward a target. That target comes from measured vehicle speed and lateral acceleration, so no friction estimate is needed. On a nonlinear model of the steering column, tires and vehicle body, the plain Map, PID and MapPID were tuned under one rule that balances tracking error against assist-torque noise. In three new scenarios with noisy sensors, MapPID reduced the tracking error of Map by a factor of 3.5 to 6.5, although its noise was higher. Compared with PID alone, MapPID was quieter in all three but less accurate in the weaving one. All three controllers ran in real time on a microcontroller (longest step 15.1 µs in a 1 ms period) with the same tracking-error ranking as in simulation. Dry-road data from one car support the tire and body model once tire stiffness is identified (root-mean-square lateral-acceleration error 0.025 to 0.029 g). Because the column, saturated tires and low friction remain unvalidated, these conclusions apply to a single simulated vehicle.
+
+@@H DECLARATION
+
+I declare that this thesis is my own research work, carried out under the supervision of Dr. Phung Thanh Huy. The simulation results and data presented in the thesis are truthful and were produced by me, except for the measurements from the public dataset cited in Chapter 5. The formulas and parameters taken from published sources are fully cited in the list of references, and every value that I chose myself is clearly stated as a choice of this thesis. Part of the content of this thesis appears in a manuscript written jointly by my supervisor and me (see the list of scientific publications at the end of the thesis).
+
+I take full responsibility for this declaration.
+
+@@R Ho Chi Minh City,                    2026
+
+@@R Student
+
+@@SP 3
+
+@@R Tram Minh Tan
+
+@@TOC TABLE OF CONTENTS
+
+@@LOF LIST OF FIGURES
+
+@@LOT LIST OF TABLES
+
+@@H LIST OF ABBREVIATIONS
+
+@@TAB
+Abbreviation | Meaning
+ANFIS | Adaptive Neuro-Fuzzy Inference System
+BP | Back Propagation (neural network)
+C-EPS | Column-type Electric Power Steering, in which the assist motor is mounted on the steering column
+CALIB | Name of the 140 s calibration scenario used to select controller parameters
+ECU | Electronic Control Unit
+EPS | Electric Power Steering
+ESC | Electronic Stability Control
+FHWA | Federal Highway Administration (United States)
+HIL | Hardware-in-the-Loop
+JKK | Vehicle Industry Research Center of Széchenyi István University, publisher of the Golf data set
+JND | Just Noticeable Difference, the smallest difference that a driver can perceive
+Map | Controller formed by the assist map and the lead–lag compensator
+MapPID | Controller that keeps Map unchanged and adds a parallel PID branch
+MIL | Model-in-the-Loop, the controller runs as a Simulink model inside the simulation loop
+NRMSE | Normalized Root Mean Square Error, the RMS error divided by the RMS value of the measurement
+OBD-II | On-Board Diagnostics, the standard diagnostic port of a car
+PCHIP | Piecewise Cubic Hermite Interpolating Polynomial that preserves monotonicity
+PID | Proportional–Integral–Derivative
+PIL | Processor-in-the-Loop, the controller code runs on a real processor inside the simulation loop
+RL | Reinforcement Learning
+RMS | Root Mean Square
+RT | Real Time, the real-time mode with the microcontroller in the loop
+SLIP, STEADY, WEAVE | Names of the three 100 s evaluation scenarios: speed and friction changes, steady cornering, continuous steering
+UART | Universal Asynchronous Receiver-Transmitter, an asynchronous serial interface
+
+@@H LIST OF SYMBOLS
+
+@@TAB
+Symbol | Meaning | Unit
+$\theta_1$ | Steering wheel angle, the input set by the driver | rad
+$\theta_2$ | Angle of the lower steering shaft | rad
+$K$ | Torsion bar stiffness | N·m/rad
+$J_{col}$ | Equivalent inertia of the steering column | kg·m²
+$C_{col}$ | Damping coefficient of the steering column | N·m·s/rad
+$T_f$ | Amplitude of the dry friction of the steering column | N·m
+$n_{st}$ | Ratio from the lower steering shaft to the front wheel angle | –
+$T_s$ | Torsion-bar torque | N·m
+$T_a$ | Assist torque of the assist motor | N·m
+$T_r$ | Road reaction torque referred to the steering shaft | N·m
+$T_{ref}$ | Target steering torque | N·m
+$e_T$ | Torque tracking error, $e_T=T_s-T_{ref}$ | N·m
+$T_{a,cmd}$ | Assist torque command of the controller | N·m
+$T_{a,lim}$ | Command after the assist limit, sent to the assist motor | N·m
+$T_{a,max}$ | Assist torque limit | N·m
+$T_{s,m}$, $v_m$, $a_{y,m}$ | Measured $T_s$, $v$, $a_y$ (with noise, quantization and update period) | as the original quantity
+$v$ | Longitudinal speed of the vehicle | m/s
+$\mu$ | Tire–road friction coefficient | –
+$a_y$ | Lateral acceleration of the vehicle | m/s²
+$\beta$ | Sideslip angle of the vehicle body | rad
+$\gamma$ | Yaw rate of the vehicle | rad/s
+$\delta_f$ | Front wheel steering angle | rad
+$\alpha_f$, $\alpha_r$ | Slip angles of the front and rear axles | rad
+$m$ | Vehicle mass | kg
+$I_z$ | Yaw moment of inertia of the vehicle | kg·m²
+$F_{yf}$, $F_{yr}$ | Lateral forces of the front and rear axles | N
+$C_{\alpha f}$, $C_{\alpha r}$ | Cornering stiffnesses of the front and rear axles | N/rad
+$K_{max}$ | Largest slope of the assist map | –
+$T_{s0}$ | Dead-band threshold of the assist map | N·m
+$M$ | Assist map, the assist torque as a function of $v$ and $T_s$ | N·m
+$s_m$ | Slope of the map at the operating point | –
+$\bar{s}$ | Average slope of the map between two solutions | –
+$\Delta T_r$, $\Delta T_s$ | Changes of $T_r$ and $T_s$ when the friction coefficient changes | N·m
+$\tau_{j,in}$, $\tau_{j,out}$ | Input and output time constants of compensator $j$ ($j=1$ lead, $j=2$ lag) | s
+$g_{min}$ | Allowed slowing of the lag compensator | –
+$u_{map}$ | Output of the compensator, the command of the Map branch | N·m
+$K_p$ | Proportional gain of the PID | –
+$T_i$, $T_d$ | Integral time and derivative time of the PID | s
+$K_i$, $K_d$ | Integral gain $K_p/T_i$ and derivative gain $K_pT_d$ | 1/s, s
+$N$ | Filter coefficient of the derivative term, $\tau_f=T_d/N$ | –
+$\tau_f$ | Time constant of the derivative filter | s
+$T_t$, $K_{aw}$ | Anti-windup time constant and its inverse, $K_{aw}=1/T_t$ | s, 1/s
+$u_P$, $u_I$, $u_D$ | Proportional, integral and derivative terms of the PID branch | N·m
+$u_{PID}$ | Command of the PID branch, $u_P+u_I+u_D$ | N·m
+$R$ | Tracking error metric of one CALIB run, the geometric mean of three groups | %
+$S$ | Assist-torque noise, the RMS of the remainder after low-pass filtering | N·m
+$\bar{R}$, $\bar{S}$ | Means of $R$ and $S$ over five seeds | %, N·m
+$J$ | Product $\bar{R}\bar{S}$, the criterion for choosing the final point | %·N·m
+$e_{rel}$, $e_{rel,max}$ | Relative deviation in a cornering window and its largest value over the windows | %
+$\tau_S$ | Time constant of the filter used to compute the noise $S$ | s
+$\rho_{gain}$, $\rho_{delay}$ | Ratio of $R$ with doubled motor gain, or with added delay, to the nominal run | –
+$E_{RMS}$ | Root mean square of $e_T$ over 2 to 100 s | N·m
+$\epsilon_w$ | Signed relative deviation of $T_s$ from $T_{ref}$ in window $w$ | %
+$\Delta(A,B)$ | Relative difference of a metric between controllers A and B | %
+$e_{RMS}$, NRMSE | RMS error and normalized RMS error of the model against measurements (Chapter 5) | as the measured quantity, %
+$L$ | Wheelbase, $L=l_f+l_r$ (Chapter 5) | m
+$\delta_0$ | Zero offset of the wheel angle sensor, identified and removed (Chapter 5) | deg
+@@SECTION body
+
+LIST OF PUBLICATIONS
+
+@@L13b Vietnamese journals
+
+@@L13 1. <b>M. T. Tram</b> and T. H. Phung, “Plug-in steering-torque feedback for column electric power steering with a calibrated assist map,” manuscript prepared for the <i>Tạp chí Khoa học và Công nghệ (JSTT)</i>, not yet published.
+
+REFERENCES
+
+
+CURRICULUM VITAE
+
+@@L13 Full name: Tram Minh Tan
+
+@@L13 Date of birth: [to be filled in]
+@@L13 Place of birth: [to be filled in]
+
+@@L13 Address: [to be filled in]
+
+@@KV [year - year] || [Undergraduate degree, major, institution]
+@@KV [year - present] || Master's student in [major], Ho Chi Minh City University of Technology, VNU-HCM
+@@KV [year - present] || [Work or research experience]
+
+@@END

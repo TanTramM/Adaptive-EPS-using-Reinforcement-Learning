@@ -1,0 +1,291 @@
+@@PART front_head
+============================================================================================================================================================================================
+BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG ĐIỀU KIỆN MẶT ĐƯỜNG THAY ĐỔI
+============================================================================================================================================================================================
+
+@@SECTION cover
+@@BORDER
+@@SP 1
+@@C14 ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH
+@@CB14 TRƯỜNG ĐẠI HỌC BÁCH KHOA
+@@SP 4
+@@C14 TRẦM MINH TÂN
+@@SP 3
+@@TITLE16
+@@SP 2
+@@L13 Chuyên ngành: [điền theo quyết định giao đề tài]
+@@L13 Mã ngành: [điền theo quyết định giao đề tài]
+@@SP 1
+@@CB14 LUẬN VĂN THẠC SĨ
+@@SP 4
+@@C13 Thành phố HỒ CHÍ MINH, tháng 12 năm 2026
+
+@@PAGEBREAK
+@@TWOCOL10 ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH / TRƯỜNG ĐẠI HỌC BÁCH KHOA / <b>KHOA [điền tên khoa]</b> || <b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b> / <b>Độc lập - Tự do - Hạnh phúc</b>
+@@SP 1
+@@CB16 NHIỆM VỤ LUẬN VĂN THẠC SĨ
+@@SP 1
+@@L12 Họ và tên học viên: TRẦM MINH TÂN          Mã số học viên: [điền]
+@@L12 Ngày, tháng, năm sinh: [điền]          Nơi sinh: [điền]
+@@L12 Ngành/Chuyên ngành: [điền theo quyết định giao đề tài]          Mã ngành: [điền]
+@@L12b I. TÊN ĐỀ TÀI:
+@@L12 BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG ĐIỀU KIỆN MẶT ĐƯỜNG THAY ĐỔI
+@@L12 Tên tiếng Anh: AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS
+@@L12b II. NHIỆM VỤ VÀ NỘI DUNG:
+@@L12 - Tìm hiểu tổng quan về hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái, bộ điều khiển dùng bản đồ trợ lực và hiện tượng trợ lực thừa khi hệ số bám của mặt đường giảm.
+@@L12 - Phân tích các nghiên cứu về điều chỉnh bản đồ trợ lực theo mặt đường, điều khiển mờ và phản hồi mô-men.
+@@L12 - Xây dựng mô hình phi tuyến của cột lái, lốp và thân xe một vết cùng mô-men lái mục tiêu theo vận tốc và gia tốc ngang.
+@@L12 - Đề xuất cấu trúc MapPID, thiết kế ba bộ điều khiển Map, PID và MapPID theo cùng một quy tắc chọn tham số, đánh giá bằng mô phỏng, đối chiếu mô hình với số đo công khai của một xe và chạy ba bộ điều khiển trên vi điều khiển.
+@@L12b III. NGÀY GIAO NHIỆM VỤ: <b>[điền theo quyết định giao đề tài]</b>
+@@L12b IV. NGÀY HOÀN THÀNH NHIỆM VỤ: <b>[điền theo quyết định giao đề tài]</b>
+@@L12b V. CÁN BỘ HƯỚNG DẪN (ghi rõ học hàm, học vị, họ, tên): TS. Phùng Thanh Huy
+@@SP 1
+@@L12 <i>Nội dung và yêu cầu của LVThS đã được thông qua Hội đồng ngành.</i>
+@@R Tp. Hồ Chí Minh, ngày [điền] tháng [điền] năm 2026
+@@TWOCOL <b>CÁN BỘ HƯỚNG DẪN</b> / <i>(Ký và ghi rõ họ tên)</i> || <b>TRƯỞNG KHOA [điền tên khoa]</b> / <i>(Ký và ghi rõ họ tên)</i>
+
+@@SECTION front
+@@H LỜI CẢM ƠN
+
+Tôi xin bày tỏ lòng biết ơn sâu sắc đến TS. Phùng Thanh Huy, người đã trực tiếp hướng dẫn, định hướng đề tài và góp ý cho tôi trong suốt quá trình thực hiện luận văn.
+
+Tôi xin cảm ơn quý thầy cô Trường Đại học Bách khoa, Đại học Quốc gia Thành phố Hồ Chí Minh, đã giảng dạy và tạo điều kiện cho tôi học tập. Tôi cũng xin cảm ơn gia đình và bạn bè đã động viên tôi trong thời gian học tập và hoàn thành luận văn.
+
+@@R Học viên
+
+@@SP 3
+
+@@R Trầm Minh Tân
+
+@@H TÓM TẮT LUẬN VĂN THẠC SĨ
+
+Trong hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái (C-EPS), bộ điều khiển thông thường tra một bản đồ trợ lực theo mô-men thanh xoắn và vận tốc xe để xác định mô-men trợ lực. Bản đồ không có mô-men lái mục tiêu để bám, nên khi hệ số bám giữa lốp và mặt đường giảm, nó chỉ bù một phần lượng giảm của mô-men phản lực. Tăng độ dốc của bản đồ làm vòng điều khiển kém ổn định và khuếch đại nhiễu cảm biến, nên trên mặt đường trơn động cơ vẫn cấp trợ lực thừa, vô-lăng nhẹ hơn cần thiết. Luận văn đề xuất MapPID: mắc song song một nhánh PID với bản đồ trợ lực và khâu bù sớm – trễ pha đã có để kéo mô-men thanh xoắn về mô-men lái mục tiêu. Mô-men này tính từ vận tốc xe và gia tốc ngang đo trên xe, nên không cần ước lượng hệ số bám và không phải sửa bản đồ. Trên mô hình phi tuyến gồm cột lái, lốp và thân xe theo mô hình xe đạp, ba bộ Map thuần (chỉ gồm bản đồ), PID và MapPID được chọn tham số theo cùng một quy tắc trên mặt Pareto của sai số bám và độ ồn mô-men trợ lực, rồi đánh giá dưới nhiễu cảm biến trên ba kịch bản khác kịch bản hiệu chỉnh. MapPID giảm sai số bám của Map thuần từ 3.5 đến 6.5 lần, tuy nhiên độ ồn mô-men trợ lực tăng; so với PID đứng một mình, MapPID cho độ ồn thấp hơn nhưng không bám tốt hơn một cách nhất quán. Ba bộ chạy được theo thời gian thực trên vi điều khiển với thứ tự sai số bám không đổi (bước tính lâu nhất 15.1 µs trong chu kỳ 1 ms); số đo của một xe trên đường khô ủng hộ mô hình lốp và thân xe (sai số hiệu dụng của gia tốc ngang 0.025 đến 0.029 g sau khi nhận dạng độ cứng lốp), còn cột lái, lốp bão hòa và mặt đường trơn chưa được xác thực nên kết luận thuộc một xe mô phỏng.
+
+@@H ABSTRACT
+
+In column-type electric power steering (C-EPS), a conventional controller sets the assist torque from an assist map of torsion-bar torque and vehicle speed. The map has no target steering torque to follow, so when tire–road friction falls it compensates only part of the drop in road reaction torque. A steeper map destabilizes the loop and amplifies sensor noise, so on slippery roads the motor still gives excess assist and the wheel feels too light. This thesis proposes MapPID, which adds a PID branch in parallel with the existing map and lead-lag compensator to pull the torsion-bar torque toward a target steering torque. The target comes from measured vehicle speed and lateral acceleration, so no friction estimate is needed. On a nonlinear model of the steering column, tires and a bicycle-model vehicle body, the plain Map, PID and MapPID were tuned with one rule on the Pareto front of tracking error and assist-torque noise, then tested under sensor noise in three new scenarios. MapPID reduces the tracking error of the plain Map by a factor of 3.5 to 6.5, but its assist-torque noise is higher; compared with PID alone, it is quieter but does not always track better. The three controllers run in real time on a microcontroller with the same ranking (longest step 15.1 µs of a 1 ms period), and dry-road data from one vehicle support the tire and body model (RMS lateral-acceleration error 0.025 to 0.029 g after identifying tire stiffness), whereas the steering column, saturated tires and low friction remain unvalidated, so the conclusions apply to one simulated vehicle.
+
+@@H LỜI CAM ĐOAN
+
+Tôi cam đoan luận văn này là công trình nghiên cứu của riêng tôi, được thực hiện dưới sự hướng dẫn của TS. Phùng Thanh Huy. Các kết quả mô phỏng và số liệu trình bày trong luận văn là trung thực và do chính tôi thực hiện, trừ số đo của bộ dữ liệu công khai được trích dẫn ở Chương 5. Các công thức và thông số lấy từ tài liệu đã công bố được trích dẫn đầy đủ trong danh mục tài liệu tham khảo, và mọi giá trị do tôi tự chọn được ghi rõ là lựa chọn của luận văn. Một phần nội dung của luận văn có trong bản thảo bài báo do tôi và người hướng dẫn cùng viết (xem danh mục công trình khoa học ở cuối luận văn).
+
+Tôi xin hoàn toàn chịu trách nhiệm về lời cam đoan này.
+
+@@R TP. Hồ Chí Minh, ngày      tháng      năm 2026
+
+@@R Học viên
+
+@@SP 3
+
+@@R Trầm Minh Tân
+
+@@TOC MỤC LỤC
+
+@@LOF DANH MỤC HÌNH ẢNH
+
+@@LOT DANH MỤC BẢNG BIỂU
+
+@@PART lists
+@@H DANH MỤC TỪ VIẾT TẮT
+
+@@TAB
+Viết tắt | Nghĩa
+ANFIS | Adaptive Neuro-Fuzzy Inference System, hệ suy diễn mờ nơ-ron thích nghi
+BP | Back Propagation, mạng truyền ngược
+C-EPS | Column-type Electric Power Steering, hệ trợ lực lái điện có động cơ trợ lực đặt trên cột lái
+CALIB | Tên kịch bản hiệu chỉnh dài 140 s dùng để chọn tham số
+ECU | Electronic Control Unit, bộ điều khiển điện tử
+EPS | Electric Power Steering, hệ trợ lực lái điện
+ESC | Electronic Stability Control, hệ ổn định điện tử
+FHWA | Federal Highway Administration, Cục Đường cao tốc Liên bang Hoa Kỳ
+HIL | Hardware-in-the-Loop, thử có phần cứng trong vòng
+JKK | Trung tâm Nghiên cứu Công nghiệp Xe của Đại học Széchenyi István, nơi công bố bộ số đo của xe Golf
+JND | Just Noticeable Difference, ngưỡng phân biệt: độ chênh nhỏ nhất mà người lái nhận ra
+Map | Bộ điều khiển gồm bản đồ trợ lực và khâu bù sớm – trễ pha
+MapPID | Bộ điều khiển giữ nguyên Map và cộng thêm một nhánh PID song song
+MIL | Model-In-the-Loop, chạy bộ điều khiển dưới dạng mô hình Simulink trong vòng mô phỏng
+NRMSE | Normalized Root Mean Square Error, sai số hiệu dụng chia cho giá trị hiệu dụng của số đo
+OBD-II | On-Board Diagnostics, cổng chẩn đoán chuẩn trên ô tô
+PCHIP | Đa thức Hermite bậc ba từng đoạn giữ đơn điệu
+PID | Proportional-Integral-Derivative, tỉ lệ - tích phân - vi phân
+PIL | Processor-In-the-Loop, chạy mã bộ điều khiển trên vi xử lý thật trong vòng mô phỏng
+RL | Reinforcement Learning, học tăng cường
+RMS | Root Mean Square, căn trung bình bình phương
+RT | Real Time, chế độ chạy thời gian thực có vi điều khiển trong vòng
+SLIP, STEADY, WEAVE | Tên ba kịch bản đánh giá dài 100 s: đổi vận tốc và hệ số bám, giữ cua ổn định, lái liên tục
+UART | Universal Asynchronous Receiver-Transmitter, giao tiếp nối tiếp không đồng bộ
+
+@@H DANH MỤC KÝ HIỆU
+
+@@TAB
+Ký hiệu | Ý nghĩa | Đơn vị
+$\theta_1$ | Góc vô-lăng, đầu vào do người lái đặt | rad
+$\theta_2$ | Góc trục lái dưới | rad
+$K$ | Độ cứng thanh xoắn | N·m/rad
+$J_{col}$ | Quán tính cột lái quy đổi | kg·m²
+$C_{col}$ | Hệ số cản của cột lái | N·m·s/rad
+$T_f$ | Biên độ ma sát khô của cột lái | N·m
+$n_{st}$ | Tỉ số truyền từ trục lái dưới tới góc bánh xe trước | –
+$T_s$ | Mô-men thanh xoắn | N·m
+$T_a$ | Mô-men trợ lực của động cơ trợ lực | N·m
+$T_r$ | Mô-men phản lực mặt đường quy đổi về trục lái | N·m
+$T_{ref}$ | Mô-men lái mục tiêu | N·m
+$e_T$ | Sai số bám mô-men, $e_T=T_s-T_{ref}$ | N·m
+$T_{a,cmd}$ | Lệnh mô-men trợ lực của bộ điều khiển | N·m
+$T_{a,lim}$ | Lệnh đã bị chặn bởi giới hạn trợ lực, đưa vào động cơ trợ lực | N·m
+$T_{a,max}$ | Giới hạn mô-men trợ lực | N·m
+$T_{s,m}$, $v_m$, $a_{y,m}$ | Tín hiệu đo của $T_s$, $v$, $a_y$ (có nhiễu, lượng tử hóa, chu kỳ cập nhật) | như đại lượng gốc
+$v$ | Vận tốc dọc của xe | m/s
+$\mu$ | Hệ số bám giữa lốp và mặt đường | –
+$a_y$ | Gia tốc ngang của xe | m/s²
+$\beta$ | Góc trượt hông của thân xe | rad
+$\gamma$ | Tốc độ quay của xe quanh trục đứng | rad/s
+$\delta_f$ | Góc bẻ bánh trước | rad
+$\alpha_f$, $\alpha_r$ | Góc trượt của cầu trước, cầu sau | rad
+$m$ | Khối lượng xe | kg
+$I_z$ | Mô-men quán tính của xe quanh trục đứng | kg·m²
+$F_{yf}$, $F_{yr}$ | Lực ngang của cầu trước, cầu sau | N
+$C_{\alpha f}$, $C_{\alpha r}$ | Độ cứng góc trượt của cầu trước, cầu sau | N/rad
+$K_{max}$ | Độ dốc lớn nhất của bản đồ trợ lực | –
+$T_{s0}$ | Ngưỡng vùng chết của bản đồ trợ lực | N·m
+$M$ | Bản đồ trợ lực, mô-men trợ lực theo $v$ và $T_s$ | N·m
+$s_m$ | Độ dốc của bản đồ tại điểm làm việc | –
+$\bar{s}$ | Độ dốc trung bình của bản đồ giữa hai nghiệm | –
+$\Delta T_r$, $\Delta T_s$ | Thay đổi của $T_r$ và của $T_s$ khi hệ số bám đổi | N·m
+$\tau_{j,in}$, $\tau_{j,out}$ | Hằng số thời gian vào và ra của khâu bù $j$ ($j=1$ sớm pha, $j=2$ trễ pha) | s
+$g_{min}$ | Mức làm chậm cho phép của khâu trễ pha | –
+$u_{map}$ | Đầu ra của khâu bù, lệnh của nhánh Map | N·m
+$K_p$ | Hệ số tỉ lệ của PID | –
+$T_i$, $T_d$ | Thời gian tích phân và thời gian vi phân của PID | s
+$K_i$, $K_d$ | Hệ số tích phân $K_p/T_i$ và hệ số vi phân $K_pT_d$ | 1/s, s
+$N$ | Hệ số lọc của khâu vi phân, $\tau_f=T_d/N$ | –
+$\tau_f$ | Hằng số thời gian của bộ lọc khâu vi phân | s
+$T_t$, $K_{aw}$ | Hằng số thời gian chống bão hòa tích phân và nghịch đảo của nó, $K_{aw}=1/T_t$ | s, 1/s
+$u_P$, $u_I$, $u_D$ | Thành phần tỉ lệ, tích phân, vi phân của nhánh PID | N·m
+$u_{PID}$ | Lệnh của nhánh PID, $u_P+u_I+u_D$ | N·m
+$R$ | Chỉ tiêu sai số bám của một lần chạy CALIB, trung bình nhân của ba nhóm | %
+$S$ | Độ ồn của mô-men trợ lực, RMS của phần còn lại sau lọc thông thấp | N·m
+$\bar{R}$, $\bar{S}$ | Giá trị trung bình của $R$ và $S$ trên năm seed | %, N·m
+$J$ | Tích $\bar{R}\bar{S}$, tiêu chí chọn điểm cuối | %·N·m
+$e_{rel}$, $e_{rel,max}$ | Sai lệch tương đối trong cửa sổ giữ cua và lớn nhất trên các cửa sổ | %
+$\tau_S$ | Hằng số thời gian của bộ lọc dùng để tính độ ồn $S$ | s
+$\rho_{gain}$, $\rho_{delay}$ | Tỉ số của $R$ khi nhân đôi độ lợi động cơ, hoặc thêm trễ, so với lần chạy danh định | –
+$E_{RMS}$ | Căn trung bình bình phương của $e_T$ trên khoảng 2 đến 100 s | N·m
+$\epsilon_w$ | Độ lệch tương đối có dấu của $T_s$ so với $T_{ref}$ trong cửa sổ $w$ | %
+$\Delta(A,B)$ | Chênh lệch tương đối của một chỉ tiêu giữa bộ A và bộ B | %
+$e_{RMS}$, NRMSE | Sai số hiệu dụng và sai số hiệu dụng chuẩn hóa của mô hình so với số đo (Chương 5) | như đại lượng đo, %
+$L$ | Chiều dài cơ sở của xe, $L=l_f+l_r$ (Chương 5) | m
+$\delta_0$ | Độ lệch điểm không của cảm biến góc bánh, được nhận dạng và trừ đi (Chương 5) | độ
+
+@@PART pubs
+DANH MỤC CÔNG TRÌNH KHOA HỌC
+
+@@L13b Tạp chí trong nước
+
+@@L13 1. <b>M. T. Tram</b> and T. H. Phung, “Plug-in steering-torque feedback for column electric power steering with a calibrated assist map,” manuscript prepared for the <i>Tạp chí Khoa học và Công nghệ (JSTT)</i>, not yet published.
+
+@@PART refs
+1 || Y. Li, Z. Yang, D. Zhai, J. He, and J. Fan, “Study on control strategy of electric power steering for commercial vehicle based on multi-map,” <i>World Electric Vehicle Journal</i>, vol. 14, no. 2, p. 33, 2023, doi: 10.3390/wevj14020033.
+2 || D. Lee, K.-S. Kim, and S. Kim, “Controller design of an electric power steering system,” <i>IEEE Transactions on Control Systems Technology</i>, vol. 26, no. 2, pp. 748–755, 2018, doi: 10.1109/TCST.2017.2679062.
+3 || N. Mehrabi, “Dynamics and model-based control of electric power steering systems,” Ph.D. dissertation, University of Waterloo, Canada, 2014.
+4 || X. Zhao, X. Shi, J. Chen, and X. Li, “Dynamic correction of the steering-characteristic curve and application to an EPS control system,” <i>International Journal of Automotive Technology</i>, vol. 12, no. 2, pp. 243–249, 2011, doi: 10.1007/s12239-011-0029-5.
+5 || JTEKT Corporation (Koyo brand), “Steering system,” product information (automotive aftermarket). [Online]. Available: https://koyo.jtekt.co.jp/en/products/field/automotive-aftermarket/steering/ (accessed Nov. 12, 2026).
+6 || Samf4u, “EPAS power steering column,” photograph, Wikimedia Commons, Aug. 7, 2018, licensed CC BY-SA 4.0. [Online]. Available: https://commons.wikimedia.org/wiki/File:EPAS_power_steering_column.jpg
+7 || D. Lee, B. Jang, M. Han, and K.-S. Kim, “A new controller design method for an electric power steering system based on a target steering torque feedback controller,” <i>Control Engineering Practice</i>, vol. 106, p. 104658, 2021, doi: 10.1016/j.conengprac.2020.104658.
+8 || D. Lee, K. Yi, S. Chang, B. Lee, and B. Jang, “Robust steering-assist torque control of electric-power-assisted-steering systems for target steering wheel torque tracking,” <i>Mechatronics</i>, vol. 49, pp. 157–167, 2018, doi: 10.1016/j.mechatronics.2017.12.007.
+9 || Federal Highway Administration (FHWA), “How do weather events affect roads?” FHWA Road Weather Management Program; 2019–2023 averages analyzed by Athey Creek Consultants from NHTSA data. [Online]. Available: https://ops.fhwa.dot.gov/weather/roadimpact.htm (accessed Nov. 12, 2026).
+10 || L. Fan, B. Zhou, and H. Zheng, “A new control strategy for electric power steering on low friction roads,” <i>SAE International Journal of Passenger Cars - Mechanical Systems</i>, vol. 7, no. 3, pp. 972–980, 2014, doi: 10.4271/2014-01-0083.
+11 || Y. Li, J. Fan, J. He, Y. Nan, and Q. Feng, “Novel electric power steering control strategies of commercial vehicles considering adhesion coefficient,” <i>Advances in Mechanical Engineering</i>, vol. 12, no. 12, pp. 1–11, 2020, doi: 10.1177/1687814020983059.
+12 || X. Guan, Y.-N. Zhang, C.-G. Duan, W.-L. Yong, and P.-P. Lu, “Study on decomposition and calculation method of EPS assist characteristic curve,” <i>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</i>, vol. 235, pp. 2166–2175, 2021, doi: 10.1177/0954407020987062.
+13 || Q. Li and C. Xia, “Research of electric power steering system assistance characteristic based on the identification of the road,” in <i>Proceedings of ICCIA 2012</i>, 2012, pp. 402–405, doi: 10.2991/iccia.2012.97.
+14 || D. Saifia, M. Chadli, H. R. Karimi, and S. Labiod, “Fuzzy control for electric power steering system with assist motor current input constraints,” <i>Journal of the Franklin Institute</i>, vol. 352, no. 2, pp. 562–576, 2015, doi: 10.1016/j.jfranklin.2014.05.007.
+15 || H. Q. Nguyen, V. T. Vu, and O. Sename, “Combining adaptive neural-fuzzy inference system with field-oriented control strategy for electric power steering system in cars,” <i>Advances in Mechanical Engineering</i>, vol. 17, no. 9, 2025, doi: 10.1177/16878132251369152.
+16 || R. Rajamani, <i>Vehicle Dynamics and Control</i>, 2nd ed. Springer, 2012.
+17 || H. B. Pacejka, <i>Tyre and Vehicle Dynamics</i>, 2nd ed. Elsevier, 2006.
+18 || X. A. Ren and Z. X. Deng, “Research on ideal steering wheel effort characteristics of driver” (in Chinese), <i>China Mechanical Engineering</i>, vol. 25, no. 16, pp. 2261–2265, 2014, doi: 10.3969/j.issn.1004-132X.2014.16.022.
+19 || F. N. Fritsch and R. E. Carlson, “Monotone piecewise cubic interpolation,” <i>SIAM Journal on Numerical Analysis</i>, vol. 17, no. 2, pp. 238–246, 1980, doi: 10.1137/0717021.
+20 || Nexteer Automotive, “High-Output EPS,” product page. [Online]. Available: https://www.nexteer.com/high-output-eps/ (accessed Nov. 12, 2026).
+21 || Valeo, “Torque and/or angle sensors (steering wheel equipment),” product catalogue. [Online]. Available: https://www.valeo.com/en/catalogue/cda/torque-and-or-angle-sensors/ (accessed Nov. 12, 2026).
+22 || Bosch Motorsport, “Acceleration Sensor MM5.10,” datasheet (absolute resolution 0.01 g, −3 dB cutoff 15, 30 or 60 Hz). [Online]. Available: https://cdn.shopify.com/s/files/1/0057/7712/9587/files/Acceleration_Sensor_MM510_Datasheet.pdf (copy of the datasheet, accessed Nov. 12, 2026).
+23 || H. Ragab, S. Givigi, and A. Noureldin, “Automotive speed estimation: sensor types and error characteristics from OBD-II to ADAS,” arXiv:2501.00242, 2025.
+24 || K. J. Åström and T. Hägglund, <i>PID Controllers: Theory, Design, and Tuning</i>, 2nd ed. Instrument Society of America, 1995.
+25 || D. E. Seborg, T. F. Edgar, D. A. Mellichamp, and F. J. Doyle III, <i>Process Dynamics and Control</i>, 4th ed. John Wiley & Sons, 2017.
+26 || R. Deborne, S. Khouri Silva, and A. Kemeny, “Steering wheel torque rendering: Measure of driver discrimination capabilities,” SAE Technical Paper 2014-01-0447, 2014, doi: 10.4271/2014-01-0447.
+27 || The MathWorks, Inc., “Vehicle Dynamics Blockset (R2023a): Combined Slip Wheel 2DOF and Vehicle Body 3DOF Single Track blocks,” 2023. [Online]. Available: https://www.mathworks.com/help/vdynblks/ref/combinedslipwheel2dof.html (accessed Nov. 13, 2026).
+28 || R. S. Sutton and A. G. Barto, <i>Reinforcement Learning: An Introduction</i>, 2nd ed. (draft). MIT Press, 2015.
+29 || JKK Research Center, Széchenyi István University, “jkk_dataset_03: measurements of a Volkswagen Golf VII Variant 1.4 TSI” (the page does not state a publication year). [Online]. Available: https://jkk-research.github.io/dataset/jkk_dataset_03/ (accessed Nov. 17, 2026).
+30 || T. Schulz and F. Snobar, “Multi-Surface Driving Maneuvers: A Dataset from Standstill to Vehicle Dynamics Limits,” Karlsruhe Institute of Technology, RADAR4KIT, 2026, licensed CC BY-SA 4.0, doi: 10.35097/44a91t97pmnha1k9.
+31 || auto-data.net, “Volkswagen Golf VII Variant 1.4 TSI (150 Hp) DSG,” technical specifications. [Online]. Available: https://www.auto-data.net/en/volkswagen-golf-vii-variant-1.4-tsi-150hp-dsg-23288 (accessed Nov. 18, 2026).
+32 || ADAC, “ADAC Autokatalog: VW Golf Variant 1.4 TSI BMT Highline DSG (7-Gang) (03/17–06/17),” general data. [Online]. Available: https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/vii-facelift/266279 (accessed Nov. 18, 2026).
+
+@@PART appA
+PHỤ LỤC A. CỬA SỔ CHẤM ĐIỂM
+
+A.1. Các khối của CALIB
+
+Kịch bản CALIB (mục 4.2.1) có 68 cửa sổ chấm điểm, nằm trong chín khối vận tốc. Bảng A.1 cho thời điểm bắt đầu và kết thúc của các cửa sổ trong từng khối, các mức giữ cua có cửa sổ tĩnh (1 s cuối của mức) và cửa sổ vào (2 s đầu của mức), có đoạn sin hay không (hai cửa sổ cho chu kỳ 2 s và 1 s) và số cửa sổ. Khối 60 km/h còn có hai cửa sổ đổi hệ số bám (2 s sau mỗi lần đổi, $\mu=0.8\rightarrow0.35\rightarrow0.8$). Các cửa sổ của STEADY, SLIP và WEAVE (31 cửa sổ: 11, 12 và 8) được mô tả ở Bảng 4.4 và mục 4.3; danh sách đầy đủ thời điểm của từng cửa sổ nằm trong hàm make_cases của mã nguồn (Phụ lục B).
+
+@@W 22 9 9 24 24 12
+Bảng A.1: Các khối của CALIB và cửa sổ chấm điểm của từng khối.
+Khối vận tốc (km/h) | Từ (s) | Đến (s) | Mức giữ cua (g) | Đoạn sin (chu kỳ 2 s, 1 s) | Số cửa sổ
+20 | 2 | 8 | 0.10, 0.18 | không | 4
+30 | 11 | 20 | 0.10, 0.20, 0.30 | không | 6
+40 | 23 | 38 | 0.10, 0.20, 0.30 | có | 8
+50 | 38 | 53 | 0.10, 0.20, 0.30 | có | 8
+60 | 53 | 78 | 0.10, 0.20, 0.30 | có | 10 (kèm đổi hệ số bám)
+70 | 78 | 93 | 0.10, 0.20, 0.30 | có | 8
+80 | 93 | 108 | 0.10, 0.20, 0.30 | có | 8
+90 | 108 | 123 | 0.10, 0.20, 0.30 | có | 8
+100 | 123 | 138 | 0.10, 0.20, 0.30 | có | 8
+
+@@PART appB
+PHỤ LỤC B. TÁI LẬP KẾT QUẢ
+
+B.1. Cấu trúc mã nguồn
+
+Mã nguồn và kết quả của luận văn nằm trong cùng một kho mã với luận văn. Thư mục Model chứa mô hình MATLAB và Simulink. Model/shared có setup_paths.m, nơi duy nhất khai báo các thư mục mã, các hàm dùng chung, các file dữ liệu .json (tham số xe, bảng mô-men lái mục tiêu, cảm biến, động cơ và tham số của từng bộ điều khiển) và khung thử Sim, gồm các hàm dựng vòng kín, sinh kịch bản, chạy kịch bản và chấm điểm. Model/original chứa đối tượng, gồm các khối Plant (cột lái, lốp và thân xe), Ref (mô-men lái mục tiêu và giới hạn trợ lực), Sensors, AssistLimit và Actuator, cùng ba bộ điều khiển Map, PID và MapPID. Model/validation/RealData/script chứa các hàm và script của mục 5.1: viết lại phương trình lốp và thân xe thành một hàm MATLAB, đọc số đo, nhận dạng, đánh giá và vẽ hình. Thư mục PIL là dự án con của mục 5.2: PIL/c chứa mã C của ba bộ điều khiển và gói tin, dùng chung cho bản biên dịch trên máy tính và cho firmware; PIL/f411 là project STM32CubeIDE của vi điều khiển; PIL/matlab chứa các script xuất tham số, cầu nối UART, chạy và phân tích; PIL/models chứa các mô hình vòng kín; PIL/results chứa kết quả. Số đo của bộ dữ liệu ở mục 5.1 [29] được để trong thư mục References của kho mã riêng tư và không được phân phối lại cùng luận văn; người đọc cần tải từ nguồn gốc. Thư mục Result chứa kết quả các lần chạy, theo bố cục Result/Controllers/<bộ điều khiển>/ cho từng bộ, Result/Compare/ cho các so sánh và Result/Verification/ cho số đo xe thật. Thư mục tools chứa các script Python và MATLAB tạo số liệu và hình của luận văn, và Documents/Thesis chứa nguồn của luận văn (thư mục draft) cùng các hình.
+
+B.2. Cách chạy lại
+
+Phần mềm dùng là MATLAB R2023a với Simulink, và Python 3 với các thư viện pandas và numpy cho các bảng; mã C của vi điều khiển được biên dịch bằng STM32CubeIDE. Đầu mỗi phiên MATLAB chạy Model/shared/setup_paths.m. Với mỗi bộ điều khiển, load_map, load_pid hoặc load_mappid nạp tham số vào không gian làm việc, build_closed_loop sinh mô hình vòng kín Model_<bộ điều khiển>, calib_run chạy kịch bản CALIB và chấm R, S và sai lệch giữ cua, và run_cases(ctrl, seed, 'SSW', thư mục) chạy ba kịch bản STEADY, SLIP và WEAVE. Seed 99990 đến 99994 dùng để chọn tham số và seed 99995 đến 99999 dùng để chấm. Các phép kiểm ma sát ở mục 4.2.5 và 4.5 chạy bằng run_friction_check (Map với $T_f=0$) trong Model/shared/Sim/script, kết quả ở Result/Compare/Friction. Các số trong Chương 4 sinh bằng tools/make_ch5_numbers.py từ các file csv trong Result.
+
+Phép đối chiếu với số đo của mục 5.1 chạy bằng run_golf_b (đọc số đo bằng load_jkk), cùng identify_cum23 và sim_cum23 trong Model/validation/RealData/script; test_sim_cum23 kiểm hàm sim_cum23 với các khối Simulink. Kết quả ở Result/Verification/RealData/GolfB. Phép chạy trên vi điều khiển của mục 5.2 làm trong thư mục PIL: sau setup_pil, run_pil_all chạy phát lại hở, vòng kín MIL, vòng kín PIL và phép thử trễ (board nối cổng COM3, khoảng hai giờ), rồi analyze_pil và plot_pil tạo bảng và hình; khi mã C đổi thì chạy build_ctrl_mex, test_ctrl_sil, nạp lại firmware (PIL/docs/NoiDay.md), pil_ping và test_pil_bridge. Hình sinh bằng các script make_fig_thesis_ch<n>.m, make_fig_thesis_ch3_diagrams.py, make_fig_thesis_ch4_resp.m, make_fig_thesis_5_1.m và make_fig_thesis_pil.m trong tools. Tham số đã chọn của ba bộ điều khiển nằm trong trường design của map.json, pid.json và mappid.json ở Model/shared/data, và được liệt kê ở Bảng 4.2.
+
+B.3. Chi tiết của việc tìm tham số
+
+Phụ lục này ghi các chi tiết của mục 4.2.4. Bảng B.1 cho cận tìm kiếm của vòng ngoài.
+
+Bảng B.1: Cận tìm kiếm của vòng ngoài. Mọi tọa độ theo thang logarit.
+Bộ | Biến | Cận dưới | Cận trên
+Map | $K_{max}$ | 1 | 30
+Map | $g_{min}$ | $1/\sqrt{2}$ | 1
+PID và MapPID | $K_p$ | 0.01 | 30
+PID và MapPID | $T_i$ (s) | 0.002 | 10
+PID và MapPID | $T_d$ (s) | 0.020 | 0.796
+PID và MapPID | $N$ | 8 | 20
+
+Khoảng của $N$ lấy từ [24, tr. 77] (8 đến 20), phù hợp với hằng số bộ lọc $\alpha=1/N$ thường từ 0.05 đến 0.2 của [25, tr. 129]. Cận dưới $T_d=20$ ms giữ $\tau_f=T_d/N$ không nhỏ hơn một chu kỳ điều khiển trong cả hộp (20 ms$/20=1$ ms), và các cận còn lại xác định miền hữu hạn được xét trong so sánh. Với Map, lưới thô của khâu sớm pha (3.22) cho $\tau_{1,in}$ từ 2 đến 200 ms và tỉ số $\tau_{1,in}/\tau_{1,out}$ từ 1.2 đến 300; với khâu trễ pha (3.23), $\tau_{2,in}$ từ 8.33 đến 125 ms và tỉ số $\tau_{2,in}/\tau_{2,out}$ từ 0.1 đến 0.9. Tinh chỉnh cục bộ được phép mở rộng các khoảng này trong giới hạn $\tau_{1,out}\ge0.318$ ms và $\tau_{2,out}\le333$ ms. Cận dưới của $\tau_{1,out}$ bằng $\Delta t/\pi$: cực của khâu sớm pha không được vượt tần số Nyquist (tần số lớn nhất mà chu kỳ lấy mẫu 1 ms biểu diễn được) vì trên mức đó khâu không thực hiện được ở chu kỳ này; cận trên của $\tau_{2,out}$ là giới hạn độ chậm của khâu trễ pha và là lựa chọn của luận văn.
+
+Mỗi tọa độ của Bảng B.1 được quy về đoạn $[0,1]$ trước khi tìm từ thô đến mịn. Lưới thô có 13 mức trên mỗi trục của Map (169 cặp) và bốn mức trên mỗi biến của PID và MapPID (256 tổ hợp mỗi bộ). Với PID và MapPID, tinh chỉnh quanh thiết kế có tích $RS$ nhỏ nhất trong các thiết kế qua kiểm tra cấu trúc, kiểm tra tuyến tính và độ chính xác cục bộ. Lưới mịn đặt ba giá trị trên mỗi trục, với bước đầu 1/24 cho Map và 1/6 cho hai cấu trúc PID, di chuyển theo mỗi cải thiện và giảm nửa bước khi điểm tốt nhất không đổi; việc tìm dừng sau sáu lớp tinh chỉnh hoặc khi bước nhỏ hơn 0.02.
+
+Hồ chung gồm mọi thiết kế đã mô phỏng cục bộ và qua sàng lọc tuyến tính, kể cả những thiết kế trượt ngưỡng chính xác 10 %. Ở giai đoạn 1, mặt tìm được ở seed cục bộ được đánh giá lại trên năm seed chung của mục 4.2.2; với mỗi bộ, $\sigma_R$ và $\sigma_S$ là trung vị của hệ số biến thiên (độ lệch chuẩn chia cho trung bình trên năm seed) của các điểm trên mặt này. Giai đoạn 2 nhận thêm các điểm khác, trừ khi có một điểm $f$ của giai đoạn 1 thỏa cả hai bất đẳng thức $R_{0,f}(1+3\sigma_R)\le R_{0,p}$ và $S_{0,f}(1+3\sigma_S)\le S_{0,p}$ với ứng viên $p$, trong đó chỉ số 0 ghi điểm ở seed cục bộ. Nói cách khác, một ứng viên chỉ bị loại mà không phải chạy năm seed khi đã có một điểm tốt hơn nó ở cả hai chỉ tiêu với biên ba sigma, tính đến độ phân tán giữa các seed nhiễu; mọi điểm của giai đoạn 1 đều vào tập đánh giá. Bảng B.2 cho số ứng viên ở từng bước và số điểm trên hai mặt Pareto cuối; cột về độ chính xác đếm số điểm của tập seed chung qua điều kiện $e_{rel,max}\le10\%$ trước khi loại bằng phép thử chấp nhận, nên các điểm đó không nhất thiết nằm trên mặt full.
+
+Bảng B.2: Ứng viên tìm được và hai mặt Pareto cuối. Mọi điểm trên các mặt đã qua phép thử chấp nhận phi tuyến.
+Bộ | Mô phỏng cục bộ | Tập seed chung | Qua điều kiện chính xác trong tập | Mặt safe | Mặt full
+Map | 149 | 80 | 17 | 58 | 0
+PID | 184 | 134 | 99 | 44 | 31
+MapPID | 225 | 187 | 142 | 33 | 22
+
+@@PART bio
+LÝ LỊCH TRÍCH NGANG
+
+@@L13 Họ và tên: Trầm Minh Tân
+
+@@L13 Ngày, tháng, năm sinh: [điền]
+@@L13 Nơi sinh: [điền]
+
+@@L13 Địa chỉ: [điền]
+
+@@KV [năm - năm] || [Bậc đại học, ngành, cơ sở đào tạo]
+@@KV [năm - nay] || Thạc sĩ [chuyên ngành], Trường Đại học Bách Khoa TP.HCM – ĐHQG-HCM
+@@KV [năm - nay] || [Quá trình công tác hoặc nghiên cứu]

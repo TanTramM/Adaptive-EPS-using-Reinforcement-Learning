@@ -1,0 +1,180 @@
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
+
+Chương này trình bày các mô hình và phương pháp đã công bố mà luận văn sử dụng: cấu tạo và động lực học cột lái, mô hình lốp và mô-men phản lực mặt đường, mô hình động lực học ngang một vết của thân xe, mô-men lái mong muốn của người lái, bản đồ trợ lực cùng khâu bù sớm – trễ pha, và bộ điều khiển PID. Công thức được dẫn từ tài liệu gốc kèm số phương trình hoặc số trang, viết lại bằng ký hiệu thống nhất của luận văn. Các điểm điều chỉnh, thông số và thiết kế do luận văn thực hiện trên cơ sở đó được trình bày ở Chương 3.
+
+2.1. Cấu tạo hệ thống lái trợ lực điện cột lái
+
+Một hệ C-EPS gồm cảm biến vận tốc xe, cảm biến mô-men, cảm biến góc vô-lăng, bộ điều khiển điện tử (ECU) và động cơ trợ lực [3]. Vô-lăng nối với trục lái trên, trục lái trên nối với trục lái dưới qua một thanh xoắn đàn hồi, và cảm biến mô-men đo góc xoắn của thanh xoắn để suy ra mô-men thanh xoắn $T_s$ mà người lái đang tác dụng. Động cơ đưa mô-men trợ lực $T_a$ vào trục lái dưới qua hộp giảm tốc [3]; từ trục lái dưới, bánh răng và thanh răng truyền chuyển động tới các bánh dẫn hướng, còn phản lực của mặt đường truyền ngược về trục lái dưới thành mô-men phản lực $T_r$.
+
+Về mặt động lực học, Lee và cộng sự [2, mục II.A] mô tả hệ bằng bốn khối là vô-lăng, cột lái, động cơ và thanh răng: vô-lăng nối với cột lái qua cảm biến mô-men chứa thanh xoắn, động cơ nối với cột lái qua bộ truyền trục vít, và thanh răng nối với cột lái qua bánh răng. Mô hình này ứng với kiểu cột lái; ở các kiểu mà động cơ đặt ở bánh răng hoặc thanh răng (mục 1.1.1), cách quy đổi quán tính, ma sát và độ đàn hồi giữa động cơ và vô-lăng khác đi. Đặc tính mà ECU dùng để đổi mô-men thanh xoắn và vận tốc xe thành mô-men trợ lực, tức bản đồ trợ lực, được trình bày ở mục 2.6. Hình 1.1 là ảnh một cụm cột lái trợ lực điện thực tế.
+
+2.2. Động lực học cột lái
+
+Lee và cộng sự [2] viết định luật Newton cho cả bốn khối (phương trình (1) đến (4) của [2]). Vì chuyển động của động cơ và thanh răng tỉ lệ với góc cột lái qua tỉ số truyền (phương trình (5)), ba khối cột lái, động cơ và thanh răng gộp được thành một khối quy đổi về trục lái (phương trình (6) và (7)), nối với vô-lăng qua thanh xoắn; Hình 2.1 vẽ cơ cấu này. Viết bằng ký hiệu của luận văn, trong đó $J_{col}$ và $C_{col}$ là quán tính và hệ số cản quy đổi ($J_2$ và $C_2$ trong [2]), $T_a$ là mô-men trợ lực quy đổi ($\tau_a$) và $T_r$ là mô-men phản lực mặt đường quy đổi ($\tau_l$), phương trình chuyển động của trục lái dưới và mô-men mà cảm biến đo được là [2, PT (6) và (8)]:
+
+(2.1)  J_col*theta2_ddot + C_col*theta2_dot + K*(theta2 - theta1) = T_a - T_r
+[ J_{col}\ddot\theta_2+C_{col}\dot\theta_2+K\paren{\theta_2-\theta_1}=T_a-T_r ]
+
+(2.2)  T_s = K*(theta1 - theta2)
+[ T_s=K\paren{\theta_1-\theta_2} ]
+
+trong đó $\theta_1$ là góc vô-lăng, $\theta_2$ là góc trục lái dưới và $K$ là độ cứng của thanh xoắn. Thay (2.2) vào (2.1) được $J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2$: mô-men thanh xoắn và mô-men trợ lực cùng chống lại mô-men phản lực và mô-men cản.
+
+[Hình 2.1: Sơ đồ cơ khí của cột lái. Thanh xoắn $K$ nối vô-lăng (góc $\theta_1$) với trục lái dưới (góc $\theta_2$, quán tính $J_{col}$, hệ số cản $C_{col}$); động cơ đặt mô-men trợ lực $T_a$ vào trục lái dưới, mặt đường đặt mô-men phản lực $T_r$ qua thanh răng (dịch chuyển $x_r$, lực tải $F_{load}$), và $T_f$ là mô-men ma sát khô. | Documents/Thesis/viet/draft/ch2/Hinh_2_2_Column.png@7.5]
+
+Phương trình (6) của [2] không có số hạng ma sát, nhưng khi mô phỏng các tác giả thêm ma sát khô Coulomb ở bộ truyền giữa động cơ và cột lái và giữa thanh răng và bánh răng để gần với xe thật [2, mục IV.A]. Cũng trong mô phỏng ở trạng thái xe chạy, mô-men phản lực mặt đường được lấy tỉ lệ với góc cột lái [2, PT (32)], tức không phụ thuộc hệ số bám; mục 2.3 trình bày mô hình lốp cho phép xét ảnh hưởng của hệ số bám.
+
+Động cơ trợ lực có băng thông hữu hạn nên [2] biểu diễn nó bằng một bộ lọc thông thấp bậc nhất từ mô-men lệnh $T_{a,ref}$ tới mô-men thực $T_a$, với tần số cắt $\omega_m$ [2, PT (10)]:
+
+(2.3)  T_a(s)/T_a,ref(s) = omega_m/(s + omega_m)
+[ \frac{T_a(s)}{T_{a,ref}(s)}=\frac{\omega_m}{s+\omega_m} ]
+
+2.3. Mô hình lốp và mô-men phản lực mặt đường
+
+Mô-men phản lực $T_r$ là đại lượng đưa tình trạng mặt đường tới cột lái. Nó do lực ngang của bánh trước đặt lên một cánh tay đòn quanh trục quay đứng của bánh tạo ra.
+
+2.3.1. Góc trượt và tải trọng tĩnh của bánh xe
+
+Hình 2.2 định nghĩa các đại lượng của bánh trước trong mặt phẳng đường. Góc bẻ bánh $\delta_f$ là góc giữa trục dọc xe $x$ và mặt phẳng bánh, góc trượt $\alpha_f$ là góc giữa vector vận tốc $v_f$ của bánh và mặt phẳng bánh, còn lực ngang $F_{yf}$ vuông góc với mặt phẳng bánh. Khi gộp chuỗi truyền động từ trục lái dưới tới bánh xe thành một tỉ số truyền $n_{st}$, góc bẻ bánh là
+
+(2.4)  delta_f = theta2/n_st
+[ \delta_f=\frac{\theta_2}{n_{st}} ]
+
+[Hình 2.2: Hình chiếu bằng của bánh trước. Đường nét đứt xuyên qua bánh là mặt phẳng bánh, đường nét đứt nằm ngang là trục dọc xe $x$. Góc bẻ bánh $\delta_f$ đo từ $x$ tới mặt phẳng bánh, góc trượt $\alpha_f$ đo từ vector vận tốc $v_f$ của bánh tới mặt phẳng bánh, và $F_{yf}(\alpha_f,\mu)$ là lực ngang. Các góc và kích thước chỉ minh họa, không theo tỉ lệ. | Documents/Thesis/viet/draft/ch2/Hinh_2_3_Tire_force.png@10.5]
+
+Rajamani [16, PT (2.23) và (2.24), tr. 28-29] định nghĩa góc trượt của cầu trước là hiệu giữa góc bẻ bánh và góc của vector vận tốc tại cầu đó, còn cầu sau không dẫn hướng nên góc trượt bằng giá trị âm của góc vector vận tốc. Với góc nhỏ [16, PT (2.29) và (2.30), tr. 30], viết theo góc trượt hông $\beta=V_y/v$ ($v$ là vận tốc dọc, $V_y$ là vận tốc ngang) và tốc độ quay quanh trục đứng $\gamma$:
+
+(2.5)  alpha_f = delta_f - beta - l_f*gamma/v
+[ \alpha_f=\delta_f-\beta-\frac{l_f\gamma}{v} ]
+
+(2.6)  alpha_r = -beta + l_r*gamma/v
+[ \alpha_r=-\beta+\frac{l_r\gamma}{v} ]
+
+trong đó $l_f$ và $l_r$ là khoảng cách từ trọng tâm tới cầu trước và cầu sau. Khi bỏ qua chuyển tải dọc và chuyển tải ngang, mỗi cầu chịu tải tĩnh, tính từ cân bằng mô-men quanh điểm tiếp xúc của cầu đối diện:
+
+(2.7)  F_zf = m*g*l_r/(l_f + l_r)
+[ F_{zf}=mg\,\frac{l_r}{l_f+l_r} ]
+
+(2.8)  F_zr = m*g*l_f/(l_f + l_r)
+[ F_{zr}=mg\,\frac{l_f}{l_f+l_r} ]
+
+với $m$ là khối lượng xe và $g$ là gia tốc trọng trường.
+
+2.3.2. Lực ngang theo công thức Magic Formula
+
+Ở góc trượt nhỏ, lực ngang tỉ lệ gần đúng với góc trượt [16]; khi góc trượt lớn, lực bị giới hạn bởi hệ số bám và tải thẳng đứng. Magic Formula (công thức bán thực nghiệm do Pacejka đề xuất, mô tả đường cong lực của lốp bằng hàm sin của arctan) biểu diễn được cả vùng bão hòa đó. Với trượt ngang thuần túy ở tải danh định $F_z$, các phương trình (4.6) đến (4.8) của Pacejka [17, tr. 161] là
+
+(2.9)  F_y = D*sin(C*atan(B*alpha - E*(B*alpha - atan(B*alpha))))
+[ F_y=D\sin\brack{C\arctan\paren{B\alpha-E\paren{B\alpha-\arctan\paren{B\alpha}}}} ]
+
+(2.10)  D = mu*F_z,  B = C_alpha/(C*D)
+[ D=\mu F_z,\qquad B=\frac{C_\alpha}{C\,D} ]
+
+trong đó $\alpha$ là góc trượt, $\mu$ là hệ số bám, $C_\alpha$ là độ cứng góc trượt (độ dốc của đường cong lực tại gốc), $D$ là giá trị đỉnh, $B$ là hệ số độ cứng, $C$ là hệ số hình dạng và $E$ là hệ số độ cong. Vì $D$ tỉ lệ với $\mu$ còn $B$ chứa $D$ ở mẫu số, độ dốc ban đầu $BCD$ luôn bằng $C_\alpha$ trong khi đỉnh lực giảm theo $\mu$: trên mặt đường trơn lốp bão hòa ở góc trượt nhỏ hơn. Dạng tổng quát trong [17] còn xét độ dịch gốc, ảnh hưởng của tải thẳng đứng, góc nghiêng bánh và trượt dọc.
+
+2.3.3. Vệt khí nén và cánh tay đòn hiệu dụng
+
+Lực ngang của bánh trước tác dụng lên trục quay đứng của bánh qua một cánh tay đòn gồm thành phần cơ khí do góc caster, coi là không đổi, và vệt khí nén (pneumatic trail), tức khoảng cách từ tâm vùng tiếp xúc tới điểm đặt của hợp lực ngang, ngắn lại khi lốp bắt đầu trượt. Li và cộng sự [1] viết mô-men tự lựa bằng tích của lực ngang với tổng hai thành phần đó, và cho vệt khí nén giảm theo $\tan\alpha$ (phương trình (3) và (4) của [1]). Viết bằng ký hiệu của luận văn, $e_c$ là thành phần cơ khí ($e_m$ trong [1]), $t_0$ là vệt khí nén ở góc trượt bằng không ($e_{p0}$ trong [1]), $C_\alpha$ là độ cứng góc trượt ($k_\alpha$) và $F_z$ là tải ($W$):
+
+(2.11)  T_z = F_y*(e_c + t_p)
+[ T_z=F_y\paren{e_c+t_p} ]
+
+(2.12)  t_p = t_0 - sgn(alpha)*t_0*C_alpha*tan(alpha)/(3*mu*F_z)
+[ t_p=t_0-\operatorname{sgn}(\alpha)\,\frac{t_0\,C_\alpha\tan\alpha}{3\mu F_z} ]
+
+Theo (2.12), vệt khí nén giảm khi góc trượt tăng, giảm nhanh hơn khi hệ số bám nhỏ, và bằng không khi $\abs{\tan\alpha}=3\mu F_z/C_\alpha$, gọi là góc trượt hoàn toàn. Vì cánh tay đòn ngắn lại, mô-men tự lựa giảm trước khi lực ngang đạt đỉnh [17].
+
+2.3.4. Mô-men phản lực mặt đường
+
+Mô-men tự lựa quanh trục quay đứng của bánh trước truyền về trục lái dưới qua cơ cấu bánh răng và thanh răng. Bỏ qua tổn hao trong cơ cấu, công suất được bảo toàn nên mô-men quy đổi bằng mô-men ở bánh chia cho tỉ số truyền:
+
+(2.13)  T_r = F_yf*(e_c + t_p)/n_st
+[ T_r=\frac{F_{yf}\paren{e_c+t_p}}{n_{st}} ]
+
+Cả lực ngang lẫn cánh tay đòn trong (2.13) đều phụ thuộc hệ số bám: đỉnh của lực ngang tỉ lệ với $\mu$ (2.10), và ở cùng góc trượt, vệt khí nén ngắn hơn khi $\mu$ nhỏ (2.12). Vì vậy mô-men phản lực mang thông tin về mặt đường tới cột lái, và giảm khi mặt đường trơn.
+
+2.4. Mô hình động lực học ngang một vết
+
+Mô hình một vết, còn gọi là mô hình xe đạp, gộp hai bánh của mỗi cầu thành một bánh và giữ hai bậc tự do là chuyển động ngang và chuyển động quay quanh trục đứng. Khi bỏ qua độ nghiêng ngang của mặt đường, định luật Newton theo phương ngang và cân bằng mô-men quanh trục đứng qua trọng tâm cho [16, PT (2.19) đến (2.22), tr. 27-28]:
+
+(2.14)  m*a_y = F_yf + F_yr
+[ ma_y=F_{yf}+F_{yr} ]
+
+(2.15)  a_y = v*(beta_dot + gamma)
+[ a_y=v\paren{\dot\beta+\gamma} ]
+
+(2.16)  I_z*gamma_dot = l_f*F_yf - l_r*F_yr
+[ I_z\dot\gamma=l_fF_{yf}-l_rF_{yr} ]
+
+trong đó $a_y$ là gia tốc ngang quán tính, gồm gia tốc theo trục ngang của xe và gia tốc hướng tâm; (2.15) viết đại lượng này theo $\beta$ và $\gamma$ khi vận tốc dọc $v$ không đổi, và $I_z$ là mô-men quán tính của xe quanh trục đứng. Lực ngang của mỗi cầu phụ thuộc góc trượt (2.5), (2.6). Quan hệ tuyến tính $F_{yi}=2C_{t,i}\alpha_i$, với $C_{t,i}$ là độ cứng góc trượt của một lốp ở cầu $i$ [16, PT (2.25) và (2.26)], chỉ đúng ở góc trượt nhỏ; muốn mô tả sự bão hòa cần một quan hệ phi tuyến như (2.9). Mô hình giả thiết bỏ qua lắc ngang và chuyển tải, vận tốc dọc không đổi, góc nhỏ và hai bánh mỗi cầu gộp làm một [16].
+
+2.5. Mô-men lái mong muốn của người lái
+
+Mô-men vô-lăng mà người lái cảm thấy phù hợp phụ thuộc vào chuyển động của xe. Li và Xia [13] đưa ra bảng mô-men vô-lăng lý tưởng trung bình mà người lái ưa thích theo vận tốc và gia tốc ngang (Bảng 4 của [13]), ghi lại ở Bảng 2.1; theo [13], đó là giá trị do một số cơ sở nghiên cứu đề xuất từ nhiều thí nghiệm. Cũng theo [13, tr. 404], mô-men vô-lăng khi không có trợ lực trừ đi mô-men lý tưởng này là phần mô-men mà hệ trợ lực cần cấp.
+
+Bảng 2.1: Mô-men vô-lăng lý tưởng mà người lái ưa thích (N·m), lấy từ Bảng 4 của [13].
+Gia tốc ngang | 20 km/h | 40 km/h | 60 km/h | 80 km/h | 100 km/h
+0.1 g | 1.0 | 1.7 | 2.1 | 2.3 | 2.6
+0.2 g | 1.5 | 2.0 | 2.4 | 2.8 | 3.0
+0.3 g | 1.6 | 2.3 | 2.8 | 3.1 | 3.3
+0.4 g | 1.8 | 2.4 | 2.9 | 3.3 | 3.4
+
+Xu hướng của bảng phù hợp với kết quả thử đường của Ren và Deng [18] trên ba xe thật có đo mô-men vô-lăng: ở một vận tốc nhất định, mô-men lý tưởng tăng theo gia tốc ngang nhưng chậm dần; ở một gia tốc ngang nhất định, nó gần như tỉ lệ thuận với vận tốc. Các bộ điều khiển phản hồi mô-men lái cũng cần một mô-men lái mục tiêu; hai công trình ở mục 1.3.3 lập nó từ dữ liệu thử xe [8] hoặc từ lực thanh răng [7].
+
+2.6. Bản đồ trợ lực và khâu bù sớm – trễ pha
+
+Bộ điều khiển EPS truyền thống dùng bản đồ trợ lực, một quan hệ một-một từ mô-men thanh xoắn đo được tới mô-men trợ lực của động cơ, thay đổi theo vận tốc xe [2, mục III.A]. Lee và cộng sự [2] dùng bản đồ tuyến tính có vùng chết (phương trình (15) của [2]), viết cho phía mô-men thanh xoắn dương:
+
+(2.17)  T_a* = 0 khi 0 <= T_s <= T_s0,  T_a* = K_v(v)*(T_s - T_s0) khi T_s > T_s0
+[ T_a^{*}=\begin{cases}0, & 0\le T_s\le T_{s0}\\ K_v(v)\paren{T_s-T_{s0}}, & T_s>T_{s0}\end{cases} ]
+
+trong đó $T_a^{*}$ là mô-men trợ lực trước khâu bù, $T_{s0}$ là ngưỡng vùng chết và $K_v(v)$ là độ dốc, giảm khi vận tốc tăng vì lúc đỗ xe cần trợ lực lớn còn khi chạy nhanh vô-lăng cần nặng hơn [2]. Vùng chết giữ cho hệ không phản ứng quá nhạy với mô-men tay lái, nhất là ở tốc độ cao [2, mục III.A]. Bản đồ trên xe thật có dạng cong trơn hơn [2] và được chỉnh bằng thử nghiệm [8].
+
+Độ dốc của bản đồ là độ lợi của đường phản hồi qua mô-men thanh xoắn: độ dốc càng lớn thì vòng điều khiển càng khó ổn định và càng khuếch đại nhiễu cảm biến, nên bản đồ không dùng được nếu thiếu khâu bù ổn định [2, mục I và III]. Lee và cộng sự [2] xét ổn định theo hai điều kiện. Khi coi bản đồ là độ lợi không đổi bằng độ dốc lớn nhất, vòng hở phải có dự trữ pha và dự trữ biên độ dương [2, mục III.B]. Khi xét thêm tính phi tuyến, tức coi bản đồ là độ lợi thay đổi giữa không và độ dốc lớn nhất, hệ phải thỏa điều kiện độ lợi nhỏ [2, mục III.C].
+
+Khâu bù ổn định đặt sau bản đồ, gồm một hoặc nhiều khâu bậc nhất, mỗi khâu có hàm truyền [2, PT (16)]:
+
+(2.18)  G_i(s) = (s/z_i + 1)/(s/p_i + 1)
+[ G_i(s)=\frac{s/z_i+1}{s/p_i+1} ]
+
+trong đó $z_i$ và $p_i$ là điểm không và điểm cực của khâu thứ $i$. Khâu có $p_i>z_i$ là khâu sớm pha, làm tăng dự trữ pha; khâu có $p_i<z_i$ là khâu trễ pha, làm giảm độ lợi ở tần số cao để không khuếch đại nhiễu [2, mục III.A]. Lee và cộng sự thiết kế khâu bù cho trạng thái đỗ xe, nơi bản đồ dốc nhất nên bất lợi nhất cho ổn định, với dự trữ pha yêu cầu lớn hơn 45°; khâu trễ pha được đặt ở dải tần thấp hơn khâu sớm pha để không triệt tiêu tác dụng sớm pha, nhưng cao hơn tần số đánh lái của người lái để không làm méo cảm giác lái [2, mục III.D].
+
+2.7. Bộ điều khiển PID
+
+2.7.1. Cấu trúc cơ bản
+
+Bộ điều khiển PID (tỉ lệ - tích phân - vi phân) là thuật toán phản hồi được dùng phổ biến nhất trong công nghiệp [24, tr. 59]. Dạng sách giáo khoa của nó tính tín hiệu điều khiển $u$ từ sai lệch $e=y_{sp}-y$ giữa giá trị đặt $y_{sp}$ và đầu ra đo được $y$ [24, PT (3.9), tr. 64]:
+
+(2.19)  u(t) = K_p*[ e(t) + (1/T_i)*INT_0^t e(tau) dtau + T_d*de(t)/dt ]
+[ u(t)=K_p\brack{e(t)+\frac{1}{T_i}\int_0^t e(\tau)\,d\tau+T_d\,\frac{de(t)}{dt}} ]
+
+trong đó $K_p$ là độ lợi tỉ lệ ($K$ trong [24]), $T_i$ là thời gian tích phân và $T_d$ là thời gian vi phân. Dạng song song tương đương dùng $K_i=K_p/T_i$ và $K_d=K_pT_d$ [24, PT (3.18)]. Thành phần tỉ lệ phản ứng với sai lệch hiện tại; nếu chỉ có thành phần này thì vòng kín thường còn sai lệch tĩnh, tỉ lệ nghịch với một cộng độ lợi vòng [24, PT (3.8)]. Thành phần tích phân khử sai lệch xác lập, vì tín hiệu điều khiển không thể đứng yên khi sai lệch còn khác không [24, tr. 67]. Thành phần vi phân dự báo xu hướng của sai lệch nên cải thiện ổn định khi $T_d$ không quá lớn [24, tr. 69].
+
+2.7.2. Các cải tiến khi triển khai thực tế
+
+Luật (2.19) hiếm khi được dùng nguyên dạng, vì các bản sửa đổi cho chất lượng điều khiển tốt hơn nhiều [24, tr. 70]. Ba cải tiến dưới đây được dùng trong bộ điều khiển của luận văn.
+
+Thứ nhất là trọng số giá trị đặt: khâu tỉ lệ và khâu vi phân tác dụng lên sai lệch có trọng số [24, PT (3.19) đến (3.21), tr. 73]:
+
+(2.20)  e_P = b*y_sp - y,  e_D = c*y_sp - y
+[ e_P=b\,y_{sp}-y,\qquad e_D=c\,y_{sp}-y ]
+
+còn khâu tích phân vẫn dùng sai lệch $e=y_{sp}-y$ để không còn sai lệch xác lập [24, tr. 74]. Hai hệ số $b$ và $c$ chỉ thay đổi đáp ứng với giá trị đặt, không thay đổi đáp ứng với nhiễu tải và nhiễu đo. Hệ số $c$ thường chọn bằng không để tín hiệu điều khiển không nhảy mạnh khi giá trị đặt thay đổi đột ngột; trường hợp $b=1$, $c=0$ đôi khi được gọi là PI-D [24, tr. 74].
+
+Thứ hai là giới hạn độ lợi của khâu vi phân. Đạo hàm lý tưởng khuếch đại nhiễu đo tần số cao không giới hạn, nên thành phần vi phân $u_D$ được tính qua một khâu bậc nhất có hằng số thời gian $T_d/N$ (viết cho $c=0$) [24, PT (3.22), tr. 76]:
+
+(2.21)  u_D + (T_d/N)*du_D/dt = -K_p*T_d*dy/dt
+[ u_D+\frac{T_d}{N}\,\frac{du_D}{dt}=-K_pT_d\,\frac{dy}{dt} ]
+
+Khi đó độ lợi ở tần số cao bị giới hạn ở $K_pN$; giá trị điển hình của $N$ từ 8 đến 20 [24, tr. 77].
+
+Thứ ba là chống bão hòa tích phân. Khi cơ cấu chấp hành bão hòa, khâu tích phân vẫn tích lũy sai lệch và trở nên rất lớn, gây quá độ lớn khi tín hiệu thoát khỏi bão hòa (windup) [24, tr. 80-81]. Phương pháp tính ngược (back-calculation) đưa hiệu giữa đầu ra thực $u_a$ của cơ cấu chấp hành và đầu ra $u$ của bộ điều khiển trở về đầu vào khâu tích phân [24, tr. 83-85]:
+
+(2.22)  u_I(t) = INT_0^t [ (K_p/T_i)*e(tau) + (u_a(tau) - u(tau))/T_t ] dtau
+[ u_I(t)=\int_0^t\brack{\frac{K_p}{T_i}\,e(\tau)+\frac{u_a(\tau)-u(\tau)}{T_t}}d\tau ]
+
+trong đó $T_t$ là hằng số thời gian bám. Khi không bão hòa thì $u_a=u$ và số hạng thứ hai bằng không. $T_t$ nên lớn hơn $T_d$ và nhỏ hơn $T_i$; một quy tắc kinh nghiệm là $T_t=\sqrt{T_iT_d}$ [24, tr. 85].
+
+2.8. Kết luận chương
+
+Chương này trình bày cơ sở lý thuyết của luận văn: mô hình cột lái gộp và động cơ trợ lực của Lee và cộng sự; góc trượt, lực ngang theo Magic Formula, vệt khí nén và mô-men phản lực, qua đó hệ số bám của mặt đường tác động tới cột lái; mô hình một vết của thân xe; bảng mô-men vô-lăng mà người lái ưa thích; bản đồ trợ lực với khâu bù sớm – trễ pha; và bộ điều khiển PID với các cải tiến thực tế. Chương 3 ghép các mô hình này thành mô hình hệ thống nghiên cứu, nêu các điểm điều chỉnh và thông số của luận văn, rồi xây dựng mô-men lái mục tiêu và các bộ điều khiển.

@@ -25,7 +25,7 @@ nhận nằm gần cuối file. Chỉ dẫn Map5/watchdog cũ không tự mở l
 
 **Vai:** khung Map (chat 1 trong 3 khung song song: Map, Linear = PI/PID, SMC). Chỉ ghi file này; đọc 1 lượt mới nhất của historychat_linear.md và historychat_smc.md mỗi lần làm việc để rút kinh nghiệm (chỉ ghi vào file của mình).
 
-**Đề tài:** luận văn thạc sĩ HCMUT (HV Trần Minh Tân, GVHD TS. Phùng Thanh Huy): điều khiển trợ lực lái điện thích ứng (Adaptive C-EPS) khắc phục over-assist (trợ lực thừa khi hệ số bám mu giảm), cuối cùng dùng RL (nay: SMC và ISMC thay RL trong luận văn). Báo cáo thầy mỗi thứ 7 10h.
+**Đề tài:** luận văn thạc sĩ HCMUT (HV Trầm Minh Tân, GVHD TS. Phùng Thanh Huy): điều khiển trợ lực lái điện thích ứng (Adaptive C-EPS) khắc phục over-assist (trợ lực thừa khi hệ số bám mu giảm), cuối cùng dùng RL (nay: SMC và ISMC thay RL trong luận văn). Báo cáo thầy mỗi thứ 7 10h.
 
 **Map hiện tại (lead-lag, một K, một khâu bù chung; bỏ 2K):** T_a,map = sgn(T_s) x M(v, |T_s|), vùng chết Ts0 = 0.3 N.m, độ dốc chặn K_max = 6; khâu bù lead (z 33.50, p 600.11 rad/s) nhân lag (z1 28.13, p1 10.69 rad/s), Tustin 1 ms thành MỘT khối bậc hai độ lợi DC 1 (Map_H_num, Map_H_den; khối Disc_H). Đọc T_s và v. Số cũ (K 6.75, lead 59.82/1665.96, K_stab 9.5) thuộc Map lead đơn cũ, không còn dùng.
 

@@ -1,0 +1,19 @@
+{
+  "caster": "caster angle",
+  "axis": "steering axis",
+  "vertical": "vertical line through",
+  "vertical2": "the wheel center",
+  "topmount": "strut top mount",
+  "balljoint": "lower ball joint",
+  "balljoint2": "(behind the wheel)",
+  "travel": "direction of travel",
+  "ec": "{\\ite}_{\\itc}  (mechanical trail)",
+  "keyA": "{\\itA}: point where the steering axis meets the road",
+  "keyP": "{\\itP}: center of the tire contact patch",
+  "titleA": "(a)  Small slip angle: long {\\itt}_{\\itp}",
+  "titleB": "(b)  Large slip angle: shorter {\\itt}_{\\itp}",
+  "adh": "tread in adhesion",
+  "sli": "tread sliding",
+  "plane": "wheel plane",
+  "tyre": "tire seen from above"
+}

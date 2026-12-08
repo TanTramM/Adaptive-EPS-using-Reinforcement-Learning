@@ -4,7 +4,7 @@ source to Documents/Thesis/figures together with a colour PNG (used in the thesi
 primitives; draw.io's own export may differ slightly.  Schematic, no numbers: force position follows Eq. (2.12), adhesion/sliding shape
 follows the brush model (parabolic pressure).
 
-Usage: python -I -X utf8 tools/make_fig_thesis_ch2_eqs_drawio.py
+Usage: python -I -X utf8 tools/make_fig_thesis_ch2_eqs_drawio.py [--lang viet|eng] [--out DIR]   (default: Vietnamese labels, Documents/Thesis/figures)
 """
 import html
 import math
@@ -20,6 +20,13 @@ ADH = '#d1e0f7'
 SLI = '#f5bd85'
 HATCH = '#8c4d14'
 DARK = '#404047'
+LABELS = {
+    'viet': {'a': '(a)  Góc trượt rất nhỏ:  ', 'b': '(b)  Góc trượt lớn hơn:  ', 'travel': 'chiều xe chạy', 'plane': 'mặt phẳng bánh',
+             'adh': 'vùng bám', 'sli': 'vùng trượt', 'limit': 'giới hạn ma sát'},
+    'eng': {'a': '(a)  Very small slip angle:  ', 'b': '(b)  Larger slip angle:  ', 'travel': 'direction of travel', 'plane': 'wheel plane',
+            'adh': 'adhesion region', 'sli': 'sliding region', 'limit': 'friction limit'},
+}
+L = LABELS['viet']
 
 
 class TexFig(Fig):
@@ -51,8 +58,8 @@ def lever_arm():
     a, t0, ec, S = 75, 25, 112, 48                     # half contact length, trail at zero slip, mechanical trail, deflection scale
 
     panels = (  # k (share of the sliding limit), baseline y, title, force length, force width, dimension row
-        (0.05, 197, '(a)  Góc trượt rất nhỏ:  $t_p \\approx t_0$', 36, 6.0, -30),
-        (0.50, 635, '(b)  Góc trượt lớn hơn:  $t_p = t_0 - \\Delta$', 55, 9.0, -52),
+        (0.05, 197, L['a'] + '$t_p \\approx t_0$', 36, 6.0, -30),
+        (0.50, 635, L['b'] + '$t_p = t_0 - \\Delta$', 55, 9.0, -52),
     )
     for i, (k, y0, title, flen, fw, r1) in enumerate(panels):
         Y = lambda y, y0=y0: y0 - y * s
@@ -72,20 +79,23 @@ def lever_arm():
         f.line([(X(-tp), Y(0)), (X(-tp), Y(flen))], lw=fw, color=RED, arrow=True)
         if i == 0:
             f.line([(X(100), Y(50)), (X(158), Y(50))], lw=4.6, arrow=True)
-            f.text(X(129), Y(62), 'chiều xe chạy', fs=27)
-            f.text(X(-88), Y(0), 'mặt phẳng bánh', fs=27, ha='right', color=GREY)
+            if L is LABELS['viet']:
+                f.text(X(129), Y(62), L['travel'], fs=27)
+            else:                                      # longer text: right-aligned with the arrow tip so it stays inside the frame
+                f.text(X(158), Y(62), L['travel'], fs=27, ha='right')
+            f.text(X(-88), Y(0), L['plane'], fs=27, ha='right', color=GREY)
             f.text(X(-tp + 4), Y(27), '$F_y$', fs=36, ha='left', color=RED)
-            f.text(X(48), Y(35), 'vùng bám', fs=26)
+            f.text(X(48), Y(35), L['adh'], fs=26)
             f.line([(X(42), Y(30)), (X(34), Y(3))], lw=1.0)
         else:
             f.line(arc(X(0), Y(0), 44 * s, 0, -math.degrees(th)), lw=1.8)
             f.text(X(50 * math.cos(th / 2)), Y(-50 * math.sin(th / 2)), '$\\alpha$', fs=34, ha='left')
             f.text(X(-tp - 7), Y(50), '$F_y$', fs=38, ha='right', color=RED)
-            f.text(X(-105), Y(42), 'vùng trượt', fs=26)
+            f.text(X(-105), Y(42), L['sli'], fs=26)
             f.line([(X(-96), Y(37)), (X(-56), Y(13))], lw=1.0)
-            f.text(X(86), Y(43), 'vùng bám', fs=26)
+            f.text(X(86), Y(43), L['adh'], fs=26)
             f.line([(X(76), Y(38)), (X(42), Y(10))], lw=1.0)
-            f.text(X(31), Y(55), 'giới hạn ma sát', fs=24)
+            f.text(X(31), Y(55), L['limit'], fs=24)
             f.line([(X(24), Y(50.5)), (X(18), Y(34.8))], lw=1.0)
         # contact centre, steering axis point and aligning torque (clockwise)
         f.circle(X(0), Y(0), 8, fill=INK)
@@ -123,7 +133,10 @@ def lever_arm():
 
 
 if __name__ == '__main__':
+    lang = sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else 'viet'
+    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else OUT
+    L = LABELS[lang]
     fig = lever_arm()
-    fig.save_drawio(os.path.join(OUT, NAME + '.drawio'))
-    fig.save_preview(os.path.join(OUT, NAME + '_drawio.png'), dpi=170)
+    fig.save_drawio(os.path.join(out, NAME + '.drawio'))
+    fig.save_preview(os.path.join(out, NAME + '_drawio.png'), dpi=170)
     print('wrote', NAME)

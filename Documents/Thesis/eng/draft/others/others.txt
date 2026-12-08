@@ -1,0 +1,178 @@
+@@PART front_head
+============================================================================================================================================================================================
+AN ASSIST COMPENSATION STRATEGY FOR COLUMN-TYPE ELECTRIC POWER STEERING (C-EPS) UNDER VARYING ROAD CONDITIONS
+============================================================================================================================================================================================
+
+@@SECTION cover
+@@BORDER
+@@SP 1
+@@C14 VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY
+@@CB14 HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY
+@@SP 4
+@@C14 TRAM MINH TAN
+@@SP 3
+@@TITLE16
+@@SP 2
+@@L13 Major: [to be filled in from the thesis assignment decision]
+@@L13 Major code: [to be filled in from the thesis assignment decision]
+@@SP 1
+@@CB14 MASTER'S THESIS
+@@SP 4
+@@C13 HO CHI MINH CITY, December 2026
+
+@@SECTION front
+@@INCLUDE 0_phan_mo_dau/phan_mo_dau_mix | ACKNOWLEDGEMENTS
+@@INCLUDE abstract/abstract_mix | ABSTRACT
+@@INCLUDE 0_phan_mo_dau/phan_mo_dau_mix | DECLARATION
+@@TOC TABLE OF CONTENTS
+
+@@LOF LIST OF FIGURES
+
+@@LOT LIST OF TABLES
+
+@@PART lists
+@@H LIST OF ABBREVIATIONS
+
+@@TAB
+Abbreviation | Meaning
+ANFIS | Adaptive Neuro-Fuzzy Inference System
+BP | Back Propagation (neural network)
+C-EPS | Column-type Electric Power Steering, in which the assist motor is mounted on the steering column
+CALIB | Name of the 140 s calibration scenario used to select controller parameters
+ECU | Electronic Control Unit
+EPS | Electric Power Steering
+ESC | Electronic Stability Control
+FHWA | Federal Highway Administration (United States)
+HIL | Hardware-in-the-Loop
+JKK | Vehicle Industry Research Center of Széchenyi István University, publisher of the Golf data set
+JND | Just Noticeable Difference, the smallest difference that a driver can perceive
+Map | Controller formed by the assist map and the lead–lag compensator
+MapPID | Controller that keeps Map unchanged and adds a parallel PID branch
+MIL | Model-in-the-Loop, the controller runs as a Simulink model inside the simulation loop
+NRMSE | Normalized Root Mean Square Error, the RMS error divided by the RMS value of the measurement
+OBD-II | On-Board Diagnostics, the standard diagnostic port of a car
+PCHIP | Piecewise Cubic Hermite Interpolating Polynomial that preserves monotonicity
+PID | Proportional–Integral–Derivative
+PIL | Processor-in-the-Loop, the controller code runs on a real processor inside the simulation loop
+RL | Reinforcement Learning
+RMS | Root Mean Square
+RT | Real Time, the real-time mode with the microcontroller in the loop
+SLIP, STEADY, WEAVE | Names of the three 100 s evaluation scenarios: speed and friction changes, steady cornering, continuous steering
+UART | Universal Asynchronous Receiver-Transmitter, an asynchronous serial interface
+
+@@H LIST OF SYMBOLS
+
+@@TAB
+Symbol | Meaning | Unit
+$\theta_1$ | Steering wheel angle, the input set by the driver | rad
+$\theta_2$ | Angle of the lower steering shaft | rad
+$K$ | Torsion bar stiffness | N·m/rad
+$J_{col}$ | Equivalent inertia of the steering column | kg·m²
+$C_{col}$ | Damping coefficient of the steering column | N·m·s/rad
+$T_f$ | Amplitude of the dry friction of the steering column | N·m
+$n_{st}$ | Ratio from the lower steering shaft to the front wheel angle | –
+$T_s$ | Torsion-bar torque | N·m
+$T_a$ | Assist torque of the assist motor | N·m
+$T_r$ | Road reaction torque referred to the steering shaft | N·m
+$T_{ref}$ | Target steering torque | N·m
+$e_T$ | Torque tracking error, $e_T=T_s-T_{ref}$ | N·m
+$T_{a,cmd}$ | Assist torque command of the controller | N·m
+$T_{a,lim}$ | Command after the assist limit, sent to the assist motor | N·m
+$T_{a,max}$ | Assist torque limit | N·m
+$T_{s,m}$, $v_m$, $a_{y,m}$ | Measured $T_s$, $v$, $a_y$ (with noise, quantization and update period) | as the original quantity
+$v$ | Longitudinal speed of the vehicle | m/s
+$\mu$ | Tire–road friction coefficient | –
+$a_y$ | Lateral acceleration of the vehicle | m/s²
+$\beta$ | Sideslip angle of the vehicle body | rad
+$\gamma$ | Yaw rate of the vehicle | rad/s
+$\delta_f$ | Front wheel steering angle | rad
+$\alpha_f$, $\alpha_r$ | Slip angles of the front and rear axles | rad
+$m$ | Vehicle mass | kg
+$I_z$ | Yaw moment of inertia of the vehicle | kg·m²
+$F_{yf}$, $F_{yr}$ | Lateral forces of the front and rear axles | N
+$C_{\alpha f}$, $C_{\alpha r}$ | Cornering stiffnesses of the front and rear axles | N/rad
+$K_{max}$ | Largest slope of the assist map | –
+$T_{s0}$ | Dead-band threshold of the assist map | N·m
+$M$ | Assist map, the assist torque as a function of $v$ and $T_s$ | N·m
+$s_m$ | Slope of the map at the operating point | –
+$\bar{s}$ | Average slope of the map between two solutions | –
+$\Delta T_r$, $\Delta T_s$ | Changes of $T_r$ and $T_s$ when the friction coefficient changes | N·m
+$\tau_{j,in}$, $\tau_{j,out}$ | Input and output time constants of compensator $j$ ($j=1$ lead, $j=2$ lag) | s
+$g_{min}$ | Allowed slowing of the lag compensator | –
+$u_{map}$ | Output of the compensator, the command of the Map branch | N·m
+$K_p$ | Proportional gain of the PID | –
+$T_i$, $T_d$ | Integral time and derivative time of the PID | s
+$K_i$, $K_d$ | Integral gain $K_p/T_i$ and derivative gain $K_pT_d$ | 1/s, s
+$N$ | Filter coefficient of the derivative term, $\tau_f=T_d/N$ | –
+$\tau_f$ | Time constant of the derivative filter | s
+$T_t$, $K_{aw}$ | Anti-windup time constant and its inverse, $K_{aw}=1/T_t$ | s, 1/s
+$u_P$, $u_I$, $u_D$ | Proportional, integral and derivative terms of the PID branch | N·m
+$u_{PID}$ | Command of the PID branch, $u_P+u_I+u_D$ | N·m
+$R$ | Tracking error metric of one CALIB run, the geometric mean of three groups | %
+$S$ | Assist-torque noise, the RMS of the remainder after low-pass filtering | N·m
+$\bar{R}$, $\bar{S}$ | Means of $R$ and $S$ over five seeds | %, N·m
+$J$ | Product $\bar{R}\bar{S}$, the criterion for choosing the final point | %·N·m
+$e_{rel}$, $e_{rel,max}$ | Relative deviation in a cornering window and its largest value over the windows | %
+$\tau_S$ | Time constant of the filter used to compute the noise $S$ | s
+$\rho_{gain}$, $\rho_{delay}$ | Ratio of $R$ with doubled motor gain, or with added delay, to the nominal run | –
+$E_{RMS}$ | Root mean square of $e_T$ over 2 to 100 s | N·m
+$\epsilon_w$ | Signed relative deviation of $T_s$ from $T_{ref}$ in window $w$ | %
+$\Delta(A,B)$ | Relative difference of a metric between controllers A and B | %
+$e_{RMS}$, NRMSE | RMS error and normalized RMS error of the model against measurements (Chapter 5) | as the measured quantity, %
+$L$ | Wheelbase, $L=l_f+l_r$ (Chapter 5) | m
+$\delta_0$ | Zero offset of the wheel angle sensor, identified and removed (Chapter 5) | deg
+
+@@PART pubs
+LIST OF PUBLICATIONS
+
+@@L13b Vietnamese journals
+
+@@L13 1. <b>M. T. Tram</b> and T. H. Phung, “Plug-in steering-torque feedback for column electric power steering with a calibrated assist map,” manuscript prepared for the <i>Tạp chí Khoa học và Công nghệ (JSTT)</i>, not yet published.
+
+@@PART refs
+1 || Y. Li, Z. Yang, D. Zhai, J. He, and J. Fan, “Study on control strategy of electric power steering for commercial vehicle based on multi-map,” <i>World Electric Vehicle Journal</i>, vol. 14, no. 2, p. 33, 2023, doi: 10.3390/wevj14020033.
+2 || D. Lee, K.-S. Kim, and S. Kim, “Controller design of an electric power steering system,” <i>IEEE Transactions on Control Systems Technology</i>, vol. 26, no. 2, pp. 748–755, 2018, doi: 10.1109/TCST.2017.2679062.
+3 || N. Mehrabi, “Dynamics and model-based control of electric power steering systems,” Ph.D. dissertation, University of Waterloo, Canada, 2014.
+4 || X. Zhao, X. Shi, J. Chen, and X. Li, “Dynamic correction of the steering-characteristic curve and application to an EPS control system,” <i>International Journal of Automotive Technology</i>, vol. 12, no. 2, pp. 243–249, 2011, doi: 10.1007/s12239-011-0029-5.
+5 || JTEKT Corporation (Koyo brand), “Steering system,” product information (automotive aftermarket). [Online]. Available: https://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/ (accessed Dec. 9, 2026).
+6 || Samf4u, “EPAS power steering column,” photograph, Wikimedia Commons, Aug. 7, 2018, licensed CC BY-SA 4.0. [Online]. Available: https://commons.wikimedia.org/wiki/File:EPAS_power_steering_column.jpg
+7 || D. Lee, B. Jang, M. Han, and K.-S. Kim, “A new controller design method for an electric power steering system based on a target steering torque feedback controller,” <i>Control Engineering Practice</i>, vol. 106, p. 104658, 2021, doi: 10.1016/j.conengprac.2020.104658.
+8 || D. Lee, K. Yi, S. Chang, B. Lee, and B. Jang, “Robust steering-assist torque control of electric-power-assisted-steering systems for target steering wheel torque tracking,” <i>Mechatronics</i>, vol. 49, pp. 157–167, 2018, doi: 10.1016/j.mechatronics.2017.12.007.
+9 || Federal Highway Administration (FHWA), “How do weather events affect roads?” FHWA Road Weather Management Program; 2019–2023 averages analyzed by Athey Creek Consultants from NHTSA data. [Online]. Available: https://ops.fhwa.dot.gov/weather/roadimpact.htm (accessed Nov. 12, 2026).
+10 || L. Fan, B. Zhou, and H. Zheng, “A new control strategy for electric power steering on low friction roads,” <i>SAE International Journal of Passenger Cars - Mechanical Systems</i>, vol. 7, no. 3, pp. 972–980, 2014, doi: 10.4271/2014-01-0083.
+11 || Y. Li, J. Fan, J. He, Y. Nan, and Q. Feng, “Novel electric power steering control strategies of commercial vehicles considering adhesion coefficient,” <i>Advances in Mechanical Engineering</i>, vol. 12, no. 12, pp. 1–11, 2020, doi: 10.1177/1687814020983059.
+12 || X. Guan, Y.-N. Zhang, C.-G. Duan, W.-L. Yong, and P.-P. Lu, “Study on decomposition and calculation method of EPS assist characteristic curve,” <i>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</i>, vol. 235, pp. 2166–2175, 2021, doi: 10.1177/0954407020987062.
+13 || Q. Li and C. Xia, “Research of electric power steering system assistance characteristic based on the identification of the road,” in <i>Proceedings of ICCIA 2012</i>, 2012, pp. 402–405, doi: 10.2991/iccia.2012.97.
+14 || D. Saifia, M. Chadli, H. R. Karimi, and S. Labiod, “Fuzzy control for electric power steering system with assist motor current input constraints,” <i>Journal of the Franklin Institute</i>, vol. 352, no. 2, pp. 562–576, 2015, doi: 10.1016/j.jfranklin.2014.05.007.
+15 || H. Q. Nguyen, V. T. Vu, and O. Sename, “Combining adaptive neural-fuzzy inference system with field-oriented control strategy for electric power steering system in cars,” <i>Advances in Mechanical Engineering</i>, vol. 17, no. 9, 2025, doi: 10.1177/16878132251369152.
+16 || R. Rajamani, <i>Vehicle Dynamics and Control</i>, 2nd ed. Springer, 2012.
+17 || H. B. Pacejka, <i>Tyre and Vehicle Dynamics</i>, 2nd ed. Elsevier, 2006.
+18 || X. A. Ren and Z. X. Deng, “Research on ideal steering wheel effort characteristics of driver” (in Chinese), <i>China Mechanical Engineering</i>, vol. 25, no. 16, pp. 2261–2265, 2014, doi: 10.3969/j.issn.1004-132X.2014.16.022.
+19 || F. N. Fritsch and R. E. Carlson, “Monotone piecewise cubic interpolation,” <i>SIAM Journal on Numerical Analysis</i>, vol. 17, no. 2, pp. 238–246, 1980, doi: 10.1137/0717021.
+20 || Nexteer Automotive, “High-Output EPS,” product page. [Online]. Available: https://www.nexteer.com/high-output-eps/ (accessed Nov. 12, 2026).
+21 || Valeo, “Torque and/or angle sensors (steering wheel equipment),” product catalogue. [Online]. Available: https://www.valeo.com/en/catalogue/cda/torque-and-or-angle-sensors/ (accessed Nov. 12, 2026).
+22 || Bosch Motorsport, “Acceleration Sensor MM5.10,” datasheet (absolute resolution 0.01 g, −3 dB cutoff 15, 30 or 60 Hz). [Online]. Available: https://cdn.shopify.com/s/files/1/0057/7712/9587/files/Acceleration_Sensor_MM510_Datasheet.pdf (copy of the datasheet, accessed Nov. 12, 2026).
+23 || H. Ragab, S. Givigi, and A. Noureldin, “Automotive speed estimation: sensor types and error characteristics from OBD-II to ADAS,” arXiv:2501.00242, 2025.
+24 || K. J. Åström and T. Hägglund, <i>PID Controllers: Theory, Design, and Tuning</i>, 2nd ed. Instrument Society of America, 1995.
+25 || D. E. Seborg, T. F. Edgar, D. A. Mellichamp, and F. J. Doyle III, <i>Process Dynamics and Control</i>, 4th ed. John Wiley & Sons, 2017.
+26 || R. Deborne, S. Khouri Silva, and A. Kemeny, “Steering wheel torque rendering: Measure of driver discrimination capabilities,” SAE Technical Paper 2014-01-0447, 2014, doi: 10.4271/2014-01-0447.
+27 || The MathWorks, Inc., “Vehicle Dynamics Blockset (R2023a): Combined Slip Wheel 2DOF and Vehicle Body 3DOF Single Track blocks,” 2023. [Online]. Available: https://www.mathworks.com/help/vdynblks/ref/combinedslipwheel2dof.html (accessed Nov. 13, 2026).
+28 || R. S. Sutton and A. G. Barto, <i>Reinforcement Learning: An Introduction</i>, 2nd ed. (draft). MIT Press, 2015.
+29 || JKK Research Center, Széchenyi István University, “jkk_dataset_03: measurements of a Volkswagen Golf VII Variant 1.4 TSI” (the page does not state a publication year). [Online]. Available: https://jkk-research.github.io/dataset/jkk_dataset_03/ (accessed Nov. 17, 2026).
+30 || T. Schulz and F. Snobar, “Multi-Surface Driving Maneuvers: A Dataset from Standstill to Vehicle Dynamics Limits,” Karlsruhe Institute of Technology, RADAR4KIT, 2026, licensed CC BY-SA 4.0, doi: 10.35097/44a91t97pmnha1k9.
+31 || auto-data.net, “Volkswagen Golf VII Variant 1.4 TSI (150 Hp) DSG,” technical specifications. [Online]. Available: https://www.auto-data.net/en/volkswagen-golf-vii-variant-1.4-tsi-150hp-dsg-23288 (accessed Nov. 18, 2026).
+32 || ADAC, “ADAC Autokatalog: VW Golf Variant 1.4 TSI BMT Highline DSG (7-Gang) (03/17–06/17),” general data. [Online]. Available: https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/vii-facelift/266279 (accessed Nov. 18, 2026).
+
+@@PART bio
+CURRICULUM VITAE
+
+@@L13 Full name: Tram Minh Tan
+
+@@L13 Date of birth: [to be filled in]
+@@L13 Place of birth: [to be filled in]
+
+@@L13 Address: [to be filled in]
+
+@@KV [year - year] || [Undergraduate degree, major, institution]
+@@KV [year - present] || Master's student in [major], Ho Chi Minh City University of Technology, VNU-HCM
+@@KV [year - present] || [Work or research experience]

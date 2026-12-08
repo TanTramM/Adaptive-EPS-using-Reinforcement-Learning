@@ -23,7 +23,7 @@ Thay hai khối cũ (Plant_VDB 06/11 và trạng thái 12/10; bản đầy đủ
 
 ## 2. DỰ ÁN TRONG MỘT TRANG
 
-- Luận văn thạc sĩ HCMUT (học viên Trần Minh Tân, GVHD TS. Phùng Thanh Huy): điều khiển trợ lực lái điện cột lái thích ứng (Adaptive C-EPS), khắc phục trợ lực thừa (over-assist) khi hệ số bám mu giảm. Đề tài ghi RL nhưng RL đã bỏ (Lượt 84 khung Linear); chữ "thích ứng" giữ được nhờ vòng kín bám T_d,ref mà không cần ước lượng mu. Đổi tên đề tài phải hỏi GVHD (chưa hỏi).
+- Luận văn thạc sĩ HCMUT (học viên Trầm Minh Tân, GVHD TS. Phùng Thanh Huy): điều khiển trợ lực lái điện cột lái thích ứng (Adaptive C-EPS), khắc phục trợ lực thừa (over-assist) khi hệ số bám mu giảm. Đề tài ghi RL nhưng RL đã bỏ (Lượt 84 khung Linear); chữ "thích ứng" giữ được nhờ vòng kín bám T_d,ref mà không cần ước lượng mu. Đổi tên đề tài phải hỏi GVHD (chưa hỏi).
 - Bài toán điều khiển: MV = T_a (mô-men trợ lực); CV = T_s (mô-men thanh xoắn); sai số e_T = T_s - T_d,ref(v, a_y). Đo được: T_s, theta1 (góc vô-lăng), theta2_dot, v, gamma, a_y. KHÔNG đo: mu, beta, T_d (mô-men tay người, chỉ là kết quả). Người lái là NGUỒN GÓC vô-lăng (vòng hở), nên khi mu đổi tài xế giữ nguyên góc (đúng tình huống sinh trợ lực thừa) và xe có thể rơi vào trượt không thoát được.
 - Cơ chế trợ lực thừa: mu giảm thì mô-men hồi T_r (pneumatic trail của lốp trước co lại) giảm; nếu T_a giữ nguyên thì tay lái nhẹ hơn mong muốn (e_T âm). Bản đồ trợ lực vòng hở (Map) hiệu chỉnh ở mu 0.8 nên thừa trợ lực; bộ có tích phân triệt phần trung bình theo cấu trúc.
 - Hướng công bố: luận văn (đủ bộ) và một bài báo trước bảo vệ; đề xuất hiện tại: bài báo = Map, PI, PID (khung đánh giá công bằng + cộng hưởng chặn PI + độ lợi cao tần quyết định độ ồn); luận văn thêm chương bộ đề xuất (SMC, ISMC) nếu chứng minh được lợi thế đo được.
@@ -450,7 +450,7 @@ Bổ sung vì các lượt 37-40 cũ bị mất khi người dùng restore git (
 - Kết quả (2026-10-14, bản 1):
   - MATLAB: viết `Model/Sim/script/run_scoring_seeds.m` (resumable, `Simulink.sdi.clear` sau mỗi seed) và khởi động 3 cửa sổ nền (Map, PI, PID) chạy seed 99998-99995, TEMP trên ổ D. Cần khoảng 20 phút mỗi seed mỗi bộ điều khiển (PI seed 99998 xong sau khoảng 20 phút). RAM trống khoảng 4 GB, chú ý.
   - Bản 1: `tools/paper_to_jstt_txt.py --v1` sinh `Documents/Paper/paper_jstt_v1.txt` từ `paper.txt`: đổi theo hướng dẫn tác giả (C-EPS trong Abstract; con trỏ Bảng 3 sớm đổi thành Section 4.1 để thứ tự trích bảng đúng; phân số trong câu thành a/b; Acknowledgments; bỏ cụm "based on the original dynamic-result set"; trích [3,6], [7,8], [9-11]; thêm Author contributions và Declaration of Generative AI; danh mục tài liệu kiểu JSTT; bỏ câu hạn chế "single noise realization" ở bản 1).
-  - `tools/paper2jstt.py` dựng docx trên khuôn `References/JSTT_Manuscript_template_EN.docx` (banner, khối tiêu đề, thân 2 cột, hình, bảng, phương trình dài ở khối 1 cột liên tục, bảng chỉ kẻ ngang, running head "JSTT vol X (2026), 1-page … Tran et al."). Sinh `Documents/Paper/paper_jstt_v1.docx` và `.pdf` (16 trang).
+  - `tools/paper2jstt.py` dựng docx trên khuôn `References/JSTT_Manuscript_template_EN.docx` (banner, khối tiêu đề, thân 2 cột, hình, bảng, phương trình dài ở khối 1 cột liên tục, bảng chỉ kẻ ngang, running head "JSTT vol X (2026), 1-page … Tram et al."). Sinh `Documents/Paper/paper_jstt_v1.docx` và `.pdf` (16 trang).
   - Hình: font Arial (Times cho hình cột lái); bản nộp riêng ở `Figures/JSTT/Fig1..6.pdf` và `.tif` 1000 dpi LZW.
   - Việc còn chờ: địa chỉ, email, ngày; người phản biện (nộp riêng); sau khi MATLAB xong thì thống kê và làm bản 2.
 
@@ -1677,3 +1677,45 @@ GHI TRƯỚC KHI TRẢ LỜI. Chỉ tư vấn, không sửa file. Căn cứ: bui
 
 ### Lượt 342 - [common] Commit và push toàn bộ để làm tiếp trên laptop (07/12/2026)
 - Người dùng bảo commit hết thay đổi. Gồm: thư mục draft/abstract mới (abstract_claude, abstract_gemini, abstract_mix, abstract.md; abstract.txt/docx/pdf cũ đã được người dùng xóa), ch1_eng.* đã xóa, Tracking/CLAUDE.md, GEMINI.md, Tracking/GEMINI_MEMORY.md, historychat_gemini.md, historychat_mail.md, nhật ký common. others.txt chưa đổi (chờ người dùng chốt bản mix).
+
+### Lượt 343 - [common] Tách luận văn thành viet/ và eng/ (08/12/2026)
+- Người dùng quyết định làm lại thuyết minh bằng tiếng Anh: tạo Thesis/viet và Thesis/eng, chép draft/ và ba file luanvan vào viet, eng cùng cây thư mục nhưng trống, hình chia vào từng thư mục chương.
+- Đã chép (giữ nguyên bản gốc draft/, luanvan.*, figures/). 24 hình đang được nhắc chép vào viet/draft/ch1..ch5, sửa đường dẫn trong các .txt và luanvan.txt. Hình trong figures/ không được nhắc thì không chép.
+- tools/build_thesis.py thêm --lang (mặc định viet); dựng lại txt trùng bản chép, txt2docx chạy được. Thêm ghi chú vào Tracking/CLAUDE.md. Script vẽ hình trong tools/ vẫn ghi vào Documents/Thesis/figures/. Thư mục trống của eng không được git giữ. Chưa commit.
+
+### Lượt 344 - [common] Dọn Thesis: xóa bản gốc đã chép (08/12/2026)
+- Đối chiếu 100/100 file (draft/ và luanvan.*) khớp bản trong viet/. Sao lưu cả Thesis ra Desktop/Adaptive-EPS_backup_2026-12-08_Thesis_truoc_don (290 file), rồi xóa draft/, luanvan.txt/docx/pdf và 24 file trong figures/ đã chép. figures/ còn 45 file chưa chép (hình không chương nào dùng và csv số liệu). Chưa commit.
+
+### Lượt 345 - [common] Viết Abstract tiếng Anh bản _claude trong eng/ (08/12/2026)
+- Người dùng: viết lại abstract tiếng Anh; từ giờ "viết" là viết bản tiếng Anh; tạo bản _claude để Gemini làm tiếp, chưa dùng humanizer, đặt tên file như bên viet.
+- eng/draft/abstract/: abstract_claude.txt/docx/pdf (1 trang, 0 vấn đề, 11 câu, đúng 250 từ) và abstract.md. Chỉ phần ABSTRACT, không có trang Tóm tắt.
+- Phát hiện: (1) "Map thuần (chỉ dùng bản đồ)" trong viet abstract_mix sai, Map gồm bản đồ và khâu bù sớm – trễ pha (ch6 câu 5); (2) trước đây tôi nói ý "thứ tự giữ nguyên khi đổi tải" chưa được kiểm trong luận văn là SAI: mục 4.8 có kiểm chín biến thể, bản tiếng Anh đã đưa vào (câu 9). Chưa sửa bên viet. Chưa commit.
+- Lưu memory: viết = bản tiếng Anh; cập nhật memory hiện trạng luận văn theo bố cục viet/eng.
+
+### Lượt 346 - [common] Sáu phần mở đầu hai ngôn ngữ trong eng/ (08/12/2026)
+- Người dùng: cảm ơn, abstract, cam đoan phải có cả hai ngôn ngữ, viết lại cả 6 cho đồng bộ, thêm folder phần mở đầu nằm trên abstract.
+- eng/draft/0_phan_mo_dau/ (phan_mo_dau.md, phan_mo_dau_claude.txt/docx/pdf, 4 trang: LỜI CẢM ƠN, ACKNOWLEDGEMENTS, LỜI CAM ĐOAN, DECLARATION). eng/draft/abstract/abstract_claude.* nay gồm TÓM TẮT và ABSTRACT, khớp từng câu (EN 250 từ, VN 387 âm tiết). 0 vấn đề.
+- Tóm tắt viết lại theo bản Anh: bỏ 'chỉ dùng bản đồ', thêm ý độ nhạy. Cảm ơn và cam đoan giữ đúng ý bản cũ. viet/ không đổi.
+- Phát hiện: danh mục công trình trong viet/draft/others/others.txt đã sửa thành 'M. T. Tram' (Lượt 347). Chưa commit.
+
+### Lượt 347 - [common] Sửa họ Trần thành Trầm trong toàn repo (08/12/2026)
+- Người dùng: họ là Trầm, không Trần; xét toàn repo, sửa hết, cập nhật memory.
+- Đã sửa (tên văn bản): Tracking/CLAUDE.md, historychat_common, historychat_map, historychat_paper (chữ "Trần Minh Tân" thành "Trầm Minh Tân"; "Tran et al." thành "Tram et al."; "M. T. Tran" thành "M. T. Tram"); Documents/Report/MapPID_report.txt ("Tram Minh Tan"); Documents/Shared/phanbien/PhanBien_LuanVan.md (mục bìa/cam đoan/danh mục/lý lịch đánh dấu ĐÃ SỬA); References/Tóm Tắt Dữ Liệu Về Tân.txt (dòng 2); tools/build_report_vdb.py, build_report_vdb_vi.py, build_report_week1411_vi.py (chuỗi tên trong báo cáo).
+- Dựng lại: viet/luanvan.txt/.docx/.pdf và viet/draft/others/others.docx/.pdf. Kiểm PDF: 0 chỗ Trần/Tran.
+- Không sửa (lưu trữ, ghi nhận): history/ (kho bộ điều khiển đã bỏ, README), Documents/Archive/old/ (bản cũ của người dùng, không sửa), scratch/ (bản sao lưu nhật ký, không commit). Ghi chú cố ý nói 'không phải Tran' và nhật ký mô tả lỗi cũ giữ nguyên.
+- Memory: thêm feedback ho-tram-khong-tran.md và dòng MEMORY.md; user_thesis-context.md ghi việc rà ngày 08/12. Chưa commit.
+
+### Lượt 348 - [common] Viết Chapter 1 tiếng Anh bản _claude trong eng/ (09/12/2026)
+- Người dùng: "tương tự, bạn viết cho tôi chương 1 _claude".
+- Đã làm: Documents/Thesis/eng/draft/ch1/ gồm ch1_claude.txt/.docx/.pdf (11 trang, 132 số câu trùng viet ch1_mix, 16 đề mục), ch1.md, Hinh_1_1_EPAS_column.jpg (nhãn tiếng Anh thay trên ảnh bản Việt). Kiểm tự động: số, trích dẫn từng câu khớp bản Việt; không còn chữ tiếng Việt trong PDF.
+- Đối chiếu nguồn, phát hiện bản Việt nói chưa đúng (bản Anh viết theo nguồn, bản Việt CHƯA sửa): ‹49›/‹71› [11] là hai phương án thay thế nhau, không phải vừa chỉnh hệ số vừa cộng dòng bù; ‹84› [8] không "chỉ thử với lốp tuyến tính" (đánh giá bằng CarSim và HIL trên đường khô 0.85, lốp tuyến tính chỉ dùng tính lực thanh răng danh định); ‹28› FHWA ghi "rain or mist"; ‹47› Li và Xia dẫn lại bảng mô-men ưa thích, không đề xuất; ‹48›/‹49› [1], [11] là xe thương mại.
+- [5] địa chỉ koyo.jtekt.co.jp nay chuyển hướng sang www.jtekt.co.jp (ghi trong ch1.md). Chưa commit.
+
+### Lượt 349 - [common] Ghép _mix cho Abstract và phần mở đầu, dựng luanvan_eng (09/12/2026)
+- Người dùng: Gemini đã viết; dùng humanizer, xem lại đúng không, làm bản mix từng cái, rồi gen luanvan_eng có cả Anh và Việt cho ba phần (cảm ơn, tóm tắt, cam đoan).
+- Gemini làm hai file (abstract_gemini, phan_mo_dau_gemini); chưa có ch1_gemini.
+- abstract_mix: nền Gemini. Sửa ‹1› (động cơ đặt trên cột lái, không phải cả hệ), ‹6› bỏ "Pareto rule", ‹7› "ba kịch bản mới" và "3.5 to 6.5 times" (đối chiếu Bảng 4.5: 4.24, 3.51, 6.54 lần), ‹10› "structure" của mô hình lốp và thân xe. Humanizer: bỏ ba mệnh đề phân từ, giữ gạch nối trong thuật ngữ. Tiếng Anh 249 từ, Việt 383 âm tiết.
+- phan_mo_dau_mix: nền Gemini; bỏ "độc lập"/"independent" trong cam đoan, bỏ "valuable feedback". Cả hai mix có docx, pdf.
+- Công cụ: tools/build_thesis.py (--lang eng: đầu ra luanvan_eng, dòng @@INCLUDE ghép khối @@H từ file khác, chương lùi về _gemini rồi _claude, bỏ qua phụ lục chưa có, gỡ nhãn ‹E1›, tiêu đề REFERENCES); tools/txt2docx.py (tiêu đề cuối sách tiếng Anh, danh mục Figure/Table). Đã kiểm: viet/luanvan.txt dựng bằng công cụ mới giống hệt từng byte bản dựng bằng công cụ cũ.
+- Tạo eng/draft/others/others.txt và others.md (bìa tiếng Anh, danh mục viết tắt, ký hiệu dịch, tài liệu [5] địa chỉ mới, lý lịch ô trống). Dựng eng/luanvan_eng.txt/.docx/.pdf (30 trang, ch1 lấy ch1_claude) và eng/draft/others/others.docx/.pdf; 0 lỗi trang, không sót nhãn, không có chữ Tran/Trần.
+- Tracking/CLAUDE.md: thêm cách dựng bản eng. Chưa commit.
