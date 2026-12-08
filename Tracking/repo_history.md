@@ -10,11 +10,16 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 176 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 178 commit)
 
 
-### 2026-12-07 (PC 1)
+### 2026-12-09 (PC 1)
 
+- 01:01 ce5998ff [PC] Thesis eng: abstract_mix (nen Gemini), tao lai others.txt, dung luanvan_eng 13 trang; them thu muc Thesis/eng, viet va nhat ky cac khung
+
+### 2026-12-07 (PC 2)
+
+- 09:34 9bdd909a [PC] repo_history updated
 - 09:34 f64341e9 [PC] Abstract: folder lam lai (claude, gemini, mix), xoa abstract cu va ch1_eng, nhat ky cac khung
 
 ### 2026-12-06 (laptop 2)
