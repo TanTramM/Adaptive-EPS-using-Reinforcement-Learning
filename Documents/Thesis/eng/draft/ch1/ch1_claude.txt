@@ -1,0 +1,134 @@
+CHAPTER 1. INTRODUCTION
+
+1.1. Electric power steering in automobiles
+
+A car's steering system connects the driver to its lateral motion: the rotation of the steering wheel passes through the steering column and the rack-and-pinion gear to the two front wheels. The driver has to overcome the torque that the tire–road contact and the friction in the steering mechanism put against this motion, and the same resistance is what lets the driver feel how the car responds and what the road is like. The two demands on the system pull in opposite directions. The wheel must be light when parking or crawling, yet firm enough at high speed to pass the reaction of the road to the driver's hands clearly [1].
+
+Today most passenger cars meet both demands with electric power steering (EPS), in which an electric motor takes the place of the hydraulic assist unit [2]. Without a pump, hydraulic fluid and hoses, an EPS is more compact and easier to maintain [4]. Its assist characteristic is programmed in software, so it can be tuned freely and coordinated with other control systems of the car [2]. The motor torque determines how much torque the driver still has to supply, which means the assist controller shapes the steering feel. This controller is the subject of the thesis.
+
+1.1.1. Configurations and classification
+
+EPS systems are usually grouped into four configurations by the position of the assist motor [3, p. 11]: column-assist, pinion-assist, rack-assist and double pinion-assist, where the motor drives the rack through its own gear. Some authors recognize only three groups, namely column, pinion and rack [2].
+
+The manufacturer JTEKT describes the column configuration as one that places both the motor and the electronic control unit (ECU) inside the cabin [5]. The assist unit therefore needs no protection against water and does not interfere with the layout of the engine or the gearbox. In principle the configuration suits cars with a small rack force, from light vehicles to mid-size ones. The pinion configuration puts the assist unit in the engine compartment and runs more quietly than the column type, and the double-pinion type offers more freedom in packaging and a higher assist power. For mid-size and large cars with higher demands on steering quality, manufacturers usually choose motors acting directly on the rack.
+
+The thesis studies the column configuration, abbreviated C-EPS (column-type EPS). The position of the motor fixes the inertia, damping, equivalent friction and elasticity of the steering drivetrain, so the dynamic model of the thesis follows the column layout (Section 2.2). In operation, the ECU of a C-EPS receives the vehicle speed and the torsion-bar torque, which is the torque measured on the torsion bar of the column, and it determines the motor torque from characteristic curves prepared in advance [3]. Section 2.1 describes the construction of the system in detail, and the next subsection explains how the controller computes the assist.
+
+1.1.2. The assist map in EPS controllers
+
+The characteristic curves are stored in the ECU as an assist map, a two-dimensional lookup table that gives the assist torque for each pair of torsion-bar torque and vehicle speed. Because most of the assist comes from this table, the shape of the map has the largest influence on the steering feel [7]. The slope of the map is steepest at standstill, so that parking needs little effort, and it decreases as speed increases, which keeps the wheel heavier and the car stable at high speed [2]. Getting this feel right takes many rounds of testing on real vehicles, which costs a great deal of time and effort [8].
+
+The map is never used alone. A large gain at low speed combined with the nonlinearity of the map easily makes the steering system vibrate or lose stability, so a stabilizing compensator always accompanies it. Lee et al. [2] analyzed the stability conditions of a C-EPS and used a lead–lag compensator for this purpose. A conventional EPS controller thus consists of the assist map, the stabilizing compensator and auxiliary elements that adjust damping, inertia and friction [7]. In the thesis, the name Map refers only to the assist map combined with the lead–lag compensator, without the auxiliary elements.
+
+1.2. Over-assist on slippery roads
+
+Wet and slippery roads are an ordinary operating condition. According to the Federal Highway Administration (FHWA) of the United States, more than 77 % of weather-related crashes occur during rain or drizzle [9]. This figure does not isolate what the steering system contributes, but its size shows that the behavior of the power steering needs careful study when the road loses adhesion.
+
+When the friction between tire and road falls, the driver notices it through the torque returned to the steering wheel. In a corner the tire produces an aligning torque, which tends to turn the wheel toward the direction of travel and reaches the steering wheel as a resistance. This torque grows with the slip angle in the linear region and then drops sharply beyond that region. On a road with low friction the linear region is much narrower and is left more often, so the steering resistance falls noticeably and the driver loses the feel of the road [10].
+
+If the power steering keeps giving the same assist as on a dry road in this situation, the torque left on the steering wheel becomes unusually small. An inexperienced driver then tends to steer more than needed in the corner and risks losing control of the car [10,11]. A lighter wheel also warns that the tires are close to the limit of adhesion, so a controller that intervenes in the steering torque has to weigh this trade-off (Section 3.5.2).
+
+The cause lies in the control. A conventional assist map has only the torsion-bar torque and the vehicle speed as inputs and knows nothing about the state of the road [1,11]. Its characteristic is also designed for the most demanding case, a fully loaded car on a high-friction road, where the wheel must stay light under the largest required torque [1]. In every lighter condition, and especially on a slippery road, the system therefore gives more assist than necessary. This effect is called over-assist.
+
+Besides the road, the torque at the steering wheel depends on the friction inside the steering mechanism [12]. When friction drops, the map does lower the assist as the torsion-bar torque decreases, but this only offsets part of the change in the road reaction. The driver still feels the remaining difference, and it becomes smaller as the map becomes steeper (Section 3.3.4). The slope cannot be raised at will, however: a steeper map feeds more sensor noise into the assist command and makes the loop more likely to oscillate or become unstable [2,7].
+
+1.3. State of research
+
+Studies on improving EPS control and on correcting the assist error when the road changes fall into three main directions: correcting the assist according to road conditions, fuzzy and neuro-fuzzy control, and steering-torque feedback control. Table 1.1 summarizes nine representative studies and their limitations for the problem of this thesis, including remarks made by the authors themselves and the assessment of the thesis.
+
+1.3.1. Assist correction according to road conditions
+
+The first direction prepares several assist characteristics or adds a compensating current that depends on the road state. Li and Xia [13] built separate characteristic curves for each road type on a vehicle model in ADAMS/Car, a multibody dynamics package, and then used a back-propagation (BP) neural network to identify the road type while driving and select the matching curve. Their work stops at simulation. The same study proposes a table of ideal steering-wheel torque against vehicle speed and lateral acceleration (Section 2.5), which the thesis uses as the basis of its target steering torque (Section 3.2.1).
+
+Li et al. [1] followed the same direction with several maps that depend on the front axle load and the friction coefficient, and evaluated them by co-simulation of TruckSim, a truck dynamics package, with Simulink, without testing on a real vehicle. Earlier, the same group [11] had adjusted the assist coefficient by the steering resistance torque and added a compensating current that depends on the friction coefficient, but this current worsened the transient response during steering. Fan et al. [10] also supplied a compensating current to the motor through a coefficient computed by fuzzy logic from the estimated friction coefficient and the vehicle speed, and capped the increase in steering effort at 25 % so that the wheel would not become too heavy.
+
+All these studies need information about the road, either by identifying the road type or by estimating the friction coefficient. The map still produces the main assist, so its limit on slope remains, and the compensation in [10] is not tied to a specific target steering torque.
+
+@@W 14 20 27 16 23
+Table 1.1: Related studies and their limitations for the problem of this thesis
+Reference | Direction | Method | Verification | Limitation for the thesis problem
+Li and Xia (2012) [13] | Assist correction | Characteristic curve chosen by the road type that a BP network identifies | ADAMS/Car simulation | Needs road identification; chooses only among prepared curves
+Li et al. (2023) [1] | Assist correction | Several maps by front axle load and friction coefficient; steering resistance torque from a BP network | TruckSim and Simulink co-simulation | Needs axle load and friction coefficient; no experiment
+Fan et al. (2014) [10] | Motor current compensation | Fuzzy compensation coefficient from the estimated friction coefficient and speed; added steering effort capped at 25 % | Simulink simulation; physical test to check the model | Needs a friction estimate; not tied to a target steering torque
+Li et al. (2020) [11] | Assist correction, motor current compensation | Assist coefficient by steering resistance torque; compensating current by friction coefficient | TruckSim and Simulink co-simulation | Needs the friction coefficient; transient response worsens
+Saifia et al. (2015) [14] | Fuzzy control | Takagi–Sugeno fuzzy model; stabilization with limited motor current | Simulation | Linear tire; focus on stabilization; saturation causes vibration
+Nguyen et al. (2025) [15] | Neuro-fuzzy control | ANFIS with field-oriented control | Simulation, three scenarios | Authors note heavy computation and that friction may affect robustness
+Zhao et al. (2011) [4] | Torque feedback | PID tracking of the assist torque demanded by the characteristic curve; curve tuned dynamically | Simulation and vehicle test | Tracks the torque demanded by the map; no friction change
+Lee et al. (2018) [8] | Torque feedback | Adaptive sliding-mode control tracking a target steering torque | CarSim simulation and HIL | Nominal rack force from a linear tire; replaces the map
+Lee et al. (2021) [7] | Torque feedback | Tracking of a target steering torque built from rack force; frequency-domain design; disturbance observer | Simulation and test on a parked car | Tested at standstill; replaces the map
+
+1.3.2. Fuzzy and neuro-fuzzy control
+
+Several studies apply fuzzy and neuro-fuzzy control to the nonlinearity of the EPS. Saifia et al. [14] represented the nonlinear part of the EPS with a Takagi–Sugeno fuzzy model and gave a stabilization condition for the case where the motor current is limited, while still treating the lateral tire force as proportional to the slip angle. Nguyen et al. [15] combined an adaptive neuro-fuzzy inference system (ANFIS) with field-oriented control of the motor and evaluated it in three simulated scenarios. The same authors state that ANFIS is computationally heavy and depends strongly on the tuning of the rule set, and that a change of the friction coefficient may affect the robustness of the system.
+
+Both studies aim mainly at stabilization and tracking on a model of the steering system. They do not target the compensation of the steering-wheel torque error that changing friction causes on a nonlinear tire model.
+
+1.3.3. Steering-torque feedback control
+
+The third direction brings a torque signal into a closed loop to shape the steering characteristic actively. Zhao et al. [4] used a two-loop structure in which the characteristic curve sets a reference assist torque and a proportional–integral–derivative (PID) controller in the inner loop makes the actual motor torque follow it. The curve is preserved, but the quantity being tracked is still the torque that the map asks for, not the torque the driver should feel, and the study does not consider a change of the friction coefficient.
+
+Another line of work does not track the map output. It sets a target steering torque directly, meaning the torque the driver ought to feel, and controls the actual steering torque toward it. According to the review in [7], Kim and Song (2002) were the first to propose this direction, using a proportional–integral (PI) controller. Lee et al. [8] used an adaptive sliding-mode controller to track a target torque built from test data of vehicles with highly rated steering feel. The nominal rack force came from a linear tire model, and the results were evaluated with CarSim simulation and hardware-in-the-loop (HIL) testing, in which real hardware is connected to a closed loop while the rest of the system runs in real time on a computer. Lee et al. [7] then separated the block that creates steering feel from the torque feedback block and tested the result on a real car at standstill. With a disturbance observer included in all designs, a lead–lag compensator reached a tracking error of about 0.1 N·m, better than a PID controller and a linear optimal controller.
+
+The studies [8] and [7] replace the assist map completely with a feedback controller, which discards the base assist of a map already calibrated on dry roads. Study [4] keeps the characteristic curve but tracks its own output instead of an independent target steering torque.
+
+1.4. Research gaps
+
+Comparing the studies in Section 1.3 with the over-assist problem of Section 1.2, the thesis identifies three research gaps.
+
+The first concerns information about the road. Methods that correct the assist all need an extra element to identify the road or estimate the friction coefficient [1,10,11,13], while fuzzy and neuro-fuzzy methods [14,15] do not aim directly at the torque error caused by a changing road.
+
+The second concerns the role of the existing assist map. Torque feedback control has a clear target and can remove steady-state error, but the studies surveyed either track the torque that the map itself demands [4] or replace the map completely [7,8]. In the surveyed literature the thesis found no design that keeps both the calibrated map and compensator and adds feedback on a target steering torque independent of the map.
+
+The third concerns the framework of evaluation. The torque feedback controllers surveyed were tested only with a linear tire model [8] or with the car at standstill [7]. The literature also contains no comparison that brings together four elements: a nonlinear tire model, a changing friction coefficient, three control structures (the map, feedback replacing the map, and feedback in parallel with the map) and one parameter-selection rule shared by all three.
+
+From these gaps the thesis states its problem: to reduce the torque error at the steering wheel when the road condition changes, while keeping the assist map and compensator calibrated for dry roads and without knowing the friction coefficient in advance. The requirement to keep the map comes from practice. The map and compensator are the part already calibrated on the vehicle, and in a conventional EPS controller the torque from additional logic is added to the main torque produced by these two parts [7].
+
+1.5. Objective and research direction
+
+The objective is to study the MapPID structure, in which a PID branch runs in parallel with the existing assist-map controller to reduce the difference between the torsion-bar torque and a target steering torque when the friction of the road changes. To evaluate the structure, the thesis compares MapPID directly with Map and with PID on the same plant model and under the same design conditions. The comparison with a stand-alone PID shows what is gained and what is lost by keeping the map.
+
+The target steering torque is taken from a table of the torque that drivers prefer on the steering wheel as a function of vehicle speed and lateral acceleration [13]. The table has a tendency to agree with measurements on a real vehicle [18], and it needs only two inputs that a car already measures. In MapPID, the map and the compensator keep providing the base assist calibrated for dry roads, and the parallel PID branch corrects the remaining error. When the loop is stable and the motor does not saturate, the integral term removes the steady-state error. The thesis chooses PID because it has already been used in torque feedback [4,7] and can be added in parallel without replacing the whole assist controller, as fuzzy control [14,15] or model-based methods would require.
+
+1.6. Object and scope of the research
+
+1.6.1. Object of the research
+
+The object is the C-EPS of a sedan-type passenger car together with three controllers: Map, PID and MapPID. The steering column parameters come from Lee et al. [2], the vehicle body from Rajamani [16] and the tires from Pacejka [17]; values without a direct source were chosen by the author of the thesis (Section 3.1.4). This combined parameter set does not describe one specific real car, so the quantitative results belong to the chosen model. What can carry over to other vehicles is the control structure and the procedure for selecting parameters.
+
+1.6.2. Scope of the research
+
+@@L13 - <b>Level of evaluation:</b> the controllers are evaluated by numerical simulation and by running their code on a microcontroller in a simulation loop; they have not been tested on a real steering system or a real car.
+@@L13 - <b>Model validation:</b> the plant equations are validated only in part, with a public data set measured on a different car model (Chapter 5).
+@@L13 - <b>Vehicle motion:</b> only the lateral and yaw motion of the vehicle body is considered, and the longitudinal speed is treated as constant in the lateral equations.
+@@L13 - <b>Steering input:</b> the steering wheel angle is prescribed and the driver is not modeled, so the torsion-bar torque responds freely when the road and the controller change.
+@@L13 - <b>Sensors and motor:</b> the sensors include measurement noise, quantization and an update period, and the assist motor is modeled as a first-order lag.
+@@L13 - <b>Assist limit:</b> the limit $T_{a,max}$ is computed from the demand on a dry road (Section 3.2.3) and does not represent a particular commercial motor.
+@@L13 - <b>EPS configuration:</b> only the column type is studied, and the extension to other EPS types is discussed in Chapter 6.
+
+1.7. Research methodology
+
+The thesis combines modeling and numerical simulation with a partial validation of the model against measured data and a verification on a microcontroller. The work has four steps.
+
+@@L13 - <b>Modeling and design:</b> a nonlinear model of the steering column, tires and vehicle body is built together with the target steering torque, and the three controllers Map, PID and MapPID are designed.
+@@L13 - <b>Parameter selection:</b> the parameters of each controller are swept on a 140 s calibration scenario (CALIB) and judged by two metrics. The tracking error is the root-mean-square (RMS) value of the deviation, expressed as a percentage of the target. The assist-torque noise is the RMS value of the fast part of the assist torque, above 5 Hz. CALIB is designed in the thesis only for choosing parameters and is kept apart from the evaluation scenarios. It contains steady cornering at lateral accelerations of 0.1 to 0.3 g at nine speeds from 20 to 100 km/h, sinusoidal steering with periods of 2 s and 1 s from 40 km/h, and steps in the friction coefficient (Section 4.2.1). The parameter sets that no other set beats in both metrics form a Pareto front, and the final point of all three controllers is picked by the same rule, under common conditions on stability and on the error in steady cornering.
+@@L13 - <b>Evaluation in simulation:</b> the three controllers are compared in three 100 s scenarios independent of CALIB: steady cornering on a dry road, a change of speed and friction while cornering, and continuous steering. Each scenario runs with five noise sequences of the sensors, so that the mean and the standard deviation can be reported.
+@@L13 - <b>Validation and verification:</b> the tire and vehicle body equations are compared with a public data set of a Volkswagen Golf VII. The tire stiffness is identified on one part of the data and the model is assessed on the rest, and the parameter set of the thesis is run on the same inputs for comparison. The C code of the three controllers runs on an STM32F411 microcontroller connected to the plant in Simulink as a processor-in-the-loop (PIL) setup, which checks the implementation, the computing time and the agreement with the simulation.
+
+1.8. Contributions of the thesis
+
+The thesis makes three main contributions, each tied to one of the gaps in Section 1.4.
+
+@@L13 - <b>The MapPID structure:</b> it answers the first two gaps by placing a PID branch in parallel with the assist map, so that the calibrated map and compensator stay unchanged and no friction estimate is needed. For each vehicle, four parameters of the PID branch must be tuned and a table of target steering torque matched to the map of that vehicle must be built (Section 3.5.3).
+@@L13 - <b>A consistent comparison of Map, PID and MapPID on a nonlinear model:</b> it answers the third gap by evaluating the three controllers on a nonlinear model that couples the column, the tires and the vehicle body under changing friction, with parameters picked on the Pareto front by one rule (Chapters 3 and 4). MapPID keeps the tracking error several times lower than Map, while its difference from PID is much smaller and depends on the scenario.
+@@L13 - <b>Model validation and verification on a microcontroller:</b> it supports the reliability of this comparison through a partial validation of the plant equations against measurements from a real car and through running the C code of the three controllers on a microcontroller (Chapter 5).
+
+1.9. Structure of the thesis
+
+The thesis has six chapters.
+
+@@L13 - <b>Chapter 1. Introduction:</b> EPS, over-assist, literature review, research gaps, objective, object and scope, methodology and contributions.
+@@L13 - <b>Chapter 2. Theoretical background:</b> dynamics of the steering column, tires and vehicle body, desired steering torque, assist map and PID control.
+@@L13 - <b>Chapter 3. System modeling and the proposed MapPID controller:</b> system model, target steering torque, the three controllers and the MapPID structure.
+@@L13 - <b>Chapter 4. Simulation and evaluation:</b> parameter calibration, comparison of the three controllers in simulation, and the sensitivity of the results to vehicle parameters.
+@@L13 - <b>Chapter 5. Experimental validation and verification:</b> partial validation of the model against real vehicle data and verification of the three controllers on a microcontroller.
+@@L13 - <b>Chapter 6. Conclusions and future work:</b> summary of the results, limitations and directions for further development.

@@ -34,7 +34,7 @@ I would like to thank the lecturers of Ho Chi Minh City University of Technology
 
 @@H ABSTRACT
 
-In column-type electric power steering (C-EPS), a conventional controller reads assist torque from a map of torsion-bar torque and vehicle speed. Because it has no target steering torque, the map offsets only part of the drop in road reaction torque when tire–road friction falls. A steeper map would weaken closed-loop stability and amplify sensor noise, so on slippery roads the motor still supplies excess assist. This thesis proposes MapPID, which places a proportional–integral–derivative (PID) branch in parallel with the existing map and lead–lag compensator to pull torsion-bar torque toward a target. That target comes from measured vehicle speed and lateral acceleration, so no friction estimate is needed. On a nonlinear model of the steering column, tires and vehicle body, the plain Map, PID and MapPID were tuned under one rule that balances tracking error against assist-torque noise. In three new scenarios with noisy sensors, MapPID reduced the tracking error of Map by a factor of 3.5 to 6.5, although its noise was higher. Compared with PID alone, MapPID was quieter in all three but less accurate in the weaving one. All three controllers ran in real time on a microcontroller (longest step 15.1 µs in a 1 ms period) with the same tracking-error ranking as in simulation. Dry-road data from one car support the tire and body model once tire stiffness is identified (root-mean-square lateral-acceleration error 0.025 to 0.029 g). Because the column, saturated tires and low friction remain unvalidated, these conclusions apply to a single simulated vehicle.
+Conventional column-type electric power steering (C-EPS) controllers set the assist torque from an assist map of torsion-bar torque and vehicle speed, followed by a lead–lag compensator. Because this map tracks no target steering torque, it offsets only part of the drop in road reaction torque under low tire–road friction, so the motor over-assists. A steeper map would close that gap, but it would weaken stability and amplify sensor noise. This thesis adds a proportional–integral–derivative (PID) branch in parallel with the existing map and compensator (MapPID). The branch pulls the torsion-bar torque toward a target computed from measured speed and lateral acceleration, so the map stays unchanged and friction need not be estimated. On a nonlinear model of the column, tires, and bicycle-model vehicle body, the map with its compensator (Map), a stand-alone PID, and MapPID were tuned under one rule that balances tracking error and assist-torque noise and tested with noisy sensors in three held-out scenarios. MapPID cut the tracking error of Map by 3.5 to 6.5 times, though the assist torque grew noisier. Compared with PID alone, it was quieter in every case but less accurate in one. On a microcontroller, all three met the 1 ms sampling period (slowest step 15.1 µs) with the same error ranking. Dry-road data from one car agree with the tire and vehicle-body dynamics (lateral-acceleration RMS error 0.025 to 0.029 g after cornering-stiffness identification). Since the column, saturated tires, and low friction remain unvalidated, the conclusions apply to one simulated vehicle.
 
 @@H DECLARATION
 
@@ -148,6 +148,1169 @@ $L$ | Wheelbase, $L=l_f+l_r$ (Chapter 5) | m
 $\delta_0$ | Zero offset of the wheel angle sensor, identified and removed (Chapter 5) | deg
 @@SECTION body
 
+CHAPTER 1. INTRODUCTION
+
+1.1. Electric power steering in automobiles
+
+A vehicle's steering system links handwheel rotation through the steering column and rack-and-pinion gear to the front wheels. Turning them requires overcoming both the reaction torque from the tire–road contact patch and mechanical friction within the steering linkage. That same resistance supplies the tactile feedback by which a driver judges the road surface and the response of the vehicle. As a result, steering design faces two competing requirements: effort must stay low during parking and low-speed maneuvers, yet rise at highway speeds so road feedback remains clear in the driver's hands [1].
+
+Most modern passenger cars reconcile these demands with electric power steering (EPS), which replaces the hydraulic assist mechanism with an electric motor [2]. Eliminating the pump, hoses, and hydraulic fluid produces a more compact layout and simpler maintenance [3]. Because the assist characteristic is defined in software, engineers can shape steering feel flexibly and integrate the steering unit with other vehicle control functions [2]. The motor's assist torque governs the share of load left to the driver, placing the assist controller at the center of steering feel; this controller is the subject of the thesis.
+
+1.1.1. Configurations and classification
+
+EPS architectures are commonly divided into four types according to motor placement [4, p. 11]: column-assist, pinion-assist, rack-assist, and double pinion-assist, in which the motor drives the rack through a dedicated second pinion. Other classifications group them into three main families: column, pinion, and rack [2].
+
+In JTEKT's classification, the column layout houses both the electric motor and the electronic control unit (ECU) inside the passenger cabin [5]. That interior location eliminates the need for waterproof sealing and avoids space conflicts around the engine and transmission, making the design well suited to light through mid-size cars with modest rack loads. Moving the assist unit to the pinion in the engine bay lowers cabin noise relative to the column layout, while a double-pinion arrangement adds packaging flexibility and higher output capacity. For mid-size and large vehicles that require better steering performance, manufacturers typically mount the motor on the rack.
+
+This thesis examines the column-type EPS (C-EPS). Motor placement dictates the effective inertia, damping, friction, and compliance of the steering drivetrain, so the dynamic model developed in Section 2.2 follows the column geometry. During driving, the C-EPS ECU reads vehicle speed and torsion-bar torque, measured across the column's torsion bar, and computes the assist torque from pre-calibrated characteristic curves [4]. Figure 1.1 shows a column assembly taken from a car: the cylindrical motor on the right drives the column through a reduction gear, and the steering wheel attaches on the left. Section 2.1 details the mechanical assembly, and the next subsection outlines how a conventional controller generates assist torque.
+
+[Figure 1.1: Electric power steering column removed from a car, with English labels added. Original photograph: Samf4u, Wikimedia Commons, CC BY-SA 4.0 [6]. | Documents/Thesis/eng/draft/ch1/Hinh_1_1_EPAS_column.jpg@12]
+
+1.1.2. The assist map in EPS controllers
+
+The pre-calibrated curves reside in the ECU as an assist map, a two-dimensional lookup table mapping torsion-bar torque and vehicle speed to assist torque. Because this table supplies the bulk of the motor command, its profile governs steering feel more strongly than any other element [7]. Its slope is steepest at standstill to ease parking effort, and tapers as vehicle speed climbs so the wheel feels firmer and straight-line stability holds at highway speeds [2]. Tuning these curves to achieve satisfactory feel normally demands repeated on-vehicle trials at high cost in time and engineering effort [8].
+
+In practice, the assist map does not operate by itself. High low-speed gain combined with map nonlinearity can induce steering vibration or closed-loop instability, so a stabilizing compensator accompanies it; Lee et al. [2] analyzed C-EPS stability conditions and applied a lead–lag compensator for this role. A conventional EPS controller generally consists of the assist map, the stabilizing compensator, and auxiliary functions that shape damping, inertia, and friction [7]. Throughout this thesis, the label Map denotes only the assist map paired with its lead–lag compensator, excluding those auxiliary functions.
+
+1.2. Over-assist on slippery roads
+
+Wet and low-friction surfaces occur routinely in everyday driving. In data compiled by the U.S. Federal Highway Administration (FHWA), over 77 % of weather-related crashes happen during rain or mist [9]. Although that share does not isolate the role of power steering, its scale underlines the need to understand how EPS behaves once tire adhesion drops.
+
+Drivers normally sense declining tire–road friction through the torque fed back to the steering wheel. During cornering, each front tire generates a self-aligning torque that resists steering input and acts to straighten the wheel. Within the linear tire range, this torque increases with slip angle, then drops sharply once the tire approaches saturation. On a low-friction surface, the linear range shrinks and tires saturate far earlier, so steering resistance falls off and road feel diminishes [10].
+
+If the assist system maintains dry-road assistance under those conditions, the torque remaining at the wheel becomes abnormally light. Less experienced drivers can then turn the handwheel further than the corner requires and risk losing vehicle stability [10,11]. At the same time, a lighter steering wheel provides an important cue that the tires are nearing their adhesion limit, so any torque-intervention strategy must balance steering consistency against warning feel (Section 3.5.2).
+
+The root cause lies in the control architecture. A conventional assist map accepts only torsion-bar torque and vehicle speed as inputs and carries no information about tire–road friction [1,11]. Its curves are also calibrated for the heaviest load case, a fully laden vehicle on high-friction pavement, to keep steering effort manageable under peak rack loads [1]. In lighter operating conditions, and particularly on slippery surfaces, the motor supplies more assistance than needed, a condition known as over-assist.
+
+Steering-wheel torque also reflects internal friction along the steering mechanism [12]. When road friction falls, the assist map reduces its output as torsion-bar torque declines, yet this reduction compensates only part of the drop in road reaction torque. The residual torque loss reaches the driver's hands, and while a steeper map shrinks that discrepancy (Section 3.3.4), map slope cannot be raised freely: higher gain pushes more sensor noise into the motor command and erodes the stability margin toward oscillation [2,7].
+
+1.3. State of research
+
+Published approaches to improving EPS control and mitigating assist errors across changing road surfaces fall into three main directions: road-dependent assist correction, fuzzy and neuro-fuzzy control, and steering-torque feedback control. Table 1.1 organizes nine representative studies alongside their limitations relative to this thesis, combining the authors' stated caveats with the assessment of this work.
+
+1.3.1. Assist correction according to road conditions
+
+A first group of studies switches among multiple assist curves or injects a road-dependent compensating current. Li and Xia [13] built separate assist curves for distinct road surfaces in ADAMS/Car, a multibody vehicle-dynamics tool, and trained a back-propagation (BP) neural network to classify the road online and select the corresponding curve, though verification stopped at simulation. Their paper also presents a table of ideal steering-wheel torque over vehicle speed and lateral acceleration (Section 2.5), which provides the reference basis for the target steering torque in this thesis (Section 3.2.1).
+
+@@W 14 19 27 18 22
+Table 1.1: Related studies and their limitations for the problem of this thesis
+Reference | Direction | Method | Verification | Limitation for the thesis problem
+Li and Xia (2012) [13] | Assist correction | Assist curve selected by road class from a BP network | ADAMS/Car simulation | Requires road identification; restricted to pre-built curves
+Li et al. (2023) [1] | Assist correction | Multiple maps by front-axle load and friction; resistance torque from a BP network | TruckSim–Simulink co-simulation | Requires axle load and friction coefficient; no physical test
+Fan et al. (2014) [10] | Motor current compensation | Fuzzy gain from estimated friction and speed; steering-effort increase capped at 25 % | Simulink simulation; vehicle test to validate the plant model | Requires friction estimate; not tied to a target steering torque
+Li et al. (2020) [11] | Assist correction, current compensation | Assist factor by resistance torque; alternative friction-based compensating current | TruckSim–Simulink co-simulation | Requires friction coefficient; degrades transient response
+Saifia et al. (2015) [14] | Fuzzy control | Takagi–Sugeno fuzzy model; stabilization under motor-current limit | Simulation | Linear tire; focuses on stability; the saturated-control variant chatters
+Nguyen et al. (2025) [15] | Neuro-fuzzy control | ANFIS paired with field-oriented motor control | Simulation, three scenarios | Authors note heavy computation and that road-adhesion changes may affect robustness
+Zhao et al. (2011) [3] | Torque feedback | Inner-loop PID tracking assist torque demanded by the characteristic curve; dynamic curve tuning | Simulation and vehicle test | Tracks map output only; no road-friction variation
+Lee et al. (2018) [8] | Torque feedback | Adaptive sliding-mode control tracking a target steering torque | CarSim simulation and HIL | Nominal rack force uses a linear tire; replaces the assist map
+Lee et al. (2021) [7] | Torque feedback | Target steering torque built from rack force; frequency-domain design with disturbance observer | Simulation and parked-car test | Tested only at standstill; replaces the assist map
+
+Working on commercial vehicles, Li et al. [1] constructed multiple maps indexed by front-axle load and friction coefficient, evaluating them in TruckSim–Simulink co-simulation without physical vehicle tests. In an earlier commercial-vehicle study [11], the same group explored scaling the assist coefficient by steering resistance torque and, as an alternative, injecting a friction-dependent compensating current, noting that this current degraded transient steering behavior. Fan et al. [10] similarly added a compensating current weighted by a fuzzy logic factor computed from estimated friction and vehicle speed, capping the increase in steering effort at 25 % to keep the handwheel from turning overly heavy.
+
+Every approach in this category depends on road-state knowledge, obtained either through surface classification or friction estimation. Because the assist map remains the primary torque generator, its slope constraint persists, and the compensating current in [10] is not linked to an explicit target steering torque.
+
+1.3.2. Fuzzy and neuro-fuzzy control
+
+A second group applies fuzzy or neuro-fuzzy techniques to handle EPS nonlinearities. Saifia et al. [14] cast the nonlinear EPS dynamics into a Takagi–Sugeno fuzzy model and derived stabilization conditions under motor-current saturation, while assuming lateral tire force varies linearly with slip angle. Nguyen et al. [15] paired an adaptive neuro-fuzzy inference system (ANFIS) with field-oriented motor control across three simulated maneuvers. Those authors point out that ANFIS imposes heavy computational cost, relies heavily on rule-base tuning, and that changes in road adhesion may affect the robustness of the control system.
+
+Both efforts center on stabilization and tracking within a steering-system model. Neither directly addresses compensating the steering-wheel torque error produced by changing road friction on a nonlinear tire model.
+
+1.3.3. Steering-torque feedback control
+
+The third direction closes a feedback loop around torque to shape steering feel directly. Zhao et al. [3] adopted a two-loop layout where the characteristic curve commands a reference assist torque and an inner proportional–integral–derivative (PID) loop forces motor torque to follow it. Although this architecture keeps the characteristic curve, it tracks the map's own demand instead of the torque the driver should feel, and it does not examine friction changes.
+
+A distinct branch abandons tracking the map output in favor of regulating actual steering torque directly toward a defined target steering torque. As summarized in [7], Kim and Song (2002) introduced this concept using a proportional–integral (PI) controller. Lee et al. [8] applied adaptive sliding-mode control to follow a target torque derived from benchmark vehicles praised for steering feel; they generated the nominal rack force from a linear tire model and validated the controller through CarSim simulation and hardware-in-the-loop (HIL) testing, where physical hardware closes the loop against a real-time plant simulator. Later, Lee et al. [7] decoupled steering-feel generation from torque feedback and ran tests on a stationary vehicle. With a disturbance observer present in every candidate controller, their frequency-domain lead–lag design held tracking error near 0.1 N·m, better than a PID controller and a linear quadratic Gaussian (LQG) controller.
+
+Both [8] and [7] discard the assist map entirely in favor of pure feedback, forfeiting the dry-road baseline already calibrated on production vehicles. By contrast, [3] keeps the curve intact but still tracks the map's internal command instead of an independent target steering torque.
+
+1.4. Research gaps
+
+Comparing the studies in Section 1.3 against the over-assist mechanism in Section 1.2 exposes three gaps.
+
+First, road-state dependence remains an obstacle. Existing assist-correction schemes all require an auxiliary module to classify the road surface or estimate tire–road friction [1,10,11,13], while the reviewed fuzzy and neuro-fuzzy designs [14,15] do not target the torque error caused by friction changes.
+
+Second, the treatment of the existing assist map leaves a middle ground unexplored. Direct torque feedback supplies a clear reference and eliminates steady-state error, yet published designs either track the map's own output [3] or remove the map altogether [7,8]. None of the reviewed studies preserves a calibrated assist map and lead–lag compensator while adding parallel feedback toward a map-independent target steering torque.
+
+Third, comparative evaluation remains incomplete. Prior torque-feedback controllers computed their nominal rack force from a linear tire model [8] or underwent physical testing only at standstill [7]. The surveyed literature contains no study that compares three structures (the map, map-replacing feedback, and parallel map-plus-feedback) on a nonlinear tire model under changing friction using a single shared tuning rule.
+
+These three gaps define the problem addressed in this thesis: reducing steering-wheel torque error under changing road friction while preserving a dry-road assist map and compensator, without prior knowledge of the friction coefficient. This requirement comes from automotive practice: those two blocks represent the vehicle's calibrated foundation, and conventional EPS controllers generally add the torque of auxiliary functions to the main assist from these two blocks [7].
+
+1.5. Objective and research direction
+
+This thesis investigates the MapPID architecture, which places a PID branch in parallel with a conventional assist-map controller to curb deviations between torsion-bar torque and a target steering torque as tire–road friction changes. To isolate what keeping the map contributes and what it costs, MapPID is benchmarked directly against Map and against a stand-alone PID controller on the same nonlinear plant under identical design criteria.
+
+The target steering torque comes from a lookup table of preferred steering-wheel torque indexed by vehicle speed and lateral acceleration [13]. Its trend aligns with on-road vehicle measurements [16], and both inputs are standard onboard sensor signals. Within MapPID, the map and lead–lag compensator supply the dry-road baseline assist while the parallel PID branch corrects the residual error; whenever the closed loop stays stable and the motor avoids saturation, integral action drives steady-state error to zero. PID is chosen because it has a track record in EPS torque feedback [3,7] and integrates in parallel without displacing the base controller, unlike fuzzy [14,15] or full model-based replacements.
+
+1.6. Object and scope of the research
+
+1.6.1. Object of the research
+
+The study centers on the C-EPS of a sedan passenger car controlled by three architectures: Map, PID, and MapPID. Column parameters are drawn from Lee et al. [2], vehicle-body parameters from Rajamani [17], and tire parameters from Pacejka [18]; parameters lacking a published source are selected by the author (Section 3.1.4). Because this composite parameter set does not represent one particular production car, the numerical outcomes belong to this modeled vehicle, while the control architecture and the tuning procedure are the parts that may carry over to other vehicles.
+
+1.6.2. Scope of the research
+
+@@L13 - <b>Level of evaluation:</b> controllers are assessed via numerical simulation and microcontroller execution inside a simulation loop; no physical steering bench or vehicle-level controller tests are conducted.
+@@L13 - <b>Model validation:</b> plant equations are validated only partially, using a public dataset recorded on a different passenger car (Chapter 5).
+@@L13 - <b>Vehicle motion:</b> only lateral and yaw body dynamics are modeled, with longitudinal speed held constant inside the lateral equations.
+@@L13 - <b>Steering input:</b> handwheel angle is prescribed as an open-loop input without a driver model, allowing torsion-bar torque to respond freely to road and controller changes.
+@@L13 - <b>Sensors and motor:</b> sensor paths include noise, quantization, and finite update intervals, while motor dynamics follow a first-order lag.
+@@L13 - <b>Assist limit:</b> the torque ceiling $T_{a,max}$ is sized from dry-road demand (Section 3.2.3) instead of a specific commercial actuator.
+@@L13 - <b>EPS configuration:</b> analysis covers only the column-type architecture; extension to other EPS layouts is discussed in Chapter 6.
+
+1.7. Research methodology
+
+The work combines nonlinear modeling and numerical simulation with partial model validation against measured vehicle data and real-time verification on embedded hardware across four stages.
+
+@@L13 - <b>Modeling and controller design:</b> a coupled nonlinear model of the steering column, tires, and vehicle body is formulated alongside the target steering torque, followed by the design of Map, PID, and MapPID.
+@@L13 - <b>Parameter selection:</b> controller gains are swept over a 140 s calibration scenario (CALIB) and scored on two objectives: tracking error, computed as the root-mean-square (RMS) torque deviation as a percentage of the target, and assist-torque noise, given by the RMS value of high-frequency fluctuations above 5 Hz. CALIB is reserved strictly for tuning and remains separate from evaluation. It combines steady cornering at 0.1 to 0.3 g across nine speeds from 20 to 100 km/h, sinusoidal steering with 2 s and 1 s periods starting at 40 km/h, and step changes in road friction (Section 4.2.1). Non-dominated parameter sets trace a Pareto front, from which one shared selection rule chooses the final gains for all three controllers under identical stability and steady-cornering error constraints.
+@@L13 - <b>Simulation evaluation:</b> the tuned controllers are compared across three 100 s evaluation scenarios independent of CALIB: steady dry-road cornering, simultaneous speed and friction changes during cornering, and continuous weaving. Running each scenario across five sensor-noise seeds produces mean and standard-deviation statistics.
+@@L13 - <b>Validation and verification:</b> the tire and vehicle-body equations are checked against public Volkswagen Golf VII road data by identifying cornering stiffness on one subset, evaluating on the remainder, and comparing against the thesis parameter set on the same inputs. Compiled C code for all three controllers runs on an STM32F411 microcontroller coupled to the Simulink plant in a processor-in-the-loop (PIL) configuration to verify code integrity, execution time, and agreement with offline simulation.
+
+1.8. Contributions of the thesis
+
+The thesis makes three main contributions, each tied to a gap identified in Section 1.4.
+
+@@L13 - <b>The MapPID architecture:</b> addresses the first two gaps by running a PID branch in parallel with the assist map, preserving the dry-road map and lead–lag compensator without estimating road friction. Adapting the design to another vehicle requires tuning four PID parameters and building a target steering torque table matched to that vehicle's map (Section 3.5.3).
+@@L13 - <b>Consistent comparison of Map, PID, and MapPID on a nonlinear model:</b> addresses the third gap by benchmarking all three structures on a coupled column–tire–body nonlinear model under changing friction with gains selected on the Pareto front under one common rule (Chapters 3 and 4). MapPID cuts tracking error several-fold below Map, while its margin relative to PID stays much smaller and depends on the scenario.
+@@L13 - <b>Partial model validation and microcontroller verification:</b> supports the credibility of the simulation comparison by checking the tire–body equations against real-car measurements and executing the compiled C controllers on an STM32F411 microcontroller (Chapter 5).
+
+1.9. Structure of the thesis
+
+The thesis comprises six chapters.
+
+@@L13 - <b>Chapter 1. Introduction:</b> EPS background, over-assist on slippery roads, literature review, research gaps, objectives, scope, methodology, and contributions.
+@@L13 - <b>Chapter 2. Theoretical background:</b> dynamics of the steering column, tires, and vehicle body, desired steering torque, assist map, and PID control.
+@@L13 - <b>Chapter 3. System modeling and the proposed MapPID controller:</b> plant formulation, target steering torque, the three control structures, and MapPID design.
+@@L13 - <b>Chapter 4. Simulation and evaluation:</b> gain calibration, controller comparison in simulation, and sensitivity to vehicle parameters.
+@@L13 - <b>Chapter 5. Experimental validation and verification:</b> partial validation of the plant model against real-vehicle data and PIL verification of the three controllers on a microcontroller.
+@@L13 - <b>Chapter 6. Conclusions and future work:</b> summary of findings, limitations, and directions for future development.
+
+CHAPTER 2. THEORETICAL BACKGROUND
+
+2.1. Structure of a column-type electric power steering system
+
+A column-type electric power steering (C-EPS) unit combines three sensors (vehicle speed, torque, and steering angle), an electronic control unit (ECU), and an electric assist motor [4]. Mechanically, the steering wheel mounts to the upper shaft, which couples to the lower shaft via an elastic torsion bar. By sensing the angular twist across this bar, the torque sensor measures the torsion-bar torque $T_s$ exerted by the driver. Through a reduction gear, the electric motor injects the assist torque $T_a$ onto the lower shaft [4], while the rack-and-pinion gear transmits motion to the steered front wheels and reflects road resistance back to the lower shaft as the reaction torque $T_r$. Figure 1.1 shows a column of this type taken from a car.
+
+For dynamic modeling, Lee et al. [2, Section II.A] partition the C-EPS into four mechanical bodies: the steering wheel, the steering column, the assist motor, and the rack. The handwheel connects to the column across the torque sensor housing the torsion bar, the motor drives the column through a worm gear, and the column meshes with the rack via a pinion. This reduced mechanical layout is specific to the column configuration. Relocating the motor to the pinion or directly onto the rack (Section 1.1.1) changes how equivalent inertia, friction, and compliance distribute between the motor and the handwheel. Section 2.6 addresses the assist map that converts torsion-bar torque and vehicle speed into commanded assist torque inside the ECU.
+
+2.2. Dynamics of the steering column
+
+Starting from the four-body representation, Lee et al. [2] formulated Newton's second law for each element (Eqs. (1) to (4) of [2]). Because gear ratios link motor and rack displacements proportionally to the column angle (Eq. (5) of [2]), the column, motor, and rack collapse into a single equivalent inertia on the lower shaft (Eqs. (6) and (7) of [2]), joined to the steering wheel through the torsion bar, as sketched in Figure 2.1. Written in the notation of this thesis, the lower-shaft equation of motion and the torsion-bar torque relation read [2, Eqs. (6) and (8)]:
+
+(2.1)  J_col*theta2_ddot + C_col*theta2_dot + K*(theta2 - theta1) = T_a - T_r
+[ J_{col}\ddot\theta_2+C_{col}\dot\theta_2+K\paren{\theta_2-\theta_1}=T_a-T_r ]
+
+(2.2)  T_s = K*(theta1 - theta2)
+[ T_s=K\paren{\theta_1-\theta_2} ]
+
+where $\theta_1$ denotes the steering-wheel angle, $\theta_2$ the lower-shaft angle, and $K$ the torsion-bar stiffness. The lumped inertia $J_{col}$ and viscous damping coefficient $C_{col}$ match $J_2$ and $C_2$ in [2], while the equivalent assist torque $T_a$ and road reaction torque $T_r$ correspond to $\tau_a$ and $\tau_l$. Inserting (2.2) into (2.1) gives $J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2$, so the driver torque and the motor assist act together against the road reaction and the viscous damping of the column.
+
+[Figure 2.1: Mechanical diagram of the steering column. The torsion bar $K$ links the steering wheel (angle $\theta_1$) to the lower shaft (angle $\theta_2$, inertia $J_{col}$, damping coefficient $C_{col}$). The motor applies the assist torque $T_a$ to the lower shaft, the road exerts the reaction torque $T_r$ through the rack (displacement $x_r$, load force $F_{load}$), and $T_f$ is the dry-friction torque. | Documents/Thesis/eng/draft/ch2/Fig_2_1_Column.png@7.5]
+
+Although Eq. (6) of [2] omits dry friction, the authors include Coulomb friction at both the motor–column drive and the rack–pinion mesh in their simulations to match physical steering behavior more closely [2, Section IV.A]. In those moving-vehicle simulations, road reaction torque is modeled as proportional to column angle [2, Eq. (32)], so changes in tire–road friction are left out of it. Section 2.3 introduces the tire formulation needed to incorporate the friction coefficient.
+
+Because the electric motor responds with finite bandwidth, Lee et al. [2, Eq. (10)] represent the dynamic link from commanded assist torque $T_{a,ref}$ to actual assist torque $T_a$ as a first-order low-pass filter with cutoff frequency $\omega_m$:
+
+(2.3)  T_a(s)/T_a,ref(s) = omega_m/(s + omega_m)
+[ \frac{T_a(s)}{T_{a,ref}(s)}=\frac{\omega_m}{s+\omega_m} ]
+
+2.3. Tire model and road reaction torque
+
+Road reaction torque $T_r$ carries tire–road contact conditions back to the steering column. It comes from the lateral force of the front tires acting on an effective lever arm about the steering axis.
+
+2.3.1. Slip angles and static wheel loads
+
+In the road plane (Figure 2.2), three kinematic and force variables describe the front wheel: the wheel steering angle $\delta_f$ between the vehicle longitudinal axis $x$ and the wheel plane, the front slip angle $\alpha_f$ between the wheel velocity vector $v_f$ and the wheel plane, and the lateral tire force $F_{yf}$ acting normal to the wheel plane. Representing the entire mechanical linkage from lower shaft to road wheel by a single steering ratio $n_{st}$ gives:
+
+(2.4)  delta_f = theta2/n_st
+[ \delta_f=\frac{\theta_2}{n_{st}} ]
+
+Following Rajamani [17, Eqs. (2.23) and (2.24), pp. 28-29], the front slip angle equals the wheel steering angle minus the angle of the velocity vector at the front axle, while the unsteered rear axle has a slip angle equal to the negative of its velocity-vector angle. Under small-angle approximations [17, Eqs. (2.29) and (2.30), p. 30], written using the body sideslip angle $\beta=V_y/v$ (with longitudinal speed $v$ and lateral speed $V_y$) and yaw rate $\gamma$, the front and rear slip angles become:
+
+(2.5)  alpha_f = delta_f - beta - l_f*gamma/v
+[ \alpha_f=\delta_f-\beta-\frac{l_f\gamma}{v} ]
+
+(2.6)  alpha_r = -beta + l_r*gamma/v
+[ \alpha_r=-\beta+\frac{l_r\gamma}{v} ]
+
+where $l_f$ and $l_r$ are the horizontal distances from the center of gravity to the front and rear axles. Neglecting longitudinal and lateral load transfer, static moment equilibrium about each axle's contact point determines the normal axle loads:
+
+(2.7)  F_zf = m*g*l_r/(l_f + l_r)
+[ F_{zf}=mg\,\frac{l_r}{l_f+l_r} ]
+
+(2.8)  F_zr = m*g*l_f/(l_f + l_r)
+[ F_{zr}=mg\,\frac{l_f}{l_f+l_r} ]
+
+where $m$ is the total vehicle mass and $g$ is the gravitational acceleration.
+
+[Figure 2.2: Top view of the front wheel. The inclined dashed line marks the wheel plane and the horizontal one the vehicle longitudinal axis $x$. The wheel steering angle $\delta_f$ is measured from $x$ to the wheel plane, the slip angle $\alpha_f$ from the wheel velocity vector $v_f$ to the wheel plane, and $F_{yf}(\alpha_f,\mu)$ is the lateral force. The drawing is not to scale. | Documents/Thesis/eng/draft/ch2/Fig_2_2_Tire_force.png@10.5]
+
+2.3.2. Lateral force from the Magic Formula
+
+At small slip angles, tire lateral force scales nearly linearly with slip angle [17]. As slip grows, the force bends over toward a saturation ceiling governed by road friction and vertical load. Pacejka's semi-empirical Magic Formula captures both the linear and saturated regimes in one smooth sine-of-arctangent expression. For pure lateral slip at nominal vertical load $F_z$, Eqs. (4.6) to (4.8) of [18, p. 161] state:
+
+(2.9)  F_y = D*sin(C*atan(B*alpha - E*(B*alpha - atan(B*alpha))))
+[ F_y=D\sin\brack{C\arctan\paren{B\alpha-E\paren{B\alpha-\arctan\paren{B\alpha}}}} ]
+
+(2.10)  D = mu*F_z,  B = C_alpha/(C*D)
+[ D=\mu F_z,\qquad B=\frac{C_\alpha}{C\,D} ]
+
+In these equations, $\alpha$ is the slip angle and $\mu$ is the tire–road friction coefficient; $C_\alpha$ represents cornering stiffness (the initial slope at the origin), $D$ is the peak lateral force, and $B$, $C$, and $E$ are the stiffness, shape, and curvature factors. Because $D$ scales directly with $\mu$ while $B$ places $D$ in the denominator, the product $BCD$ stays equal to $C_\alpha$. The initial slope therefore does not change with friction, and only the peak lateral force scales down with $\mu$. On a slippery road the tire saturates earlier: the slip angle at the force peak falls in proportion to $\mu$. The full formulation in [18] extends this expression to origin shifts, load sensitivity, camber angle, and combined longitudinal–lateral slip.
+
+2.3.3. Pneumatic trail and effective lever arm
+
+Two distances compose the lever arm through which the front lateral force creates torque about the steering axis. The mechanical trail $e_c$ comes from the caster geometry of the steering axis and is treated as fixed. The pneumatic trail $t_p$ measures the offset from the center of the contact patch to the point of action of the resultant lateral force and shrinks as sliding spreads across the patch. Li et al. [1, Eqs. (3) and (4)] model self-aligning torque as the lateral force multiplied by the total trail, with pneumatic trail decaying linearly in $\tan\alpha$. Mapping their notation to this thesis, $e_c$ matches $e_m$, the zero-slip pneumatic trail $t_0$ matches $e_{p0}$, cornering stiffness $C_\alpha$ matches $k_\alpha$, and vertical load $F_z$ matches $W$ in [1]:
+
+(2.11)  T_z = F_y*(e_c + t_p)
+[ T_z=F_y\paren{e_c+t_p} ]
+
+(2.12)  t_p = t_0 - sgn(alpha)*t_0*C_alpha*tan(alpha)/(3*mu*F_z)
+[ t_p=t_0-\operatorname{sgn}(\alpha)\,\frac{t_0\,C_\alpha\tan\alpha}{3\mu F_z} ]
+
+As (2.12) shows, pneumatic trail declines with increasing slip angle and collapses more rapidly as $\mu$ drops, reaching zero at the full-sliding threshold $\abs{\tan\alpha}=3\mu F_z/C_\alpha$. Because the lever arm shortens before lateral force peaks, self-aligning torque starts dropping even earlier than $F_y$ [18].
+
+Past the full-sliding angle, (2.12) would return an unphysical negative trail, so its domain stops at that threshold. In the brush tire model, the whole contact patch begins to slide at the angle given by the same expression, and beyond it both tire self-aligning torque and pneumatic trail vanish [18, Eqs. (3.9), (3.12a) and (3.13a), p. 98]. This thesis therefore sets $t_p=0$ beyond full sliding, leaving only the mechanical trail $e_c$, which matches the clamp written in (3.2) of Section 3.1.2. Figure 2.3 compares the point of application of the lateral force and the lever arm at two slip angles.
+
+[Figure 2.3: Lever arm of the lateral force about the steering axis of the front wheel at two slip angles, viewed from above. $A$ is where the steering axis meets the road, $P$ is the center of the contact patch, and $\Delta$ is the part subtracted from $t_0$ in (2.12). The point of application is drawn from (2.12), and the adhesion and sliding regions from the brush tire model [18]. Not to scale. | Documents/Thesis/eng/draft/ch2/Fig_2_3_Lever_arm.png@11]
+
+2.3.4. Road reaction torque
+
+The front-axle self-aligning torque $T_z$, given by (2.11) with front lateral force $F_{yf}$, passes back from the wheel steering axis to the lower shaft through the rack-and-pinion gear. Tilting the steering axis backward by the caster angle creates the mechanical offset $e_c$ (Figure 2.4). Neglecting internal mesh losses, power balance relates the equivalent column reaction torque to the wheel self-aligning torque via the steering ratio:
+
+(2.13)  T_r = T_z/n_st = F_yf*(e_c + t_p)/n_st
+[ T_r=\frac{T_z}{n_{st}}=\frac{F_{yf}\paren{e_c+t_p}}{n_{st}} ]
+
+[Figure 2.4: Caster angle and the mechanical component $e_c$ of the lever arm, viewed from the right side of the vehicle (angles and lengths exaggerated). | Documents/Thesis/eng/draft/ch2/Fig_2_4_Caster.png@12.5]
+
+The friction coefficient $\mu$ enters (2.13) twice: lower friction lowers the lateral-force ceiling in (2.10) and accelerates pneumatic-trail collapse in (2.12). Through this double effect, a loss of tire–road friction reaches the steering column directly, which explains the drop in steering resistance on slippery roads described in Section 1.2.
+
+2.4. Single-track lateral dynamics model
+
+The single-track (bicycle) model collapses the left and right wheels of each axle into one equivalent wheel along the vehicle centerline, leaving two degrees of freedom: lateral translation and yaw rotation. Standard assumptions include a level road, negligible roll and load transfer, constant longitudinal speed $v$, and small angles. Lateral force balance and yaw moment balance about the center of gravity produce [17, Eqs. (2.19) to (2.22), pp. 27-28]:
+
+(2.14)  m*a_y = F_yf + F_yr
+[ ma_y=F_{yf}+F_{yr} ]
+
+(2.15)  a_y = v*(beta_dot + gamma)
+[ a_y=v\paren{\dot\beta+\gamma} ]
+
+(2.16)  I_z*gamma_dot = l_f*F_yf - l_r*F_yr
+[ I_z\dot\gamma=l_fF_{yf}-l_rF_{yr} ]
+
+In (2.14) to (2.16), $a_y$ is inertial lateral acceleration (combining body-axis lateral acceleration and centripetal acceleration through (2.15)) and $I_z$ is yaw moment of inertia about the vertical axis. Axle forces $F_{yf}$ and $F_{yr}$ depend on the slip angles in (2.5) and (2.6). The linear approximation $F_{yi}=2C_{t,i}\alpha_i$, where $C_{t,i}$ is the cornering stiffness of one tire on axle $i$ [17, Eqs. (2.25) and (2.26)], holds only at small slip angles; capturing tire saturation on low-friction roads requires replacing it with a nonlinear law such as the Magic Formula (2.9).
+
+2.5. Target steering torque of the driver
+
+Preferred steering effort varies systematically with driving state. Li and Xia [13, Table 4] present a table of mean ideal steering-wheel torque over vehicle speed and lateral acceleration, reproduced in Table 2.1. As noted in [13], these reference values were proposed by several research groups on the basis of many experiments. Under this framework, the required EPS assist torque equals the unassisted steering-wheel torque minus the ideal torque [13, p. 404].
+
+Table 2.1: Ideal steering-wheel torque preferred by drivers (N·m), taken from Table 4 of [13].
+Lateral acceleration | 20 km/h | 40 km/h | 60 km/h | 80 km/h | 100 km/h
+0.1 g | 1.0 | 1.7 | 2.1 | 2.3 | 2.6
+0.2 g | 1.5 | 2.0 | 2.4 | 2.8 | 3.0
+0.3 g | 1.6 | 2.3 | 2.8 | 3.1 | 3.3
+0.4 g | 1.8 | 2.4 | 2.9 | 3.3 | 3.4
+
+Ren and Deng [16] built an ideal steering-effort model from road tests of three vehicles. At a fixed speed, the preferred torque in their data rises with lateral acceleration, and the increase slows at higher lateral acceleration. At a fixed lateral acceleration it is almost proportional to speed. Table 2.1 changes in the same directions, although its growth with speed is slower than that. Other studies define the steering-feel reference differently: the torque-feedback controllers in Section 1.3.3 build the target steering torque from tests of cars with highly rated steering feel [8] or directly from the rack force [7].
+
+2.6. Assist map and lead–lag compensator
+
+In a conventional EPS controller, the assist map acts as a static mapping from measured torsion-bar torque to motor assist torque, scheduled by vehicle speed [2, Section III.A]. Lee et al. [2, Eq. (15)] define a piecewise-linear map with a central dead zone, written for positive torsion-bar torque as:
+
+(2.17)  T_a* = 0 for 0 <= T_s <= T_s0,  T_a* = K_v(v)*(T_s - T_s0) for T_s > T_s0
+[ T_a^{*}=\begin{cases}0, & 0\le T_s\le T_{s0}\\ K_v(v)\paren{T_s-T_{s0}}, & T_s>T_{s0}\end{cases} ]
+
+where $T_a^{*}$ is pre-compensator assist torque, $T_{s0}$ is the dead-zone threshold, and $K_v(v)$ is the speed-dependent assist slope. The slope $K_v(v)$ decreases as speed rises, because the driver needs a large assist torque when parking and less assist when driving fast. The dead zone keeps the system from reacting too sensitively to small driver torques, particularly at high speed [2, Section III.A]. Maps in production vehicles have a smoother curved shape [2], and tuning them still takes time-consuming tests on real vehicles [8].
+
+Within the closed loop, the map slope acts as the feedback gain on the torsion-bar torque. A steeper slope makes the loop more prone to instability and vibration [2, Section I], and it multiplies the torque-sensor noise by the same factor, so the map must be followed by a stabilizing compensator [2, Section III.A]. Lee et al. [2] evaluate stability with two criteria: first, linearizing the map at its maximum slope must preserve positive open-loop gain and phase margins [2, Section III.B]; second, accounting for the full nonlinear gain range between $0$ and the maximum slope, the closed loop must satisfy the small-gain condition [2, Section III.C].
+
+Placed in series after the map, the stabilizing compensator cascades one or more first-order sections, each taking the form [2, Eq. (16)]:
+
+(2.18)  G_i(s) = (s/z_i + 1)/(s/p_i + 1)
+[ G_i(s)=\frac{s/z_i+1}{s/p_i+1} ]
+
+where $z_i$ and $p_i$ denote the zero and pole of section $i$. Choosing $p_i>z_i$ creates phase lead that adds phase margin, while setting $p_i<z_i$ introduces phase lag that attenuates high-frequency gain and curbs noise amplification [2, Section III.A]. Lee et al. [2, Section III.D] designed their compensator at standstill, the worst stability case where map slope peaks, targeting a phase margin above 45°. The lag section sits below the frequency range of the lead sections so that it does not cancel their phase lead, and above the driver's steering frequencies so that its lag does not distort the steering feel [2, Section III.D].
+
+2.7. PID controller
+
+2.7.1. Basic structure
+
+The proportional–integral–derivative (PID) controller is by far the most common control algorithm, and most feedback loops use it or a minor variation of it [19, p. 59]. In its textbook form, the control command $u$ acts on the tracking error $e=y_{sp}-y$ between setpoint $y_{sp}$ and measured output $y$ [19, Eq. (3.9), p. 64]:
+
+(2.19)  u(t) = K_p*[ e(t) + (1/T_i)*INT_0^t e(tau) dtau + T_d*de(t)/dt ]
+[ u(t)=K_p\brack{e(t)+\frac{1}{T_i}\int_0^t e(\tau)\,d\tau+T_d\,\frac{de(t)}{dt}} ]
+
+where $K_p$ is proportional gain (denoted $K$ in [19]), $T_i$ is integral time, and $T_d$ is derivative time. The equivalent parallel representation uses $K_i=K_p/T_i$ and $K_d=K_pT_d$ [19, Eq. (3.18)].
+
+Each term has a distinct function. Proportional control responds immediately to the present error, though alone it leaves a steady-state offset inversely proportional to one plus the loop gain [19, Eq. (3.8)]. Integral control eliminates steady-state error because the control signal cannot settle to a constant value while error stays nonzero [19, p. 67]. Derivative control anticipates error trends and improves stability provided $T_d$ is not excessive [19, p. 69].
+
+2.7.2. Modifications for practical implementation
+
+Expression (2.19) is seldom applied in practice as written, because modified forms give much better performance [19, p. 70]. This thesis adopts three standard modifications.
+
+<b>Setpoint weighting:</b> In the textbook law (2.19), error differentiation splits into $\dot{e}=\dot{y}_{sp}-\dot{y}$. When the setpoint changes in steps, $\dot{y}_{sp}$ grows sharply and produces a large transient in the control output [19, p. 74], an effect often called derivative kick. Applying independent setpoint weights to the proportional and derivative terms avoids this spike [19, Eqs. (3.19) to (3.21), p. 73]:
+
+(2.20)  e_P = b*y_sp - y,  e_D = c*y_sp - y
+[ e_P=b\,y_{sp}-y,\qquad e_D=c\,y_{sp}-y ]
+
+The integral path keeps the unweighted error $e=y_{sp}-y$ so zero steady-state error is preserved [19, p. 74]. Adjusting $b$ and $c$ alters only setpoint tracking while leaving load-disturbance and measurement-noise rejection untouched [19, p. 74]. Setting $c=0$ reduces the derivative input in (2.20) to $e_D=-y$, so the derivative term acts on the measured output alone and a sudden setpoint jump no longer passes into the command through it. The choice $b=1$, $c=0$ is sometimes called PI-D [19, p. 74]. Section 3.4.2 examines why $c=0$ is needed in the EPS problem, where those abrupt changes come from the quantization steps of the signal that generates the target steering torque.
+
+<b>Limiting the derivative gain:</b> Even after $c=0$ removes setpoint jumps from the derivative path, high-frequency noise in $y$ would still be amplified without bound by pure differentiation. Filtering the derivative output $u_D$ through a first-order lag with time constant $T_d/N$ (shown for $c=0$, i.e., $e_D=-y$) resolves this [19, Eq. (3.22), p. 76]:
+
+(2.21)  u_D + (T_d/N)*du_D/dt = -K_p*T_d*dy/dt
+[ u_D+\frac{T_d}{N}\,\frac{du_D}{dt}=-K_pT_d\,\frac{dy}{dt} ]
+
+This filter limits high-frequency derivative gain to $K_pN$, with $N$ typically chosen between 8 and 20 [19, p. 77].
+
+<b>Anti-windup:</b> Once an actuator hits its saturation ceiling, an unmodified integrator keeps accumulating error and winds up to an excessive value, causing a poor transient when the system leaves saturation [19, pp. 80-81]. Back-calculation counters this by feeding the difference between the actual actuator output $u_a$ and the commanded signal $u$ back into the integrator [19, pp. 83-85]:
+
+(2.22)  u_I(t) = INT_0^t [ (K_p/T_i)*e(tau) + (u_a(tau) - u(tau))/T_t ] dtau
+[ u_I(t)=\int_0^t\brack{\frac{K_p}{T_i}\,e(\tau)+\frac{u_a(\tau)-u(\tau)}{T_t}}d\tau ]
+
+where $T_t$ is the tracking time constant. Inside the linear actuator range, $u_a=u$ and the feedback correction vanishes. It should be larger than $T_d$ and smaller than $T_i$, and a suggested rule of thumb is $T_t=\sqrt{T_iT_d}$ [19, p. 85].
+
+2.8. Chapter summary
+
+This chapter gathered the background used in the rest of the thesis. On the plant side, lumped column dynamics and a first-order assist motor connect to the Magic Formula tire law, a friction-dependent pneumatic trail, and the single-track lateral model, completing the force-transmission loop from steering-wheel angle to road reaction torque. On the control side, the preferred steering-torque table provides a feel reference, while assist-map theory with lead–lag compensation and practical PID modifications supply the tools for controller synthesis. Chapter 3 builds on these elements to assemble the full coupled model, specify simulation parameters, and design the Map, PID, and MapPID controllers.
+
+CHAPTER 3. SYSTEM MODELING AND THE PROPOSED MAPPID CONTROLLER
+
+3.1. Model of the studied system
+
+3.1.1. Overall structure
+
+Within the complete closed-loop model, the assist controller plays the role of the ECU in a real vehicle and uses at most three measured inputs. The column torque sensor supplies the torsion-bar torque $T_s$, while vehicle speed $v$ and lateral acceleration $a_y$ are assumed to arrive from the electronic stability control (ESC) module over the in-vehicle network. Consistent with the problem statement in Section 1.4, no friction sensor is present and the controller receives no estimate of $\mu$. Its sole output is the assist-torque command $T_{a,cmd}$, which passes through an assist limiter and the electric motor dynamics. Because every candidate controller shares the identical limiter (Section 3.2.3), motor model, sensor chain (Section 3.1.3), and stability criteria (Section 4.2.3), performance differences arise solely from the law computing $T_{a,cmd}$. The controller executes at a 1 ms sampling period, with discretization details presented in Section 4.1.
+
+The remainder of the model forms the virtual vehicle plant used to benchmark the controllers. As Figure 3.1 shows, three physical subsystems interact in a closed loop: steering column, tires, and vehicle body. Given the prescribed steering-wheel angle $\theta_1$ and actual motor assist torque $T_a$, the column computes torsion-bar torque $T_s$ and lower-shaft angle $\theta_2$. Using $\theta_2$, longitudinal speed $v$, friction coefficient $\mu$, and vehicle motion states, the tire subsystem outputs axle lateral forces $F_{yf}$ and $F_{yr}$ alongside the road reaction torque $T_r$ fed back to the column. Those axle forces drive the vehicle-body equations to update lateral acceleration $a_y$, yaw rate $\gamma$, and sideslip angle $\beta$, with $\beta$ and $\gamma$ looping back into the tire slip angles. Through this physical coupling, shifts in $\mu$ propagate directly to the torque felt at the steering wheel.
+
+[Figure 3.1: Block diagram of the plant. The plant consists of the steering column, the tires and the vehicle body with two degrees of freedom; its inputs are the steering-wheel angle $\theta_1$, the assist torque $T_a$, the speed $v$ and the friction coefficient $\mu$. | Documents/Thesis/eng/draft/ch3/Fig_3_1_Plant.png]
+
+3.1.2. Coupling of the column, tires and vehicle body
+
+Building on Eqs. (2.1) and (2.2), the steering-column model incorporates dry gear-mesh friction as follows:
+
+(3.1)  J_col*theta2_ddot = T_s + T_a - T_r - C_col*theta2_dot - T_f*tanh(c*theta2_dot)
+[ J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2-T_f\tanh\paren{c\,\dot\theta_2} ]
+
+Three deliberate modifications separate (3.1) from Lee et al. [2]. First, discontinuous Coulomb friction in [2] is replaced by the smooth hyperbolic tangent $T_f\tanh(c\dot\theta_2)$ to preserve numerical stability, and the coefficient $c=100$ s/rad (Table 3.2) brings friction to 96 % of $T_f$ by $\abs{\dot\theta_2}=0.02$ rad/s. Second, road reaction torque $T_r$ is generated by the nonlinear tire model instead of assuming proportionality to column angle, so varying road adhesion can be studied directly. Third, prescribing handwheel angle $\theta_1$ removes steering-wheel inertia and damping from (3.1). Fixing driver torque instead would force steady-state $T_s$ to match that prescribed torque irrespective of motor assist and hide over-assist completely. The trade-off is treating the driver as an infinitely stiff angle source that does not react to changing feel, a scope limit already noted in Section 1.6.2.
+
+Tire–road interaction feeds back to the column via two coupled effects: lateral-force saturation and pneumatic-trail collapse. Both axles obey the Magic Formula (2.9) and (2.10) under static vertical loads (2.7) and (2.8) with a common friction coefficient $\mu$, giving $D_i=\mu F_{zi}$ and $B_i=C_{\alpha i}/(C\,D_i)$ for $i\in\{f,r\}$. Only pure lateral slip at nominal load is kept; four extensions from the full formulation (4.49) in [18] (origin shifts, load-transfer sensitivity, camber, and combined longitudinal slip) are omitted because no dataset exists for a specific reference car and the scope is restricted to constant-speed driving up to 0.4 g. Three modeling caveats follow. Ignoring cornering load transfer can overpredict peak front lateral force and delay the drop in $T_r$ near saturation, potentially understating over-assist at the adhesion limit. Combined braking or acceleration in turns, which would further depress lateral force and self-aligning torque, is excluded, as is straight-line pull. None of the three simplifications reverses the direction of the over-assist effect, and all three are summarized in Section 6.2.
+
+To compute the effective lever arm, (2.12) is clamped at $t_p\ge 0$ past the full-sliding threshold (Section 2.3.3), giving the lever arm $e_{eff}$ and equivalent column reaction torque:
+
+(3.2)  t_p = max(0, t_0 - t_0*C_alpha_f*|tan(alpha_f)|/(3*mu*F_zf))
+[ t_p=\max\paren{0,\;t_0-\frac{t_0\,C_{\alpha f}\,\abs{\tan\alpha_f}}{3\mu F_{zf}}} ]
+
+(3.3)  e_eff = e_c + t_p
+[ e_{eff}=e_c+t_p ]
+
+(3.4)  T_r = (e_eff/n_st)*F_yf
+[ T_r=\frac{e_{eff}}{n_{st}}\,F_{yf} ]
+
+Both the non-negative clamp $t_p\ge 0$ and the numerical values of $t_0$ and $e_c$ are choices made in this thesis, not values taken from [1]. Lacking caster and trail measurements for a reference car, $t_0$ and $e_c$ are fixed as listed in Table 3.2. Changing them scales the torque loss that follows a friction drop without reversing its direction; Section 4.8 evaluates how sensitive the controller comparison is to both lengths.
+
+Vehicle lateral dynamics follow the two-state single-track equations (2.14) to (2.16) with states $\beta$ and $\gamma$, driven by nonlinear Magic Formula forces instead of the linear relation in Rajamani [17] so tire saturation at $\mu F_z$ enters directly:
+
+(3.5)  a_y = (F_yf + F_yr)/m
+[ a_y=\frac{F_{yf}+F_{yr}}{m} ]
+
+(3.6)  beta_dot = a_y/v - gamma
+[ \dot\beta=\frac{a_y}{v}-\gamma ]
+
+(3.7)  gamma_dot = (l_f*F_yf - l_r*F_yr)/I_z
+[ \dot\gamma=\frac{l_fF_{yf}-l_rF_{yr}}{I_z} ]
+
+Lateral acceleration from (3.5) also acts as a measured input to the target steering torque (Section 3.2.1). Standard single-track assumptions from [17] apply: flat road, no body roll or load transfer, constant longitudinal speed, small angles, and lumped axle tires. The small-angle assumption bounds the valid operating envelope: maximum steady lateral acceleration $a_{y,max}(v,\mu)$ is the lesser of $\mu g$ and the acceleration at which $\max(\abs{\delta_f},\abs{\beta})$ reaches 10°. The model therefore covers normal driving; operation near the stability limit and hard braking or acceleration fall outside it.
+
+Combining (3.1) to (3.7) with (2.2) and (2.4) to (2.10) produces a four-state plant ($\theta_2$, $\dot\theta_2$, $\beta$, $\gamma$). At static column equilibrium ($\ddot\theta_2=\dot\theta_2=0$), viscous and dry friction terms vanish in (3.1), leaving:
+
+(3.8)  T_s = T_r - T_a
+[ T_s=T_r-T_a ]
+
+Equation (3.8) explains over-assist directly. When falling $\mu$ reduces $T_r$, maintaining steering feel requires $T_a$ to drop by the exact same amount; if $T_a$ falls by less, $T_s$ drops as well and the wheel turns unusually light, producing the over-assist introduced in Chapter 1. Section 3.3.4 quantifies this residual error for the map controller.
+
+3.1.3. Assist motor and sensors
+
+Motor dynamics follow the first-order lag (2.3) from Lee et al. [2], written in time-domain form with the clamped command $T_{a,lim}$ as input:
+
+(3.9)  tau_m*T_a_dot + T_a = T_a,lim
+[ \tau_m\dot T_a+T_a=T_{a,lim} ]
+
+The time constant $\tau_m=1/(2\pi f_m)=1.592$ ms matches the bandwidth $f_m=100$ Hz in Table III of [2]. The motor has unit static gain and zero computational delay; physical current and torque limits are represented through the speed-dependent command clamp $T_{a,max}(v)$ in Section 3.2.3.
+
+Every measured signal passes through a three-stage sensor chain: additive Gaussian white noise, uniform quantization to hardware resolution, and zero-order hold over one update interval:
+
+(3.10)  y_m(t) = Delta*round((x(t_k) + n_k)/Delta),  t_k <= t < t_(k+1),  t_k = k*T_u
+[ y_m(t)=\Delta\,\operatorname{round}\paren{\frac{x(t_k)+n_k}{\Delta}},\qquad t_k\le t<t_{k+1},\quad t_k=kT_u ]
+
+In (3.10), $x$ denotes the true variable, $\Delta$ the quantization step, $T_u$ the update period, and $n_k$ zero-mean Gaussian white noise with standard deviation $\sigma$. Only $T_s$, $v$, and $a_y$ pass through (3.10); $\beta$, $\mu$, and $T_r$ are unmeasured, and $T_a$ is an actuator output. Two simulation modes are supported: omitting a random seed runs ideal sensors, while specifying a seed activates noise, quantization, and finite update intervals.
+
+Table 3.1 sets sensor parameters at realistic hardware orders of magnitude. Commercial Valeo torque sensors resolve under 0.008 N·m [20], the Bosch Motorsport MM5.10 accelerometer resolves 0.01 g [21], and OBD-II vehicle speed is commonly reported as an integer in km/h [22]. The value of $\sigma$ for speed comes from the error variance that [22] fitted to passive wheel-speed sensor data recorded up to about 50 km/h, which corresponds to about 0.38 km/h at 40 to 50 km/h. For $T_s$ and $a_y$, the standard deviation is chosen equal to one quantization step. The 1 ms update period of $T_s$ matches the control loop, while the 10 ms period of $v$ and $a_y$ reflects an assumed ESC broadcast rate over the in-vehicle network. All three controllers share identical sensor settings.
+
+Table 3.1: Parameters of the sensor chain in the model. $\Delta$ is the quantization step, $\sigma$ the standard deviation of the noise and $T_u$ the update period.
+Signal | Basis of the quantization step | $\Delta$ | $\sigma$ | $T_u$
+$T_s$ | Valeo torque sensor [20], converted by the stiffness $K$ | 0.01 N·m | 0.01 N·m | 1 ms
+$v$ | Integer speed in km/h on OBD-II [22] | 1.0 km/h | 0.38 km/h | 10 ms
+$a_y$ | MM5.10 sensor [21] | 0.01 g | 0.01 g | 10 ms
+
+3.1.4. Model parameters
+
+Table 3.2 compiles all plant parameters and their origins, with four choices requiring explicit note. First, Lee et al. [2] identified the column parameters on a Hyundai i30 with the front wheels lifted off the ground and the steering wheel released, which differs from the prescribed handwheel angle adopted in this thesis and was not re-verified for that boundary condition. Second, the Magic Formula factors $C=1.3$ and $E=-1$ come from Table 4.2 of Pacejka [18, p. 196]; they form an illustrative textbook set not fitted to a specific commercial tire, and are applied to both axles. Third, because no steering ratio was listed for this combined layout, $n_{st}=16$ is chosen, roughly 3 % below the smallest ratio among the three vehicles tested by Ren and Deng [16] (16.5, 24.7, and 19). Fourth, setting the zero-slip pneumatic trail to $t_0=25$ mm and total zero-slip lever arm to 48 mm (Section 3.1.2) fixes the mechanical trail at $e_c=23$ mm.
+
+@@W 16 38 14 17 27
+Table 3.2: Parameters of the model and their sources. "Chosen" means a value chosen in the thesis and "computed" a value computed from other parameters.
+Symbol | Meaning | Value | Unit | Source
+$K$ | Torsion-bar stiffness | 143.24 | N·m/rad | [2], Eq. (14)
+$J_{col}$ | Equivalent column inertia ($J_2$ in [2]) | 0.11 | kg·m² | [2], Eq. (14)
+$C_{col}$ | Column damping coefficient ($C_2$ in [2]) | 1.35 | N·m·s/rad | [2], Eq. (14)
+$T_f$ | Dry friction of the gears | 2 | N·m | [2], Table III
+$c$ | Smoothing coefficient of the tanh function | 100 | s/rad | chosen (Section 3.1.2)
+$n_{st}$ | Steering ratio | 16 | – | chosen, compared with [16]
+$m$ | Vehicle mass | 1573 | kg | [17], p. 48
+$I_z$ | Moment of inertia about the vertical axis | 2873 | kg·m² | [17], p. 48
+$l_f$ | Distance from the center of gravity to the front axle | 1.1 | m | [17], p. 48
+$l_r$ | Distance from the center of gravity to the rear axle | 1.58 | m | [17], p. 48
+$g$ | Gravitational acceleration | 9.81 | m/s² | constant
+$C_{\alpha f}=C_{\alpha r}$ | Cornering stiffness of each axle | 160 000 | N/rad | [17], p. 48 (2 × 80 000)
+$C$ | Shape factor of the Magic Formula | 1.3 | – | [18], Table 4.2
+$E$ | Curvature factor of the Magic Formula | −1 | – | [18], Table 4.2
+$t_0$ | Pneumatic trail at zero slip angle | 0.025 | m | chosen (Section 3.1.2)
+$e_c+t_0$ | Total lever arm at zero slip angle | 0.048 | m | chosen (Section 3.1.2)
+$e_c$ | Mechanical part of the lever arm | 0.023 | m | computed from the two lines above
+$F_{zf}$ | Static front axle load | 9097.46 | N | computed, Eq. (2.7)
+$F_{zr}$ | Static rear axle load | 6333.67 | N | computed, Eq. (2.8)
+$f_m$ | Motor bandwidth | 100 | Hz | [2], Table III
+$\tau_m$ | Motor time constant | 1.592 | ms | computed, Eq. (3.9)
+$\Delta$, $\sigma$, $T_u$ | Sensor parameters | Table 3.1 | – | [20], [21], [22] and assumption
+
+Under the parameters in Table 3.2, the steering column has a natural oscillation period $2\pi\sqrt{J_{col}/K}=0.174$ s and a damping ratio $C_{col}/(2\sqrt{KJ_{col}})=0.17$. This low damping makes the column prone to oscillation unless the closed loop includes adequate phase compensation.
+
+3.2. Target steering torque and assist limit
+
+3.2.1. Constructing the target steering torque
+
+Real-time feedback requires evaluating the target steering torque $T_{ref}$ continuously at every control step. This thesis constructs $T_{ref}$ from Li and Xia's preferred-torque table [13] (Table 2.1) through four processing steps not included in [13]: appending a zero anchor at $a_y=0$; applying monotone piecewise cubic Hermite interpolation (PCHIP [23], via the pchip option of MATLAB's interp1) first along lateral acceleration and then along vehicle speed to build a 17 × 17 lookup grid; extending the table by odd symmetry for left and right turns; and clamping inputs outside 20 to 100 km/h or 0 to 0.4 g to the boundary values to prevent extrapolation:
+
+(3.11)  T_ref(v, a_y) = sgn(a_y)*T_hat(v, |a_y|)
+[ T_{ref}(v,a_y)=\operatorname{sgn}(a_y)\,\widehat T\paren{v,\abs{a_y}} ]
+
+(3.12)  T_hat(v, 0) = 0
+[ \widehat T(v,0)=0 ]
+
+where $\widehat T$ denotes the positive-acceleration characteristic. Because evaluation needs only vehicle speed and lateral acceleration, no estimate of $\mu$ or rack force is required; when $\mu$ drops, actual lateral acceleration shifts and the target adapts automatically with vehicle motion.
+
+Two limitations accompany this formulation (Section 6.2). First, Table 2.1 contains static steady-state values over $(v,a_y)$, yet the controller applies it instantaneously during transient maneuvers where $a_y$ lags steering-wheel angle, and relies on the thesis-added interpolation between $0$ and 0.1 g; continuous-steering results in Section 4.6 should be interpreted in light of this definition. Second, relying on measured lateral acceleration exposes $T_{ref}$ to road cross-slope, body roll, and accelerometer bias. A 2 % road bank, for instance, introduces roughly 0.02 g during straight driving, which gives a spurious $T_{ref}$ of 0.24 N·m at 20 km/h and 0.72 N·m at 100 km/h. The integral terms of PID and MapPID would then pull $T_s$ toward this false target, while Map ignores $a_y$ and stays unaffected.
+
+3.2.2. Torque tracking error
+
+All three control laws aim to keep torsion-bar torque close to the target steering torque, defined through the tracking error:
+
+(3.13)  e_T = T_s - T_ref(v, a_y)
+[ e_T=T_s-T_{ref}(v,a_y) ]
+
+Inside each controller, true states $T_s$, $v$, and $a_y$ are replaced by sensor measurements $T_{s,m}$, $v_m$, and $a_{y,m}$ from (3.10). For $T_{ref}>0$, a positive $e_T$ indicates a heavier wheel than desired, signaling the controller to raise assist torque and lower $T_s$. Because error sign becomes ambiguous near steering reversals, the evaluation metrics in Chapter 4 operate on error magnitude.
+
+3.2.3. Assist torque limit
+
+An identical speed-dependent saturation clamp limits the command $T_{a,cmd}$ from every controller before passing $T_{a,lim}$ to the motor (3.9):
+
+(3.14)  |T_a,lim| <= T_a,max(v_m)
+[ \abs{T_{a,lim}}\le T_{a,max}(v_m) ]
+
+The ceiling $T_{a,max}(v)$ equals the peak dry-road steady assist demand plus a friction margin. Setting $T_s=T_{ref}$ in the static balance (3.8) defines steady assist demand:
+
+(3.15)  T_a,req(v, a_y, mu) = T_r(v, a_y, mu) - T_ref(v, a_y)
+[ T_{a,req}(v,a_y,\mu)=T_r(v,a_y,\mu)-T_{ref}(v,a_y) ]
+
+Since $T_r$ peaks on dry pavement ($\mu=0.8$), demand is evaluated at $\mu=0.8$ over the lateral-acceleration interval common to the plant envelope and Table 2.1:
+
+(3.16)  a_y,lim(v) = min(a_y,max(v, 0.8), 0.4*g)
+[ a_{y,lim}(v)=\min\paren{a_{y,max}(v,0.8),\,0.4\,g} ]
+
+where $a_{y,max}(v,0.8)$ is the dry-road plant limit at speed $v$ (Section 3.1.2) and $0.4\,g$ is the upper row of Table 2.1. At each $a_y$, static force balance fixes front lateral force at $F_{yf}=m\,a_y\,l_r/(l_f+l_r)$, from which $T_r$ follows via (2.9), (2.10), and (3.2) to (3.4). Because static equilibrium neglects column dry friction, which can oppose motor assist by up to $T_f$, the ceiling adds $T_f$ directly as margin:
+
+(3.17)  T_a,max(v) = max over 0 <= a_y <= a_y,lim(v) of T_a,req(v, a_y, 0.8) + T_f
+[ T_{a,max}(v)=\max_{0\le a_y\le a_{y,lim}(v)}T_{a,req}(v,a_y,0.8)+T_f ]
+
+Evaluated at 17 speeds from 20 to 100 km/h in 5 km/h increments and interpolated linearly between grid points, $T_{a,max}(v)$ peaks at 9.8 N·m at 30 km/h and tapers to 8.5 N·m at 100 km/h; at 20 and 25 km/h it sits lower because $a_{y,max}<0.4$ g, reaching 5.7 N·m at 20 km/h. These limits come from the driving demand of the model and do not describe the rating of a production actuator. The standard C-EPS of Nexteer delivers 40 to 95 N·m of assist [24], a capacity sized for high loads such as parking, where the largest assist torque is needed [2].
+
+3.3. Assist map controller (Map)
+
+The Map controller implements the conventional EPS cascade of Section 2.6 [2, Section III.A], pairing an assist map in series with a lead–lag compensator (Figure 3.2). It represents the core assist law already installed in a vehicle ECU, omitting auxiliary damping, inertia, and friction functions found in some commercial units [7]. Departing from the piecewise-linear form (2.17) of Lee et al. [2], the map is calibrated directly from the dry-road target steering torque and followed by one lead section and one lag section in series.
+
+[Figure 3.2: Closed loop of the Map controller. $H_T$ and $H_v$ are the models of the torque sensor and the speed sensor (3.10), with $T_{s,m}=H_T(T_s)$ and $v_m=H_v(v)$. The controller consists of the map $M$ in (3.21) and the lead–lag compensator in (3.22), and its output $u_{map}$ is the command $T_{a,cmd}$. The command passes through the assist limiter (3.14), bounded by $T_{a,max}(v_m)$, and the limited command $T_{a,lim}$ drives the motor. | Documents/Thesis/eng/draft/ch3/Fig_3_2_Map_loop.png]
+
+3.3.1. Calibrating the map on a dry road
+
+Instead of relying on iterative vehicle testing (Section 1.1.2), calibration coordinates are computed backward on a dry road ($\mu=0.8$; according to [1], conventional assist characteristics are designed for high adhesion and full load) so the map matches $T_{ref}$ in steady state following the principle in Li and Xia [13, p. 404] (Section 2.5). From the static balance (3.8), each $(v,a_y)$ pair fixes an input torque and required assist torque:
+
+(3.18)  T_s,cal = T_ref(v, a_y)
+[ T_{s,cal}=T_{ref}(v,a_y) ]
+
+(3.19)  T_a,cal = T_r(v, a_y, 0.8) - T_ref(v, a_y)
+[ T_{a,cal}=T_r(v,a_y,0.8)-T_{ref}(v,a_y) ]
+
+The calibration grid covers 17 speeds from 20 to 100 km/h in 5 km/h steps. At every speed, $a_y$ sweeps in 0.005 g increments from 0.1 g (the bottom row of Table 2.1) up to $a_{y,lim}(v)$ from (3.16), with steady-state $T_r$ calculated as in Section 3.2.3.
+
+Connecting adjacent calibration points directly requires a local natural slope of $(T_{a,cal,k}-T_{a,cal,k-1})/(T_{s,cal,k}-T_{s,cal,k-1})$. Because $T_{ref}$ climbs slowly with lateral acceleration while $T_r$ grows nearly linearly, this natural slope becomes steep. At 60 km/h, raising $a_y$ from 0.1 to 0.3 g increases $T_{ref}$ only from 2.1 to 2.8 N·m while $T_r$ jumps from 2.67 to 7.64 N·m, so a change of only 0.7 N·m in $T_s$ must command an extra 4.27 N·m of assist. Across all 17 speeds over 0.1 to 0.3 g, peak natural slopes span 7.87 (at 70 km/h) to 16.22 (at 25 km/h).
+
+3.3.2. Building the assist table and the slope ceiling
+
+Starting from the backward-calibrated points $(T_{s,cal,k},T_{a,cal,k})$ of Section 3.3.1, the lookup table at each speed is constructed in three steps, illustrated at 60 km/h in Figure 3.3.
+
+<b>Step 1, dead zone and saturation outside the grid:</b> assist torque is held at $0$ inside the dead zone $\abs{T_s}\le T_{s0}$ with $T_{s0}=0.3$ N·m. This dead zone avoids twitchy steering near $0$ (Section 2.6) and prevents torque-sensor noise (total standard deviation roughly 0.0104 N·m including quantization) from injecting jitter during straight-ahead driving. The threshold must far exceed sensor noise yet remain below the lowest target in Table 2.1 (1.0 N·m at 20 km/h and 0.1 g); the 2 N·m value used in [1,2] is therefore unusable, and the thesis chooses 0.3 N·m, which is 28.8 times the noise standard deviation. Beyond the highest calibration point at $a_{y,lim}(v)$ in (3.16), the map saturates flat to avoid extrapolating past Table 2.1.
+
+[Figure 3.3: Construction of the assist map of Map at 60 km/h. The dots are the back-calculated dry-road points $(T_{ref}, T_r-T_{ref})$ from (3.18) and (3.19), plotted every 0.02 g. The solid line is the map after the dead zone $\abs{T_s}\le 0.3$ N·m (grey band), a straight segment to the first point (0.1 g), the slope ceiling $K_{max}=6.77$ of (3.20) and a constant value beyond the last point. The shaded area between the dots and the line is the assist missing on a dry road. | Documents/Thesis/eng/draft/ch3/Fig_3_3_Map_60.png@11]
+
+<b>Step 2, limiting the slope with a ceiling $K_{max}$:</b> during closed-loop operation, $T_s$ drives $T_a$ through the map and $T_a$ feeds back to alter $T_s$ via the column, turning map slope into the loop gain (Section 2.6). Following the raw calibration curve with natural slopes of 7.87 to 16.22 would amplify sensor noise strongly and make the loop prone to oscillation or instability. A dimensionless slope ceiling $K_{max}$ (distinct from torsion-bar stiffness $K$ in Section 2.2) is therefore enforced. Ordering the calibration points $T_{s,0}=T_{s0}$ and $T_{s,k}=T_{s,cal,k}$ ($k=1,\ldots,n$) by increasing $T_s$ and starting from $\bar{M}_0=0$, the clipped map values $\bar{M}_k$ are generated sequentially for $k=1,\ldots,n$:
+
+(3.20)  Mbar_k = max(0, min(T_a,cal,k, Mbar_(k-1) + K_max*(T_s,k - T_s,k-1)))
+[ \bar{M}_k=\max\paren{0,\,\min\paren{T_{a,cal,k},\,\bar{M}_{k-1}+K_{max}(T_{s,k}-T_{s,k-1})}} ]
+
+The ceiling $K_{max}$ does not shape the entire curve; it trims only segments whose natural slope exceeds the bound. Wherever natural slope stays below $K_{max}$, the table passes directly through the dry-road calibration points. Once clipped, the curve runs below the ideal assist demand, so dry-road steering becomes heavier than the target (the shaded area in Figure 3.3). With one common $K_{max}$ at all 17 speeds, the largest loop gain does not change with speed, and the compensator can be designed for this single worst case, as in [2, Section III.D]. The value selected in Section 4.2 is 6.77, which lies below the peak natural slope at every speed; at 60 km/h and 0.4 g, for example, the clipped map delivers 5.46 N·m compared with a 7.02 N·m requirement.
+
+<b>Step 3, two-dimensional table with odd symmetry:</b> the positive-branch map $\bar{M}(v,\abs{T_s})$ is tabulated across 17 speeds and $\abs{T_s}$ from $0$ to 5 N·m (0.005 N·m spacing) with bilinear interpolation, verified to be non-decreasing at every speed, and extended via odd symmetry to both steering directions:
+
+(3.21)  M(v, T_s) = sgn(T_s)*Mbar(v, |T_s|)
+[ M(v,T_s)=\operatorname{sgn}(T_s)\,\bar{M}(v,\abs{T_s}) ]
+
+3.3.3. Design of the lead–lag compensator
+
+Tracing the Map signal path, measured torque $T_{s,m}$ enters the lookup table to produce $M(v_m,T_{s,m})$, which passes sequentially through a lead filter (intermediate output $w$) and a lag filter (output $u_{map}$) before reaching the limiter and motor. Each section plays a complementary role (Section 2.6). Placed first, the lead section injects a rate-sensitive term akin to mild derivative action to damp oscillations of the lightly damped column (Section 3.1.4). Placed second, the lag section attenuates high-frequency sensor noise; it is tuned slower than the lead filter yet fast enough relative to driver inputs (checked against a 0.5 s sine wave in Section 4.2.3) to avoid distorting steering feel [2, Section III.D; 7, Section 1].
+
+Both first-order filters obey the same time-domain differential equation:
+
+(3.22)  tau_out*y_dot + y = tau_in*x_dot + x
+[ \tau_{out}\dot y+y=\tau_{in}\dot x+x ]
+
+with $\tau_{1,in}>\tau_{1,out}$ for the lead stage ($x=M(v_m,T_{s,m})$, $y=w$) and $\tau_{2,in}<\tau_{2,out}$ for the lag stage ($x=w$, $y=u_{map}$). At steady state ($\dot x=\dot y=0$), both stages reduce to $y=x$ with unit DC gain, leaving the static map characteristic untouched. The four time constants ($\tau_{1,in}$, $\tau_{1,out}$, $\tau_{2,in}$, $\tau_{2,out}$) are tuned jointly with $K_{max}$ in Section 4.2.4.
+
+3.3.4. Static error when the friction coefficient changes
+
+Because the assist map is calibrated once on dry pavement and the compensator has unit DC gain (Section 3.3.3), the static operating point of Map, neglecting dry friction and motor saturation, is the intersection of the column balance (3.8) and the map curve, which is unique because both characteristics are monotone [19, Section 3.2, p. 63] (dry-friction effects are assessed in Section 4.2.5):
+
+(3.23)  T_s + M(v, T_s) = T_r(v, a_y, mu)
+[ T_s+M(v,T_s)=T_r(v,a_y,\mu) ]
+
+When $\mu$ drops at fixed $(v,a_y)$, reaction torque shifts by $\Delta T_r=T_{r2}-T_{r1}$ and the equilibrium torsion-bar torque shifts by $\Delta T_s=T_{s2}-T_{s1}$. Because $T_{ref}(v,a_y)$ stays constant, differencing (3.23) between the two equilibria produces the exact relation:
+
+(3.24)  de_T = dT_s = dT_r/(1 + sbar)
+[ \Delta e_T=\Delta T_s=\frac{\Delta T_r}{1+\bar{s}} ]
+
+where $\bar{s}=[M(v,T_{s2})-M(v,T_{s1})]/(T_{s2}-T_{s1})$ is the chord slope across the operating shift (approaching the local slope $s_m$ for small changes). Every segment created by (3.20) obeys $0\le\bar{s}\le K_{max}$. Since $\Delta T_r<0$ on slippery roads, $\Delta e_T=\Delta T_s$ is strictly negative with $\abs{\Delta T_s}\ge\abs{\Delta T_r}/(1+K_{max})$. Over-assist therefore cannot be removed by any static map whose slope is bounded by a finite $K_{max}$. Figure 3.4 shows the resulting steady-state torque over the whole range of lateral acceleration at 60 km/h.
+
+[Figure 3.4: Steady-state torsion-bar torque with Map at 60 km/h and three friction coefficients, solved from (3.23) with the $K_{max}$ of Section 4.2.5 and compared with the target steering torque $T_{ref}$ (dry friction and dynamics neglected). PID and MapPID give $T_s=T_{ref}$ at every point if the loop is stable and the motor is not saturated. | Documents/Thesis/eng/draft/ch3/Fig_3_4_Ts_static_Map.png@8.5]
+
+An analytical case from (3.23) at 60 km/h and 0.3 g ($T_{ref}=2.80$ N·m) gives the size of this error. Lowering $\mu$ from 0.8 to 0.35 drops $T_r$ from 7.64 to 6.59 N·m, a loss of 1.047 N·m (13.7 %). At $K_{max}=6.77$, the map cancels 85 % of that drop, leaving a wheel-torque deficit of $\Delta T_s=-0.158$ N·m, or 5.6 % of the target. Pushing $K_{max}$ higher to shrink this residual error further runs directly into the noise-amplification and stability limits established in Section 3.3.2.
+
+Closing a feedback loop around $e_T$ with integral action removes steady-state error regardless of map slope (Section 2.7.1). That property motivates the two feedback architectures developed in Sections 3.4 and 3.5.
+
+3.4. PID controller with steering-torque feedback
+
+3.4.1. Reason for the choice
+
+Correcting torque error without estimating road friction calls for a feedback law capable of driving steady-state error to zero directly. PID control achieves this via integral action (Section 2.7.1) and has been used before in EPS torque loops, for the motor assist torque in [3] and for the steering torque in the vehicle comparison of [7]. As reviewed in [7, Section 1], Kim and Song (2002) first proposed tracking a target steering torque, with a simple PI controller as the feedback law. Selecting PID does not imply it is globally optimal among feedback laws. Åström and Hägglund [19, p. 1] note that PID is sufficient for many problems when the process dynamics are benign and the performance requirements are modest, while this column is lightly damped (Section 3.1.4). In the vehicle tests of [7], run at standstill with a disturbance observer in each loop, a lead–lag compensator also gave a smaller tracking error than PID. The aim of this thesis, however, is to evaluate adding a parallel feedback branch alongside an existing assist map instead of optimizing the feedback compensator itself, and PID offers a compact four-parameter structure well suited to that comparison.
+
+3.4.2. Controller configuration
+
+The EPS PID controller directly applies the three practical modifications of Section 2.7: setpoint weighting ($b=1$, $c=0$), first-order derivative filtering, and back-calculation anti-windup. Because raising assist torque lowers torsion-bar torque, error sign is reversed relative to textbook convention (2.19): $e_T=T_{s,m}-T_{ref}(v_m,a_{y,m})$, matching (3.13) evaluated on measured signals.
+
+<b>Applying $c=0$ to the EPS problem:</b> beyond the textbook motivation of eliminating derivative kick (Section 2.7.2), restricting differentiation to measured torque $T_{s,m}$ matters even more in this EPS loop. Because $T_{ref}(v_m,a_{y,m})$ inherits quantization from two sensors (Table 3.1), a single 0.01 g quantization jump in $a_{y,m}$ shifts $T_{ref}$ by 0.12 to 0.36 N·m, or 12 to 34 times the noise standard deviation of $T_{s,m}$. Passing $T_{ref}$ through the derivative term would convert those discrete jumps into sharp assist spikes. Omitting $T_{ref}$ from differentiation leaves load-disturbance rejection intact [19, p. 74], and from the controller's viewpoint a drop in $\mu$ acts as a load disturbance entering through $T_r$.
+
+<b>Implementation equations of the three terms:</b> filtering the derivative term through a first-order lag of time constant $\tau_f=T_d/N$ (Section 2.7.2) limits its high-frequency gain to $NK_p$ [19, pp. 76-77], so a step $\Delta T_{s,m}$ moves $u_D$ by at most $NK_p\Delta T_{s,m}$. Incorporating the anti-windup correction $\Delta T_a$, the three terms and unlimited PID command read:
+
+(3.25)  u_P = K_p*e_T
+[ u_P=K_p\,e_T ]
+
+(3.26)  u_I = INT_0^t (K_i*e_T + K_aw*dT_a) dtau
+[ u_I=\int_0^t(K_i\,e_T+K_{aw}\,\Delta T_a)\,d\tau ]
+
+(3.27)  u_D = K_d*T_s,f_dot,  tau_f*T_s,f_dot + T_s,f = T_s,m
+[ u_D=K_d\,\dot T_{s,f},\qquad \tau_f\,\dot T_{s,f}+T_{s,f}=T_{s,m} ]
+
+(3.28)  T_a,cmd = u_P + u_I + u_D
+[ T_{a,cmd}=u_P+u_I+u_D ]
+
+where $T_{s,f}$ is the low-pass-filtered torsion-bar torque and the four tuning parameters are $K_p$, $T_i$, $T_d$, and $N$, giving $K_i=K_p/T_i$, $K_d=K_pT_d$, and $\tau_f=T_d/N$.
+
+<b>Anti-windup:</b> back-calculation (Section 2.7.2) acts against the saturation ceiling (3.14) using the tracking time constant $T_t=\sqrt{T_iT_d}$, which sits between $T_d$ and $T_i$ whenever $T_d<T_i$ (enforced in Section 4.2.3):
+
+(3.29)  dT_a = T_a,lim - T_a,cmd
+[ \Delta T_a=T_{a,lim}-T_{a,cmd} ]
+
+(3.30)  K_aw = 1/T_t = 1/sqrt(T_i*T_d) = sqrt(K_i/K_d)
+[ K_{aw}=\frac{1}{T_t}=\frac{1}{\sqrt{T_iT_d}}=\sqrt{\frac{K_i}{K_d}} ]
+
+Both PID and MapPID share (3.29) and (3.30), with MapPID evaluating $\Delta T_a$ from the combined command $T_{a,cmd}$. Figure 3.5 shows the closed loop with the PID controller.
+
+[Figure 3.5: Closed loop of the PID controller with steering-torque feedback. The target block computes $T_{ref}(v_m,a_{y,m})$ from (3.11). The proportional and integral terms act on the error $e_T=T_{s,m}-T_{ref}$, and the derivative term acts on the measured torque $T_{s,m}$ only. The command $T_{a,cmd}$ passes through the assist limiter, and the limited command $T_{a,lim}$ drives the motor. The measured speed is $v_m=H_v(v)$. The anti-windup path (3.29), which returns $\Delta T_a$ to the integral term, is not drawn. | Documents/Thesis/eng/draft/ch3/Fig_3_5_PID.png]
+
+3.5. The proposed MapPID controller
+
+3.5.1. Parallel control structure
+
+MapPID is the parallel architecture proposed in this thesis: keep the calibrated Map controller untouched and place an auxiliary PID feedback branch alongside it (Figure 3.6). Every element of Section 3.3 (the assist map, dead zone $T_{s0}$, slope ceiling $K_{max}$, and four lead–lag time constants) remains fixed, while the parallel PID branch of Section 3.4 removes residual torque error. Tuning requires adjusting only four PID parameters atop the existing map, so the branch can be added to an already calibrated EPS without altering its dry-road curves. The pre-limiter command sums both branches:
+
+(3.31)  T_a,cmd = u_map + u_PID
+[ T_{a,cmd}=u_{map}+u_{PID} ]
+
+(3.32)  u_PID = u_P + u_I + u_D
+[ u_{PID}=u_P+u_I+u_D ]
+
+with $u_{map}$ generated by (3.21) and (3.22) and $u_{PID}$ by (3.25) to (3.27).
+
+[Figure 3.6: Closed loop of the MapPID controller. The command $T_{a,cmd}$ is the sum of the output $u_{map}$ of the unchanged map and lead–lag compensator (Figure 3.2) and the output $u_{PID}$ of the PID branch (Figure 3.5), and the sum passes through one assist limiter. The derivative term acts on $T_{s,m}$ as in Section 3.4.2. The measured speed is $v_m=H_v(v)$. The anti-windup path (3.29), computed on the whole command $T_{a,cmd}$, is not drawn. | Documents/Thesis/eng/draft/ch3/Fig_3_6_MapPID.png]
+
+This parallel layout matches the usual structure of EPS controllers, in which the torque of auxiliary functions is added to the main assist torque from the map and the stabilizing compensator [7, Section 1]. Leaving the map intact means the PID branch outputs zero steady assist wherever the map coincides with dry-road calibration points (Section 3.5.2), while integral action still drives steady-state error to zero irrespective of map slope or calibration method. Unlike Zhao et al. [3], whose inner PID loop follows the assist torque demanded by the characteristic curve, MapPID connects PID in parallel with the map to track an independent target steering torque directly.
+
+3.5.2. Steady-state behavior
+
+Extending the static balance (3.23) to include the parallel branch gives $T_s+M(v,T_s)+u_{PID}=T_r(v,a_y,\mu)$. Whenever the loop is stable and the motor avoids saturation, integral action settles only at $e_T=0$ ($T_s=T_{ref}$), fixing steady-state PID output at:
+
+(3.33)  u_PID,ss = T_r(v, a_y, mu) - T_ref(v, a_y) - M(v, T_ref)
+[ u_{PID,ss}=T_r(v,a_y,\mu)-T_{ref}(v,a_y)-M(v,T_{ref}) ]
+
+Two core properties follow from (3.33). First, steady-state tracking accuracy becomes independent of the assist map, since integral action enforces $e_T=0$ for any map slope or calibration profile. Second, the PID branch supplies strictly the residual torque outside the map's capability. At unclipped dry-road calibration points, (3.19) gives $M(v,T_{ref})=T_r(v,a_y,0.8)-T_{ref}$, reducing (3.33) to $u_{PID,ss}=T_r(v,a_y,\mu)-T_r(v,a_y,0.8)$. That output vanishes on dry pavement and turns negative when $\mu$ falls, matching the drop in road reaction torque to withdraw exactly the excess assist. Where the slope ceiling holds the map below dry-road demand, $u_{PID,ss}$ also supplies the missing assist. By contrast, stand-alone PID ($M=0$, $u_{PID,ss}=T_r-T_{ref}$) forces its integrator to carry the entire steady assist load, while MapPID leaves dry-road baseline assist to the map.
+
+These steady-state properties hold provided the limiter (3.14) stays inactive in steady state. Since $T_{a,max}(v)$ in (3.17) covers peak dry-road demand and $T_r$ always decreases as $\mu$ drops at fixed $a_y$, steady demand $T_{a,req}$ (3.15) on slippery surfaces never exceeds $T_{a,max}$ for $a_y\le a_{y,lim}(v)$; saturation therefore occurs only during transients. In addition, whenever $T_r<T_{ref}$, maintaining $T_s=T_{ref}$ requires negative net assist torque (the motor opposing the driver's input), which the symmetric clamp (3.14) permits.
+
+Tightly regulating torque to $T_{ref}(v,a_y)$ carries one caveat. If road friction drops at fixed steering angle, lateral acceleration drops and lowers $T_{ref}$ accordingly, so the wheel still lightens. Near tire saturation, however, adding further handwheel angle leaves lateral acceleration saturated and $T_{ref}$ nearly flat, so the PID branch holds the torsion-bar torque constant and masks the light-wheel warning that tires are approaching the adhesion limit (Section 1.2). Because this thesis preserves direct linkage to measured lateral acceleration, limit-handling feel is left unaddressed; bounding PID correction amplitude or incorporating an adhesion-aware target remains future work.
+
+3.5.3. Integration into an existing system
+
+Dynamically, the map and PID branches do not decouple. Around any operating point, the feedback path from measured torsion-bar torque to assist command equals the parallel sum of the map branch (local slope $s_m$ through the lead–lag filter) and the PID branch, so the closed-loop dynamics depend on the base map. The four PID parameters must therefore be tuned per vehicle on the full closed loop with its fixed map and compensator (Chapter 4), and the resulting gains differ from those of a stand-alone PID controller.
+
+In practice, Map stands for the assist map and compensator already embedded in the vehicle's ECU. Preserving dry-road static steering feel requires constructing a target steering-torque table that reproduces the dry-road steady torque of that specific map, mirroring (3.18) and (3.19). From (3.33), the PID branch stays at $0$ on dry pavement only if $T_{ref}+M(v,T_{ref})=T_r(v,a_y,0.8)$; any mismatch causes the branch to inject or subtract torque even on dry roads. Deploying MapPID onto an existing EPS platform thus involves two tasks: generating a target table consistent with the vehicle's dry-road map, and tuning the four PID branch parameters.
+
+3.6. Comparison of the three controller structures
+
+Table 3.3 contrasts the three architectures. Steady-state error and assist rows follow from (3.23), (3.24), and (3.33) under loop stability, unsaturated motor operation, and zero dry friction. Because all three share the identical limiter, motor, and sensor chain, every performance gap observed in Chapter 4 stems purely from the algorithm generating $T_{a,cmd}$. Map leaves an unavoidable static error when $\mu$ falls, while both PID and MapPID eliminate it, with dynamic response and noise governed by the parameters tuned in Section 4.2.
+
+@@W 21 33 20 26
+Table 3.3: Comparison of the structure of the three controllers. The assist limiter, the motor and the sensors are shared.
+Criterion | Map | PID | MapPID
+Measured signals entering the controller | $T_{s,m}$, $v_m$ | $T_{s,m}$, $v_m$, $a_{y,m}$ | $T_{s,m}$, $v_m$, $a_{y,m}$
+Map and lead–lag compensator | Yes | No | Yes, as in Map
+Integral term, anti-windup | No | Yes (3.29), (3.30) | Yes, on the whole command
+Parameters to tune | $K_{max}$, the slowing level of the lag section (four time constants computed from these two variables) | $K_p$, $T_i$, $T_d$, $N$ | $K_p$, $T_i$, $T_d$, $N$ (map fixed)
+Change of $T_s$ when $\mu$ falls at the same $a_y$ | $\Delta T_r/(1+\bar{s})$ (3.24) | Zero | Zero
+Steady assist on a dry road provided by | The map | The integral term, $T_r-T_{ref}$ | The map; the PID branch makes up the remainder (3.33)
+
+3.7. Chapter summary
+
+Chapter 3 formulated the nonlinear C-EPS plant coupling the steering column, tires, and single-track vehicle body alongside motor dynamics, sensor imperfections, and cited parameters. On this plant, the thesis constructed a continuous target steering torque from Li and Xia [13] and a speed-dependent assist ceiling derived from dry-road demand, with model limitations gathered in Section 6.2.
+
+On the control side, static analysis showed that Map (combining a dry-road lookup table, dead zone, slope ceiling $K_{max}$, and lead–lag compensator) always leaves a steady torque error $\Delta T_r/(1+\bar{s})$ with $\bar{s}\le K_{max}$ under friction drops. Both stand-alone PID and the proposed parallel MapPID architecture eliminate this steady-state error through integral action whenever the loop remains stable and unsaturated, with MapPID preserving the baseline map so the PID branch compensates only the residual error. Chapter 4 presents the shared parameter-selection procedure and evaluates all three controllers in simulation.
+
+CHAPTER 4. SIMULATION AND EVALUATION
+
+4.1. Simulation setup
+
+The three control laws developed in Chapter 3 (Map, PID, and MapPID) are simulated in MATLAB/Simulink on the nonlinear vehicle-and-column plant of Section 3.1. Each controller runs with a 1 ms sampling step, which corresponds to the 1 kHz control rate that [15, p. 32] gives for EPS applications. Before entering the assist-motor lag (3.9), every command passes through the speed-dependent clamp (3.14), while feedback paths receive noisy, quantized signals from the sensor chain of Section 3.1.3 and Table 3.1.
+
+Each control element is discretized according to its numerical structure. Forward Euler integration updates the integral state, backward differencing of the filtered torsion-bar torque (3.27) computes the derivative term, and Tustin's trapezoidal rule discretizes the lead–lag pair of Map, which keeps the compensator stable at any step size with a static gain of 1. As noted in [25, p. 313], a digital PID controller behaves essentially like its continuous counterpart as long as $\Delta t/T_i\le0.1$, that is, $T_i\ge10$ ms. The anti-windup feedback of (3.26) and (3.29) is integrated in the same Euler step, which converges only for $\Delta t\,K_{aw}<2$ because the pole $1-\Delta t\,K_{aw}$ must lie inside the unit circle. Every design selected in Section 4.2.5 satisfies both inequalities.
+
+Scoring metrics in Sections 4.2.2 and 4.3 are evaluated on true, noise-free plant outputs sampled every 1 ms, with reference torque $T_{ref}$ calculated from true vehicle speed and lateral acceleration. Only the controller inputs pass through the sensor chain, so measurement noise affects the metrics only through the fluctuations it causes in $T_s$ and $T_a$.
+
+4.2. Calibration of the controller parameters
+
+On production vehicles, reaching the desired steering feel still requires time-consuming tuning on real cars [8]. To keep the simulation comparison impartial, this thesis applies one uniform calibration protocol across all three architectures: identical calibration scenario, metrics, acceptance checks, and Pareto-front selection rule. Once tuned, all gains are frozen and tested in Sections 4.3 to 4.7 on independent evaluation scenarios.
+
+Each architecture exposes a different set of tuning parameters (Table 3.3). Map uses two outer design variables, slope ceiling $K_{max}$ and minimum lag-filter amplitude ratio $g_{min}$ (Section 4.2.4), while PID and MapPID each tune four gains ($K_p$, $T_i$, $T_d$, and $N$). Calibration faces a direct trade-off between minimizing torque tracking error and curbing high-frequency assist-torque noise. Non-dominated parameter sets form a Pareto front for each structure (Section 1.7), from which one common balance criterion picks the final design (Section 4.2.4).
+
+4.2.1. Calibration scenario
+
+Tuning takes place on a 140 s calibration scenario named CALIB, organized into nine speed blocks from 20 to 100 km/h in 10 km/h increments. Steering-wheel angles are looked up from the dry-road equilibrium map at nominal target lateral accelerations; during simulation, the plant generates actual lateral acceleration, which feeds through the sensor chain to compute $T_{ref}$ for the controller. Table 4.1 summarizes the 68 scoring windows of CALIB, whose exact timestamps appear in Appendix A.
+
+@@W 17 32 13 26 12
+Table 4.1: Scoring windows of CALIB. The lateral acceleration sets the steering angle and the speed sets the block.
+Excitation | Nominal condition | Windows | Duration of each window | Group
+Step, hold phase | 0.10 and 0.18 g at 20 km/h, then 0.10, 0.20 and 0.30 g at 30-100 km/h | 26 | 1 s | static
+Step, entry phase | First 2 s of each level | 26 | 2 s | dyn
+Continuous steering | Blocks from 40 km/h: 2 s period at 0.30 g, then 1 s period at 0.15 g | 14 | 2 s for the 2 s period, 3 s for the 1 s period | dyn
+Friction change | 60 km/h, angle for 0.30 g, $\mu=0.8\rightarrow0.35\rightarrow0.8$ | 2 | 2 s after each change | mu
+
+CALIB combines three excitation types to cover the main operating regimes. First, held steering steps between 0.10 and 0.30 g evaluate cornering tracking during the final second of each hold (at 20 km/h the plant peaks at 0.20 g, so that block uses 0.10 and 0.18 g). Each step ramps over 1 s and holds for 2 s, placing the initial 2 s in the dynamic (dyn) group and the closing 1 s in the static group. Second, sinusoidal steering from 40 km/h upward probes continuous dynamic tracking; periods of 2 s and 1 s (0.5 and 1 Hz) lie inside the usual steering band of about 0.2 to 2.0 Hz given in [15, p. 19], which also states that steering frequency does not exceed 5.0 Hz. Third, a step drop and recovery in friction ($\mu=0.8\rightarrow0.35\rightarrow0.8$) at 60 km/h reproduces the over-assist condition on a slippery road described in Section 1.2.
+
+4.2.2. Calibration metrics
+
+Tracking accuracy is quantified via the true torque error $e_T$ of (3.13) (Section 4.1). Within each group $g$ of Table 4.1 (static, dyn, and mu), samples across all group windows are pooled and the root-mean-square (RMS) error is normalized by the mean magnitude of $T_{ref}$, expressing error as a percentage of desired steering effort across speeds and accelerations:
+
+(4.1)  R_g = 100*RMS_g(e_T)/mean_g(|T_ref|)
+[ R_g=100\frac{\operatorname{RMS}_g(e_T)}{\operatorname{mean}_g(|T_{ref}|)} ]
+
+A single combined tracking score $R$ takes the geometric mean across all three groups after enforcing a 1 % floor on each term:
+
+(4.2)  R = [ prod over g of max(R_g, 1) ]^(1/3)
+[ R=\brack{\prod_{g}\max(R_g,1)}^{1/3} ]
+
+Using a geometric mean weights all three groups equally despite unequal total durations (87 s in dyn, 26 s in static, and 4 s in mu), and a 10 % error reduction in any group lowers $R$ by about 3.4 % whatever the absolute scale of that group. The 1 % floor prevents a near-zero group error from masking poor performance in the other two. Both the geometric mean and the 1 % floor are design choices of this thesis.
+
+Assist-torque noise is evaluated on actual post-motor torque $T_a$, the physical torque delivered to the steering column and felt at the wheel. A first-order low-pass filter with time constant $\tau_S=31.8310$ ms (5 Hz cutoff, the upper limit of steering frequency in [15, p. 19]) extracts the low-frequency component:
+
+(4.3)  T_a,LP[k] = (1-alpha)*T_a,LP[k-1] + alpha*T_a[k],  alpha = dt/(tau_S + dt)
+[ T_{a,LP}[k]=(1-\alpha)T_{a,LP}[k-1]+\alpha T_a[k],\qquad \alpha=\frac{\Delta t}{\tau_S+\Delta t} ]
+
+with $\Delta t=0.001$ s and zero initial state. Noise metric $S$ equals the RMS of the high-frequency residual across CALIB after discarding the opening 2 s startup interval:
+
+(4.4)  S = RMS over 2 s <= t_k <= 140 s of (T_a[k] - T_a,LP[k]),  t_k = k*dt
+[ S=\operatorname{RMS}_{2\,\mathrm{s}\le t_k\le140\,\mathrm{s}}\paren{T_a[k]-T_{a,LP}[k]},\qquad t_k=k\Delta t ]
+
+This residual keeps the content above the steering band of the driver, which the driver does not produce on purpose and may feel as vibration of the steering wheel. It contains both chatter caused by sensor noise and fast transients after sharp steering reversals.
+
+In addition to $R$ and $S$, sustained cornering accuracy is checked through the worst relative mean deviation across the set $\mathcal{W}$ of 26 static windows:
+
+(4.5)  e_rel = 100*max over w in W of |mean_w(e_T)|/mean_w(|T_ref|)
+[ e_{rel}=100\max_{w\in\mathcal W}\frac{|\operatorname{mean}_w(e_T)|}{\operatorname{mean}_w(|T_{ref}|)} ]
+
+Because (4.5) takes the magnitude of the signed window mean, it exposes steady offsets that RMS blends with zero-mean ripple. Because each static window covers only the final second of a 2 s hold, $e_{rel}$ equals true steady-state error only if the column settles within that duration.
+
+Every candidate is evaluated across five common sensor-noise seeds (99990 to 99994), averaging the two primary objectives:
+
+(4.6)  R_bar = (1/5)*sum_q R_q,  S_bar = (1/5)*sum_q S_q
+[ \bar{R}=\frac{1}{5}\sum_{q=1}^{5}R_q,\qquad \bar{S}=\frac{1}{5}\sum_{q=1}^{5}S_q ]
+
+Cornering accuracy takes the worst value over the five runs, so no design passes the threshold through a favorable noise realization:
+
+(4.7)  e_rel,max = max over q of e_rel,q
+[ e_{rel,max}=\max_{q=1,\ldots,5}e_{rel,q} ]
+
+Seeds 99990 to 99994 are used strictly for calibration; independent evaluation in Section 4.3 switches to five separate seeds (99995 to 99999).
+
+4.2.3. Constraints and acceptance criteria
+
+Candidate gains pass three screening layers in turn: bounds on the parameter structure, a check of the linearized frequency response, and nonlinear perturbation tests.
+
+The first layer limits the parameter structure. Both PID and MapPID enforce $T_d<T_i$ so the anti-windup tracking time constant $\sqrt{T_iT_d}$ lies between $T_d$ and $T_i$, following [19, p. 85] (Section 3.4.2). To avoid lagging driver inputs, both the lag filter of Map and the derivative filter of PID must keep gain at or above $1/\sqrt{2}$ (the -3 dB bandwidth point) for a 0.5 s sine input (2 Hz, the upper end of the usual steering band in [15, p. 19]), with MapPID obeying both conditions. For a first-order filter of time constant $\tau_f$, this sets $\tau_f\le0.5/(2\pi)=79.6$ ms on the PID branch of both feedback controllers.
+
+Second, linearized screening prunes unstable sets prior to costly nonlinear runs. Candidates are checked across 68 linearized operating points spanning 17 speeds (20 to 100 km/h) and four tire states per speed, from linear cornering to near saturation; the models include the motor dynamics (3.9) and an extra 1 ms delay margin. Survival requires closed-loop stability at every operating point with at least 30° phase margin and a gain margin of at least 2, which are the lower ends of the ranges that [25, p. 256] recommends for a well-tuned controller (gain margin 1.7 to 4.0, phase margin 30° to 45°). For Map, the compensator is designed for a phase margin of at least 45°, which [2, Section III.D] states as the general requirement for robust stability of an EPS.
+
+Third, nonlinear acceptance checks perturb the actuator on CALIB at seed 99990 by doubling motor gain and adding an extra 1 ms computation-delay margin, bounding the resulting growth in tracking metric $R$:
+
+(4.8)  rho_gain = R_gain/R_nom <= 2,  rho_delay = R_delay/R_nom <= 2
+[ \rho_{gain}=\frac{R_{gain}}{R_{nom}}\le2,\qquad \rho_{delay}=\frac{R_{delay}}{R_{nom}}\le2 ]
+
+The factor-of-2 cap is a thesis choice, while doubling motor gain corresponds directly to a gain margin of 2 within the 1.7 to 4.0 range of [25, p. 256]. Cornering accuracy further requires $e_{rel,max}\le10\%$ from (4.7), approximating the lower end of drivers' steering-torque just noticeable difference (JND) in [26, p. 5] (10.2 % at 5 N·m to 18 % at 1 N·m). The subjects in [26] sat at a steering-wheel interface and held the wheel at the center without driving, so the 10 % value is only a design reference and does not replace subjective evaluation on the road.
+
+4.2.4. Search and selection of the parameters
+
+Search limits (Table B.1) and grid schedules are detailed in Appendix B. For Map, an outer scan varies slope ceiling $K_{max}$ and minimum 0.5 s lag-filter gain $g_{min}$ (Section 4.2.3), where $g_{min}=1$ disables lag filtering. Setting the upper bound at $K_{max}=30$ (roughly double the 16.22 peak natural slope in Section 3.3.1) covers unclipped maps throughout 0.1 to 0.3 g. At each $(K_{max},g_{min})$ pair, an inner search chooses compensator time constants minimizing the instantaneous unit-step command jump $K_{max}\,\tau_{1,in}\tau_{2,in}/(\tau_{1,out}\tau_{2,out})$ subject to Section 4.2.3 constraints; this ratio equals the high-frequency gain of Map, so a smaller value lets less sensor noise through. For MapPID, the chosen Map table and lead–lag pair stay frozen while only the four PID gains are optimized across the same search domain used by stand-alone PID, with $K_i$, $K_d$, and $\tau_f$ computed via Section 3.4.2.
+
+Each structure runs a coarse-to-fine grid sweep under its own dedicated noise seed (00000 for Map, 10000 for PID, 30000 for MapPID) so exploration avoids overfitting to one noise sequence. Grid search was preferred over gradient or stochastic optimizers because it is deterministic, reproducible, and unaffected by objective non-differentiability from the map dead zone, actuator saturation, and binary rejection tests. Promising near-front candidates are then re-scored together across the five shared seeds of Section 4.2.2.
+
+From those five-seed scores, two Pareto fronts are extracted per controller: a safe front enforcing only stability and robustness (dropping cornering accuracy), and a full front adding $e_{rel,max}\le10\%$. Every non-dominated candidate (where neither $\bar{R}$ nor $\bar{S}$ can improve without degrading the other) undergoes the nonlinear test (4.8); failing candidates are discarded and the front rebuilt iteratively until all members pass. Final selection uses the full front, falling back to the safe front only if the full front is empty, via the product criterion:
+
+(4.9)  J = R_bar*S_bar
+[ J=\bar{R}\,\bar{S} ]
+
+Candidates within 3 % of the minimum $J$ are treated as tied and broken by linear screening rank (favoring higher phase margin). Product $J$ trades tracking error and noise on equal percentage footing, stays scale-invariant, and avoids arbitrary weights required by linear sums $a\bar{R}+b\bar{S}$. In log–log coordinates, minimizing (4.9) locates the front point tangent to the lowest line of slope $-1$; the 3 % tie band is a design choice of this thesis.
+
+4.2.5. Calibration results
+
+For Map, all 17 candidates satisfying $e_{rel,max}\le10\%$ failed the nonlinear perturbation test (4.8), leaving an empty full front and forcing selection from its 58-point safe front. By contrast, PID produced a 31-point full front and MapPID a 22-point full front. Under the bounds in Table B.1 and the imposed conditions (perturbation cap of 2, fixed dead zone $T_{s0}$, and 2 s CALIB holds), Map has no gain set that simultaneously passes nonlinear robustness checks and holds cornering error within 10 %. Two effects combine to cause this: map slope clipping (Section 3.3.2) and column dry friction slowing convergence (analyzed below). In the remaining evaluations, Map represents a baseline assist map paired with conventional compensators and no friction-compensation logic; its large offsets show the limits of this simplified structure under the test protocol of this thesis and do not describe commercial assist maps in general.
+
+Figure 4.1 shows the safe and full fronts of the three controllers. Those of PID and MapPID cross in the accuracy–noise plane. In the tight-tracking regime ($\bar{R}\le3\%$), minimum full-front noise stands at 0.871 N·m for PID against 0.749 N·m for MapPID; relaxing to $\bar{R}\le6\%$ lowers those floors to 0.669 and 0.606 N·m. Accepting larger tracking error shifts the advantage to PID, which reaches $\bar{S}=0.477$ N·m at $\bar{R}=11.5\%$. Which feedback structure is better therefore depends on the part of the trade-off that is chosen.
+
+[Figure 4.1: Pareto fronts of Map, PID and MapPID on the common seeds. Filled markers lie on the full front and hollow ones only on the safe front; the black circles are the designs selected by (4.9). The horizontal axis is logarithmic. | Documents/Thesis/eng/draft/ch4/Fig_4_1_Pareto.png@10.5]
+
+Table 4.2 lists the three designs picked by (4.9) and the tie-breaker. The first six rows are identical for Map and MapPID because MapPID keeps the calibrated Map table and lead–lag compensator unchanged and tunes only its parallel branch. Anti-windup gains $K_{aw}$ follow (3.30), and $K_{max}=6.77$ sits below the maximum natural slope at every speed (Section 3.3.2). Because $T_d$ for both PID and MapPID (23.3 ms) lands close to the 20 ms lower search bound, the selected optima remain partly shaped by that boundary. Table 4.3 summarizes their CALIB scores.
+
+@@W 34 22 22 22
+Table 4.2: Parameters of the selected designs. A dash means not applicable.
+Parameter | Map | PID | MapPID
+$K_{max}$ | 6.77 | - | 6.77
+$T_{s0}$ (N·m) | 0.300 | - | 0.300
+$\tau_{1,in}$ (ms) | 29.8 | - | 29.8
+$\tau_{1,out}$ (ms) | 1.49 | - | 1.49
+$\tau_{2,in}$ (ms) | 35.6 | - | 35.6
+$\tau_{2,out}$ (ms) | 93.6 | - | 93.6
+$K_p$ | - | 2.90 | 2.08
+$T_i$ (ms) | - | 34.2 | 24.0
+$T_d$ (ms) | - | 23.3 | 23.3
+$N$ | - | 19.3 | 14.2
+$K_i$ ($\mathrm{s}^{-1}$) | - | 84.9 | 86.7
+$K_d$ (s) | - | 0.0677 | 0.0485
+$\tau_f$ (ms) | - | 1.21 | 1.64
+$K_{aw}$ ($\mathrm{s}^{-1}$) | - | 35.4 | 42.3
+
+@@W 34 22 22 22
+Table 4.3: Metrics of the selected designs on CALIB. Means and the largest deviation are taken over five seeds, and the disturbance ratios are taken at seed 99990.
+Quantity | Map | PID | MapPID
+$\bar{R}$ (%) | 12.1 | 3.22 | 2.53
+$\bar{S}$ (N·m) | 0.440 | 0.778 | 0.795
+$J$ (%·N·m) | 5.31 | 2.51 | 2.01
+$e_{rel,max}$ (%) | 26.2 | 2.09 | 1.81
+$\rho_{gain}$ | 1.93 | 0.698 | 0.810
+$\rho_{delay}$ | 1.00 | 1.03 | 1.03
+Front used for selection | safe | full | full
+
+In Table 4.3, MapPID lowers $\bar{R}$ of Map by a factor of 4.77 (from 12.1 % to 2.53 %) and $e_{rel,max}$ from 26.2 % to 1.81 % without changing the base map, but its high-frequency noise $\bar{S}$ increases. Compared with PID, the selected MapPID point has a $J$ about 19.7 % smaller and an $\bar{S}$ 2.2 % larger, so the same rule (4.9) settles at different error–noise trade-offs on the two fronts.
+
+The cornering error of Map, 26.2 %, is far above the static upper bound of 5.73 % that the analysis of Section 3.3.4 gives over the 26 CALIB holds. Because static analysis omits column dry friction, a control run simulated the identical Map controller on CALIB with $T_f=0$ across seeds 99990 to 99994 (holding the map, filters, $T_{ref}$, and $T_{a,max}$ fixed). Across every seed and both $T_f$ values, peak error occurred in the same window predicted statically (0.30 g at 30 km/h). Setting $T_f=0$ dropped the five-seed mean worst error from 26.00 % to 6.01 %, closely matching the 5.73 % static estimate. Dry friction thus drives most of the 26.2 % offset, while map slope clipping accounts for the remaining ~6 % (Section 3.3.2). Although smooth friction $T_f\tanh(c\dot\theta_2)$ vanishes at zero velocity and does not shift true static equilibrium, it slows settling heavily: on zero-slope map regions (inside the dead zone or past saturation), the decay time constant reaches roughly $cT_f/K=1.4$ s, comparable to the 2 s hold. The 26.2 % figure is therefore the offset of a transient that is still decaying at the window, and not a pure static error. Integral action lets PID and MapPID cancel dry friction automatically without knowing $T_f$, holding $e_{rel,max}$ to 2.1 % and 1.8 %.
+
+4.3. Evaluation scenarios and metrics
+
+The frozen controllers of Table 4.2 are benchmarked on three 100 s evaluation scenarios that are separate from CALIB (Table 4.4), with changes of speed, steering dynamics and road friction. STEADY tests steady dry-road cornering ($\mu=0.8$) over 11 held turns at four speeds. SLIP combines cornering speed ramps, a descending friction stair, and a 2 s low-friction puddle. WEAVE probes dynamic tracking across four continuous maneuvers: gentle on-center oscillation, paired double lane changes, shrinking-period sine waves, and continuous low-friction steering.
+
+All three controllers share identical handwheel-angle profiles, plant dynamics, torque limits, and sensor chains. When road friction falls under a held steering angle, tire lateral-force capacity drops, shifting actual lateral acceleration, road reaction torque, and target torque $T_{ref}$ together. Time-domain examples examined in Sections 4.4 to 4.6 are sampled at 10 ms under seed 99999. Sections 4.4 to 4.7 hold vehicle parameters fixed; parameter sensitivity is investigated in Section 4.8, and real-vehicle model validation appears in Chapter 5.
+
+@@W 14 17 69
+Table 4.4: Segments of the three evaluation scenarios. The nominal lateral acceleration is used only to generate the steering angle; the real lateral acceleration and $T_{ref}$ are determined by the plant. The three scenarios have 11, 12 and 8 scoring windows.
+Scenario | Segment | Prescribed condition
+STEADY | 11 held turns | Dry road; speeds 25, 45, 65 and 85 km/h; nominal lateral acceleration from 0.15 to 0.38 g in magnitude; each level has 1 s of entry, 4 s of hold, 1 s of release and 1 s of straight driving
+SLIP | Deceleration and acceleration | From 90 down to 45 km/h in 13 s, held for 3 s, then back up to 90 km/h in 13 s; $\mu=0.8$; angle from the dry-road equilibrium table at 0.20 g
+SLIP | Friction stair | 60 km/h, angle for -0.30 g; $\mu$ of 0.8, 0.5, 0.33, 0.24 and back to 0.8; each level is held for 5 s and the last 2 s of the level are scored
+SLIP | Puddle | 80 km/h, angle for +0.25 g; $\mu$ falls from 0.8 to 0.2 in 2 s
+WEAVE | Around the center | 95 km/h, 0.05 g, 5 s period, four periods, dry road
+WEAVE | Double lane change | 80 km/h, 0.20 g, 2.5 s period, two identical maneuvers; the second has a $\mu=0.2$ puddle of 0.4 s right after the steering peak
+WEAVE | Shrinking period | 70 km/h, 0.10 g, periods of 3.3333, 1.2500 and 0.6667 s
+WEAVE | Low friction | 60 km/h, 0.15 g, $\mu=0.3$, 1.3333 s period, eight periods
+
+Each scenario runs across five shared sensor-noise seeds (99995 to 99999), separate from the CALIB seeds, reporting arithmetic means and sample standard deviations ($n-1$, $n=5$). Because only noise realizations vary on one vehicle model, standard deviations reflect noise sensitivity instead of vehicle-to-vehicle spread. Exposing all three controllers to identical noise per seed allows paired seed-by-seed differences that cancel common noise (Section 4.7).
+
+Excluding the opening 2 s startup transient, whole-scenario tracking error is measured by the RMS of $e_T$ from (3.13):
+
+(4.10)  E_RMS = sqrt( (1/|I|)*sum over k in I of e_T[k]^2 ),  I = {k: 2 s <= t_k <= 100 s}
+[ E_{RMS}=\sqrt{\frac{1}{|\mathcal I|}\sum_{k\in\mathcal I}e_T[k]^2},\qquad \mathcal I=\{k:2\,\mathrm{s}\le t_k\le100\,\mathrm{s}\} ]
+
+where $|\mathcal I|$ counts the scored samples. Unlike dimensionless CALIB score $R$ in (4.2), $E_{RMS}$ keeps the physical unit of N·m, so it can be compared directly across scenarios and with the 1.0 to 3.4 N·m range of target torque in Table 2.1. Noise metric $S$ keeps definitions (4.3) and (4.4) over roughly 2 to 100 s; because the residual mixes fast steering responses with sensor chatter, lower $S$ alone implies neither superior tracking nor smoother feel.
+
+Because $E_{RMS}$ blends sustained offsets with brief transients, windows where $T_{ref}$ keeps one sign and a nonzero mean also report a signed relative deviation:
+
+(4.11)  eps_w = 100*sgn(mean_w T_ref)*mean_w(e_T)/mean_w(|T_ref|)
+[ \epsilon_w=100\,\operatorname{sgn}\paren{\operatorname{mean}_w T_{ref}}\frac{\operatorname{mean}_w(e_T)}{\operatorname{mean}_w(|T_{ref}|)} ]
+
+Unlike (4.5), keeping sign distinguishes feel direction: $\epsilon_w>0$ indicates heavier-than-target torque, while $\epsilon_w<0$ indicates lighter torque, that is, over-assist. In reversing-steering windows where positive and negative errors cancel in a signed mean, window RMS is used instead. Relative differences between controllers A and B on any metric $E$ follow:
+
+(4.12)  Delta(A,B) = 100*(E_A - E_B)/E_B
+[ \Delta(A,B)=100\,\frac{E_A-E_B}{E_B} ]
+
+where negative values denote smaller $E$ for A, and gaps smaller than each controller's inter-seed spread count as ties. The 10.2 to 18 % JND band from [26] (Section 4.2.3) provides scale context for $\epsilon_w$; no human perception trials were conducted, so no direct subjective claims are drawn.
+
+4.4. Scenario 1: steady-state cornering on a dry road
+
+STEADY holds dry pavement ($\mu=0.8$) across 11 sustained turns at the four speeds in Table 4.4, scoring the final second of each 4 s hold. The three highest loads are 0.35 g at 45 and 65 km/h and 0.38 g at 85 km/h. Figure 4.2 shows the torsion-bar torque of the three controllers in this scenario. Over the full scenario, Map records $E_{RMS}=1.0585$ N·m, while PID and MapPID drop to 0.2496 and 0.2498 N·m (Table 4.5, Section 4.7).
+
+Map follows target torque only loosely. After large steering steps, its torque overshoots strongly and then decays slowly: at 45 km/h and +0.35 g, Map peaks at 6.06 N·m against a 2.51 N·m target, and by the closing second of the 4 s hold remains 32.30 % heavier than desired. Positive offsets recur at 65 km/h (10.78 %), 85 km/h (19.26 %), and even at a lighter load of -0.25 g at 25 km/h (9.53 %). Against the 10.2 to 18 % JND band of [26], the two largest offsets (32.30 % and 19.26 %) lie well above the band, 65 km/h sits inside it, and 25 km/h sits slightly below its lower edge.
+
+[Figure 4.2: Torsion-bar torque and target steering torque of the three controllers in STEADY: $T_s$ (solid) and $T_{ref}$ (dashed) of Map, PID and MapPID at seed 99999. (a) Whole scenario. (b) Zoomed view of the level at 45 km/h and +0.35 g, held from 35 to 39 s. | Documents/Thesis/eng/draft/ch4/Fig_4_2_STEADY.png@14.5]
+
+Static equilibrium analysis (Section 3.3.4) explains most of this behavior. With $K_{max}=6.77$ (Table 4.2), static predictions reach 29.47 %, 8.81 %, and 19.85 % at the three peak loads and 4.73 % at 25 km/h, within 4.8 percentage points of the full nonlinear simulation. At all four operating points, the natural slope demanded by ideal calibration (13.82 to 17.70) is 2.0 to 2.6 times $K_{max}$, so the clipped map gives less than the ideal assist and the driver supplies the difference. Across the seven lighter holds, static predictions stay below 1.3 % and simulated Map offsets remain within $|\epsilon_w|$ of 0.015 to 1.21 %. Inside CALIB's 0.1 to 0.3 g design range, Map's worst STEADY offset is 9.53 % (25 km/h, 0.25 g); the 32.3 % peak arises at 0.35 g, beyond the calibration range (Section 4.2.1).
+
+At light loads and in straight-ahead driving, however, the torque of Map is smoother. Across the five mildest holds, Map stays within 0.06 % with window RMS of 0.0010 to 0.0016 N·m, far below PID (0.011 to 0.024 N·m) and MapPID (0.007 to 0.020 N·m). During the closing straight segment (95 to 100 s), Map holds $T_s$ nearly flat (standard deviation 0.003 N·m), while PID and MapPID fluctuate by 0.11 and 0.13 N·m. The difference comes from the structure: the map dead zone clamps assist at $0$ on center, while active feedback keeps reacting to torque-sensor noise.
+
+Both feedback controllers bring $T_s$ tightly onto $T_{ref}$ across all 11 turns. Brief oscillations after each step die out rapidly, and $|\epsilon_w|$ stays below 0.05 % at the three heaviest loads and below 0.43 % in every window. That behavior matches integral error cancellation (Section 3.5.2), though the final second of a 4 s hold cannot show that the response has fully converged. Whole-scenario $E_{RMS}$ for PID and MapPID (roughly 0.25 N·m) is an order of magnitude above their hold-window RMS (0.004 to 0.024 N·m) due to one saturation episode between 9 and 10 s: turning rapidly to -130° at 25 km/h pushes the assist demand past $T_{a,max}=8.07$ N·m for roughly 0.6 s, and $T_s$ spikes to -5.58 N·m against a -1.66 N·m target. That single second generates 81 % of total squared error for both PID and MapPID (and 23 % for Map). Excluding it lowers $E_{RMS}$ for both feedback controllers to 0.110 N·m while Map stays at 0.935 N·m. Because actuator saturation dominates that transient identically for both, whole-scenario $E_{RMS}$ in STEADY is practically tied and does not separate PID from MapPID in steady cornering.
+
+4.5. Scenario 2: change of speed and friction
+
+SLIP tests the three segments listed in Table 4.4, and Figure 4.3 shows the response of the three controllers. Because the handwheel angle stays fixed throughout the friction stair and the puddle, the actual lateral acceleration and the target torque follow the available tire–road friction.
+
+During the speed ramps in the first half (Figure 4.3a), Map drifts away from $T_{ref}$ with opposite signs: +11.6 % heavier while decelerating (RMS 0.2986 N·m) and -9.3 % lighter while accelerating (RMS 0.2503 N·m). Static map offset cannot explain this sign flip, since Section 3.3.4 predicts only a minor positive offset of 0 to 2.9 % (mean 1.12 %) at 0.20 g across 45 to 90 km/h. Instead, the reversal follows column dry friction as handwheel angle moves in opposite directions (climbing from 12° to 35° during deceleration and returning to 12° during acceleration). Slow speed changes cause slow drift in road reaction torque and column velocity; near zero column speed, the smooth friction term adds equivalent damping $T_f c=200$ N·m·s/rad (Table 3.2, Section 3.1.4), dragging the column behind equilibrium as analyzed in Section 4.2.5.
+
+[Figure 4.3: Torsion-bar torque and target steering torque of the three controllers in SLIP: $T_s$ (solid) and $T_{ref}$ (dashed) of Map, PID and MapPID at seed 99999. The gray areas mark $\mu<0.8$, from 51.5 to 66.5 s and from 85 to 87 s. (a) Whole scenario. (b) Zoomed view around the puddle, from 83 to 91 s. | Documents/Thesis/eng/draft/ch4/Fig_4_3_SLIP.png@14.5]
+
+Re-simulating Map with $T_f=0$ supports this explanation: both window offsets collapse immediately to +1.49 % and +0.59 %, near the 1.12 % static estimate, and the sign reversal disappears. Column dry friction, uncompensated by a static map, therefore drives the +11.6 % and -9.3 % errors. Without knowing road or column friction, PID and MapPID keep both windows within 0.11 % via integral action.
+
+The friction stair shows the main limitation of a fixed map (Figure 4.4). Stepping $\mu$ down from 0.8 through 0.5 and 0.33 to 0.24 drives Map's signed offset progressively more negative: -1.52 %, -6.42 %, and -13.94 %, matching (3.24). As road reaction torque drops, the map backs off only partially, leaving $T_s$ below target and creating an abnormally light wheel (over-assist, Section 1.2); at $\mu=0.24$, the -13.94 % drop sits inside the 10.2 to 18 % JND band [26]. PID and MapPID track $T_{ref}$ tightly at every step within ±0.16 %, and on the low-$\mu$ steps their assist torque is smaller in magnitude than that of Map, as the static balance (3.33) requires.
+
+[Figure 4.4: Friction stair of SLIP at 60 km/h with the steering angle for -0.30 g, seed 99999: (a) torsion-bar torque of the three controllers and target steering torque, (b) assist torque, and the friction coefficient in the bottom panel. As $\mu$ steps through 0.8, 0.5, 0.33 and 0.24, the torque of Map becomes lighter than the target (over-assist), while PID and MapPID come back to the target after each step. When $\mu$ is restored to 0.8 at 66.5 s, all three controllers deviate strongly, Map the most. $T_{ref}$ is drawn from the MapPID run. | Documents/Thesis/eng/draft/ch4/Fig_4_4_SlipStair.png@12.0]
+
+Across the 2 s puddle ($\mu$ dropping from 0.8 to 0.2 at 80 km/h), Map averages -12.56 % signed error compared with -0.84 % for PID and -0.51 % for MapPID; window RMS values (including transients, hence not steady-state errors) are 0.3836, 0.0875, and 0.0462 N·m. The largest error spikes of every controller occur when the friction returns abruptly to $\mu=0.8$ (at 66.5 s and 87 s). At 87 s, Map surges to 12.78 N·m against a 3.30 N·m target while MapPID peaks at 6.69 N·m; at 66.5 s, peaks reach -8.19 N·m for Map and -4.80 N·m for MapPID. Consistent with Section 3.5.2, integral action reduces the assist during the low-friction segment according to (3.33), so the assist is briefly too small while the integrator recharges after the sudden return of friction (no separate experiment was run to isolate this mechanism). Across the entire SLIP scenario, MapPID cuts Map's $E_{RMS}$ by 3.51 times, from 0.6895 down to 0.196 N·m (Table 4.5).
+
+4.6. Scenario 3: continuous steering
+
+WEAVE probes continuous dynamic tracking across four sequential regimes (Table 4.4), from slow on-center waves (5 s period) to brisk 0.67 s steering at 70 km/h. Figure 4.5 shows the response of the three controllers.
+
+[Figure 4.5: Torsion-bar torque and target steering torque of the three controllers in WEAVE: $T_s$ (solid) and $T_{ref}$ (dashed) of Map, PID and MapPID at seed 99999. The two lane changes start at 30.0 and 34.5 s, the shrinking periods at 48.0 s, and $\mu=0.3$ applies from 66.0 s; the gray areas mark $\mu<0.8$ (the 0.4 s puddle at 35.3 s and the segment from 66.0 s). (a) Whole scenario. (b) Zoomed view of the second lane change, from 33 to 39 s. | Documents/Thesis/eng/draft/ch4/Fig_4_5_WEAVE.png@14.5]
+
+Throughout WEAVE, Map fails to follow the dynamic target waveform defined in Section 3.2.1. Even during gentle on-center oscillations where $T_{ref}$ peaks at 1.46 N·m, Map reaches 2.59 N·m with stepped, phase-leading transitions. The time traces do not separate the causes, although a central dead zone combined with a steep map gain (Section 3.3.2) can produce stepped assist transitions. PID and MapPID track the reference waveform closely in all segments, with small ripples that grow as the steering frequency rises.
+
+In the 70 km/h frequency sweep (periods 3.3333, 1.2500, and 0.6667 s), tracking error climbs steadily for every controller: window RMS increases across 1.71, 2.35, and 2.64 N·m for Map; 0.169, 0.276, and 0.462 N·m for PID; and 0.182, 0.309, and 0.522 N·m for MapPID. MapPID stays far below Map yet trails PID by a widening margin: paired relative difference (4.12) grows from +7.8 % to +11.9 % and +13.0 %. MapPID also shows higher RMS on center (+10.5 %), in the low-friction weave (+9.0 %), and across the full 2.5 s windows of both double lane changes (+6.1 % and +2.2 %). Because the 0.67 s window equals 1.5 Hz, above CALIB's fastest 1 s sine, both feedback designs operate outside their calibration bandwidth (Section 6.2).
+
+MapPID outperforms PID only during brief 0.4 s windows inside the two lane changes. In the second lane change's 0.4 s wet puddle (35.3 to 35.7 s), RMS stands at 0.0790 N·m for MapPID versus 0.1060 N·m for PID and 2.2962 N·m for Map. In the matching dry window of the first lane change (30.8 to 31.2 s), however, RMS is 0.0644, 0.0889, and 2.0899 N·m, so the advantage of MapPID in this maneuver does not come only from the low friction. For Map, dry-road error is already severe and shifts only from -76.59 % to -86.65 % (-10.06 percentage points), so the wet-window error cannot be blamed entirely on the puddle. Over the whole WEAVE run, MapPID records 10.9 % higher $E_{RMS}$ than PID alongside 15.1 % lower noise $S$; because $S$ includes rapid steering-reversal energy, pure sensor-noise savings cannot be separated from reduced dynamic bandwidth.
+
+No dedicated test isolated why MapPID trails PID in WEAVE. Two differences act simultaneously: MapPID includes a parallel map branch (though low target torques during fast weaves limit map output), and its PID branch carries lower gains than stand-alone PID ($K_p=2.08$ versus 2.90 in Table 4.2) because calibration took place with the map sharing static load.
+
+4.7. Summary and comparison of the results
+
+Table 4.5 compiles whole-scenario metrics for all three controllers across the three independent evaluation scenarios. Leaving the dry-road map and lead–lag filter untouched, MapPID's parallel branch cuts Map's tracking error $E_{RMS}$ by 4.24 times in STEADY, 3.51 times in SLIP, and 6.54 times in WEAVE, accompanied by higher high-frequency assist-torque noise $S$ (rising from 0.20–0.29 N·m for Map to 0.48–0.76 N·m for MapPID).
+
+@@W 18 18 32 32
+Table 4.5: Whole-scenario metrics (about 2 to 100 s) of the three controllers in the three scenarios. Mean ± sample standard deviation over five seeds, 99995 to 99999.
+Scenario | Controller | $E_{RMS}$ (N·m) | $S$ (N·m)
+STEADY | Map | 1.0585 ± 0.0007 | 0.1982 ± 0.0009
+STEADY | PID | 0.2496 ± 0.0039 | 0.565 ± 0.004
+STEADY | MapPID | 0.2498 ± 0.0049 | 0.515 ± 0.006
+SLIP | Map | 0.6895 ± 0.0001 | 0.2028 ± 0.0009
+SLIP | PID | 0.206 ± 0.001 | 0.490 ± 0.006
+SLIP | MapPID | 0.196 ± 0.002 | 0.482 ± 0.007
+WEAVE | Map | 1.4510 ± 0.0001 | 0.2896 ± 0.0006
+WEAVE | PID | 0.200 ± 0.004 | 0.890 ± 0.004
+WEAVE | MapPID | 0.222 ± 0.006 | 0.756 ± 0.007
+
+Against stand-alone PID, MapPID matches tracking error in STEADY, trims it modestly in SLIP, and trails in WEAVE, while delivering lower $S$ across all three scenarios (by 8.9 % in STEADY, 1.6 % in SLIP, and 15.1 % in WEAVE). Because CALIB showed the reverse noise ordering (MapPID $\bar{S}$ was 2.2 % higher in Table 4.3), the accuracy–noise balance depends on both excitation profile and Pareto-front operating point, and neither feedback design is quieter in every condition.
+
+Since every controller faces identical noise at each seed (Section 4.3), Table 4.6 computes paired seed-by-seed relative differences (4.12) between MapPID and PID before averaging, removing common-mode noise for a tighter comparison than unpaired means.
+
+@@W 18 41 41
+Table 4.6: Relative difference (4.12) of MapPID against PID by seed pair, in %. Each cell is the mean ± sample standard deviation, and the minimum and maximum over the five seeds are in brackets.
+Scenario | $E_{RMS}$ | $S$
+STEADY | +0.09 ± 0.42 (-0.55; +0.52) | -8.90 ± 0.68 (-9.69; -8.09)
+SLIP | -4.64 ± 0.55 (-5.39; -3.84) | -1.63 ± 0.48 (-2.30; -1.05)
+WEAVE | +10.93 ± 1.06 (+9.46; +12.11) | -15.09 ± 0.67 (-16.08; -14.23)
+
+The paired results in Table 4.6 show whether each ranking holds for every noise realization. For $E_{RMS}$, sign switches across seeds in STEADY indicate a tie, while MapPID stays lower at all five seeds in SLIP and higher at all five in WEAVE. For $S$, MapPID is lower on every seed in every scenario, though SLIP's 1.6 % gap is comparable to each controller's inter-seed spread (1.2 % for PID, 1.5 % for MapPID), making that margin small. Because the five seeds perturb only sensor noise on one vehicle set, Section 4.8 next checks sensitivity to vehicle parameters.
+
+4.8. Sensitivity to the vehicle parameters
+
+Sections 4.4 to 4.7 held vehicle parameters constant at Table 3.2, matching the plant used to build Map and $T_{ref}$. This section repeats all three evaluation scenarios across perturbed vehicle variants while keeping controller gains (Table 4.2), target torque (3.11), assist ceiling $T_{a,max}$ (3.17), sensor chain, and seeds 99995 to 99999 frozen, so every change from Table 4.5 comes from the vehicle variation alone.
+
+Perturbations follow the cornering torque relation (3.4), where column reaction torque scales with front lateral force and lever arm $e_c+t_p$, varying each factor individually. Lateral force changes via a fully loaded configuration carrying five 75 kg occupants: two in front 1.10 m behind the front axle and three in back 2.00 m behind it (assumed positions). Modeling occupants as point masses along the centerline raises vehicle mass to $m=1948$ kg, shifts $l_f$ to 1.204 m, and lifts $I_z$ to 3034 kg·m². Scaling axle cornering stiffness with vertical load via the load relation (4.E25) of [18, p. 187] with the coefficient set of the 205/60R15 tire in Table A3.1 of [18, p. 629] gives 172181 N/rad front and 196863 N/rad rear. Lever-arm components $t_0$ and $e_c$ are scaled independently by 0.50, 0.75, 1.25, and 1.50. Because $t_p$ shrinks with slip angle and falling $\mu$ per (3.2), $t_0$ dominates mild dry cornering while $e_c$ acts uniformly everywhere. The ±25 % and ±50 % sweeps measure parametric sensitivity instead of a specific vehicle tolerance; for context, the brush model [18, Eq. (3.13), p. 98] combined with load-dependent contact length [18, Eq. (9.207) and Table 9.3, pp. 461-462] indicates full-load front axle weight increases pneumatic trail by roughly 9.9 %, well inside ±25 %. The fully loaded run keeps nominal $t_0$.
+
+Table 4.7 gathers the sensitivity outcomes. Cornering deviation reports the worst $|\epsilon_w|$ across the eight STEADY holds up to 0.25 g, the subset falling inside the 0.1 to 0.3 g range where $e_{rel,max}\le10\%$ was defined (Section 4.2.3), and where all three controllers clear 10 % on the nominal car.
+
+Map is sensitive to every perturbed parameter. The nominal value of 9.53 % is already near the 10 % mark. Raising $t_0$ or $e_c$ by 25 % drives the worst offset to 54.27 % and 55.60 %, and by 50 % to 99.53 % and 102.15 %, while full passenger load gives 66.30 % (all positive, that is, a heavier wheel). Lowering $t_0$ or $e_c$ moves Map toward a lighter wheel: the offset stays under 10 % at -25 % (6.42 % and 6.30 %) but exceeds it at -50 % (-13.69 % and -13.41 % at 25 km/h, 0.15 g). Because Map sees only $T_s$ and $v$, unmodeled shifts in $T_r$ from load or lever arm go uncompensated and split between driver and motor per (3.24).
+
+@@W 22 13 13 13 13 13 13
+Table 4.7: Largest cornering deviation and tracking error in SLIP of the three controllers for changed vehicle parameters. $|\epsilon_w|_{max}$ is the largest absolute value of (4.11) over the eight STEADY holds with a nominal lateral acceleration of at most 0.25 g; $E_{RMS}$ of SLIP follows (4.10). All values are means over five seeds.
+Variant | $|\epsilon_w|_{max}$ Map (%) | $|\epsilon_w|_{max}$ PID (%) | $|\epsilon_w|_{max}$ MapPID (%) | $E_{RMS}$ Map (N·m) | $E_{RMS}$ PID (N·m) | $E_{RMS}$ MapPID (N·m)
+Nominal | 9.53 | 0.70 | 0.64 | 0.6895 | 0.2057 | 0.1962
+Fully loaded | 66.30 | 0.69 | 0.62 | 0.9467 | 0.3781 | 0.3719
+$t_0$ -50 % | 13.69 | 0.70 | 0.64 | 0.6811 | 0.1051 | 0.1021
+$t_0$ -25 % | 6.42 | 0.70 | 0.64 | 0.6416 | 0.1334 | 0.1249
+$t_0$ +25 % | 54.27 | 0.70 | 0.64 | 0.8090 | 0.3056 | 0.2980
+$t_0$ +50 % | 99.53 | 0.70 | 0.64 | 1.0360 | 0.4139 | 0.4086
+$e_c$ -50 % | 13.41 | 0.70 | 0.64 | 0.6809 | 0.0927 | 0.0927
+$e_c$ -25 % | 6.30 | 0.70 | 0.64 | 0.5985 | 0.1175 | 0.1123
+$e_c$ +25 % | 55.60 | 0.70 | 0.64 | 0.9666 | 0.3874 | 0.3810
+$e_c$ +50 % | 102.15 | 0.70 | 0.64 | 1.3724 | 0.6198 | 0.6113
+
+PID and MapPID keep a nearly flat hold-window accuracy across all nine variants, never exceeding 0.70 % and 0.64 % in the eight windows, consistent with integral compensation in (3.33). Across the stronger cornering holds (0.35 to 0.38 g) and SLIP holds, their worst offsets reach only 3.99 % and 3.40 % (85 km/h, 0.38 g at $e_c$ +50 %), against 117.78 % for Map (45 km/h, 0.35 g).
+
+Whole-scenario $E_{RMS}$ of PID and MapPID nevertheless climbs substantially whenever load, $t_0$, or $e_c$ increases: +56 to +62 % in STEADY at +50 %, and roughly threefold in SLIP at $e_c$ +50 % (Table 4.7). Since hold-window errors stay flat, the rise comes from transients and follows the longer time spent on the nominal assist ceiling ($|T_a|\ge0.98\,T_{a,max}$), which jumps from about 0.8 % nominally to 6.1–7.8 % in STEADY and 1.1–2.0 % in SLIP at +50 %. Because $T_{a,max}$ came from nominal demand (3.15) and (3.17), larger load or trail raises $T_r$ and drives more frequent saturation where integral action cannot compensate error. In the fully loaded SLIP run, saturated samples plus the following 1 s account for 95.2 % of PID's squared error and 94.7 % of MapPID's; Map never saturates in any variant. In WEAVE, no variant alters $E_{RMS}$ by more than 1.7 % for PID/MapPID or 6 % for Map.
+
+The rankings of Section 4.7 change little across the nine variants. Map has the worst $E_{RMS}$ in every scenario, 2.2 to 7.6 times the better feedback controller. Applying the five-seed same-sign rule from Section 4.7 between MapPID and PID, MapPID trails PID by 10.3 to 11.5 % in WEAVE across all variants, leads PID in seven SLIP variants (tying at both -50 % cases), and ties PID across STEADY except at $e_c$ -50 % (1.51 % higher). MapPID achieves lower noise $S$ than PID in every variant and every scenario.
+
+Because this sweep varies one parameter at a time under frozen controller gains, $T_{ref}$, and $T_{a,max}$, coupled real-car effects (such as $t_0$ shifting simultaneously with payload and tire pressure) are not modeled; tire stiffness, column friction, and inflation-pressure variations were omitted for lack of published coupling data (Section 6.2).
+
+4.9. Chapter conclusion
+
+Chapter 4 applied one calibration protocol to Map, PID, and MapPID, with the 140 s, 68-window CALIB scenario, metrics $R$, $S$, and $e_{rel}$, nested linear and nonlinear screening, coarse-to-fine grid search, and Pareto-front selection via $J=\bar{R}\bar{S}$ across five shared seeds. Both PID and MapPID satisfied $e_{rel,max}\le10\%$ on their full fronts, while no Map candidate met that limit and the nonlinear test together, so Map was selected from its safe front; column dry friction, which slows settling within the 2 s holds of CALIB, accounts for most of its 26.2 % cornering error. On CALIB, MapPID posted the lowest $\bar{R}$ and $J$ at higher $\bar{S}$ than Map.
+
+Across three independent evaluation scenarios under five new noise seeds, MapPID's parallel branch lowered Map's $E_{RMS}$ by 4.24 times in STEADY, 3.51 times in SLIP, and 6.54 times in WEAVE without altering the dry-road map or estimating road friction, while $S$ rose from 0.20–0.29 N·m to 0.48–0.76 N·m. Relative to stand-alone PID, MapPID matched $E_{RMS}$ in STEADY, lowered it by 4.6 % in SLIP, and raised it by 10.9 % in WEAVE, while lowering $S$ by 8.9 %, 1.6 %, and 15.1 %. Under full passenger load and ±25 %/±50 % shifts in $t_0$ and $e_c$, these rankings changed little: Map's cornering error broke past 10 % at +25 % in $t_0$ or $e_c$, while PID and MapPID stayed within 0.70 % up to 0.25 g, with their extra whole-scenario $E_{RMS}$ linked to longer saturation against nominal $T_{a,max}$ (Section 4.8). Outside this parametric sweep, all results belong to one modeled vehicle; Chapter 5 next compares the plant model with real-car measurements and verifies real-time microcontroller execution, while Section 6.2 summarizes study limitations.
+
+CHAPTER 5. EXPERIMENTAL VERIFICATION
+
+5.1. Validation of the model with measurements from a real vehicle
+
+5.1.1. Measurements from a Volkswagen Golf VII
+
+Every result reported in Chapter 4 originates from numerical simulation of the thesis plant model. This section evaluates how accurately the tire and vehicle-body equations of Section 3.1.2 reproduce real lateral vehicle dynamics (model validation). Reference signals come from a public data set of the Vehicle Industry Research Center (JKK) at Széchenyi István University [27], which records naturalistic driving of a Volkswagen Golf VII Variant 1.4 TSI. The data set does not publish the technical specifications of the test car or the road condition. Two plant subsystems lie outside what this dataset can verify: steering-column dynamics (3.1), because the recordings log steering torque without the motor assist torque needed as a column input, and road reaction torque $T_r$ in (3.4), whose amplitude depends on mechanical trail $e_c$ and nominal pneumatic trail $t_0$ chosen in Section 3.1.2 in the absence of direct measurements.
+
+Across the dataset, five 100 Hz recordings from the first three drivers provide a usable front-wheel steering angle channel. They are partitioned into two disjoint groups: three files dedicated to identifying axle cornering stiffness, and two held-out files reserved strictly for evaluation (Table 5.1).
+
+@@W 40 30 30
+Table 5.1: Part of the measurements used in the two groups of files, selected as described in Section 5.1.2.
+Characteristic | Three identification files | Two test files
+Duration (s) | 2 169 | 3 031
+Speed (km/h) | 20 to 100 | 20 to 100
+Largest $\abs{v\gamma}$ | 0.35 g | 0.40 g
+Largest road wheel angle (99 % of samples not above) | 10.8° (2.9°) | 8.1° (2.9°)
+Largest body slip angle of the model | 4.3° | 3.5°
+
+5.1.2. Comparison method
+
+Validation runs in open loop: measured front-wheel steering angle $\delta_f$ and longitudinal speed $v$ drive the plant equations directly, and predicted lateral acceleration $a_y$ and yaw rate $\gamma$ are scored against measured channels. Equations (2.5) to (2.10) for slip angles, static axle loads, and tire lateral forces, together with single-track body equations (3.5) to (3.7), were implemented in a standalone MATLAB function that agrees with the Simulink tire and body blocks to rounding error. The Magic Formula factors stay fixed at $C=1.3$ and $E=-1$ (Table 3.2).
+
+Running three model variants on identical inputs decouples structural validity from parameter selection. The first pairs these equations with approximate Golf parameters and cornering stiffnesses identified in Section 5.1.3. The second runs the same equations with the default thesis parameters (Table 3.2), quantifying the gap between the simulation vehicle and this specific car. The third is a purely kinematic model, $a_y=v^2\delta_f/L$ with $L=l_f+l_r$, which ignores tire slip and so shows how much the tire model contributes.
+
+During preprocessing, 100 Hz logs are downsampled to 20 Hz by averaging every five consecutive samples without additional filtering. Because slip-angle equations (2.5) and (2.6) divide by $v$, logs are segmented wherever $v<20$ km/h, and every continuous segment lasting at least 10 s is integrated from zero initial state using fourth-order Runge–Kutta with four substeps per 50 ms step. Both identification and scoring discard the opening 2 s startup transient of every segment and restrict analysis to $20\le v\le100$ km/h and $\abs{v\gamma}\le0.4$ g, the operating range studied in the thesis. Samples reading zero yaw rate while $\abs{v\delta_f/L}>0.05$ rad/s are flagged as sensor dropouts and removed. Samples where the yaw-rate channel reads exactly $0$ at tiny steering angles account for 9 to 26 % of scored points depending on the file, all below 0.1 g, and are kept.
+
+Accuracy is scored by two metrics grouped across lateral-acceleration bands defined by $\abs{v\gamma}$: RMS error $e_{RMS}$ and normalized RMS error NRMSE ($e_{RMS}$ divided by measured signal RMS). Because small measured amplitudes inflate NRMSE, bands shorter than 60 s are included for reference only. No pass threshold is set, and the errors are reported as measured. Under the small-angle validity limit of Section 3.1.2, both road-wheel angle and body sideslip angle must stay within 10°, which both test files satisfy completely (Table 5.1).
+
+5.1.3. Identification of the tire cornering stiffness
+
+Because JKK does not publish vehicle specifications, the mass $m=1380$ kg and the wheelbase $L=2.63$ m were set from the specifications of the closest Golf VII Variant version [28], [29], with the driver and the measuring equipment added to the mass. The center-of-gravity location $l_f=0.45L$ and the yaw inertia $I_z=m\,l_f\,l_r$ are assumed, and the road is taken as dry with $\mu=1$. On the three identification files, nonlinear least squares fits three unknowns jointly: front and rear cornering stiffnesses $C_{\alpha f}$ and $C_{\alpha r}$, plus steering-angle sensor zero offset $\delta_0$, minimizing the sum of squared residuals of $a_y$ and $\gamma$ normalized by each channel's measured RMS. Because the resulting offset $\delta_0=-0.03$° reflects systematic sensor bias, it is also subtracted when running the thesis parameter set. Table 5.2 contrasts both parameter sets.
+
+@@W 34 33 33
+Table 5.2: The two parameter sets compared with the measurements.
+Parameter | Vehicle parameters (Golf) | Thesis parameters
+$m$ (kg) | 1380 | 1573
+$l_f$; $l_r$ (m) | 1.18; 1.45 (assumed) | 1.10; 1.58
+$I_z$ (kg·m²) | 2362 (assumed) | 2873
+$C_{\alpha f}$ (N/rad) | 64 300 (identified) | 160 000
+$C_{\alpha r}$ (N/rad) | 75 700 (identified) | 160 000
+$\mu$ | 1 | 1
+
+Identified cornering stiffnesses equal only 40 % (front) and 47 % (rear) of the thesis values; they are effective values for the whole wheel and steering system and may include the compliance of the steering gear. Perturbing $m$ by ±10 %, shifting $l_f/L$ between 0.40 and 0.50, and varying $I_z$ by ±20 % with fresh re-identification each time shifted the identified stiffnesses accordingly yet moved the pooled-band NRMSE by at most 0.15 percentage points, so the results depend little on these assumed mass and geometry values.
+
+5.1.4. Comparison results
+
+Table 5.3 compiles test-set NRMSE across lateral-acceleration bands for all three model variants.
+
+@@W 28 15 19 19 19
+Table 5.3: NRMSE (%) of $a_y$, with the NRMSE of $\gamma$ in brackets, on the two test files, by lateral acceleration band.
+Band | Duration (s) | Vehicle parameters | Thesis parameters | Kinematic
+below 0.1 g | 2 806 | 64.3 (40.5) | 69.8 (48.7) | 94.6 (76.3)
+0.1 to 0.2 g | 181 | 26.7 (12.5) | 44.7 (8.8) | 83.9 (23.9)
+0.2 to 0.3 g | 35 | 14.6 (10.9) | 25.0 (7.1) | 50.1 (19.1)
+0.3 to 0.4 g | 9 | 9.1 (12.1) | 22.1 (9.4) | 45.8 (25.7)
+pooled 0.1 to 0.4 g | 225 | 20.6 (11.9) | 35.2 (8.3) | 67.5 (22.5)
+
+Across the pooled 0.1 to 0.4 g band (Table 5.3), the Golf-identified model reaches $e_{RMS}=0.28$ m/s² (0.029 g) for $a_y$, corresponding to NRMSE of 20.6 % on $a_y$ and 11.9 % on $\gamma$. Switching to the thesis parameters raises $a_y$ $e_{RMS}$ to 0.48 m/s² (0.049 g), giving 35.2 % NRMSE on $a_y$ and 8.3 % on $\gamma$. The purely kinematic model, which ignores tire slip, reaches 67.5 % NRMSE on $a_y$ and 22.5 % on $\gamma$. The two bands above 0.2 g last only 35 s and 9 s and are given for reference, while high NRMSE below 0.1 g stems from tiny measured $a_y$ RMS (0.31 m/s²).
+
+Repeating identification and scoring across four file partitions (the primary split above, two splits swapping the longest identification log with each test log, and one single-file identification split) left the ordering between parameter sets identical on both channels in every split.
+
+Origin-constrained linear regression over all 0.1 to 0.4 g test samples clarifies why the two channels reverse ordering. For $a_y$, model-to-measurement slope equals 1.03 with Golf parameters versus 1.18 with thesis parameters, so the thesis parameters overpredict $a_y$ by roughly 18 %. For $\gamma$, the ordering flips (0.99 for thesis parameters versus 0.91 for Golf parameters) which points to a mismatch between two sensors of the car: steady cornering requires $a_y=v\gamma$, yet across all five files in 0.1 to 0.4 g, measured $a_y$ averages only 0.77 to 0.82 times measured $v\gamma$ by origin regression.
+
+Figure 5.1 shows a 30 s segment of a test file with a long turn that peaks at 0.36 g between 37 and 79 km/h. Over this segment, the model with the vehicle parameters follows the measured lateral acceleration with an RMS error of 0.20 m/s².
+
+[Figure 5.1: Golf VII, a 30 s segment of a test file. (a) front wheel angle; (b) measured lateral acceleration (gray) and that of the model with the vehicle parameters (red). The segment was chosen by a fixed rule: every sample is scored, the car is nearly straight ($\abs{v\gamma}<0.05$ g) in the first and the last second, and the time with $\abs{v\gamma}\ge0.2$ g is the longest. | Documents/Thesis/eng/draft/ch5/Fig_5_1_Golf.png@14.0]
+
+5.1.5. Remarks
+
+Between 20 and 100 km/h, in the pooled 0.1 to 0.4 g band, lateral-acceleration RMS error falls within 0.025 to 0.029 g across all four file splits when tire cornering stiffness is identified on independent data, and within 0.044 to 0.051 g under the thesis parameters (with yaw-rate NRMSE of 8 to 12 %). The measurements therefore support the coupled tire and single-track body model once the tire parameters are fitted to the car. The tire model is also needed: without tire slip, the NRMSE of $a_y$ is more than three times larger (67.5 % against 20.6 %).
+
+With cornering stiffness more than double the identified Golf VII values, the default thesis parameters overpredict lateral acceleration by roughly 18 % and do not describe this specific car. The controller benchmark of Chapter 4 was not rerun at such low tire stiffness; in practice, the assist map, target steering torque table, and four PID branch gains must be calibrated individually for each vehicle platform (Section 3.5.3).
+
+Validation scope remains bounded. Measurements cover one passenger car in the near-linear tire regime on a road assumed dry, which leaves tire saturation and low-friction operation (where over-assist is most pronounced) unvalidated, alongside steering-column dynamics and road reaction torque $T_r$.
+
+5.2. Running the controller on a microcontroller
+
+5.2.1. Test configuration
+
+Apart from the plant model, every Chapter 4 simulation ran on a desktop computer in Model-In-the-Loop (MIL) mode. Deployed on an embedded microcontroller, each control cycle must finish inside a hard real-time deadline, arithmetic shifts to single-precision floating point, and physical communication introduces loop delay. This section examines three questions: whether execution finishes within the 1 ms period (Section 5.2.2), whether chip-computed commands match desktop double-precision calculations (Section 5.2.3), and whether measured loop delay alters the controller comparison from Chapter 4 (Section 5.2.4).
+
+Experiments run in a real-time closed loop with the microcontroller active (denoted RT). The microcontroller computes commands on its own hardware timer while the host computer advances the plant on wall-clock time; both sides stream packets asynchronously without lockstep handshaking. Because the processor is physical hardware while the vehicle plant remains simulated, this setup belongs to Processor-In-the-Loop (PIL) verification.
+
+Inside the loop, the microcontroller acts as the vehicle ECU's assist-control module: it evaluates target steering torque, runs Map, PID, or MapPID, computes the speed-dependent limit $T_{a,max}(v)$, and saturates the command, feeding the locally clipped command directly into integral anti-windup for PID and MapPID. The host computer simulates the steering column, tires, vehicle body, sensor chain, and assist motor. Figure 5.2 shows this split between the chip and the host computer.
+
+Microcontroller C code was hand-coded from the discrete difference equations corresponding to the Simulink implementations of Sections 3.3 to 3.5, while lookup tables and gains were auto-exported from the model parameter file to eliminate manual transcription mistakes. Hardware consists of an STM32F411VET6 microcontroller (ARM Cortex-M4 core clocked at 100 MHz) mounted on an STM32F411E-Discovery board, executing in 32-bit single precision against Simulink's 64-bit double precision. Host-to-target communication runs through a CP2102 USB-to-UART bridge wired to pins PA2 and PA3, with a second USB cable powering and flashing the board via its onboard ST-LINK debugger (Figure 5.3).
+
+[Figure 5.2: Structure of the test setup. The chip runs the control part; the host computer simulates the plant, the sensors and the assist motor. | Documents/Thesis/eng/draft/ch5/Fig_5_2_ECU.png@12.6]
+
+[Figure 5.3: Physical setup of the test, with the STM32F411E-Discovery board, the ST-LINK USB cable and the CP2102 module wired to pins PA2 and PA3. | Documents/Thesis/eng/draft/ch5/Fig_5_3_Board.jpg@4.8]
+
+Packet rates mirror Table 3.1: the host transmits $T_{s,m}$ every 1 ms and $v_m$, $a_{y,m}$ every 10 ms (the 10 ms ESC rate assumed in the model). On every 1 ms timer interrupt, the microcontroller reads the newest available packets, computes and clips the assist command, and returns it with the sequence numbers of the input packets consumed. The host integrates the plant with a fixed 1 ms third-order solver (ode3), applying the latest arriving command to the motor block. Sequence stamps permit exact measurement of effective command delay $D$, counted in 1 ms steps from when $T_{s,m}$ was sampled to when the resulting command enters the plant. Figure 5.4 traces one command through the loop and shows how $D$ is counted.
+
+[Figure 5.4: Path of one command and the effective delay $D$ (schematic). | Documents/Thesis/eng/draft/ch5/Fig_5_4_Timing.png@12.6]
+
+Tests cover all three controllers across STEADY, SLIP, and WEAVE (Section 4.3, 100 s each) under sensor-noise seed 99999, forming nine primary runs. Repeating SLIP twice more per controller checks repeatability, so the campaign has 15 runs, each scored from 2 s onward. Any run exhibiting a host stall or lag exceeding 10 ms was discarded and repeated; two runs required repetition under this rule.
+
+5.2.2. Computation time on the chip
+
+Across all 15 runs totaling 1 501 408 interrupts at 1 ms, zero interrupts were missed. Table 5.4 summarizes timing over the nine primary runs: worst-case compute-and-clip duration reached 15.1 µs for MapPID (roughly 1.5 % of the 1 ms frame), and total elapsed time from interrupt entry to ready command peaked at 17.4 µs. Although this leaves wide headroom inside a 1 ms cycle, these figures are measured maxima, not the result of a static worst-case execution-time analysis.
+
+@@W 40 20 20 20
+Table 5.4: Time on the chip in the nine main runs; each column pools the three scenarios of one controller.
+Quantity | Map | PID | MapPID
+Interrupts / missed interrupts | 300 291 / 0 | 300 270 / 0 | 300 270 / 0
+Compute-and-clip time, mean / maximum (µs) | 10.1 / 10.6 | 6.8 / 6.9 | 14.5 / 15.1
+From start of interrupt to command ready, maximum (µs) | 12.9 | 9.4 | 17.4
+Deviation of the interrupt period from 1 ms, maximum (µs) | 0.06 | 0.06 | 0.04
+Processor load in the interrupt that computes and sends the command (%) | 3.6 | 3.3 | 4.1
+
+On the host side, every primary run completed in 100.0 s of real time with zero lost command packets; only 19 of 882 009 host steps exceeded 1 ms (peaking at 3.5 ms). Because host packet arrival jitters slightly, 1.6 to 2.6 % of interrupts across the 15 runs reused the previous $T_{s,m}$ sample.
+
+5.2.3. Command computed on the chip
+
+Because loop delay shifts closed-loop trajectories in RT mode, direct time-aligned comparison against MIL cannot isolate numerical C-code error. Instead, returned sequence numbers reconstructed the exact input stream consumed by the microcontroller at every interrupt; feeding that identical stream into a host double-precision reference implementation allows interrupt-by-interrupt verification. Against recorded MIL inputs, this double-precision reference agrees with Simulink's clipped command within $4.6\times10^{-12}$ N·m, and the on-chip $T_{a,max}(v)$ table matches Simulink's lookup block within $1.3\times10^{-6}$ N·m. Table 5.5 summarizes all 15 runs.
+
+@@W 12 13 17 12 17 17 12
+Table 5.5: Command on the chip compared with the double-precision version on the same input, 15 runs.
+Controller | Interrupts | Interrupts at positive / negative limit | Interrupts with anti-windup | Largest deviation (N·m) | Largest RMS deviation of one run (N·m) | Largest $|T_a|$ (N·m)
+Map | 500 494 | 18 / 0 | none | $1.4\times10^{-3}$ | $2.2\times10^{-4}$ | 9.0
+PID | 500 459 | 989 / 2 295 | 3 284 | $1.4\times10^{-4}$ | $6.0\times10^{-5}$ | 9.4
+MapPID | 500 455 | 1 105 / 2 288 | 3 393 | $1.3\times10^{-3}$ | $2.3\times10^{-4}$ | 9.4
+
+On identical inputs, single-precision on-chip commands stay within $1.4\times10^{-3}$ N·m of double precision, roughly 0.015 % of peak command magnitude. Both command saturation and integral anti-windup activated during testing: counts of saturated interrupts matched double precision exactly across all 15 runs, with deviations at clipped steps bounded by $8.4\times10^{-7}$ N·m. Shared saturation logic exercised both positive and negative bounds for PID and MapPID, and the positive bound (18 interrupts) for Map. Anti-windup (present only in PID and MapPID) engaged on the interrupt immediately following every saturated step, and on these interrupts the command stayed within $9.3\times10^{-4}$ N·m of the double-precision reference.
+
+5.2.4. Effect of the delay on the comparison of the three controllers
+
+Across RT runs, mean effective loop delay $D$ ranged between 2.1 and 2.8 ms (peaking at 6 ms). Over the nine primary runs, the 2.47 ms mean delay breaks down into four parts: waiting for the next chip interrupt (0.50 ms), chip execution (0.01 ms), round-trip serial transport (1.47 ms), and waiting for the next host step (0.49 ms). The first two stem inherently from asynchronous timer execution, while the last two reflect the test bench link and host computer. Slow signals $v_m$ and $a_{y,m}$ had mean ages of 6.9 to 7.6 ms upon entering the plant.
+
+Each RT run is benchmarked against two ode3 MIL baselines using seed 99999: undelayed MIL matching Chapter 4, and delayed MIL receiving $T_{s,m}$ lagged by the exact measured $D$ steps and $v_m$, $a_{y,m}$ lagged by their measured ages alongside identical command clipping. Metrics follow (4.10) for $E_{RMS}$, Section 4.3 for $S$, and (4.12) for relative difference $\Delta$ (with RT as controller A). Single-seed absolute values differ slightly from Chapter 4's five-seed averages; Table 5.6 reports the nine primary runs.
+
+@@W 13 15 12 12 13 11 11 13
+Table 5.6: Metrics of the nine main runs. $E_{RMS}$ and $S$ are in N·m, and the MIL columns are the runs without delay. $\Delta$ is the deviation of RT from MIL with delay.
+Scenario | Controller | $E_{RMS}$ MIL | $E_{RMS}$ RT | $\Delta E_{RMS}$ (%) | $S$ MIL | $S$ RT | $\Delta S$ (%)
+STEADY | Map | 1.0579 | 1.0589 | +0.02 | 0.198 | 0.219 | +5.6
+STEADY | PID | 0.2493 | 0.2520 | +0.01 | 0.571 | 0.608 | +0.2
+STEADY | MapPID | 0.2497 | 0.2538 | -0.02 | 0.523 | 0.553 | +0.4
+SLIP | Map | 0.6895 | 0.6922 | -0.01 | 0.204 | 0.209 | +0.7
+SLIP | PID | 0.2053 | 0.2140 | -0.03 | 0.501 | 0.521 | +0.2
+SLIP | MapPID | 0.1976 | 0.2050 | -0.73 | 0.495 | 0.526 | +2.6
+WEAVE | Map | 1.4509 | 1.4531 | -0.01 | 0.290 | 0.326 | +0.9
+WEAVE | PID | 0.2036 | 0.2136 | -0.06 | 0.894 | 0.962 | 0.0
+WEAVE | MapPID | 0.2244 | 0.2363 | -0.05 | 0.759 | 0.801 | 0.0
+
+Across all 15 runs, RT raises $E_{RMS}$ by 0.09 to 5.5 % and $S$ by 2.4 to 12.5 % compared with undelayed MIL. Replaying the measured delay sequence inside MIL eliminates almost all of this discrepancy: $E_{RMS}$ agrees within 1.7 % and $S$ within 2.6 %, apart from Map in STEADY where $S$ differs by 5.6 % for an unidentified reason. Loop delay therefore explains most of the difference between RT and MIL. For MapPID in WEAVE (Figure 5.5), the assist-torque difference against undelayed MIL reaches 0.50 N·m RMS with spikes up to 8.5 N·m; against delayed MIL, the RMS drops roughly eightfold to 0.059 N·m and the spikes shrink to 0.92 N·m.
+
+[Figure 5.5: Assist-torque difference $\Delta T_a$ of MapPID in WEAVE: RT minus MIL without delay (top) and RT minus MIL with the measured delay (bottom). | Documents/Thesis/eng/draft/ch5/Fig_5_5_Diff.png@12.6]
+
+Running the controllers on the microcontroller does not change the comparisons of Section 4.7, apart from one small reversal in $S$. Across all 15 runs, Map posts the worst $E_{RMS}$ and lowest $S$. Tracking-error rankings match MIL in every run: MapPID beats PID in SLIP, trails PID in WEAVE, and ties PID in STEADY. For $S$, MapPID remains quieter than PID in STEADY and WEAVE, while in SLIP the two sit roughly 1 % apart in both MIL and RT and reverse order in one of the three repeats, which matches the small SLIP margin noted in Section 4.7. The repeated SLIP runs differ by at most 1.7 % in $E_{RMS}$ and 1.9 % in $S$.
+
+These findings remain valid strictly inside the measured test-bench delay band (mean 2.1 to 2.8 ms, peak 6 ms) and do not generalize to longer latencies. The microcontroller also runs only the assist-control task without sharing CPU resources with other ECU software, handwheel angle remains prescribed, and the vehicle, sensors, and motor remain simulated. Conducted with one noise seed, one board, and one host computer, this campaign checks the embedded code in PIL and does not replace HIL or vehicle tests.
+
+5.3. Chapter conclusion
+
+Road measurements from a Volkswagen Golf VII support the coupled tire and single-track body model of the thesis across 20 to 100 km/h and 0.1 to 0.4 g. Across four file splits, lateral-acceleration RMS error stays within 0.025 to 0.029 g after independent stiffness identification and 0.044 to 0.051 g with the default thesis parameters, while a kinematic model lacking tire dynamics degrades sharply (67.5 % versus 20.6 % NRMSE on $a_y$). Identified stiffnesses equal only 40 and 47 % of the thesis values, so the simulation parameters do not describe the measured car; steering-column dynamics, road reaction torque $T_r$, tire saturation, and low-friction operation remain unvalidated.
+
+On embedded hardware, hand-coded C implementations of Map, PID, and MapPID ran inside a 1 ms periodic interrupt on an STM32F411 microcontroller coupled in real time to the simulated plant, sensors, and motor. Across 15 runs (1 501 408 interrupts), zero interrupts were missed and peak compute-and-clip duration stood at 15.1 µs (1.5 % of the 1 ms frame). On identical inputs, single-precision chip outputs matched double-precision reference calculations within $1.4\times10^{-3}$ N·m. Under the bench's 2.1 to 2.8 ms mean effective delay, $E_{RMS}$ rose by 0.09 to 5.5 % and $S$ by 2.4 to 12.5 % over undelayed MIL, largely explained by loop latency itself. Controller rankings by $E_{RMS}$ held in every run, while $S$ inverted between PID and MapPID in only one of three SLIP repeats where both sit roughly 1 % apart. Under the tested PIL conditions, the chip reproduced the double-precision commands and met the 1 ms deadline; these results do not replace HIL or on-vehicle testing.
+
+CHAPTER 6. CONCLUSIONS AND FUTURE WORK
+
+6.1. Conclusions
+
+This thesis covered the work from nonlinear plant modeling and controller design to calibration, simulation benchmarks, a partial validation with real-vehicle data and a real-time test on a microcontroller. The outcomes fall into six groups.
+
+First, on system modeling, a coupled nonlinear model of the C-EPS steering column, Magic Formula tires, and single-track vehicle body was assembled (Section 3.1). Within this formulation, road-friction variations propagate directly to the steering wheel via tire lateral force, pneumatic trail collapse, and column reaction torque $T_r$. Alongside the plant, the thesis built a continuous target steering-torque surface from vehicle speed and measured lateral acceleration, together with a speed-dependent assist limit derived from dry-road cornering demand (Section 3.2). The equations cite their sources, and each parameter is marked as taken from the literature or chosen in this work (Table 3.2).
+
+Second, on control architecture, three controllers sharing the identical plant and sensor chain were formulated (Sections 3.3 to 3.5): Map, pairing a dry-road assist map with a lead–lag compensator; PID, applying torque feedback with derivative action on filtered measured torque and integral anti-windup; and MapPID, which places the PID branch in parallel with the frozen Map controller. Static equilibrium analysis shows that when friction drops at constant lateral acceleration, Map suffers a torsion-bar torque loss of $\Delta T_r/(1+\bar{s})$ with $\bar{s}\le K_{max}$ per (3.24), so a static map with finite slope cannot remove over-assist on its own. Integral action enables both PID and MapPID to drive steady-state error to $0$ per (3.33), provided the closed loop stays stable and the motor avoids saturation.
+
+Third, on parameter calibration, all three structures were tuned through one common protocol on the Pareto front between tracking error $R$ and assist-torque noise $S$ over the 140 s CALIB scenario, using five shared noise seeds and identical linear and nonlinear screening layers (Section 4.2). PID and MapPID held worst cornering deviations to 2.1 % and 1.8 %, well within the 10 % ceiling. Because no Map gain set met the accuracy and robustness requirements at the same time, Map was chosen from its safe front with a 26.2 % cornering offset. Setting column dry friction to $0$ in a control run dropped that offset to 6.0 %, so the smooth $\tanh$ dry friction causes most of it. This friction does not shift the static equilibrium, but it slows settling compared with the 2 s holds of CALIB (Section 4.2.5). On CALIB, MapPID had the lowest $\bar{R}$ and balance product $J=\bar{R}\bar{S}$ of all three designs.
+
+Fourth, on independent simulation benchmarking across three scenarios and five new noise seeds (Sections 4.4 to 4.7), MapPID's parallel branch cut Map's tracking error $E_{RMS}$ by 4.24 times in STEADY, 3.51 times in SLIP, and 6.54 times in WEAVE without altering the base map or estimating road friction. Map showed clear structural limits: a +32.3 % offset at 45 km/h and 0.35 g driven mainly by map slope clipping (outside CALIB's 0.1 to 0.3 g range, where Map stayed within 9.5 %), a -13.9 % light-wheel drop at $\mu=0.24$, and speed-direction-dependent sign reversals in SLIP caused by column friction. MapPID kept offsets within 0.43 % across all 11 STEADY holds and within ±0.16 % across every SLIP friction step, while increasing noise $S$ from 0.20–0.29 N·m (Map) to 0.48–0.76 N·m. Against stand-alone PID, MapPID matched $E_{RMS}$ in STEADY, cut it by 4.6 % in SLIP, and trailed by 10.9 % in WEAVE, while lowering $S$ across all three scenarios (by 8.9 %, 1.6 %, and 15.1 %). Under full five-passenger load and ±25 % or ±50 % shifts in $t_0$ and $e_c$, these rankings changed little: Map broke past 10 % cornering error once $t_0$ or $e_c$ increased by 25 %, while PID and MapPID stayed within 0.70 % across holds up to 0.25 g (Section 4.8).
+
+Fifth, on model validation against public road recordings of a Volkswagen Golf VII (Section 5.1), results between 20 and 100 km/h and 0.1 to 0.4 g support the coupled tire and single-track body structure. Across four file splits, lateral-acceleration RMS error spanned 0.025 to 0.029 g with independently identified tire stiffness and 0.044 to 0.051 g under the default thesis parameters (yaw-rate NRMSE 8 to 12 %), while a purely kinematic model without tire slip gave a much larger error (67.5 % against 20.6 % NRMSE on $a_y$). Identified Golf cornering stiffnesses were only 40 % and 47 % of the thesis values, however, showing that the simulation parameter set does not represent that specific car.
+
+Sixth, on embedded microcontroller verification (Section 5.2), hand-coded C implementations of all three controllers ran inside a 1 ms periodic interrupt on an STM32F411 coupled in real time to the simulated plant, sensors, and motor. Across 15 runs (1 501 408 interrupts), zero deadlines were missed and worst compute-and-clip duration reached 15.1 µs (about 1.5 % of the 1 ms frame). On identical inputs, single-precision chip outputs matched double-precision reference commands within $1.4\times10^{-3}$ N·m. Under the test setup's 2.1 to 2.8 ms mean effective delay, $E_{RMS}$ rankings matched MIL in every run, while $S$ inverted between PID and MapPID in only one of three SLIP repeats where both sat roughly 1 % apart.
+
+On the modeled vehicle, a parallel PID branch added to an existing assist map keeps the torsion-bar torque much closer to the target than the map alone in all three scenarios, without estimating friction or changing the dry-road curves. Compared with stand-alone PID, MapPID lowers assist-torque noise but does not track better in every steering regime. Every controller conclusion applies strictly to one simulated vehicle driven by prescribed handwheel angles, whose parameters differ from the test car used in Section 5.1.
+
+6.2. Limitations
+
+Eight limitations qualify the findings of this thesis.
+
+First, every controller test relied on numerical simulation with a single composite parameter set drawn from literature or chosen by the author (Table 3.2), with no physical steering-bench or on-vehicle controller testing and embedded verification limited to PIL. Column dynamics target the C-EPS layout; although MapPID relies only on standard onboard signals (torsion-bar torque, vehicle speed [4, p. 12], and lateral acceleration) and could in principle adapt to rack-and-pinion EPS, every stage from plant modeling through assist mapping, torque limiting, and stability checks would require redesign and re-verification. Vehicle body equations capture only constant-speed, small-angle lateral and yaw motion, omitting load transfer, body roll, two-track geometry, and secondary Magic Formula effects (combined longitudinal slip under cornering braking or acceleration, camber, and straight-line pull), so the model holds only away from the handling limit and without strong longitudinal maneuvers. Tire shape factors are illustrative textbook values from [18], pneumatic trail was assumed without physical measurements, and column dry friction from [2] strongly affects Map (Sections 4.2.5 and 4.5). Smoothing factor $c=100$ s/rad in the $\tanh$ friction law was fixed without a sensitivity sweep despite setting the decay constant $cT_f/K$ on flat map regions, and true Coulomb stick–slip could leave permanent offsets where the model shows a slow decay. Because the reference Map lacks commercial ECU friction and damping compensation blocks, part of PID and MapPID's steady-cornering edge comes from integral friction cancellation.
+
+Second, handwheel angle is prescribed open-loop with no human driver model, so active driver compensation is not included. Because the JND band of [26] was measured on stationary subjects outside real cornering, it provides scale context only and cannot establish subjective steering-feel improvement from reduced torque error alone. Treating a static lateral-acceleration table as an instantaneous setpoint ties control performance to reference accuracy: real $a_y$ measurements suffer from road cross-slope, body roll, and sensor bias, none of which are modeled. Near the adhesion limit, holding torsion-bar torque tightly to measured lateral acceleration can also suppress the light-wheel warning that alerts drivers to impending tire slide (Sections 3.2.1 and 3.5.2).
+
+Third, the five Chapter 4 noise seeds evaluate noise repeatability solely on one fixed vehicle. Parametric sensitivity tested only three quantities varied individually (full five-passenger load with assumed seating coordinates, plus $t_0$ and $e_c$ at ±25 % and ±50 %, Section 4.8), with scan levels chosen in this work, not measured vehicle tolerances; tire stiffness, column friction, and inflation pressure were omitted for lack of published coupling data. Increasing load, $t_0$, or $e_c$ raised whole-scenario error for PID and MapPID alongside longer saturation against $T_{a,max}$ sized for the nominal car. Production deployment still requires calibrating the assist map, target torque table, and four PID gains separately for each vehicle platform (Section 3.5.3).
+
+Fourth, real-vehicle validation in Section 5.1 covers a narrow operating envelope: one car on a road assumed dry, with most data at low lateral acceleration (only 44 s above 0.2 g), leaving tire saturation and slippery roads (where over-assist is most evident) unvalidated. Identified Golf cornering stiffnesses equaled only 40 to 47 % of the thesis parameter set, and the controller comparison was not rerun at those low values. Column dynamics and road reaction torque $T_r$ (whose chosen $e_c$ and $t_0$ were examined only in simulation in Section 4.8) remain outside validation because the dataset logs no motor assist torque.
+
+Fifth, the speed-dependent assist ceiling $T_{a,max}(v)$ was derived from dry-road driving demand and not from the rating of a commercial EPS motor [24]. In STEADY, a single 9 to 10 s saturation event generated 81 % of total squared error for PID and MapPID (Section 4.4); although all three controllers share this clamp, whole-scenario metrics on saturating maneuvers depend heavily on how the ceiling is defined.
+
+Sixth, CALIB's fastest sinusoid has a 1 s period (1 Hz), excluding faster inputs such as WEAVE's 0.67 s (1.5 Hz) maneuver from gain selection (Section 4.6). Derivative time $T_d$ for both PID and MapPID landed near the 20 ms lower search boundary (Section 4.2.5), and several tuning settings (the 3 % tie band, the 10 % cornering threshold and the perturbation cap of 2) are choices of this thesis.
+
+Seventh, two dynamic effects have plausible explanations that were not isolated by experiment: the cause of the larger tracking error of MapPID against PID in WEAVE (Section 4.6) and the sharp torque spikes when dry-road friction returns suddenly (Section 4.5).
+
+Eighth, embedded real-time testing in Section 5.2 used one noise seed, one STM32 board, and one host computer. Bench serial transport and host stepping introduced a 2.1 to 2.8 ms mean effective delay (peak 6 ms), restricting conclusions to that latency range. The chip ran solely the assist task with no concurrent ECU workload while vehicle, sensors, and motor stayed in Simulink, so the verification stays at the PIL level, without HIL or physical steering hardware.
+
+6.3. Future work
+
+Five research directions follow from these findings and limitations.
+
+First, complete plant validation and advance the test rig from PIL to hardware-in-the-loop. The immediate successor to Section 5.2 is joint experimental identification of column friction, pneumatic trail, and tire stiffness on a single physical car, followed by HIL deployment of MapPID with real sensors, an assist motor, and an in-vehicle bus. Both steps have established precedents: [2] identified column parameters on a real car, and [8, Section 5] built an HIL bench for target-torque tracking. Collecting datasets that log assist torque alongside low-friction maneuvers would allow validating the column, saturated tire dynamics, and physical reaction torque left open in Section 5.1.
+
+Second, integrate a closed-loop driver model to quantify how much driver corrective effort drops under abrupt friction transitions. Prior literature offers concrete foundations: [4, Chapter 4] formulated a neuromuscular arm model coupled to the handwheel, and [4, Section 5.4] grouped drivers into four age-and-sex categories for assist-characteristic calibration.
+
+Third, isolate why MapPID trails stand-alone PID during rapid continuous steering in WEAVE (Section 4.6). A targeted ablation disabling MapPID's map path ($M=0$) across the same five seeds would separate gain-set differences from map–PID interaction. If lower PID gains dominate the lag, CALIB in Section 4.2 should be augmented with sinusoidal excitations shorter than 1 s.
+
+Fourth, add online gain adaptation to the PID branch to cope with changing payload and road friction. The current branch keeps four static gains, but [8, p. 163] kept the target torque tracked while the nominal rack force varied from 50 to 150 %, using adaptive sliding mode control. Reinforcement learning (RL), where an agent interacts with a simulated plant to learn a policy adjusting controller gains or a corrective signal to maximize cumulative reward [30, Section 1.1, p. 2], is one candidate; the nonlinear model and three evaluation scenarios developed in this thesis provide a ready training environment, provided Section 4.2.3 stability and acceptance guards prevent unsafe exploration.
+
+Fifth, test cross-platform generalization of the calibration workflow. Repeating Chapter 4's entire tuning pipeline across diverse vehicle classes (lightweight, heavy, and low-stiffness cars akin to the Golf VII) would map how strongly the four PID gains shift and whether controller rankings persist. Extending MapPID to rack-and-pinion EPS will require rebuilding column–rack inertia and compliance models for the rack-mounted motor position and re-running stability and gain optimization.
+
 LIST OF PUBLICATIONS
 
 @@L13b Vietnamese journals
@@ -156,6 +1319,94 @@ LIST OF PUBLICATIONS
 
 REFERENCES
 
+[1] Y. Li, Z. Yang, D. Zhai, J. He, and J. Fan, “Study on control strategy of electric power steering for commercial vehicle based on multi-map,” <i>World Electric Vehicle Journal</i>, vol. 14, no. 2, p. 33, 2023, doi: 10.3390/wevj14020033.
+[2] D. Lee, K.-S. Kim, and S. Kim, “Controller design of an electric power steering system,” <i>IEEE Transactions on Control Systems Technology</i>, vol. 26, no. 2, pp. 748–755, 2018, doi: 10.1109/TCST.2017.2679062.
+[3] X. Zhao, X. Shi, J. Chen, and X. Li, “Dynamic correction of the steering-characteristic curve and application to an EPS control system,” <i>International Journal of Automotive Technology</i>, vol. 12, no. 2, pp. 243–249, 2011, doi: 10.1007/s12239-011-0029-5.
+[4] N. Mehrabi, “Dynamics and model-based control of electric power steering systems,” Ph.D. dissertation, University of Waterloo, Canada, 2014.
+[5] JTEKT Corporation (Koyo brand), “Steering system,” product information (automotive aftermarket). [Online]. Available: https://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/ (accessed Dec. 9, 2026).
+[6] Samf4u, “EPAS power steering column,” photograph, Wikimedia Commons, Aug. 7, 2018, licensed CC BY-SA 4.0. [Online]. Available: https://commons.wikimedia.org/wiki/File:EPAS_power_steering_column.jpg
+[7] D. Lee, B. Jang, M. Han, and K.-S. Kim, “A new controller design method for an electric power steering system based on a target steering torque feedback controller,” <i>Control Engineering Practice</i>, vol. 106, p. 104658, 2021, doi: 10.1016/j.conengprac.2020.104658.
+[8] D. Lee, K. Yi, S. Chang, B. Lee, and B. Jang, “Robust steering-assist torque control of electric-power-assisted-steering systems for target steering wheel torque tracking,” <i>Mechatronics</i>, vol. 49, pp. 157–167, 2018, doi: 10.1016/j.mechatronics.2017.12.007.
+[9] Federal Highway Administration (FHWA), “How do weather events affect roads?” FHWA Road Weather Management Program; 2019–2023 averages analyzed by Athey Creek Consultants from NHTSA data. [Online]. Available: https://ops.fhwa.dot.gov/weather/roadimpact.htm (accessed Nov. 12, 2026).
+[10] L. Fan, B. Zhou, and H. Zheng, “A new control strategy for electric power steering on low friction roads,” <i>SAE International Journal of Passenger Cars - Mechanical Systems</i>, vol. 7, no. 3, pp. 972–980, 2014, doi: 10.4271/2014-01-0083.
+[11] Y. Li, J. Fan, J. He, Y. Nan, and Q. Feng, “Novel electric power steering control strategies of commercial vehicles considering adhesion coefficient,” <i>Advances in Mechanical Engineering</i>, vol. 12, no. 12, pp. 1–11, 2020, doi: 10.1177/1687814020983059.
+[12] X. Guan, Y.-N. Zhang, C.-G. Duan, W.-L. Yong, and P.-P. Lu, “Study on decomposition and calculation method of EPS assist characteristic curve,” <i>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</i>, vol. 235, pp. 2166–2175, 2021, doi: 10.1177/0954407020987062.
+[13] Q. Li and C. Xia, “Research of electric power steering system assistance characteristic based on the identification of the road,” in <i>Proceedings of ICCIA 2012</i>, 2012, pp. 402–405, doi: 10.2991/iccia.2012.97.
+[14] D. Saifia, M. Chadli, H. R. Karimi, and S. Labiod, “Fuzzy control for electric power steering system with assist motor current input constraints,” <i>Journal of the Franklin Institute</i>, vol. 352, no. 2, pp. 562–576, 2015, doi: 10.1016/j.jfranklin.2014.05.007.
+[15] H. Q. Nguyen, V. T. Vu, and O. Sename, “Combining adaptive neural-fuzzy inference system with field-oriented control strategy for electric power steering system in cars,” <i>Advances in Mechanical Engineering</i>, vol. 17, no. 9, 2025, doi: 10.1177/16878132251369152.
+[16] X. A. Ren and Z. X. Deng, “Research on ideal steering wheel effort characteristics of driver” (in Chinese), <i>China Mechanical Engineering</i>, vol. 25, no. 16, pp. 2261–2265, 2014, doi: 10.3969/j.issn.1004-132X.2014.16.022.
+[17] R. Rajamani, <i>Vehicle Dynamics and Control</i>, 2nd ed. Springer, 2012.
+[18] H. B. Pacejka, <i>Tyre and Vehicle Dynamics</i>, 2nd ed. Elsevier, 2006.
+[19] K. J. Åström and T. Hägglund, <i>PID Controllers: Theory, Design, and Tuning</i>, 2nd ed. Instrument Society of America, 1995.
+[20] Valeo, “Torque and/or angle sensors (steering wheel equipment),” product catalogue. [Online]. Available: https://www.valeo.com/en/catalogue/cda/torque-and-or-angle-sensors/ (accessed Nov. 12, 2026).
+[21] Bosch Motorsport, “Acceleration Sensor MM5.10,” datasheet (absolute resolution 0.01 g, −3 dB cutoff 15, 30 or 60 Hz). [Online]. Available: https://cdn.shopify.com/s/files/1/0057/7712/9587/files/Acceleration_Sensor_MM510_Datasheet.pdf (copy of the datasheet, accessed Nov. 12, 2026).
+[22] H. Ragab, S. Givigi, and A. Noureldin, “Automotive speed estimation: sensor types and error characteristics from OBD-II to ADAS,” arXiv:2501.00242, 2025.
+[23] F. N. Fritsch and R. E. Carlson, “Monotone piecewise cubic interpolation,” <i>SIAM Journal on Numerical Analysis</i>, vol. 17, no. 2, pp. 238–246, 1980, doi: 10.1137/0717021.
+[24] Nexteer Automotive, “High-Output EPS,” product page. [Online]. Available: https://www.nexteer.com/high-output-eps/ (accessed Nov. 12, 2026).
+[25] D. E. Seborg, T. F. Edgar, D. A. Mellichamp, and F. J. Doyle III, <i>Process Dynamics and Control</i>, 4th ed. John Wiley & Sons, 2017.
+[26] R. Deborne, S. Khouri Silva, and A. Kemeny, “Steering wheel torque rendering: Measure of driver discrimination capabilities,” SAE Technical Paper 2014-01-0447, 2014, doi: 10.4271/2014-01-0447.
+[27] JKK Research Center, Széchenyi István University, “jkk_dataset_03: measurements of a Volkswagen Golf VII Variant 1.4 TSI” (the page does not state a publication year). [Online]. Available: https://jkk-research.github.io/dataset/jkk_dataset_03/ (accessed Nov. 17, 2026).
+[28] auto-data.net, “Volkswagen Golf VII Variant 1.4 TSI (150 Hp) DSG,” technical specifications. [Online]. Available: https://www.auto-data.net/en/volkswagen-golf-vii-variant-1.4-tsi-150hp-dsg-23288 (accessed Nov. 18, 2026).
+[29] ADAC, “ADAC Autokatalog: VW Golf Variant 1.4 TSI BMT Highline DSG (7-Gang) (03/17–06/17),” general data. [Online]. Available: https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/vii-facelift/266279 (accessed Nov. 18, 2026).
+[30] R. S. Sutton and A. G. Barto, <i>Reinforcement Learning: An Introduction</i>, 2nd ed. (draft). MIT Press, 2015.
+
+APPENDIX A. SCORING WINDOWS
+
+A.1. Blocks of CALIB
+
+The CALIB scenario (Section 4.2.1) contains 68 scoring windows spread over nine speed blocks. Table A.1 gives, for each block, its start and end times, the cornering levels that have a static window (the last 1 s of the level) and an entry window (the first 2 s of the level), whether the block has a sine segment (two windows, for the 2 s and the 1 s period) and the number of windows. The 60 km/h block also carries two friction-change windows, each covering the 2 s after a change of $\mu=0.8\rightarrow0.35\rightarrow0.8$. The 31 windows of STEADY, SLIP and WEAVE (11, 12 and 8) are described in Table 4.4 and Section 4.3, and the full list of window times is in the make_cases function of the source code (Appendix B).
+
+@@W 19 9 9 23 22 18
+Table A.1: Blocks of CALIB and the scoring windows of each block.
+Speed block (km/h) | From (s) | To (s) | Cornering levels (g) | Sine segment (2 s and 1 s periods) | Windows
+20 | 2 | 8 | 0.10, 0.18 | no | 4
+30 | 11 | 20 | 0.10, 0.20, 0.30 | no | 6
+40 | 23 | 38 | 0.10, 0.20, 0.30 | yes | 8
+50 | 38 | 53 | 0.10, 0.20, 0.30 | yes | 8
+60 | 53 | 78 | 0.10, 0.20, 0.30 | yes | 10 (with friction changes)
+70 | 78 | 93 | 0.10, 0.20, 0.30 | yes | 8
+80 | 93 | 108 | 0.10, 0.20, 0.30 | yes | 8
+90 | 108 | 123 | 0.10, 0.20, 0.30 | yes | 8
+100 | 123 | 138 | 0.10, 0.20, 0.30 | yes | 8
+
+APPENDIX B. REPRODUCING THE RESULTS
+
+B.1. Structure of the source code
+
+The source code and the results of the thesis are kept in the same repository as the thesis text. The Model folder holds the MATLAB and Simulink models. Model/shared contains setup_paths.m, the only file that declares the code folders, together with the shared functions, the .json data files (vehicle parameters, target steering-torque table, sensors, motor and the parameters of each controller) and the Sim test framework, whose functions build the closed loop and generate, run and score the scenarios. Model/original contains the plant blocks Plant (steering column, tires and vehicle body), Ref (target steering torque and assist limit), Sensors, AssistLimit and Actuator, and the three controllers Map, PID and MapPID. Model/validation/RealData/script holds the functions and scripts of Section 5.1, which rewrite the tire and body equations as one MATLAB function, read the measurements, identify the stiffnesses, score the model and draw the figure.
+
+The PIL folder is a subproject for Section 5.2. PIL/c holds the C code of the three controllers and of the packets, shared by the host build and the firmware, and PIL/f411 is the STM32CubeIDE project of the microcontroller. PIL/matlab has the scripts that export the parameters, run the serial link and analyze the runs, PIL/models has the closed-loop models, and PIL/results has the results. The measurements of the data set used in Section 5.1 [27] are stored in the References folder of the private repository and are not redistributed with the thesis, so readers need to download them from the original source. The Result folder keeps the results of the runs: Result/Controllers/<controller>/ for each controller, Result/Compare/ for the comparisons and Result/Verification/ for the real-vehicle data. The tools folder has the Python and MATLAB scripts that produce the numbers and figures of the thesis, and Documents/Thesis holds the thesis source (the draft folder) and its figures.
+
+B.2. Running the code again
+
+The software is MATLAB R2023a with Simulink, Python 3 with the pandas and numpy libraries for the tables, and STM32CubeIDE for compiling the microcontroller code. Each MATLAB session starts with Model/shared/setup_paths.m. For a given controller, load_map, load_pid or load_mappid loads its parameters into the workspace, build_closed_loop generates the closed-loop model Model_<controller>, calib_run runs CALIB and scores $R$, $S$ and the cornering deviation, and run_cases(ctrl, seed, 'SSW', folder) runs STEADY, SLIP and WEAVE. Seeds 99990 to 99994 select the parameters, and seeds 99995 to 99999 score them. The friction checks of Sections 4.2.5 and 4.5 use run_friction_check (Map with $T_f=0$) in Model/shared/Sim/script, with results in Result/Compare/Friction. The numbers of Chapter 4 come from tools/make_ch5_numbers.py, which reads the csv files in Result (the file name follows an earlier chapter numbering).
+
+The comparison with the measurements of Section 5.1 runs with run_golf_b, which reads the data through load_jkk and calls identify_cum23 and sim_cum23 in Model/validation/RealData/script; test_sim_cum23 checks sim_cum23 against the Simulink blocks. The results are in Result/Verification/RealData/GolfB. The microcontroller runs of Section 5.2 are made in the PIL folder. After setup_pil, run_pil_ecu runs the real-time closed loop with the board and the CP2102 module connected (the host side uses pil_rt_mex, built with build_rt_mex), and analyze_pil_ecu compares every run with MIL without delay and with the measured delay; the results are in PIL/results/rt_ecu. When the C code changes, test_ctrl_ecu checks it against Simulink before the firmware is flashed again (wiring in PIL/docs/NoiDay.md). The figures come from the scripts make_fig_thesis_ch<n>.m, make_fig_thesis_ch3_diagrams.py, make_fig_thesis_ch4_resp.m, make_fig_thesis_5_1.m and make_fig_thesis_pil_ecu.m in tools. The selected parameters of the three controllers are stored in the design field of map.json, pid.json and mappid.json in Model/shared/data and are listed in Table 4.2.
+
+B.3. Details of the parameter search
+
+This section gives the details of Section 4.2.4. Table B.1 lists the bounds of the outer search.
+
+Table B.1: Bounds of the outer search. All coordinates are on a logarithmic scale.
+Controller | Variable | Lower bound | Upper bound
+Map | $K_{max}$ | 1 | 30
+Map | $g_{min}$ | $1/\sqrt{2}$ | 1
+PID and MapPID | $K_p$ | 0.01 | 30
+PID and MapPID | $T_i$ (s) | 0.002 | 10
+PID and MapPID | $T_d$ (s) | 0.020 | 0.796
+PID and MapPID | $N$ | 8 | 20
+
+The range of $N$ is taken from [19, p. 77] (8 to 20) and agrees with the usual filter constant $\alpha=1/N$ of 0.05 to 0.2 in [25, p. 129]. The lower bound $T_d=20$ ms keeps $\tau_f=T_d/N$ at or above one control period over the whole box (20 ms$/20=1$ ms), and the other bounds fix a finite region for the comparison. For Map, the coarse grid of the lead stage (3.22) covers $\tau_{1,in}$ from 2 to 200 ms and the ratio $\tau_{1,in}/\tau_{1,out}$ from 1.2 to 300, and that of the lag stage (3.23) covers $\tau_{2,in}$ from 8.33 to 125 ms and the ratio $\tau_{2,in}/\tau_{2,out}$ from 0.1 to 0.9. The local refinement may extend these ranges within $\tau_{1,out}\ge0.318$ ms and $\tau_{2,out}\le333$ ms. The lower bound of $\tau_{1,out}$ equals $\Delta t/\pi$: the pole of the lead stage must stay below the Nyquist frequency (the highest frequency that a 1 ms sampling period can represent), because above it the stage cannot be implemented at this period. The upper bound of $\tau_{2,out}$ limits how slow the lag stage can be and is a choice of this thesis.
+
+Each coordinate of Table B.1 is mapped to $[0,1]$ before the coarse-to-fine search. The coarse grid has 13 levels on each axis of Map (169 pairs) and four levels on each variable of PID and MapPID (256 combinations per controller). For PID and MapPID, the refinement starts from the design with the smallest product $RS$ among those that pass the structural check, the linear check and the local accuracy check. The fine grid places three values on each axis, with an initial step of 1/24 for Map and 1/6 for the two PID structures. It moves with every improvement and halves the step when the best point stays the same, and the search stops after six refinement layers or when the step falls below 0.02.
+
+The common pool contains every design simulated locally that passed the linear screening, including designs that miss the 10 % accuracy limit. In stage 1, the front found at the local seed is evaluated again on the five common seeds of Section 4.2.2. For each controller, $\sigma_R$ and $\sigma_S$ are the medians of the coefficient of variation (standard deviation divided by mean over the five seeds) of the points on this front. Stage 2 admits the other points unless some stage-1 point $f$ satisfies both $R_{0,f}(1+3\sigma_R)\le R_{0,p}$ and $S_{0,f}(1+3\sigma_S)\le S_{0,p}$ for the candidate $p$, where the index 0 marks values at the local seed. A candidate is therefore dropped without the five-seed run only when an existing point beats it on both metrics by a three-sigma margin that allows for the spread between noise seeds, and every stage-1 point enters the evaluated set. Table B.2 gives the number of candidates at each step and the number of points on the two final Pareto fronts. The accuracy column counts the points of the common-seed set that meet $e_{rel,max}\le10\%$ before the acceptance test removes any of them, so these points are not necessarily on the full front.
+
+Table B.2: Candidates found and the two final Pareto fronts. Every point on the fronts has passed the nonlinear acceptance test.
+Controller | Simulated locally | Common-seed set | Meeting the accuracy limit in the set | Safe front | Full front
+Map | 149 | 80 | 17 | 58 | 0
+PID | 184 | 134 | 99 | 44 | 31
+MapPID | 225 | 187 | 142 | 33 | 22
 
 CURRICULUM VITAE
 

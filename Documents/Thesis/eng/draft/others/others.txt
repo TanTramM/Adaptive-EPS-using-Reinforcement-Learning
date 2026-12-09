@@ -163,6 +163,66 @@ LIST OF PUBLICATIONS
 31 || auto-data.net, “Volkswagen Golf VII Variant 1.4 TSI (150 Hp) DSG,” technical specifications. [Online]. Available: https://www.auto-data.net/en/volkswagen-golf-vii-variant-1.4-tsi-150hp-dsg-23288 (accessed Nov. 18, 2026).
 32 || ADAC, “ADAC Autokatalog: VW Golf Variant 1.4 TSI BMT Highline DSG (7-Gang) (03/17–06/17),” general data. [Online]. Available: https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/vii-facelift/266279 (accessed Nov. 18, 2026).
 
+@@PART appA
+APPENDIX A. SCORING WINDOWS
+
+A.1. Blocks of CALIB
+
+The CALIB scenario (Section 4.2.1) contains 68 scoring windows spread over nine speed blocks. Table A.1 gives, for each block, its start and end times, the cornering levels that have a static window (the last 1 s of the level) and an entry window (the first 2 s of the level), whether the block has a sine segment (two windows, for the 2 s and the 1 s period) and the number of windows. The 60 km/h block also carries two friction-change windows, each covering the 2 s after a change of $\mu=0.8\rightarrow0.35\rightarrow0.8$. The 31 windows of STEADY, SLIP and WEAVE (11, 12 and 8) are described in Table 4.4 and Section 4.3, and the full list of window times is in the make_cases function of the source code (Appendix B).
+
+@@W 19 9 9 23 22 18
+Table A.1: Blocks of CALIB and the scoring windows of each block.
+Speed block (km/h) | From (s) | To (s) | Cornering levels (g) | Sine segment (2 s and 1 s periods) | Windows
+20 | 2 | 8 | 0.10, 0.18 | no | 4
+30 | 11 | 20 | 0.10, 0.20, 0.30 | no | 6
+40 | 23 | 38 | 0.10, 0.20, 0.30 | yes | 8
+50 | 38 | 53 | 0.10, 0.20, 0.30 | yes | 8
+60 | 53 | 78 | 0.10, 0.20, 0.30 | yes | 10 (with friction changes)
+70 | 78 | 93 | 0.10, 0.20, 0.30 | yes | 8
+80 | 93 | 108 | 0.10, 0.20, 0.30 | yes | 8
+90 | 108 | 123 | 0.10, 0.20, 0.30 | yes | 8
+100 | 123 | 138 | 0.10, 0.20, 0.30 | yes | 8
+
+@@PART appB
+APPENDIX B. REPRODUCING THE RESULTS
+
+B.1. Structure of the source code
+
+The source code and the results of the thesis are kept in the same repository as the thesis text. The Model folder holds the MATLAB and Simulink models. Model/shared contains setup_paths.m, the only file that declares the code folders, together with the shared functions, the .json data files (vehicle parameters, target steering-torque table, sensors, motor and the parameters of each controller) and the Sim test framework, whose functions build the closed loop and generate, run and score the scenarios. Model/original contains the plant blocks Plant (steering column, tires and vehicle body), Ref (target steering torque and assist limit), Sensors, AssistLimit and Actuator, and the three controllers Map, PID and MapPID. Model/validation/RealData/script holds the functions and scripts of Section 5.1, which rewrite the tire and body equations as one MATLAB function, read the measurements, identify the stiffnesses, score the model and draw the figure.
+
+The PIL folder is a subproject for Section 5.2. PIL/c holds the C code of the three controllers and of the packets, shared by the host build and the firmware, and PIL/f411 is the STM32CubeIDE project of the microcontroller. PIL/matlab has the scripts that export the parameters, run the serial link and analyze the runs, PIL/models has the closed-loop models, and PIL/results has the results. The measurements of the data set used in Section 5.1 [29] are stored in the References folder of the private repository and are not redistributed with the thesis, so readers need to download them from the original source. The Result folder keeps the results of the runs: Result/Controllers/<controller>/ for each controller, Result/Compare/ for the comparisons and Result/Verification/ for the real-vehicle data. The tools folder has the Python and MATLAB scripts that produce the numbers and figures of the thesis, and Documents/Thesis holds the thesis source (the draft folder) and its figures.
+
+B.2. Running the code again
+
+The software is MATLAB R2023a with Simulink, Python 3 with the pandas and numpy libraries for the tables, and STM32CubeIDE for compiling the microcontroller code. Each MATLAB session starts with Model/shared/setup_paths.m. For a given controller, load_map, load_pid or load_mappid loads its parameters into the workspace, build_closed_loop generates the closed-loop model Model_<controller>, calib_run runs CALIB and scores $R$, $S$ and the cornering deviation, and run_cases(ctrl, seed, 'SSW', folder) runs STEADY, SLIP and WEAVE. Seeds 99990 to 99994 select the parameters, and seeds 99995 to 99999 score them. The friction checks of Sections 4.2.5 and 4.5 use run_friction_check (Map with $T_f=0$) in Model/shared/Sim/script, with results in Result/Compare/Friction. The numbers of Chapter 4 come from tools/make_ch5_numbers.py, which reads the csv files in Result (the file name follows an earlier chapter numbering).
+
+The comparison with the measurements of Section 5.1 runs with run_golf_b, which reads the data through load_jkk and calls identify_cum23 and sim_cum23 in Model/validation/RealData/script; test_sim_cum23 checks sim_cum23 against the Simulink blocks. The results are in Result/Verification/RealData/GolfB. The microcontroller runs of Section 5.2 are made in the PIL folder. After setup_pil, run_pil_ecu runs the real-time closed loop with the board and the CP2102 module connected (the host side uses pil_rt_mex, built with build_rt_mex), and analyze_pil_ecu compares every run with MIL without delay and with the measured delay; the results are in PIL/results/rt_ecu. When the C code changes, test_ctrl_ecu checks it against Simulink before the firmware is flashed again (wiring in PIL/docs/NoiDay.md). The figures come from the scripts make_fig_thesis_ch<n>.m, make_fig_thesis_ch3_diagrams.py, make_fig_thesis_ch4_resp.m, make_fig_thesis_5_1.m and make_fig_thesis_pil_ecu.m in tools. The selected parameters of the three controllers are stored in the design field of map.json, pid.json and mappid.json in Model/shared/data and are listed in Table 4.2.
+
+B.3. Details of the parameter search
+
+This section gives the details of Section 4.2.4. Table B.1 lists the bounds of the outer search.
+
+Table B.1: Bounds of the outer search. All coordinates are on a logarithmic scale.
+Controller | Variable | Lower bound | Upper bound
+Map | $K_{max}$ | 1 | 30
+Map | $g_{min}$ | $1/\sqrt{2}$ | 1
+PID and MapPID | $K_p$ | 0.01 | 30
+PID and MapPID | $T_i$ (s) | 0.002 | 10
+PID and MapPID | $T_d$ (s) | 0.020 | 0.796
+PID and MapPID | $N$ | 8 | 20
+
+The range of $N$ is taken from [24, p. 77] (8 to 20) and agrees with the usual filter constant $\alpha=1/N$ of 0.05 to 0.2 in [25, p. 129]. The lower bound $T_d=20$ ms keeps $\tau_f=T_d/N$ at or above one control period over the whole box (20 ms$/20=1$ ms), and the other bounds fix a finite region for the comparison. For Map, the coarse grid of the lead stage (3.22) covers $\tau_{1,in}$ from 2 to 200 ms and the ratio $\tau_{1,in}/\tau_{1,out}$ from 1.2 to 300, and that of the lag stage (3.23) covers $\tau_{2,in}$ from 8.33 to 125 ms and the ratio $\tau_{2,in}/\tau_{2,out}$ from 0.1 to 0.9. The local refinement may extend these ranges within $\tau_{1,out}\ge0.318$ ms and $\tau_{2,out}\le333$ ms. The lower bound of $\tau_{1,out}$ equals $\Delta t/\pi$: the pole of the lead stage must stay below the Nyquist frequency (the highest frequency that a 1 ms sampling period can represent), because above it the stage cannot be implemented at this period. The upper bound of $\tau_{2,out}$ limits how slow the lag stage can be and is a choice of this thesis.
+
+Each coordinate of Table B.1 is mapped to $[0,1]$ before the coarse-to-fine search. The coarse grid has 13 levels on each axis of Map (169 pairs) and four levels on each variable of PID and MapPID (256 combinations per controller). For PID and MapPID, the refinement starts from the design with the smallest product $RS$ among those that pass the structural check, the linear check and the local accuracy check. The fine grid places three values on each axis, with an initial step of 1/24 for Map and 1/6 for the two PID structures. It moves with every improvement and halves the step when the best point stays the same, and the search stops after six refinement layers or when the step falls below 0.02.
+
+The common pool contains every design simulated locally that passed the linear screening, including designs that miss the 10 % accuracy limit. In stage 1, the front found at the local seed is evaluated again on the five common seeds of Section 4.2.2. For each controller, $\sigma_R$ and $\sigma_S$ are the medians of the coefficient of variation (standard deviation divided by mean over the five seeds) of the points on this front. Stage 2 admits the other points unless some stage-1 point $f$ satisfies both $R_{0,f}(1+3\sigma_R)\le R_{0,p}$ and $S_{0,f}(1+3\sigma_S)\le S_{0,p}$ for the candidate $p$, where the index 0 marks values at the local seed. A candidate is therefore dropped without the five-seed run only when an existing point beats it on both metrics by a three-sigma margin that allows for the spread between noise seeds, and every stage-1 point enters the evaluated set. Table B.2 gives the number of candidates at each step and the number of points on the two final Pareto fronts. The accuracy column counts the points of the common-seed set that meet $e_{rel,max}\le10\%$ before the acceptance test removes any of them, so these points are not necessarily on the full front.
+
+Table B.2: Candidates found and the two final Pareto fronts. Every point on the fronts has passed the nonlinear acceptance test.
+Controller | Simulated locally | Common-seed set | Meeting the accuracy limit in the set | Safe front | Full front
+Map | 149 | 80 | 17 | 58 | 0
+PID | 184 | 134 | 99 | 44 | 31
+MapPID | 225 | 187 | 142 | 33 | 22
+
 @@PART bio
 CURRICULUM VITAE
 

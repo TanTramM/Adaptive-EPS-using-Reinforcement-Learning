@@ -1,0 +1,178 @@
+CHAPTER 2. THEORETICAL BACKGROUND
+
+2.1. Structure of a column-type electric power steering system
+
+A column-type electric power steering (C-EPS) unit combines three sensors (vehicle speed, torque, and steering angle), an electronic control unit (ECU), and an electric assist motor [3]. Mechanically, the steering wheel mounts to the upper shaft, which couples to the lower shaft via an elastic torsion bar. By sensing the angular twist across this bar, the torque sensor measures the torsion-bar torque $T_s$ exerted by the driver. Through a reduction gear, the electric motor injects the assist torque $T_a$ onto the lower shaft [3], while the rack-and-pinion gear transmits motion to the steered front wheels and reflects road resistance back to the lower shaft as the reaction torque $T_r$.
+
+For dynamic modeling, Lee et al. [2, Section II.A] partition the C-EPS into four mechanical bodies: the steering wheel, the steering column, the assist motor, and the rack. The handwheel connects to the column across the torque sensor housing the torsion bar, the motor drives the column through a worm gear, and the column meshes with the rack via a pinion. This reduced mechanical layout is specific to the column configuration. Relocating the motor to the pinion or directly onto the rack (Section 1.1.1) changes how equivalent inertia, friction, and compliance distribute between the motor and the handwheel. Section 2.6 addresses the assist map that converts torsion-bar torque and vehicle speed into commanded assist torque inside the ECU.
+
+2.2. Dynamics of the steering column
+
+Starting from the four-body representation, Lee et al. [2] formulated Newton's second law for each element (Eqs. (1) to (4) of [2]). Because gear ratios link motor and rack displacements proportionally to the column angle (Eq. (5) of [2]), the column, motor, and rack collapse into a single equivalent inertia on the lower shaft (Eqs. (6) and (7) of [2]), joined to the steering wheel through the torsion bar. Written in the notation of this thesis, the lower-shaft equation of motion and the torsion-bar torque relation read [2, Eqs. (6) and (8)]:
+
+(2.1)  J_col*theta2_ddot + C_col*theta2_dot + K*(theta2 - theta1) = T_a - T_r
+[ J_{col}\ddot\theta_2+C_{col}\dot\theta_2+K\paren{\theta_2-\theta_1}=T_a-T_r ]
+
+(2.2)  T_s = K*(theta1 - theta2)
+[ T_s=K\paren{\theta_1-\theta_2} ]
+
+where $\theta_1$ denotes the steering-wheel angle, $\theta_2$ the lower-shaft angle, and $K$ the torsion-bar stiffness. The lumped inertia $J_{col}$ and viscous damping coefficient $C_{col}$ match $J_2$ and $C_2$ in [2], while the equivalent assist torque $T_a$ and road reaction torque $T_r$ correspond to $\tau_a$ and $\tau_l$. Inserting (2.2) into (2.1) rearranges the motion equation into $J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2$, showing directly that driver torque and motor assist act together to overcome road resistance and viscous column damping.
+
+Although Eq. (6) of [2] omits dry friction, the authors include Coulomb friction at both the motor–column drive and the rack–pinion mesh in their simulations to match physical steering behavior more closely [2, Section IV.A]. In those moving-vehicle simulations, road reaction torque is modeled as proportional to column angle [2, Eq. (32)], leaving variations in tire–road friction unrepresented. Section 2.3 introduces the tire formulation needed to incorporate the friction coefficient.
+
+Because the electric motor responds with finite bandwidth, Lee et al. [2, Eq. (10)] represent the dynamic link from commanded assist torque $T_{a,ref}$ to actual assist torque $T_a$ as a first-order low-pass filter with cutoff frequency $\omega_m$:
+
+(2.3)  T_a(s)/T_a,ref(s) = omega_m/(s + omega_m)
+[ \frac{T_a(s)}{T_{a,ref}(s)}=\frac{\omega_m}{s+\omega_m} ]
+
+2.3. Tire model and road reaction torque
+
+Road reaction torque $T_r$ carries tire–road contact conditions back to the steering column. It arises from the front-axle lateral tire force acting at an effective lever arm relative to the kingpin steering axis.
+
+2.3.1. Slip angles and static wheel loads
+
+In the road plane, three kinematic and force variables define the front wheel: the wheel steering angle $\delta_f$ between the vehicle longitudinal axis $x$ and the wheel plane, the front slip angle $\alpha_f$ between the wheel velocity vector $v_f$ and the wheel plane, and the lateral tire force $F_{yf}$ acting normal to the wheel plane. Representing the entire mechanical linkage from lower shaft to road wheel by a single steering ratio $n_{st}$ gives:
+
+(2.4)  delta_f = theta2/n_st
+[ \delta_f=\frac{\theta_2}{n_{st}} ]
+
+Following Rajamani [16, Eqs. (2.23) and (2.24), pp. 28-29], the front slip angle equals the wheel steering angle minus the angle of the velocity vector at the front axle, while the unsteered rear axle has a slip angle equal to the negative of its velocity-vector angle. Under small-angle approximations [16, Eqs. (2.29) and (2.30), p. 30], written using the body sideslip angle $\beta=V_y/v$ (with longitudinal speed $v$ and lateral speed $V_y$) and yaw rate $\gamma$, the front and rear slip angles become:
+
+(2.5)  alpha_f = delta_f - beta - l_f*gamma/v
+[ \alpha_f=\delta_f-\beta-\frac{l_f\gamma}{v} ]
+
+(2.6)  alpha_r = -beta + l_r*gamma/v
+[ \alpha_r=-\beta+\frac{l_r\gamma}{v} ]
+
+where $l_f$ and $l_r$ are the horizontal distances from the center of gravity to the front and rear axles. Neglecting longitudinal and lateral load transfer, static moment equilibrium about each axle's contact point determines the normal axle loads:
+
+(2.7)  F_zf = m*g*l_r/(l_f + l_r)
+[ F_{zf}=mg\,\frac{l_r}{l_f+l_r} ]
+
+(2.8)  F_zr = m*g*l_f/(l_f + l_r)
+[ F_{zr}=mg\,\frac{l_f}{l_f+l_r} ]
+
+where $m$ is total vehicle mass and $g$ is gravitational acceleration.
+
+2.3.2. Lateral force from the Magic Formula
+
+At small slip angles, tire lateral force scales nearly linearly with slip angle [16]. As slip grows, the force bends over toward a saturation ceiling governed by road friction and vertical load. Pacejka's semi-empirical Magic Formula captures both the linear and saturated regimes in one smooth sine-of-arctangent expression. For pure lateral slip at nominal vertical load $F_z$, Eqs. (4.6) to (4.8) of [17, p. 161] state:
+
+(2.9)  F_y = D*sin(C*atan(B*alpha - E*(B*alpha - atan(B*alpha))))
+[ F_y=D\sin\brack{C\arctan\paren{B\alpha-E\paren{B\alpha-\arctan\paren{B\alpha}}}} ]
+
+(2.10)  D = mu*F_z,  B = C_alpha/(C*D)
+[ D=\mu F_z,\qquad B=\frac{C_\alpha}{C\,D} ]
+
+In these equations, $\alpha$ is the slip angle and $\mu$ is the tire–road friction coefficient; $C_\alpha$ represents cornering stiffness (the initial slope at the origin), $D$ is the peak lateral force, and $B$, $C$, and $E$ are the stiffness, shape, and curvature factors. Because $D$ scales directly with $\mu$ while $B$ places $D$ in the denominator, the product $BCD$ stays equal to $C_\alpha$. The initial slope therefore does not change with friction, and only the peak lateral force scales down with $\mu$, forcing the tire into saturation at a much smaller slip angle on slippery pavement. The full formulation in [17] extends this expression to origin shifts, load sensitivity, camber angle, and combined longitudinal–lateral slip.
+
+2.3.3. Pneumatic trail and effective lever arm
+
+Two distances compose the lever arm through which the front lateral force creates torque about the steering axis. The mechanical trail $e_c$ stems from kingpin caster geometry and is treated as fixed. The pneumatic trail $t_p$ measures the offset from the center of the contact patch to the point of action of the resultant lateral force and shrinks as sliding spreads across the patch. Li et al. [1, Eqs. (3) and (4)] model self-aligning torque as the lateral force multiplied by the total trail, with pneumatic trail decaying linearly in $\tan\alpha$. Mapping their notation to this thesis, $e_c$ matches $e_m$, the zero-slip pneumatic trail $t_0$ matches $e_{p0}$, cornering stiffness $C_\alpha$ matches $k_\alpha$, and vertical load $F_z$ matches $W$ in [1]:
+
+(2.11)  T_z = F_y*(e_c + t_p)
+[ T_z=F_y\paren{e_c+t_p} ]
+
+(2.12)  t_p = t_0 - sgn(alpha)*t_0*C_alpha*tan(alpha)/(3*mu*F_z)
+[ t_p=t_0-\operatorname{sgn}(\alpha)\,\frac{t_0\,C_\alpha\tan\alpha}{3\mu F_z} ]
+
+As (2.12) shows, pneumatic trail declines with increasing slip angle and collapses more rapidly as $\mu$ drops, reaching zero at the full-sliding threshold $\abs{\tan\alpha}=3\mu F_z/C_\alpha$. Because the lever arm shortens before lateral force peaks, self-aligning torque starts dropping even earlier than $F_y$ [17].
+
+Past the full-sliding angle, (2.12) would return an unphysical negative trail, so its domain stops at that threshold. In the brush tire model, full contact-patch sliding occurs at the exact same angle, beyond which both tire self-aligning torque and pneumatic trail vanish [17, Eqs. (3.9), (3.12a) and (3.13a), p. 98]. This thesis therefore sets $t_p=0$ beyond full sliding, leaving only the mechanical trail $e_c$, which matches the clamp written in (3.2) of Section 3.1.2.
+
+2.3.4. Road reaction torque
+
+The front-axle self-aligning torque $T_z$, given by (2.11) with front lateral force $F_{yf}$, passes back from the wheel steering axis to the lower shaft through the rack-and-pinion gear. Tilting the steering axis backward by the caster angle creates the mechanical offset $e_c$. Neglecting internal mesh losses, power balance relates the equivalent column reaction torque to the wheel self-aligning torque via the steering ratio:
+
+(2.13)  T_r = T_z/n_st = F_yf*(e_c + t_p)/n_st
+[ T_r=\frac{T_z}{n_{st}}=\frac{F_{yf}\paren{e_c+t_p}}{n_{st}} ]
+
+Notice that $\mu$ enters (2.13) twice: lower friction lowers the lateral-force ceiling in (2.10) and accelerates pneumatic-trail collapse in (2.12). That twofold mechanism transmits road-grip loss directly to the steering column and explains the steep drop in steering resistance on slippery roads introduced in Section 1.2.
+
+2.4. Single-track lateral dynamics model
+
+The single-track (bicycle) model collapses the left and right wheels of each axle into one equivalent wheel along the vehicle centerline, leaving two degrees of freedom: lateral translation and yaw rotation. Standard assumptions include a level road, negligible roll and load transfer, constant longitudinal speed $v$, and small angles. Lateral force balance and yaw moment balance about the center of gravity produce [16, Eqs. (2.19) to (2.22), pp. 27-28]:
+
+(2.14)  m*a_y = F_yf + F_yr
+[ ma_y=F_{yf}+F_{yr} ]
+
+(2.15)  a_y = v*(beta_dot + gamma)
+[ a_y=v\paren{\dot\beta+\gamma} ]
+
+(2.16)  I_z*gamma_dot = l_f*F_yf - l_r*F_yr
+[ I_z\dot\gamma=l_fF_{yf}-l_rF_{yr} ]
+
+In (2.14) to (2.16), $a_y$ is inertial lateral acceleration (combining body-axis lateral acceleration and centripetal acceleration through (2.15)) and $I_z$ is yaw moment of inertia about the vertical axis. Axle forces $F_{yf}$ and $F_{yr}$ depend on the slip angles in (2.5) and (2.6). The linear approximation $F_{yi}=2C_{t,i}\alpha_i$, where $C_{t,i}$ is the cornering stiffness of one tire on axle $i$ [16, Eqs. (2.25) and (2.26)], holds only at small slip angles; capturing tire saturation on low-friction roads requires replacing it with a nonlinear law such as the Magic Formula (2.9).
+
+2.5. Target steering torque of the driver
+
+Preferred steering effort varies systematically with driving state. Li and Xia [13, Table 4] present a table of mean ideal steering-wheel torque over vehicle speed and lateral acceleration, reproduced in Table 2.1. As noted in [13], these reference values were proposed by several research groups on the basis of many experiments. Under this framework, the required EPS assist torque equals the unassisted steering-wheel torque minus the ideal torque [13, p. 404].
+
+Table 2.1: Ideal steering-wheel torque preferred by drivers (N·m), taken from Table 4 of [13].
+Lateral acceleration | 20 km/h | 40 km/h | 60 km/h | 80 km/h | 100 km/h
+0.1 g | 1.0 | 1.7 | 2.1 | 2.3 | 2.6
+0.2 g | 1.5 | 2.0 | 2.4 | 2.8 | 3.0
+0.3 g | 1.6 | 2.3 | 2.8 | 3.1 | 3.3
+0.4 g | 1.8 | 2.4 | 2.9 | 3.3 | 3.4
+
+The trend in Table 2.1 agrees with on-road measurements across three real cars reported by Ren and Deng [18]: at fixed speed, preferred torque climbs with lateral acceleration at a tapering slope, while at fixed lateral acceleration it rises nearly proportionally with speed. Speed-and-acceleration lookup tables are not the only way to define a steering-feel reference; the torque-feedback studies in Section 1.3.3 construct target steering torque from benchmark vehicles praised for steering feel [8] or directly from rack force [7].
+
+2.6. Assist map and lead–lag compensator
+
+In a conventional EPS controller, the assist map acts as a static mapping from measured torsion-bar torque to motor assist torque, scheduled by vehicle speed [2, Section III.A]. Lee et al. [2, Eq. (15)] define a piecewise-linear map with a central dead zone, written for positive torsion-bar torque as:
+
+(2.17)  T_a* = 0 for 0 <= T_s <= T_s0,  T_a* = K_v(v)*(T_s - T_s0) for T_s > T_s0
+[ T_a^{*}=\begin{cases}0, & 0\le T_s\le T_{s0}\\ K_v(v)\paren{T_s-T_{s0}}, & T_s>T_{s0}\end{cases} ]
+
+where $T_a^{*}$ is pre-compensator assist torque, $T_{s0}$ is the dead-zone threshold, and $K_v(v)$ is the speed-dependent assist slope. Decreasing $K_v(v)$ as speed climbs delivers strong assist during parking and firmer steering at highway speed [2], while the dead zone prevents overly sensitive responses to tiny handwheel torques, particularly at high speed [2, Section III.A]. Production vehicles typically employ smoother characteristic curves [2] that are tuned by experiments on the real car [8].
+
+Within the closed loop, map slope functions as the feedback gain on torsion-bar torque. Raising this slope erodes stability margins and magnifies sensor noise, making a stabilizing compensator essential [2, Sections I and III]. Lee et al. [2] evaluate stability with two criteria: first, linearizing the map at its maximum slope must preserve positive open-loop gain and phase margins [2, Section III.B]; second, accounting for the full nonlinear gain range between $0$ and the maximum slope, the closed loop must satisfy the small-gain condition [2, Section III.C].
+
+Placed in series after the map, the stabilizing compensator cascades one or more first-order sections, each taking the form [2, Eq. (16)]:
+
+(2.18)  G_i(s) = (s/z_i + 1)/(s/p_i + 1)
+[ G_i(s)=\frac{s/z_i+1}{s/p_i+1} ]
+
+where $z_i$ and $p_i$ denote the zero and pole of section $i$. Choosing $p_i>z_i$ creates phase lead that adds phase margin, while setting $p_i<z_i$ introduces phase lag that attenuates high-frequency gain and curbs noise amplification [2, Section III.A]. Lee et al. [2, Section III.D] designed their compensator at standstill, the worst stability case where map slope peaks, targeting a phase margin above 45°. Locating the lag section below the lead-section frequency band keeps it from weakening the phase lead, yet holding it above the driver's steering bandwidth avoids distorting steering feel.
+
+2.7. PID controller
+
+2.7.1. Basic structure
+
+The proportional–integral–derivative (PID) controller remains the standard feedback law across industrial control [24, p. 59]. In its textbook form, the control command $u$ acts on the tracking error $e=y_{sp}-y$ between setpoint $y_{sp}$ and measured output $y$ [24, Eq. (3.9), p. 64]:
+
+(2.19)  u(t) = K_p*[ e(t) + (1/T_i)*INT_0^t e(tau) dtau + T_d*de(t)/dt ]
+[ u(t)=K_p\brack{e(t)+\frac{1}{T_i}\int_0^t e(\tau)\,d\tau+T_d\,\frac{de(t)}{dt}} ]
+
+where $K_p$ is proportional gain (denoted $K$ in [24]), $T_i$ is integral time, and $T_d$ is derivative time. The equivalent parallel representation uses $K_i=K_p/T_i$ and $K_d=K_pT_d$ [24, Eq. (3.18)].
+
+Each term has a distinct function. Proportional control responds immediately to the present error, though alone it leaves a steady-state offset inversely proportional to one plus the loop gain [24, Eq. (3.8)]. Integral control eliminates steady-state error because the control signal cannot settle to a constant value while error stays nonzero [24, p. 67]. Derivative control anticipates error trends and improves stability provided $T_d$ is not excessive [24, p. 69].
+
+2.7.2. Modifications for practical implementation
+
+Real controllers rarely use the ideal expression (2.19) as written, because modified forms deliver better closed-loop behavior [24, p. 70]. This thesis adopts three standard modifications.
+
+<b>Setpoint weighting:</b> In the textbook law (2.19), error differentiation splits into $\dot{e}=\dot{y}_{sp}-\dot{y}$. Whenever the setpoint jumps in steps, $\dot{y}_{sp}$ becomes huge and triggers a sharp spike in the control output, an effect known as derivative kick [24, p. 74]. Applying independent setpoint weights to the proportional and derivative terms avoids this spike [24, Eqs. (3.19) to (3.21), p. 73]:
+
+(2.20)  e_P = b*y_sp - y,  e_D = c*y_sp - y
+[ e_P=b\,y_{sp}-y,\qquad e_D=c\,y_{sp}-y ]
+
+The integral path keeps the unweighted error $e=y_{sp}-y$ so zero steady-state error is preserved [24, p. 74]. Adjusting $b$ and $c$ alters only setpoint tracking while leaving load-disturbance and measurement-noise rejection untouched [24, p. 74]. Setting $c=0$ collapses the derivative input in (2.20) to $e_D=-y$, differentiating only the measured output $-y$ instead of the full error; abrupt setpoint jumps no longer pass through the derivative channel, preventing large command transients. The choice $b=1$, $c=0$ is sometimes called PI-D [24, p. 74]. Section 3.4.2 examines why $c=0$ is needed in the EPS problem, where those abrupt changes come from the quantization steps of the signal that generates the target steering torque.
+
+<b>Limiting the derivative gain:</b> Even after $c=0$ removes setpoint jumps from the derivative path, high-frequency noise in $y$ would still be amplified without bound by pure differentiation. Filtering the derivative output $u_D$ through a first-order lag with time constant $T_d/N$ (shown for $c=0$, i.e., $e_D=-y$) resolves this [24, Eq. (3.22), p. 76]:
+
+(2.21)  u_D + (T_d/N)*du_D/dt = -K_p*T_d*dy/dt
+[ u_D+\frac{T_d}{N}\,\frac{du_D}{dt}=-K_pT_d\,\frac{dy}{dt} ]
+
+This filter limits high-frequency derivative gain to $K_pN$, with $N$ typically chosen between 8 and 20 [24, p. 77].
+
+<b>Anti-windup:</b> Once an actuator hits its saturation ceiling, an unmodified integrator keeps accumulating error and winds up to an excessive value, causing a poor transient when the system leaves saturation [24, pp. 80-81]. Back-calculation counters this by feeding the difference between the actual actuator output $u_a$ and the commanded signal $u$ back into the integrator [24, pp. 83-85]:
+
+(2.22)  u_I(t) = INT_0^t [ (K_p/T_i)*e(tau) + (u_a(tau) - u(tau))/T_t ] dtau
+[ u_I(t)=\int_0^t\brack{\frac{K_p}{T_i}\,e(\tau)+\frac{u_a(\tau)-u(\tau)}{T_t}}d\tau ]
+
+where $T_t$ is the tracking time constant. Inside the linear actuator range, $u_a=u$ and the feedback correction vanishes. Typically, $T_t$ sits between $T_d$ and $T_i$, and a common rule of thumb sets $T_t=\sqrt{T_iT_d}$ [24, p. 85].
+
+2.8. Chapter summary
+
+This chapter established the theoretical foundations for the thesis. On the plant side, lumped column dynamics and a first-order assist motor connect to the Magic Formula tire law, a friction-dependent pneumatic trail, and the single-track lateral model, completing the force-transmission loop from steering-wheel angle to road reaction torque. On the control side, the preferred steering-torque table provides a feel reference, while assist-map theory with lead–lag compensation and practical PID modifications supply the tools for controller synthesis. Chapter 3 builds on these elements to assemble the full coupled model, specify simulation parameters, and design the Map, PID, and MapPID controllers.

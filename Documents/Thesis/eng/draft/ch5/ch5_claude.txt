@@ -1,0 +1,148 @@
+CHAPTER 5. EXPERIMENTAL VERIFICATION
+
+5.1. Validation of the model with measurements from a real vehicle
+
+5.1.1. Measurements from a Volkswagen Golf VII
+
+Every controller result in Chapter 4 comes from the simulation model of this thesis. This section checks whether the tire and vehicle-body equations of Section 3.1.2 describe the lateral motion of a real car closely enough (model validation). The reference data are the public measurements of the Vehicle Industry Research Center (JKK) at Széchenyi István University [29]. They record normal driving on dry roads with a Volkswagen Golf VII Variant 1.4 TSI, but they come without the technical specification of the car. Two parts of the plant structure cannot be checked against this data set. The first is the column dynamics (3.1), because the data contain the steering torque but not the assist torque, which is an input of the column. The second is the road reaction torque $T_r$ in (3.4). Its magnitude depends on the mechanical lever arm $e_c$ and the nominal pneumatic trail $t_0$, two parameters that the thesis had to choose itself because no measurements were available (Section 3.1.2).
+
+Only five files recorded at 100 Hz, from the first three drivers, contain a usable front wheel angle signal. The thesis splits them into two independent groups: three files reserved for identifying the cornering stiffness of the tires, and two files used only for scoring the comparison (Table 5.1).
+
+@@W 40 30 30
+Table 5.1: Part of the measurements used in the two groups of files, selected as described in Section 5.1.2.
+Characteristic | Three identification files | Two test files
+Duration (s) | 2 169 | 3 031
+Speed (km/h) | 20 to 100 | 20 to 100
+Largest $\abs{v\gamma}$ | 0.35 g | 0.40 g
+Largest road wheel angle (99 % of samples not above) | 10.8° (2.9°) | 8.1° (2.9°)
+Largest body slip angle of the model | 4.3° | 3.5°
+
+5.1.2. Comparison method
+
+The comparison is made in open loop. The model receives the same sequence of front wheel angle $\delta_f$ and speed $v$ that the real car experienced, and its two outputs, the lateral acceleration $a_y$ and the yaw rate $\gamma$, are compared directly with the measured signals. The equations for slip angles, static loads and tire lateral forces, (2.5) to (2.10), and the single-track body equations (3.5) to (3.7) were coded as an independent MATLAB function. This function gives the same results as the two Simulink blocks for the tires and the body. The shape factors of the Magic Formula stay at $C=1.3$ and $E=-1$ as in Table 3.2.
+
+Three model configurations process the same input sequence, which separates the role of the structure from that of the parameter set. The first uses the equations above with approximate parameters of the Golf, where the cornering stiffness of the two axles is identified in Section 5.1.3. The second keeps the same equations but takes the default parameter set of the thesis (Table 3.2), so it measures the distance between the parameter set in use and this particular car. The third is a purely kinematic model, $a_y=v^2\delta_f/L$ with $L=l_f+l_r$, which assumes that the wheels roll without slipping and ignores tire dynamics completely. It shows how necessary a tire model is.
+
+For preprocessing, the 100 Hz signals are reduced to 20 Hz by averaging each group of five consecutive samples, with no other filter. The slip angle expressions (2.5) and (2.6) divide by the speed $v$, so the records are cut only where $v<20$ km/h. Each continuous segment of at least 10 s is simulated in one piece from a zero initial state with the fourth-order Runge-Kutta method, using four substeps in every 50 ms period. Both identification and scoring discard the first 2 s of each segment to remove the start-up transient. They keep only samples with $v$ between 20 and 100 km/h and $\abs{v\gamma}\le0.4$ g, which matches the range of speed and lateral acceleration studied in the thesis. Samples in which the yaw rate channel reads $0$ while $\abs{v\delta_f/L}>0.05$ rad/s are treated as dropouts and removed. The yaw rate channel also reads exactly $0$ at tiny steering angles. These samples make up 9 to 26 % of the scored samples depending on the file, and all of them lie below 0.1 g, so they are kept.
+
+The difference between model and measurement is judged by two metrics: the RMS error $e_{RMS}$ (the square root of the mean squared difference between the two signals) and the normalized RMS error NRMSE (the ratio of $e_{RMS}$ to the RMS of the measurement), split by lateral acceleration band computed from $\abs{v\gamma}$. NRMSE tends to be large when the measured amplitude is small, and bands with a total duration below 60 s are for reference only. The results are reported as measured deviations, and no arbitrary pass threshold is set. By the small-angle condition of Section 3.1.2, the model is valid only while the road wheel angle and the body slip angle stay within 10°, and the two test files lie entirely inside this range (Table 5.1).
+
+5.1.3. Identification of the tire cornering stiffness
+
+The data set does not publish vehicle parameters. The mass $m=1380$ kg and the wheelbase $L=2.63$ m were therefore taken from the version closest to the JKK description [31], [32], with the driver and the measuring equipment added. The center of gravity position $l_f=0.45L$ and the moment of inertia $I_z=m\,l_f\,l_r$ are assumed, and the dry-road friction coefficient is set to $\mu=1$. On the three identification files, a least-squares algorithm finds three parameters together: the cornering stiffness of the front axle $C_{\alpha f}$, that of the rear axle $C_{\alpha r}$ and the zero offset $\delta_0$ of the road wheel angle sensor. The objective is the sum of squared errors of $a_y$ and $\gamma$, with each channel normalized by the RMS of its measurement. The offset is $\delta_0=-0.03$°. Because it is a systematic sensor error, the same value is also subtracted when the model runs with the parameter set of the thesis. Table 5.2 puts the two parameter sets side by side.
+
+@@W 34 33 33
+Table 5.2: The two parameter sets compared with the measurements.
+Parameter | Vehicle parameters (Golf) | Thesis parameters
+$m$ (kg) | 1380 | 1573
+$l_f$; $l_r$ (m) | 1.18; 1.45 (assumed) | 1.10; 1.58
+$I_z$ (kg·m²) | 2362 (assumed) | 2873
+$C_{\alpha f}$ (N/rad) | 64 300 (identified) | 160 000
+$C_{\alpha r}$ (N/rad) | 75 700 (identified) | 160 000
+$\mu$ | 1 | 1
+
+The identified stiffness is only 40 % (front) and 47 % (rear) of the value in the thesis parameter set. It should be read as the effective stiffness of the whole wheel and steering system, which may include the mechanical elasticity of the steering gear. In a sensitivity check, $m$ was varied by ±10 %, the ratio $l_f/L$ was moved from 0.40 to 0.50 and $I_z$ was varied by ±20 %, with a new identification each time. The stiffness changed accordingly, but the NRMSE in the pooled band moved by no more than 0.15 percentage points. The comparison error is therefore not sensitive to these geometric and inertial assumptions.
+
+5.1.4. Comparison results
+
+Table 5.3 gives the NRMSE of the three models on the two test files, separately for each lateral acceleration band.
+
+@@W 28 15 19 19 19
+Table 5.3: NRMSE (%) of $a_y$, with the NRMSE of $\gamma$ in brackets, on the two test files, by lateral acceleration band.
+Band | Duration (s) | Vehicle parameters | Thesis parameters | Kinematic
+below 0.1 g | 2 806 | 64.3 (40.5) | 69.8 (48.7) | 94.6 (76.3)
+0.1 to 0.2 g | 181 | 26.7 (12.5) | 44.7 (8.8) | 83.9 (23.9)
+0.2 to 0.3 g | 35 | 14.6 (10.9) | 25.0 (7.1) | 50.1 (19.1)
+0.3 to 0.4 g | 9 | 9.1 (12.1) | 22.1 (9.4) | 45.8 (25.7)
+pooled 0.1 to 0.4 g | 225 | 20.6 (11.9) | 35.2 (8.3) | 67.5 (22.5)
+
+In the pooled band of 0.1 to 0.4 g (Table 5.3), the model with the vehicle parameters has an $e_{RMS}$ of $a_y$ of 0.28 m/s² (0.029 g), which is an NRMSE of 20.6 % for $a_y$ and 11.9 % for $\gamma$. With the parameter set of the thesis, $e_{RMS}$ of $a_y$ rises to 0.48 m/s² (0.049 g), an NRMSE of 35.2 % for $a_y$ and 8.3 % for $\gamma$. The kinematic model is off by 67.5 % for $a_y$ and 22.5 % for $\gamma$, so the contribution of the tire slip angle cannot be neglected. The two bands above 0.2 g contain only 35 s and 9 s and are for reference. Below 0.1 g the NRMSE is high for all three models simply because the RMS of the measured $a_y$ there is only 0.31 m/s².
+
+To test how stable the result is against the way the data are split, identification and scoring were repeated on four different file splits: the main split above, two splits that swap the longest identification file with each test file in turn, and one split that identifies on a single file only. On each measured channel, the order of the two parameter sets did not change in any of the four splits.
+
+A linear regression through the origin on all samples of the 0.1 to 0.4 g band in the two test files explains the difference between the two channels. For the lateral acceleration $a_y$, the slope of the fit between model and measurement is 1.03 with the vehicle parameters and 1.18 with the thesis parameters, so the thesis parameter set predicts $a_y$ about 18 % above the measurement. For the yaw rate $\gamma$ the order is reversed, and the thesis parameters come closer, with a slope of 0.99 against 0.91. The reversal comes from an inconsistency between the two sensors of the car. In steady cornering theory gives $a_y=v\gamma$, but in all five files, within the 0.1 to 0.4 g band, the measured $a_y$ is only 0.77 to 0.82 times the measured product $v\gamma$ according to regression through the origin.
+
+Figure 5.1 shows the time response of the model with the vehicle parameters over a 30 s segment of a test file. The segment contains a long turn that peaks at 0.36 g, in a speed range from 37 to 79 km/h. The lateral acceleration of the model follows the measurement closely, with an RMS error of 0.20 m/s² over the whole segment.
+
+5.1.5. Remarks
+
+On dry roads, for speeds from 20 to 100 km/h and the pooled lateral acceleration band of 0.1 to 0.4 g, the RMS error of the lateral acceleration lies between 0.025 and 0.029 g in all four file splits when the tire stiffness is identified on independent data. It lies between 0.044 and 0.051 g when the parameter set of the thesis is kept (with an NRMSE of $\gamma$ from 8 to 12 %). The measurements therefore support the combined tire and single-track body model when the tire parameters fit the car. They also show that tire dynamics are needed, because the purely kinematic model has an error more than three times larger in the $a_y$ channel (67.5 % against 20.6 %).
+
+The default parameter set of the thesis has a cornering stiffness more than twice the value identified for the Golf VII. It predicts a lateral acceleration about 18 % above the measurement, so it does not represent the measured car. The thesis did not rerun the full comparison of the three controllers at such a low tire stiffness. On a real vehicle the assist map, the target torque table and the four parameters of the PID branch have to be calibrated for each vehicle model separately (Section 3.5.3).
+
+The validation also has limits. The measurements cover a single car on dry roads in the near-linear working region of the tires. The saturated part of the tire characteristic and low-friction road conditions, where excessive assist appears clearly, are therefore still unvalidated. The column equation and the reaction torque $T_r$ are likewise outside what the data can check.
+
+5.2. Running the controller on a microcontroller
+
+5.2.1. Test configuration
+
+The reliability of the plant model is one question. The other is that all results in Chapter 4 were produced on a computer as MIL (Model-In-the-Loop) simulations. On a real microcontroller, each control period must finish within a fixed time, the calculations move to the single-precision floating-point arithmetic of the chip, and the signals travel over a physical link with a delay. This section therefore checks three points: whether the microcontroller finishes each calculation step within the 1 ms period (Section 5.2.2), whether the command generated on the chip matches the computer simulation (Section 5.2.3), and whether the measured delay of the test setup changes the comparison of the three controllers in Chapter 4 (Section 5.2.4).
+
+The test is a real-time closed loop with the microcontroller in the loop, called RT (real time). The microcontroller computes the command on its own hardware timer, and the computer simulates the rest of the system following the real-time clock. The two sides exchange packets continuously and do not wait for each other at each step. The processor is real hardware while the plant remains a numerical model, so the thesis places this test in the PIL (Processor-In-the-Loop) category.
+
+On the test setup, the microcontroller plays the role of the assist control block in the electronic control unit (ECU) of the car. The chip computes the target steering torque, runs the Map, PID or MapPID algorithm, determines the assist limit $T_{a,max}(v)$ and clips the torque. For PID and MapPID, the integral anti-windup uses the command clipped on the chip itself. Everything else, including the vehicle and column plant, the sensor chain and the assist motor, is simulated on the computer (Figure 5.2).
+
+The C code for the microcontroller was written by hand from the difference equations that correspond to the Simulink blocks of Sections 3.3 to 3.5. The lookup tables and control gains are exported automatically from the parameter file of the model, which avoids transcription errors. The hardware is an STM32F411VET6 microcontroller (ARM Cortex-M4 core, 100 MHz clock) on an STM32F411E-Discovery board. It computes in 32-bit single precision, while Simulink uses 64-bit double precision. The computer talks to the chip through a USB-to-UART (Universal Asynchronous Receiver-Transmitter) converter based on a CP2102 chip, connected to pins PA2 and PA3. A second USB cable goes to the ST-LINK programmer on the board, which supplies power and loads the program (Figure 5.3).
+
+Data flow in both directions follows the sensor update periods of Table 3.1. The computer sends the measured torsion-bar torque $T_{s,m}$ every 1 ms and the measured speed $v_m$ and lateral acceleration $a_{y,m}$ every 10 ms (the 10 ms period is an assumption of the model). At each 1 ms timer interrupt, the microcontroller takes the latest measurements it has received, computes and clips the assist command, and sends it back to the computer together with the sequence numbers of the input packets it used. On the computer, the model is integrated with a fixed 1 ms step using a third-order solver (ode3), and the latest received command is loaded into the assist motor block. Thanks to the sequence numbers, the effective delay $D$ of each command is measured exactly, as the number of steps from the sampling time of $T_{s,m}$ to the moment the command computed from that sample actually enters the plant (Figure 5.4).
+
+The test set covers all three controllers on the three evaluation scenarios STEADY, SLIP and WEAVE (Section 4.3), each lasting 100 s, with sensor noise from seed 99999 (the initial value of the noise sequence). These nine runs form the main group of results. The SLIP scenario was repeated twice more for each controller to check repeatability, which brings the total to 15 runs. Metrics are computed from the 2nd second on. During the measurements, any run in which the computer stalled or lagged by more than 10 ms was discarded and repeated. Two runs had to be repeated under this rule.
+
+5.2.2. Computation time on the chip
+
+Across all 15 runs, with a total of 1 501 408 interrupts of 1 ms, the microcontroller missed none. The measurements for the nine main runs in Table 5.4 show that the longest execution of the compute-and-clip step was 15.1 µs for MapPID, about 1.5 % of the 1 ms period. Counted from the start of the interrupt until the output command is ready, the longest time is 17.4 µs. Such a margin is large for a 1 ms period. These are experimental values, however, and not a worst-case execution bound proven by static analysis.
+
+@@W 40 20 20 20
+Table 5.4: Time on the chip in the nine main runs; each column pools the three scenarios of one controller.
+Quantity | Map | PID | MapPID
+Interrupts / missed interrupts | 300 291 / 0 | 300 270 / 0 | 300 270 / 0
+Compute-and-clip time, mean / maximum (µs) | 10.1 / 10.6 | 6.8 / 6.9 | 14.5 / 15.1
+From start of interrupt to command ready, maximum (µs) | 12.9 | 9.4 | 17.4
+Deviation of the interrupt period from 1 ms, maximum (µs) | 0.06 | 0.06 | 0.04
+Processor load in the interrupt that computes and sends the command (%) | 3.6 | 3.3 | 4.1
+
+On the computer side, all nine main runs finished in exactly 100.0 s of real time and no command packet was lost. Only 19 of 882 009 steps took longer than 1 ms, with a maximum of 3.5 ms. The packets from the computer do not arrive perfectly evenly, so in the 15 runs between 1.6 and 2.6 % of the interrupts had to reuse the $T_{s,m}$ value of the previous interrupt.
+
+5.2.3. Command computed on the chip
+
+In RT mode, the loop delay means that the microcontroller and the MIL simulation do not receive the same input sequence at each instant. A direct comparison of the two closed-loop command sequences therefore cannot separate the calculation error of the C code. To solve this, the input sequence that the chip actually used at each interrupt was reconstructed exactly from the sequence numbers returned in the feedback packets. The same input sequence was then run through the algorithm implemented in double precision on the computer, and the result was compared interrupt by interrupt with the command returned by the chip. This double-precision version represents MIL. On an input sequence recorded from MIL, it differs from the clipped command of Simulink by no more than $4.6\times10^{-12}$ N·m, and the $T_{a,max}(v)$ table loaded on the chip differs from the Simulink lookup block by no more than $1.3\times10^{-6}$ N·m. Table 5.5 summarizes the check for all 15 runs.
+
+@@W 12 13 17 12 17 17 12
+Table 5.5: Command on the chip compared with the double-precision version on the same input, 15 runs.
+Controller | Interrupts | Interrupts at positive / negative limit | Interrupts with anti-windup | Largest deviation (N·m) | Largest RMS deviation of one run (N·m) | Largest $|T_a|$ (N·m)
+Map | 500 494 | 18 / 0 | none | $1.4\times10^{-3}$ | $2.2\times10^{-4}$ | 9.0
+PID | 500 459 | 989 / 2 295 | 3 284 | $1.4\times10^{-4}$ | $6.0\times10^{-5}$ | 9.4
+MapPID | 500 455 | 1 105 / 2 288 | 3 393 | $1.3\times10^{-3}$ | $2.3\times10^{-4}$ | 9.4
+
+On the same input sequence, the deviation between the command computed in single precision on the chip and the double-precision version does not exceed $1.4\times10^{-3}$ N·m, about 0.015 % of the largest command amplitude. Both the assist limiter and the integral anti-windup were actually triggered during the runs. The number of interrupts at the limit, counted from the command the chip sent back, equals the count in the double-precision version in all 15 runs, and the deviation at the clipped interrupts is at most $8.4\times10^{-7}$ N·m. The clipping code is shared by all three controllers, and it was checked at both the positive and the negative limit for PID and MapPID, while Map reached only the positive limit (18 interrupts). Anti-windup exists only in PID and MapPID, because Map has no integral term. It acts at the interrupt right after each clipped one, and at all these interrupts the command deviation is also at most $9.3\times10^{-4}$ N·m.
+
+5.2.4. Effect of the delay on the comparison of the three controllers
+
+In the RT setup, the mean effective delay $D$ of each run lies between 2.1 and 2.8 ms, with a maximum of 6 ms. Over the nine main runs, the mean delay of 2.47 ms splits into four components: waiting for the next interrupt of the chip (0.50 ms), computation time on the chip (0.01 ms), transmission in both directions (1.47 ms) and waiting for the next simulation step of the computer (0.49 ms). The first two follow naturally from the chip running on an independent timer, and the last two come from the link and the computer of the test setup. The mean age of the two slow signals $v_m$ and $a_{y,m}$ at the moment the command enters the plant lies between 6.9 and 7.6 ms.
+
+Each RT run is compared with two MIL references that use the same ode3 solver and the same noise sequence. The first is the MIL run without delay as in Chapter 4. The second is MIL with delay, in which the controller receives $T_{s,m}$ delayed by exactly the $D$ steps measured, receives $v_m$ and $a_{y,m}$ delayed by the age measured at each step, and uses the same command clipping as on the chip. The tracking error $E_{RMS}$ follows (4.10) and the noise $S$ follows Section 4.3. The relative difference $\Delta$ follows (4.12) with controller A being RT. The test used a single seed, so the absolute values differ from the five-seed means of Chapter 4. Table 5.6 lists the nine main runs.
+
+@@W 13 12 12 12 14 12 12 13
+Table 5.6: Metrics of the nine main runs. $E_{RMS}$ and $S$ are in N·m, and the MIL columns are the runs without delay. $\Delta$ is the deviation of RT from MIL with delay.
+Scenario | Controller | $E_{RMS}$ MIL | $E_{RMS}$ RT | $\Delta E_{RMS}$ (%) | $S$ MIL | $S$ RT | $\Delta S$ (%)
+STEADY | Map | 1.0579 | 1.0589 | +0.02 | 0.198 | 0.219 | +5.6
+STEADY | PID | 0.2493 | 0.2520 | +0.01 | 0.571 | 0.608 | +0.2
+STEADY | MapPID | 0.2497 | 0.2538 | -0.02 | 0.523 | 0.553 | +0.4
+SLIP | Map | 0.6895 | 0.6922 | -0.01 | 0.204 | 0.209 | +0.7
+SLIP | PID | 0.2053 | 0.2140 | -0.03 | 0.501 | 0.521 | +0.2
+SLIP | MapPID | 0.1976 | 0.2050 | -0.73 | 0.495 | 0.526 | +2.6
+WEAVE | Map | 1.4509 | 1.4531 | -0.01 | 0.290 | 0.326 | +0.9
+WEAVE | PID | 0.2036 | 0.2136 | -0.06 | 0.894 | 0.962 | 0.0
+WEAVE | MapPID | 0.2244 | 0.2363 | -0.05 | 0.759 | 0.801 | 0.0
+
+Compared with MIL without delay over all 15 runs, the RT mode raises $E_{RMS}$ by 0.09 to 5.5 % and the noise $S$ by 2.4 to 12.5 %. When the measured delay sequence is fed into MIL, the remaining difference shrinks sharply. $E_{RMS}$ differs by no more than 1.7 % and $S$ by no more than 2.6 %, except for Map in the STEADY scenario, whose $S$ differs by 5.6 % for a reason that has not been identified. The loop delay therefore explains most of the difference between RT and MIL. Figure 5.5 shows this for MapPID in the WEAVE scenario. The assist torque difference between RT and MIL without delay has an RMS of 0.50 N·m with pulses up to 8.5 N·m. Against MIL with delay, the RMS falls about eightfold to 0.059 N·m and the largest pulse to 0.92 N·m.
+
+The comparison conclusions of Section 4.7 are preserved when the controllers run in real time on the chip, with only a small shift in the noise metric $S$. In all 15 runs Map has the largest tracking error $E_{RMS}$ and the smallest noise $S$. The ranking by $E_{RMS}$ is the same as in MIL in every run: MapPID is lower than PID in SLIP, higher than PID in WEAVE and equal to PID in STEADY. By noise $S$, MapPID is still lower than PID in STEADY and WEAVE. In SLIP the noise of the two controllers is only about 1 % apart in both MIL and RT, so the order reverses in one of the three runs. This agrees with the remark in Section 4.7 that the difference between them in this scenario is not significant. The three SLIP runs of the same controller repeat well, with $E_{RMS}$ varying by no more than 1.7 % and $S$ by no more than 1.9 %.
+
+These conclusions hold only within the range of the measured delay on the test setup (mean 2.1 to 2.8 ms, maximum 6 ms), and larger delays are not covered. The microcontroller also runs only the assist control task and does not share resources with other ECU tasks. The steering wheel angle is prescribed, while the vehicle, sensors and motor remain numerical models. The test was carried out with one noise seed, one board and one computer. It is therefore a PIL verification of the algorithm implementation, and not an HIL (Hardware-In-the-Loop) test or a test on a real vehicle.
+
+5.3. Chapter conclusion
+
+The comparison with measurements from a Volkswagen Golf VII on dry roads supports the combined tire and single-track body model of the thesis for speeds from 20 to 100 km/h and lateral accelerations from 0.1 to 0.4 g. Across the four file splits, the RMS error of the lateral acceleration lies between 0.025 and 0.029 g when the tire stiffness is identified on independent data, and between 0.044 and 0.051 g with the parameter set of the thesis. The kinematic model, which ignores the tires, is clearly worse (NRMSE of $a_y$ of 67.5 % against 20.6 %). The identified cornering stiffness is only 40 and 47 % of the thesis parameter set, which confirms that the simulation parameters do not represent the measured car. The data could not check the column, the reaction torque $T_r$, the saturated region of the tire curve or low-friction road conditions.
+
+For the embedded implementation, the hand-written C code of the three controllers ran stably on a 1 ms periodic interrupt of an STM32F411 microcontroller in a real-time closed loop with the plant, sensors and motor simulated on a computer. Over 15 runs (1 501 408 interrupts) the chip missed none, and the longest compute-and-clip time was 15.1 µs (about 1.5 % of the 1 ms period). On the same input sequence, the command computed in single precision on the chip differs from the double-precision version by no more than $1.4\times10^{-3}$ N·m. With the mean effective delay of 2.1 to 2.8 ms of the test setup, $E_{RMS}$ rises by 0.09 to 5.5 % and $S$ by 2.4 to 12.5 % against MIL without delay, but the loop delay itself explains most of the difference. The ranking of the three controllers by $E_{RMS}$ is unchanged in every run, and by $S$ it reverses only between PID and MapPID in one of the three SLIP runs, where the two are about 1 % apart. The test shows that the implementation computes the correct command and meets real-time deadlines under the conditions tried, but it does not replace an HIL test or a test directly on a real steering system.

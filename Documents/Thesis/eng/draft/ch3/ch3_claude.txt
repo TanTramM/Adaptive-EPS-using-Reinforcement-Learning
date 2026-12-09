@@ -1,0 +1,316 @@
+CHAPTER 3. SYSTEM MODELING AND THE PROPOSED MAPPID CONTROLLER
+
+3.1. Model of the studied system
+
+3.1.1. Overall structure
+
+In the full model the assist controller occupies the place of the ECU in a real steering system, and it receives only three measured signals. The torsion-bar torque $T_s$ is read directly from the torque sensor. The vehicle speed $v$ and the lateral acceleration $a_y$ are assumed to arrive from the electronic stability control (ESC) unit over the in-vehicle network. No sensor measures the friction coefficient $\mu$, so the controller does not know it at all, in line with the constraint of the problem in Section 1.4. The output is the assist torque command $T_{a,cmd}$, which then passes through a limiter and the dynamics of the assist motor. All three controllers share the limiter (Section 3.2.3), the motor model, the sensor chain (Section 3.1.3) and the stability criteria (Section 4.2.3), so they differ only in how $T_{a,cmd}$ is computed. The controller runs with a period of 1 ms, and the discretization is described in Section 4.1.
+
+Everything else is the plant, which stands in for the real car as the simulation environment in which the controllers are evaluated and compared. It consists of three blocks coupled in a closed loop: the steering column, the tires and the vehicle body. The column block takes the steering wheel angle $\theta_1$, set by the driver, and the assist torque $T_a$ from the motor, and it computes the torsion-bar torque $T_s$ and the lower shaft angle $\theta_2$ that steers the front wheels. The tire block takes $\theta_2$ together with the speed $v$, the friction coefficient $\mu$ and the motion of the body, and it produces the lateral forces $F_{yf}$ and $F_{yr}$ and the reaction torque $T_r$ that returns to the column. The body block takes the two axle forces and computes the lateral acceleration $a_y$, the yaw rate $\gamma$ and the body sideslip angle $\beta$, and the states $\beta$ and $\gamma$ go back to update the tire slip angles. Because of this physical loop, every change of $\mu$ shows up directly in the torque at the steering wheel.
+
+3.1.2. Coupling of the column, tires and vehicle body
+
+The column block inherits Eqs. (2.1) and (2.2) and adds the dry friction of the transmission gears:
+
+(3.1)  J_col*theta2_ddot = T_s + T_a - T_r - C_col*theta2_dot - T_f*tanh(c*theta2_dot)
+[ J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2-T_f\tanh\paren{c\,\dot\theta_2} ]
+
+Equation (3.1) differs from the model of Lee et al. [2] in three ways. First, the dry friction is smoothed as $T_f\tanh(c\dot\theta_2)$ instead of the discontinuous Coulomb function of [2], so that the numerical solution stays stable. The coefficient $c=100$ s/rad was chosen in the thesis, and with it the friction reaches 96 % of its amplitude $T_f$ at $\abs{\dot\theta_2}=0.02$ rad/s. Second, the reaction torque $T_r$ comes from the nonlinear tire model and not from an assumed proportionality to the column angle, which allows the effect of the friction coefficient to be studied. Third, the steering wheel angle $\theta_1$ is the direct input, so the inertia and damping of the steering wheel do not appear in the equation. The reason for this choice is that a prescribed driver torque would make the steady-state torsion-bar torque equal to that torque and independent of the assist, which hides the phenomenon under study. In return, the model treats the driver as a perfectly rigid angle source that does not correct itself according to the steering feel, a limitation already stated in Section 1.6.2.
+
+The tire block passes road information to the column through two mechanisms, the limit on the lateral force and the shortening of the effective lever arm. The lateral force of each axle follows the Magic Formula (2.9), (2.10) at the static loads (2.7), (2.8), with the same friction coefficient $\mu$ for both axles, that is $D_i=\mu F_{zi}$ and $B_i=C_{\alpha i}/(C\,D_i)$ for $i\in\{f,r\}$. The thesis keeps only pure lateral slip at the static load and drops the four extra terms of the general form (4.49) in [17]: the shifted origin, the variation of load, the camber angle and the longitudinal slip. No measured data set exists for a specific reference car, and the scope is limited to steady-speed driving with a lateral acceleration of at most 0.4 g. This simplification has three consequences. Load transfer in corners is neglected, so the peak lateral force of the front axle may be higher than in reality and $T_r$ may fall later near the adhesion limit, which means that over-assist in this region could be underestimated. Braking or accelerating in a corner is not described, although combined longitudinal slip would further reduce the lateral force and the self-aligning torque there. The pull of the car to one side when driving straight is also ignored. The direction in which over-assist varies is not affected, and these limitations are collected in Section 6.2.
+
+For the effective lever arm, Eq. (2.12) is applied with the clamp $t_p\ge 0$ from the full-sliding angle, as analyzed in Section 2.3.3. The effective lever arm $e_{eff}$ and the reaction torque referred to the steering axis are then:
+
+(3.2)  t_p = max(0, t_0 - t_0*C_alpha_f*|tan(alpha_f)|/(3*mu*F_zf))
+[ t_p=\max\paren{0,\;t_0-\frac{t_0\,C_{\alpha f}\,\abs{\tan\alpha_f}}{3\mu F_{zf}}} ]
+
+(3.3)  e_eff = e_c + t_p
+[ e_{eff}=e_c+t_p ]
+
+(3.4)  T_r = (e_eff/n_st)*F_yf
+[ T_r=\frac{e_{eff}}{n_{st}}\,F_{yf} ]
+
+The clamp $t_p\ge 0$ and the two lengths $t_0$ and $e_c$ are choices of the thesis and do not come from [1]. The caster angle and the pneumatic trail of a specific car were not available, so $t_0$ and $e_c$ were fixed (Table 3.2). They change only the size of the drop in torque when adhesion is lost and not its direction, and their effect on the comparison of the controllers is examined in Section 4.8.
+
+The body block uses the single-track model (2.14) to (2.16) with the two states $\beta$ and $\gamma$. It takes the lateral force from the nonlinear Magic Formula and not from the linear relation of Rajamani [16], so that the adhesion limit $\mu F_z$ is reflected when the tire slides:
+
+(3.5)  a_y = (F_yf + F_yr)/m
+[ a_y=\frac{F_{yf}+F_{yr}}{m} ]
+
+(3.6)  beta_dot = a_y/v - gamma
+[ \dot\beta=\frac{a_y}{v}-\gamma ]
+
+(3.7)  gamma_dot = (l_f*F_yf - l_r*F_yr)/I_z
+[ \dot\gamma=\frac{l_fF_{yf}-l_rF_{yr}}{I_z} ]
+
+The lateral acceleration (3.5) is also the measured input of the target steering torque function (Section 3.2.1). The standard assumptions of [16] are kept: no body roll or load transfer, constant longitudinal speed, small angles and two wheels lumped into one per axle. The small-angle constraint fixes the valid operating region. The maximum steady lateral acceleration $a_{y,max}(v,\mu)$ is the smaller of $\mu g$ and the lateral acceleration at which the larger of the two angles $\abs{\delta_f}$ and $\abs{\beta}$ reaches 10°. The model therefore covers the ordinary operating range of the steering system and not a car close to instability or under hard braking or acceleration.
+
+Equations (3.1) to (3.7) together with (2.2) and (2.4) to (2.10) form a plant model with four states ($\theta_2$, $\dot\theta_2$, $\beta$, $\gamma$). At static equilibrium of the column ($\ddot\theta_2=\dot\theta_2=0$) the viscous and friction terms of (3.1) vanish, and the column equation reduces to:
+
+(3.8)  T_s = T_r - T_a
+[ T_s=T_r-T_a ]
+
+Equation (3.8) explains qualitatively how the road acts on the steering wheel. When $\mu$ falls and $T_r$ drops, the assist torque $T_a$ has to fall by the same amount. If it falls by less, the torsion-bar torque $T_s$ falls as well and the wheel becomes unusually light, which is the over-assist of Chapter 1. A quantitative estimate of this difference for the map controller is given in Section 3.3.4.
+
+3.1.3. Assist motor and sensors
+
+The assist motor uses the first-order model (2.3) of Lee et al. [2], written in the time domain with the limited command as input:
+
+(3.9)  tau_m*T_a_dot + T_a = T_a,lim
+[ \tau_m\dot T_a+T_a=T_{a,lim} ]
+
+The time constant is $\tau_m=1/(2\pi f_m)=1.592$ ms, which corresponds to the bandwidth $f_m=100$ Hz taken from Table III of [2]. The motor has unit static gain and no computational delay. A hardware limit on current or torque is not modeled separately but replaced by the command limit $T_{a,max}(v)$ of Section 3.2.3.
+
+Each measured signal passes through a sensor chain of three elements in series: Gaussian white noise is added to the true value, the result is quantized to the hardware resolution, and it is held constant for one update period:
+
+(3.10)  y_m(t) = Delta*round((x(t_k) + n_k)/Delta),  t_k <= t < t_(k+1),  t_k = k*T_u
+[ y_m(t)=\Delta\,\operatorname{round}\paren{\frac{x(t_k)+n_k}{\Delta}},\qquad t_k\le t<t_{k+1},\quad t_k=kT_u ]
+
+In (3.10), $x$ is the true signal, $\Delta$ the quantization step, $T_u$ the update period and $n_k$ Gaussian white noise with zero mean and standard deviation $\sigma$. Only three signals pass through (3.10). The variables $\beta$, $\mu$ and $T_r$ have no sensors, and $T_a$ is produced by the actuator. The simulation supports two sensor modes: without a seed (the initial value of the noise generator) the sensors are ideal, and with a seed they have the full noise, quantization and update period.
+
+The sensor parameters in Table 3.1 follow the order of magnitude of real devices. A Valeo torque sensor has a resolution below 0.008 N·m [21], a Bosch Motorsport MM5.10 acceleration sensor resolves 0.01 g [22], and vehicle speed read through the OBD-II diagnostic port is usually an integer in km/h with a measured error $\sigma$ of 0.37 to 0.38 km/h [23]. The noise standard deviation of $T_s$ and $a_y$ is set to one quantization step. The update period of 1 ms for $T_s$ equals the control period, while the 10 ms period for $v$ and $a_y$ is an assumption about how fast ESC signals arrive over the in-vehicle network. All three controllers use the same values.
+
+Table 3.1: Parameters of the sensor chain in the model. $\Delta$ is the quantization step, $\sigma$ the standard deviation of the noise and $T_u$ the update period.
+Signal | Basis of the quantization step | $\Delta$ | $\sigma$ | $T_u$
+$T_s$ | Valeo torque sensor [21], converted by the stiffness $K$ | 0.01 N·m | 0.01 N·m | 1 ms
+$v$ | Integer speed in km/h on OBD-II [23] | 1.0 km/h | 0.38 km/h | 10 ms
+$a_y$ | MM5.10 sensor [22] | 0.01 g | 0.01 g | 10 ms
+
+3.1.4. Model parameters
+
+All plant parameters and their sources are collected in Table 3.2, and four points about their origin and the chosen values deserve attention. First, the column parameters come from an identification on a real car by Lee et al. [2] with the steering wheel released, which differs from the fixed steering wheel angle used in the thesis, so they were not checked directly for this case. Second, the two Magic Formula coefficients $C=1.3$ and $E=-1$ come from Table 4.2 of Pacejka [17, p. 196]. They are an assumed set that illustrates the formula and has not been fitted to a particular real tire, and both axles use them. Third, the literature gives no steering ratio for this configuration, so the thesis chose $n_{st}=16$, about 3 % below the smallest value among the three real cars measured by Ren and Deng [18] (16.5, 24.7 and 19). Fourth, the thesis chose a pneumatic trail $t_0=25$ mm and a total lever arm of 48 mm at zero slip angle (Section 3.1.2), which gives the mechanical part $e_c=23$ mm.
+
+@@W 16 38 14 17 27
+Table 3.2: Parameters of the model and their sources. "Chosen" means a value chosen in the thesis and "computed" a value computed from other parameters.
+Symbol | Meaning | Value | Unit | Source
+$K$ | Torsion-bar stiffness | 143.24 | N·m/rad | [2], Eq. (14)
+$J_{col}$ | Equivalent column inertia ($J_2$ in [2]) | 0.11 | kg·m² | [2], Eq. (14)
+$C_{col}$ | Column damping coefficient ($C_2$ in [2]) | 1.35 | N·m·s/rad | [2], Eq. (14)
+$T_f$ | Dry friction of the gears | 2 | N·m | [2], Table III
+$c$ | Smoothing coefficient of the tanh function | 100 | s/rad | chosen (Section 3.1.2)
+$n_{st}$ | Steering ratio | 16 | – | chosen, compared with [18]
+$m$ | Vehicle mass | 1573 | kg | [16], p. 48
+$I_z$ | Moment of inertia about the vertical axis | 2873 | kg·m² | [16], p. 48
+$l_f$ | Distance from the center of gravity to the front axle | 1.1 | m | [16], p. 48
+$l_r$ | Distance from the center of gravity to the rear axle | 1.58 | m | [16], p. 48
+$g$ | Gravitational acceleration | 9.81 | m/s² | constant
+$C_{\alpha f}=C_{\alpha r}$ | Cornering stiffness of each axle | 160 000 | N/rad | [16], p. 48 (2 × 80 000)
+$C$ | Shape factor of the Magic Formula | 1.3 | – | [17], Table 4.2
+$E$ | Curvature factor of the Magic Formula | −1 | – | [17], Table 4.2
+$t_0$ | Pneumatic trail at zero slip angle | 0.025 | m | chosen (Section 3.1.2)
+$e_c+t_0$ | Total lever arm at zero slip angle | 0.048 | m | chosen (Section 3.1.2)
+$e_c$ | Mechanical part of the lever arm | 0.023 | m | computed from the two lines above
+$F_{zf}$ | Static front axle load | 9097.46 | N | computed, Eq. (2.7)
+$F_{zr}$ | Static rear axle load | 6333.67 | N | computed, Eq. (2.8)
+$f_m$ | Motor bandwidth | 100 | Hz | [2], Table III
+$\tau_m$ | Motor time constant | 1.592 | ms | computed, Eq. (3.9)
+$\Delta$, $\sigma$, $T_u$ | Sensor parameters | Table 3.1 | – | [21], [22], [23] and assumption
+
+With the parameters of Table 3.2, the column has a natural period of oscillation $2\pi\sqrt{J_{col}/K}=0.174$ s and a damping ratio $C_{col}/(2\sqrt{KJ_{col}})=0.17$. It is a lightly damped mechanism that oscillates easily if the control loop lacks a stabilizing compensator.
+
+3.2. Target steering torque and assist limit
+
+3.2.1. Constructing the target steering torque
+
+A feedback controller that works in real time needs the target steering torque $T_{ref}$ in a form it can evaluate at every step. The thesis builds it from the table of preferred steering-wheel torque of Li and Xia [13] (Table 2.1) with the following additional steps, which are not part of [13]. A zero point is added at $a_y=0$. The table is interpolated monotonically with PCHIP (piecewise cubic Hermite polynomials that preserve monotonicity [19], using the pchip option of the MATLAB function interp1), first over lateral acceleration and then over speed, to give a fine 17 × 17 table. The table is extended with odd symmetry for the opposite steering direction, and inputs outside 20 to 100 km/h or 0 to 0.4 g are clamped to the nearest edge to avoid extrapolation:
+
+(3.11)  T_ref(v, a_y) = sgn(a_y)*T_hat(v, |a_y|)
+[ T_{ref}(v,a_y)=\operatorname{sgn}(a_y)\,\widehat T\paren{v,\abs{a_y}} ]
+
+(3.12)  T_hat(v, 0) = 0
+[ \widehat T(v,0)=0 ]
+
+In these equations $\widehat T$ is the characteristic for positive lateral acceleration. Only two signals that the car already measures, speed and lateral acceleration, are needed, so no estimate of the friction coefficient $\mu$ or of the rack force is required. When $\mu$ falls, the actual lateral acceleration of the car changes, and the target moves with the real motion of the car.
+
+This way of setting the target has two limitations (Section 6.2). First, Table 2.1 is static data over $(v, a_y)$, but it is used as an instantaneous setpoint during steering, when $a_y$ lags behind the steering angle, and it includes an interpolation from $0$ to 0.1 g added by the thesis. The results of continuous steering in Section 4.6 must therefore be read according to this definition of the target. Second, because the measured lateral acceleration is used, $T_{ref}$ is affected by a banked road, body roll or a sensor offset. A 2 % cross slope, for example, produces a signal of about 0.02 g when driving straight, which corresponds to a $T_{ref}$ from 0.24 N·m at 20 km/h to 0.72 N·m at 100 km/h. The integral term of PID and MapPID would pull the steering wheel toward this value, while Map does not use $a_y$ and is not affected.
+
+3.2.2. Torque tracking error
+
+All three controllers aim to bring the torsion-bar torque close to the target steering torque. The tracking error is defined as:
+
+(3.13)  e_T = T_s - T_ref(v, a_y)
+[ e_T=T_s-T_{ref}(v,a_y) ]
+
+Inside a controller, the true quantities $T_s$, $v$ and $a_y$ are replaced by the measured signals $T_{s,m}$, $v_m$ and $a_{y,m}$ from the sensor model (3.10). When $T_{ref}>0$, a positive $e_T$ means the wheel is heavier than the target, so the controller must increase the assist to bring $T_s$ down. Near a reversal of the steering direction the sign of $e_T$ is harder to interpret, so the evaluation metrics of the following chapter use the magnitude of the error.
+
+3.2.3. Assist torque limit
+
+All three controllers are subject to the same assist limit. The command $T_{a,cmd}$ leaves the controller and passes a clamp that depends on the measured speed, which produces the limited command $T_{a,lim}$ sent to the motor (3.9):
+
+(3.14)  |T_a,lim| <= T_a,max(v_m)
+[ \abs{T_{a,lim}}\le T_{a,max}(v_m) ]
+
+The level $T_{a,max}(v)$ is set from the largest steady assist demand on a dry road plus a margin. From the static balance (3.8) with $T_s=T_{ref}$, the steady assist demand is:
+
+(3.15)  T_a,req(v, a_y, mu) = T_r(v, a_y, mu) - T_ref(v, a_y)
+[ T_{a,req}(v,a_y,\mu)=T_r(v,a_y,\mu)-T_{ref}(v,a_y) ]
+
+Because $T_r$ is largest on a dry road ($\mu=0.8$), the demand is computed at this friction level over the range of lateral acceleration shared by the capability of the plant and Table 2.1:
+
+(3.16)  a_y,lim(v) = min(a_y,max(v, 0.8), 0.4*g)
+[ a_{y,lim}(v)=\min\paren{a_{y,max}(v,0.8),\,0.4\,g} ]
+
+In (3.16), $a_{y,max}(v,0.8)$ is the maximum lateral acceleration of the plant on a dry road at speed $v$ (Section 3.1.2), and $0.4\,g$ is the upper edge of Table 2.1. For each $a_y$ the static balance fixes the front lateral force at $F_{yf}=m\,a_y\,l_r/(l_f+l_r)$, from which $T_r$ follows through (2.9), (2.10) and (3.2) to (3.4). The static balance ignores the dry friction of the column, which can oppose the assist by up to $T_f$, so the limit is increased by exactly this bound as a margin:
+
+(3.17)  T_a,max(v) = max over 0 <= a_y <= a_y,lim(v) of T_a,req(v, a_y, 0.8) + T_f
+[ T_{a,max}(v)=\max_{0\le a_y\le a_{y,lim}(v)}T_{a,req}(v,a_y,0.8)+T_f ]
+
+The limit $T_{a,max}(v)$ is computed at 17 speeds from 20 to 100 km/h in steps of 5 km/h and interpolated linearly in between. It peaks at 9.8 N·m at 30 km/h and decreases to 8.5 N·m at 100 km/h. At 20 and 25 km/h it is lower because $a_{y,max}<0.4$ g there, and it is 5.7 N·m at 20 km/h. These levels follow from the model equations and do not represent the torque capability of a real motor. A standard C-EPS unit from Nexteer supplies 40 to 95 N·m [20], which meets the large steering effort needed when parking [2].
+
+3.3. Assist map controller (Map)
+
+The Map controller applies the conventional EPS structure of Section 2.6 [2, Section III.A]. It consists of an assist map in series with a lead–lag compensator. Map represents the core assist control already present on a car, and the thesis does not add the auxiliary elements that compensate damping, inertia or friction on some commercial systems [7]. Unlike the piecewise-linear form (2.17) of Lee et al. [2], the map of the thesis is calibrated directly from the target steering torque on a dry road, and one lead section and one lag section are placed in series after it.
+
+3.3.1. Calibrating the map on a dry road
+
+Instead of tuning the map by experiments on a real car (Section 1.1.2), the thesis computes the calibration points backward on a dry road ($\mu=0.8$; according to [1], the traditional assist characteristic is designed for high adhesion and heavy load). The map then reproduces the target steering torque $T_{ref}$ in steady state, on the same principle as Li and Xia [13, p. 404] (Section 2.5). From the static balance (3.8), at each pair $(v, a_y)$ the calibration coordinates, made up of the input torsion-bar torque and the required assist torque, are:
+
+(3.18)  T_s,cal = T_ref(v, a_y)
+[ T_{s,cal}=T_{ref}(v,a_y) ]
+
+(3.19)  T_a,cal = T_r(v, a_y, 0.8) - T_ref(v, a_y)
+[ T_{a,cal}=T_r(v,a_y,0.8)-T_{ref}(v,a_y) ]
+
+The calibration grid spans 17 speeds from 20 to 100 km/h in steps of 5 km/h. At each speed $a_y$ is swept in steps of 0.005 g from 0.1 g (the smallest row of Table 2.1) up to $a_{y,lim}(v)$ in (3.16), and $T_r$ is computed in steady cornering as in Section 3.2.3.
+
+If neighboring calibration points were joined directly, the natural slope required would be $(T_{a,cal,k}-T_{a,cal,k-1})/(T_{s,cal,k}-T_{s,cal,k-1})$. This slope is extremely large, because $T_{ref}$ grows slowly with lateral acceleration while $T_r$ grows almost in proportion to it. At 60 km/h, for example, when $a_y$ rises from 0.1 to 0.3 g, $T_{ref}$ increases only from 2.1 to 2.8 N·m while $T_r$ increases from 2.67 to 7.64 N·m. A change of only 0.7 N·m in $T_s$ would have to produce an extra 4.27 N·m of assist. Over all 17 speeds in the range 0.1 to 0.3 g, the maximum natural slope lies between 7.87 (at 70 km/h) and 16.22 (at 25 km/h).
+
+3.3.2. Building the assist table and the slope ceiling
+
+From the backward-computed points $(T_{s,cal,k}, T_{a,cal,k})$ of Section 3.3.1, the assist table at each speed is built in three steps.
+
+<b>Step 1, dead zone and saturation outside the grid:</b> the map sets the assist to $0$ in the dead zone $\abs{T_s}\le T_{s0}$ with $T_{s0}=0.3$ N·m. This avoids excessive sensitivity around $0$ (Section 2.6) and keeps the noise of the torque measurement (total standard deviation about 0.0104 N·m including quantization) from making the command jitter when driving straight. The threshold $T_{s0}$ must be many times larger than the noise standard deviation but smaller than the smallest target of Table 2.1 (1.0 N·m at 20 km/h and 0.1 g). The level of 2 N·m in [1,2] therefore cannot be used, and the thesis chose 0.3 N·m, which is 28.8 times the noise standard deviation. Above the last calibration point (corresponding to $a_{y,lim}(v)$ in (3.16)) the map stays constant at its last value, so it does not extrapolate beyond the range of Table 2.1.
+
+<b>Step 2, limiting the slope with a ceiling $K_{max}$:</b> while the car runs, the measured torque $T_s$ enters the map and produces $T_a$, and $T_a$ in turn changes $T_s$ through the column, so the slope of the map is the gain of the closed loop (Section 2.6). If the map were drawn straight through every calibration point, with its natural slope of 7.87 to 16.22, the closed loop would amplify sensor noise strongly and could easily oscillate or lose stability. The thesis therefore imposes a dimensionless slope ceiling $K_{max}$ (not to be confused with the torsion-bar stiffness $K$ of Section 2.2). Let $T_{s,0}=T_{s0}$ and $T_{s,k}=T_{s,cal,k}$ ($k=1,\ldots,n$) be the calibration points in increasing order of $T_s$, and let $\bar{M}_k$ be the map value at $T_{s,k}$. Starting from $\bar{M}_0=0$, for $k=1,\ldots,n$:
+
+(3.20)  Mbar_k = max(0, min(T_a,cal,k, Mbar_(k-1) + K_max*(T_s,k - T_s,k-1)))
+[ \bar{M}_k=\max\paren{0,\,\min\paren{T_{a,cal,k},\,\bar{M}_{k-1}+K_{max}(T_{s,k}-T_{s,k-1})}} ]
+
+The ceiling $K_{max}$ does not create the map. It only clips the segments whose natural slope exceeds it. While the natural slope stays below $K_{max}$, the map passes exactly through the calibration points. Where the slope exceeds it, the map is held at the slope $K_{max}$ and lies below the calibration points. The assist is then too small, and on a dry road the wheel is heavier than the target. A single $K_{max}$ for all 17 speeds fixes one maximum gain for the design of the stabilizing compensator [2, Section III.D]. The value chosen in Section 4.2 is 6.77, which is below the maximum natural slope at every speed. At 60 km/h and 0.4 g, for example, the map supplies only 5.46 N·m against a requirement of 7.02 N·m.
+
+<b>Step 3, two-dimensional table with odd symmetry:</b> the map $\bar{M}(v,\abs{T_s})$ is stored on a grid of 17 speeds and $\abs{T_s}$ from $0$ to 5 N·m (step 0.005 N·m) and interpolated linearly in both directions. It was checked to be non-decreasing at all 17 speeds, and it is extended with odd symmetry for the two steering directions:
+
+(3.21)  M(v, T_s) = sgn(T_s)*Mbar(v, |T_s|)
+[ M(v,T_s)=\operatorname{sgn}(T_s)\,\bar{M}(v,\abs{T_s}) ]
+
+3.3.3. Design of the lead–lag compensator
+
+Following the signal flow of Map, the measured torque $T_{s,m}$ passes through the map to give $M(v_m,T_{s,m})$. This signal then goes through the lead section, whose output is the intermediate signal $w$, and the lag section, whose output is the command $u_{map}$, before it reaches the limiter and the motor. The two sections play complementary roles (see the principle in Section 2.6). The lead section comes first and adds a component proportional to the rate of change of $M$, similar to a mild derivative action. It helps the closed loop damp the oscillation that comes from the lightly damped column (Section 3.1.4). The lag section comes second, smooths the signal and limits the amplification of high-frequency measurement noise. It is chosen slower than the lead section but still fast enough compared with the driver's steering, which is checked with the response to a sine of 0.5 s period in Section 4.2.3, so that it does not distort the steering feel [2, Section III.D; 7, Section 1].
+
+In the time domain both sections are first-order and share one equation:
+
+(3.22)  tau_out*y_dot + y = tau_in*x_dot + x
+[ \tau_{out}\dot y+y=\tau_{in}\dot x+x ]
+
+The lead section has $\tau_{1,in}>\tau_{1,out}$ (input $x=M(v_m,T_{s,m})$, output $y=w$), and the lag section has $\tau_{2,in}<\tau_{2,out}$ (input $x=w$, output $y=u_{map}$). In steady state ($\dot x=\dot y=0$) both give $y=x$, a static gain of 1, so the compensator does not change the static characteristic of the map. The four time constants ($\tau_{1,in}, \tau_{1,out}, \tau_{2,in}, \tau_{2,out}$) are chosen together with $K_{max}$ in Section 4.2.4.
+
+3.3.4. Static error when the friction coefficient changes
+
+The map is calibrated once on a dry road and the compensator leaves the steady-state value unchanged (Section 3.3.3). When the dry friction and a saturated motor are ignored, the static equilibrium of Map is therefore the single intersection of (3.8) with the map characteristic [24, Section 3.2, p. 63]. The effect of dry friction is considered in Section 4.2.5:
+
+(3.23)  T_s + M(v, T_s) = T_r(v, a_y, mu)
+[ T_s+M(v,T_s)=T_r(v,a_y,\mu) ]
+
+Suppose the friction coefficient falls at the same $(v, a_y)$ and changes the reaction torque by $\Delta T_r = T_{r2}-T_{r1}$. The solution of (3.23) then shifts by $\Delta T_s = T_{s2}-T_{s1}$. The target $T_{ref}(v,a_y)$ does not change, so subtracting the two equilibrium equations (3.23) gives an exact relation:
+
+(3.24)  de_T = dT_s = dT_r/(1 + sbar)
+[ \Delta e_T=\Delta T_s=\frac{\Delta T_r}{1+\bar{s}} ]
+
+In (3.24), $\bar{s}=[M(v,T_{s2})-M(v,T_{s1})]/(T_{s2}-T_{s1})$ is the mean slope of the map between the two states, and for small changes $\bar{s}$ is the local slope $s_m$ at the operating point. Every segment of the map built by (3.20) satisfies $0\le\bar{s}\le K_{max}$. On a slippery road $\Delta T_r<0$, so $\Delta e_T=\Delta T_s$ is always negative and satisfies $\abs{\Delta T_s}\ge\abs{\Delta T_r}/(1+K_{max})$. Over-assist therefore cannot be avoided, and no map with a finite slope ceiling $K_{max}$ removes it.
+
+An analytical example from (3.23) at 60 km/h and 0.3 g ($T_{ref}=2.80$ N·m, shown for other lateral accelerations as well) illustrates the size of the effect. When $\mu$ falls from 0.8 to 0.35, the reaction torque $T_r$ falls from 7.64 to 6.59 N·m, a drop of 1.047 N·m or 13.7 %. With $K_{max}=6.77$ the map offsets 85 % of this drop and leaves a decrease of $\Delta T_s=-0.158$ N·m at the steering wheel, which is 5.6 % of the target. Raising $K_{max}$ to reduce this error further would run into the noise amplification and the stability margin discussed in Section 3.3.2.
+
+Feeding the error $e_T$ back through a controller with an integral term, by contrast, makes the steady-state error vanish regardless of the slope of the map (Section 2.7.1). This is the basis for the design of the two controllers in Sections 3.4 and 3.5.
+
+3.4. PID controller with steering-torque feedback
+
+3.4.1. Reason for the choice
+
+Feedback of the torque error needs a control law that removes the steady-state error without knowing the friction coefficient. The PID controller meets this requirement directly through its integral term (Section 2.7.1), and it has precedent in torque feedback for EPS [4,7]. According to the review in [7, Section 1], Kim and Song (2002) were the first to propose tracking a target steering torque with a PI controller. The choice of PID does not mean it is the best possible feedback controller. Åström and Hägglund [24, p. 1] note that PID is sufficient for many problems when the plant dynamics are favorable, while this column is lightly damped (Section 3.1.4), and the experiments in [7] report that a lead–lag compensator reached a smaller tracking error than PID. The focus of the thesis, however, is to test the structure that adds a feedback branch in parallel with an existing map, not to optimize the feedback algorithm itself, and PID is compact with exactly four parameters to tune.
+
+3.4.2. Controller configuration
+
+The PID controller for the C-EPS is configured directly from the principle and the three practical modifications of Section 2.7: setpoint weights $b=1$ and $c=0$, a first-order filter on the derivative term and back-calculation anti-windup. Because more assist lowers the torsion-bar torque, the sign of the error is the opposite of the convention in (2.19): $e_T=T_{s,m}-T_{ref}(v_m,a_{y,m})$, which is (3.13) computed on the measured signals.
+
+<b>Applying $c=0$ to the EPS problem:</b> besides the general reason of avoiding derivative kick (Section 2.7.2), differentiating only the measured torque $T_{s,m}$ is especially necessary for the EPS problem. The setpoint $T_{ref}(v_m,a_{y,m})$ contains the quantization error of two sensors (Table 3.1), and a single 0.01 g step of $a_{y,m}$ makes $T_{ref}$ jump by 0.12 to 0.36 N·m, which is 12 to 34 times the noise standard deviation of $T_{s,m}$. Differentiating the error would turn these quantization steps into sharp assist impulses. Removing $T_{ref}$ from the derivative term does not reduce the rejection of load disturbances [24, p. 74], and for the controller a drop in the friction coefficient acts as a load disturbance through $T_r$.
+
+<b>Implementation equations of the three terms:</b> the derivative term uses a first-order filter with time constant $\tau_f=T_d/N$ (Section 2.7.2), which limits the initial response to a step $\Delta T_{s,m}$ to $NK_p\Delta T_{s,m}$ [24, pp. 76-77]. Together with the anti-windup signal $\Delta T_a$, the three terms and the unlimited total command of the PID are:
+
+(3.25)  u_P = K_p*e_T
+[ u_P=K_p\,e_T ]
+
+(3.26)  u_I = INT_0^t (K_i*e_T + K_aw*dT_a) dtau
+[ u_I=\int_0^t(K_i\,e_T+K_{aw}\,\Delta T_a)\,d\tau ]
+
+(3.27)  u_D = K_d*T_s,f_dot,  tau_f*T_s,f_dot + T_s,f = T_s,m
+[ u_D=K_d\,\dot T_{s,f},\qquad \tau_f\,\dot T_{s,f}+T_{s,f}=T_{s,m} ]
+
+(3.28)  T_a,cmd = u_P + u_I + u_D
+[ T_{a,cmd}=u_P+u_I+u_D ]
+
+In these equations $T_{s,f}$ is the measured torque after the first-order filter, and the four design parameters to tune are $K_p$, $T_i$, $T_d$ and $N$, from which $K_i=K_p/T_i$, $K_d=K_pT_d$ and $\tau_f=T_d/N$ follow.
+
+<b>Anti-windup:</b> back-calculation (Section 2.7.2) is applied with respect to the command limit (3.14). The tracking time constant follows the rule $T_t=\sqrt{T_iT_d}$, which lies between $T_d$ and $T_i$ when $T_d<T_i$, a constraint set in Section 4.2.3:
+
+(3.29)  dT_a = T_a,lim - T_a,cmd
+[ \Delta T_a=T_{a,lim}-T_{a,cmd} ]
+
+(3.30)  K_aw = 1/T_t = 1/sqrt(T_i*T_d) = sqrt(K_i/K_d)
+[ K_{aw}=\frac{1}{T_t}=\frac{1}{\sqrt{T_iT_d}}=\sqrt{\frac{K_i}{K_d}} ]
+
+The rule (3.29) and (3.30) is shared by PID and MapPID, and in MapPID it is computed on the whole total command $T_{a,cmd}$.
+
+3.5. The proposed MapPID controller
+
+3.5.1. Parallel control structure
+
+MapPID is the control structure proposed in the thesis. It rests on a simple idea: keep the calibrated Map controller as it is and add a supporting PID branch in parallel. The whole assist map and the lead–lag compensator of Section 3.3, including $K_{max}$, $T_{s0}$ and the four compensator time constants, stay untouched. The PID branch of Section 3.4 is connected in parallel to correct the torque error. Only the four parameters of the PID branch have to be tuned on top of a fixed map, so the branch can be integrated into a system that has already been calibrated, without changing the dry-road map. The assist command before the limiter is the sum of the outputs of the two branches:
+
+(3.31)  T_a,cmd = u_map + u_PID
+[ T_{a,cmd}=u_{map}+u_{PID} ]
+
+(3.32)  u_PID = u_P + u_I + u_D
+[ u_{PID}=u_P+u_I+u_D ]
+
+The signal $u_{map}$ is computed from (3.21) and (3.22) and $u_{PID}$ from (3.25) to (3.27).
+
+The parallel structure fits the extension architecture of real EPS systems, in which the torque of auxiliary logic functions is added on top of the base torque produced by the map and the stabilizing compensator [7, Section 1]. The map branch is left alone, so where the map passes exactly through the dry-road calibration points the PID branch does not have to supply any assist in steady state (Section 3.5.2). The integral term still removes the steady-state error regardless of the slope or the way the map was built. The structure of Zhao et al. [4] has two loops, with an inner PID loop tracking the assist torque demanded by the map. The PID branch of MapPID differs from it because it works in parallel with the map and tracks the target steering torque directly.
+
+3.5.2. Steady-state behavior
+
+The steady state of MapPID follows directly from the balance equation (3.23). With the PID branch added, the static balance of the column becomes $T_s+M(v,T_s)+u_{PID}=T_r(v,a_y,\mu)$. If the closed loop is stable and the motor does not reach saturation, the integral term stops only when $e_T=0$, that is $T_s=T_{ref}$, and the steady-state output of the PID branch is:
+
+(3.33)  u_PID,ss = T_r(v, a_y, mu) - T_ref(v, a_y) - M(v, T_ref)
+[ u_{PID,ss}=T_r(v,a_y,\mu)-T_{ref}(v,a_y)-M(v,T_{ref}) ]
+
+Equation (3.33) shows two important properties. First, the steady-state accuracy no longer depends on the map, because the integral term forces $e_T=0$ for any slope or any way of calibrating the map. Second, the PID branch takes over only what remains beyond the capability of the map. At points where the map matches the dry calibration exactly, (3.19) gives $M(v,T_{ref})=T_r(v,a_y,0.8)-T_{ref}$, so that $u_{PID,ss}=T_r(v,a_y,\mu)-T_r(v,a_y,0.8)$. This value is $0$ on a dry road and negative when the friction coefficient falls, with a magnitude equal to the drop in reaction torque, so the PID branch withdraws exactly the excess assist. Where the slope ceiling puts the map below the calibration points, $u_{PID,ss}$ also makes up the missing assist. For a stand-alone PID, where $M=0$ and $u_{PID,ss}=T_r-T_{ref}$, the integral term has to carry the whole steady assist torque. In MapPID the base assist on a dry road is already provided by the map.
+
+These steady-state conclusions require that the limiter (3.14) is not active at standstill. The limit $T_{a,max}(v)$ in (3.17) is set from the largest demand on a dry road, and $T_r$ always falls with $\mu$ at the same $a_y$. The static demand $T_{a,req}$ (3.15) on a slippery road therefore does not exceed $T_{a,max}$ for any $a_y\le a_{y,lim}(v)$, and the limiter can act only in transients. Also, when $T_r<T_{ref}$, holding $T_s=T_{ref}$ requires a negative total assist torque, with the motor producing a torque against the driver's hand. The symmetric constraint (3.14) allows this mode.
+
+Holding the torque tightly to $T_{ref}(v,a_y)$ has a downside, however. When the friction coefficient falls with the steering angle unchanged, the lateral acceleration falls and pulls the target down with it, so the wheel still becomes lighter accordingly. When the tire is near the adhesion limit and the driver adds steering angle, the lateral acceleration saturates and $T_{ref}$ stays almost constant, so the PID branch keeps the torsion-bar torque unchanged. The signal that a lighter wheel gives about a tire close to sliding (Section 1.2) is then hidden. The thesis keeps the relation between torque and the real lateral acceleration and does not study this region. Limiting the amplitude of the correction, or a target that accounts for adhesion, remains to be tried.
+
+3.5.3. Integration into an existing system
+
+Dynamically, the map does not cancel against the PID branch. Around an operating point the path from the measured torque to the assist command is the parallel sum of the map branch (slope $s_m$ through the compensator) and the PID branch, so the closed-loop response depends on the underlying map. The four parameters of the PID branch therefore have to be tuned for each car on the full closed loop with a fixed map and compensator (Chapter 4), and they differ from the parameter set of a stand-alone PID.
+
+In practice Map stands for the map and the compensator already installed in the ECU of the car. To leave the static feel on a dry road unchanged, the table of target steering torque must reproduce the dry-road steady-state torque of that car's own map, in the same way as (3.18) and (3.19). By (3.33), the PID branch returns to $0$ on a dry road only when $T_{ref}+M(v,T_{ref})=T_r(v,a_y,0.8)$, and otherwise it adds or withdraws torque even on a dry road. Fitting MapPID to a car that already has a map thus takes two steps: building a target table that matches the dry-road map, and tuning the four parameters of the PID branch.
+
+3.6. Comparison of the three controller structures
+
+Table 3.3 compares the structure of the three controllers. The rows on steady error and assist follow from (3.23), (3.24) and (3.33) and hold when the loop is stable, the motor is not saturated and dry friction is ignored. The limiter, the motor and the sensors are shared, so every difference in Chapter 4 comes only from the way $T_{a,cmd}$ is computed. Map cannot remove the static error when $\mu$ falls, while PID and MapPID can, and their dynamic response and noise depend on the parameters chosen in Section 4.2.
+
+@@W 24 22 26 28
+Table 3.3: Comparison of the structure of the three controllers. The assist limiter, the motor and the sensors are shared.
+Criterion | Map | PID | MapPID
+Measured signals entering the controller | $T_{s,m}$, $v_m$ | $T_{s,m}$, $v_m$, $a_{y,m}$ | $T_{s,m}$, $v_m$, $a_{y,m}$
+Map and lead–lag compensator | Yes | No | Yes, as in Map
+Integral term, anti-windup | No | Yes (3.29), (3.30) | Yes, on the whole command
+Parameters to tune | $K_{max}$, the slowing level of the lag section (four time constants computed from these two variables) | $K_p$, $T_i$, $T_d$, $N$ | $K_p$, $T_i$, $T_d$, $N$ (map fixed)
+Change of $T_s$ when $\mu$ falls at the same $a_y$ | $\Delta T_r/(1+\bar{s})$ (3.24) | Zero | Zero
+Steady assist on a dry road provided by | The map | The integral term, $T_r-T_{ref}$ | The map; the PID branch makes up the remainder (3.33)
+
+3.7. Chapter summary
+
+Chapter 3 has built the nonlinear model of the C-EPS that couples the steering column, the tires and the single-track vehicle body, together with the motor, the sensors and a parameter set with cited sources. On this model the thesis set up the target steering torque from the table of Li and Xia [13] and an assist limit computed from the dry-road demand. The limitations of the model are collected in Section 6.2.
+
+On the control side, the static analysis shows that Map, with its dry-road map, dead zone, slope ceiling $K_{max}$ and lead–lag compensator, always keeps an error $\Delta T_r/(1+\bar{s})$ with $\bar{s}\le K_{max}$ when the friction coefficient falls. PID and the proposed parallel structure MapPID both remove the steady-state error through the integral term when the loop is stable and not saturated, and MapPID keeps the underlying map and lets the PID branch cover only the remainder. The common parameter-selection procedure and the evaluation of the three controllers are presented in Chapter 4.

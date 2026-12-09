@@ -1,0 +1,296 @@
+CHAPTER 4. SIMULATION AND EVALUATION
+
+4.1. Simulation setup
+
+The three control laws developed in Chapter 3 (Map, PID, and MapPID) are simulated in MATLAB/Simulink on the nonlinear vehicle-and-column plant of Section 3.1. Each controller runs with a 1 ms sampling step, which corresponds to the 1 kHz control rate that [15, p. 32] gives for EPS applications. Before entering the assist-motor lag (3.9), every command passes through the speed-dependent clamp (3.14), while feedback paths receive noisy, quantized signals from the sensor chain of Section 3.1.3 and Table 3.1.
+
+Each control element is discretized according to its numerical structure. Forward Euler integration updates the integral state, backward differencing of the filtered torsion-bar torque (3.27) computes the derivative term, and Tustin's trapezoidal rule discretizes the lead–lag pair of Map, which keeps the compensator stable at any step size with a static gain of 1. As noted in [25, p. 313], a digital PID controller behaves essentially like its continuous counterpart as long as $\Delta t/T_i\le0.1$, that is, $T_i\ge10$ ms. The anti-windup feedback of (3.26) and (3.29) is integrated in the same Euler step, which converges only for $\Delta t\,K_{aw}<2$ because the pole $1-\Delta t\,K_{aw}$ must lie inside the unit circle. Every design selected in Section 4.2.5 satisfies both inequalities.
+
+Scoring metrics in Sections 4.2.2 and 4.3 are evaluated on true, noise-free plant outputs sampled every 1 ms, with reference torque $T_{ref}$ calculated from true vehicle speed and lateral acceleration. Only the controller inputs pass through the sensor chain, so measurement noise affects the metrics only through the fluctuations it causes in $T_s$ and $T_a$.
+
+4.2. Calibration of the controller parameters
+
+On production vehicles, reaching the desired steering feel still requires time-consuming tuning on real cars [8]. To keep the simulation comparison impartial, this thesis applies one uniform calibration protocol across all three architectures: identical calibration scenario, metrics, acceptance checks, and Pareto-front selection rule. Once tuned, all gains are frozen and tested in Sections 4.3 to 4.7 on independent evaluation scenarios.
+
+Each architecture exposes a different set of tuning parameters (Table 3.3). Map uses two outer design variables, slope ceiling $K_{max}$ and minimum lag-filter amplitude ratio $g_{min}$ (Section 4.2.4), while PID and MapPID each tune four gains ($K_p$, $T_i$, $T_d$, and $N$). Calibration faces a direct trade-off between minimizing torque tracking error and curbing high-frequency assist-torque noise. Non-dominated parameter sets form a Pareto front for each structure (Section 1.7), from which one common balance criterion picks the final design (Section 4.2.4).
+
+4.2.1. Calibration scenario
+
+Tuning takes place on a 140 s calibration scenario named CALIB, organized into nine speed blocks from 20 to 100 km/h in 10 km/h increments. Steering-wheel angles are looked up from the dry-road equilibrium map at nominal target lateral accelerations; during simulation, the plant generates actual lateral acceleration, which feeds through the sensor chain to compute $T_{ref}$ for the controller. Table 4.1 summarizes the 68 scoring windows of CALIB, whose exact timestamps appear in Appendix A.
+
+@@W 17 32 13 26 12
+Table 4.1: Scoring windows of CALIB. The lateral acceleration sets the steering angle and the speed sets the block.
+Excitation | Nominal condition | Windows | Duration of each window | Group
+Step, hold phase | 0.10 and 0.18 g at 20 km/h, then 0.10, 0.20 and 0.30 g at 30-100 km/h | 26 | 1 s | static
+Step, entry phase | First 2 s of each level | 26 | 2 s | dyn
+Continuous steering | Blocks from 40 km/h: 2 s period at 0.30 g, then 1 s period at 0.15 g | 14 | 2 s for the 2 s period, 3 s for the 1 s period | dyn
+Friction change | 60 km/h, angle for 0.30 g, $\mu=0.8\rightarrow0.35\rightarrow0.8$ | 2 | 2 s after each change | mu
+
+CALIB combines three excitation types to cover the main operating regimes. First, held steering steps between 0.10 and 0.30 g evaluate cornering tracking during the final second of each hold (at 20 km/h the plant peaks at 0.20 g, so that block uses 0.10 and 0.18 g). Each step ramps over 1 s and holds for 2 s, placing the initial 2 s in the dynamic (dyn) group and the closing 1 s in the static group. Second, sinusoidal steering from 40 km/h upward probes continuous dynamic tracking; periods of 2 s and 1 s (0.5 and 1 Hz) lie inside the usual steering band of about 0.2 to 2.0 Hz given in [15, p. 19], which also states that steering frequency does not exceed 5.0 Hz. Third, a step drop and recovery in friction ($\mu=0.8\rightarrow0.35\rightarrow0.8$) at 60 km/h reproduces the over-assist condition on a slippery road described in Section 1.2.
+
+4.2.2. Calibration metrics
+
+Tracking accuracy is quantified via the true torque error $e_T$ of (3.13) (Section 4.1). Within each group $g$ of Table 4.1 (static, dyn, and mu), samples across all group windows are pooled and the root-mean-square (RMS) error is normalized by the mean magnitude of $T_{ref}$, expressing error as a percentage of desired steering effort across speeds and accelerations:
+
+(4.1)  R_g = 100*RMS_g(e_T)/mean_g(|T_ref|)
+[ R_g=100\frac{\operatorname{RMS}_g(e_T)}{\operatorname{mean}_g(|T_{ref}|)} ]
+
+A single combined tracking score $R$ takes the geometric mean across all three groups after enforcing a 1 % floor on each term:
+
+(4.2)  R = [ prod over g of max(R_g, 1) ]^(1/3)
+[ R=\brack{\prod_{g}\max(R_g,1)}^{1/3} ]
+
+Using a geometric mean weights all three groups equally despite unequal total durations (87 s in dyn, 26 s in static, and 4 s in mu), and a 10 % error reduction in any group lowers $R$ by about 3.4 % whatever the absolute scale of that group. The 1 % floor prevents a near-zero group error from masking poor performance in the other two. Both the geometric mean and the 1 % floor are design choices of this thesis.
+
+Assist-torque noise is evaluated on actual post-motor torque $T_a$, the physical torque delivered to the steering column and felt at the wheel. A first-order low-pass filter with time constant $\tau_S=31.8310$ ms (5 Hz cutoff, the upper limit of steering frequency in [15, p. 19]) extracts the low-frequency component:
+
+(4.3)  T_a,LP[k] = (1-alpha)*T_a,LP[k-1] + alpha*T_a[k],  alpha = dt/(tau_S + dt)
+[ T_{a,LP}[k]=(1-\alpha)T_{a,LP}[k-1]+\alpha T_a[k],\qquad \alpha=\frac{\Delta t}{\tau_S+\Delta t} ]
+
+with $\Delta t=0.001$ s and zero initial state. Noise metric $S$ equals the RMS of the high-frequency residual across CALIB after discarding the opening 2 s startup interval:
+
+(4.4)  S = RMS over 2 s <= t_k <= 140 s of (T_a[k] - T_a,LP[k]),  t_k = k*dt
+[ S=\operatorname{RMS}_{2\,\mathrm{s}\le t_k\le140\,\mathrm{s}}\paren{T_a[k]-T_{a,LP}[k]},\qquad t_k=k\Delta t ]
+
+This residual keeps the content above the steering band of the driver, which the driver does not produce on purpose and may feel as vibration of the steering wheel. It contains both chatter caused by sensor noise and fast transients after sharp steering reversals.
+
+In addition to $R$ and $S$, sustained cornering accuracy is checked through the worst relative mean deviation across the set $\mathcal{W}$ of 26 static windows:
+
+(4.5)  e_rel = 100*max over w in W of |mean_w(e_T)|/mean_w(|T_ref|)
+[ e_{rel}=100\max_{w\in\mathcal W}\frac{|\operatorname{mean}_w(e_T)|}{\operatorname{mean}_w(|T_{ref}|)} ]
+
+Because (4.5) takes the magnitude of the signed window mean, it exposes steady offsets that RMS blends with zero-mean ripple. Because each static window covers only the final second of a 2 s hold, $e_{rel}$ equals true steady-state error only if the column settles within that duration.
+
+Every candidate is evaluated across five common sensor-noise seeds (99990 to 99994), averaging the two primary objectives:
+
+(4.6)  R_bar = (1/5)*sum_q R_q,  S_bar = (1/5)*sum_q S_q
+[ \bar{R}=\frac{1}{5}\sum_{q=1}^{5}R_q,\qquad \bar{S}=\frac{1}{5}\sum_{q=1}^{5}S_q ]
+
+Cornering accuracy takes the worst value over the five runs, so no design passes the threshold through a favorable noise realization:
+
+(4.7)  e_rel,max = max over q of e_rel,q
+[ e_{rel,max}=\max_{q=1,\ldots,5}e_{rel,q} ]
+
+Seeds 99990 to 99994 are used strictly for calibration; independent evaluation in Section 4.3 switches to five separate seeds (99995 to 99999).
+
+4.2.3. Constraints and acceptance criteria
+
+Candidate gains pass three screening layers in turn: bounds on the parameter structure, a check of the linearized frequency response, and nonlinear perturbation tests.
+
+The first layer limits the parameter structure. Both PID and MapPID enforce $T_d<T_i$ so the anti-windup tracking time constant $\sqrt{T_iT_d}$ lies between $T_d$ and $T_i$, following [24, p. 85] (Section 3.4.2). To avoid lagging driver inputs, both the lag filter of Map and the derivative filter of PID must keep gain at or above $1/\sqrt{2}$ (the -3 dB bandwidth point) for a 0.5 s sine input (2 Hz, the upper end of the usual steering band in [15, p. 19]), with MapPID obeying both conditions. For a first-order filter of time constant $\tau_f$, this sets $\tau_f\le0.5/(2\pi)=79.6$ ms on the PID branch of both feedback controllers.
+
+Second, linearized screening prunes unstable sets prior to costly nonlinear runs. Candidates are checked across 68 linearized operating points spanning 17 speeds (20 to 100 km/h) and four tire states per speed, from linear cornering to near saturation; the models include the motor dynamics (3.9) and an extra 1 ms delay margin. Survival requires closed-loop stability at every operating point with at least 30° phase margin and a gain margin of at least 2, which are the lower ends of the ranges that [25, p. 256] recommends for a well-tuned controller (gain margin 1.7 to 4.0, phase margin 30° to 45°). For Map, the compensator is designed for a phase margin of at least 45°, which [2, Section III.D] states as the general requirement for robust stability of an EPS.
+
+Third, nonlinear acceptance checks perturb the actuator on CALIB at seed 99990 by doubling motor gain and adding an extra 1 ms computation-delay margin, bounding the resulting growth in tracking metric $R$:
+
+(4.8)  rho_gain = R_gain/R_nom <= 2,  rho_delay = R_delay/R_nom <= 2
+[ \rho_{gain}=\frac{R_{gain}}{R_{nom}}\le2,\qquad \rho_{delay}=\frac{R_{delay}}{R_{nom}}\le2 ]
+
+The factor-of-2 cap is a thesis choice, while doubling motor gain corresponds directly to a gain margin of 2 within the 1.7 to 4.0 range of [25, p. 256]. Cornering accuracy further requires $e_{rel,max}\le10\%$ from (4.7), approximating the lower end of drivers' steering-torque just noticeable difference (JND) in [26, p. 5] (10.2 % at 5 N·m to 18 % at 1 N·m). The subjects in [26] sat at a steering-wheel interface and held the wheel at the center without driving, so the 10 % value is only a design reference and does not replace subjective evaluation on the road.
+
+4.2.4. Search and selection of the parameters
+
+Search limits (Table B.1) and grid schedules are detailed in Appendix B. For Map, an outer scan varies slope ceiling $K_{max}$ and minimum 0.5 s lag-filter gain $g_{min}$ (Section 4.2.3), where $g_{min}=1$ disables lag filtering. Setting the upper bound at $K_{max}=30$ (roughly double the 16.22 peak natural slope in Section 3.3.1) covers unclipped maps throughout 0.1 to 0.3 g. At each $(K_{max},g_{min})$ pair, an inner search chooses compensator time constants minimizing the instantaneous unit-step command jump $K_{max}\,\tau_{1,in}\tau_{2,in}/(\tau_{1,out}\tau_{2,out})$ subject to Section 4.2.3 constraints; this ratio equals the high-frequency gain of Map, so a smaller value lets less sensor noise through. For MapPID, the chosen Map table and lead–lag pair stay frozen while only the four PID gains are optimized across the same search domain used by stand-alone PID, with $K_i$, $K_d$, and $\tau_f$ computed via Section 3.4.2.
+
+Each structure runs a coarse-to-fine grid sweep under its own dedicated noise seed (00000 for Map, 10000 for PID, 30000 for MapPID) so exploration avoids overfitting to one noise sequence. Grid search was preferred over gradient or stochastic optimizers because it is deterministic, reproducible, and unaffected by objective non-differentiability from the map dead zone, actuator saturation, and binary rejection tests. Promising near-front candidates are then re-scored together across the five shared seeds of Section 4.2.2.
+
+From those five-seed scores, two Pareto fronts are extracted per controller: a safe front enforcing only stability and robustness (dropping cornering accuracy), and a full front adding $e_{rel,max}\le10\%$. Every non-dominated candidate (where neither $\bar{R}$ nor $\bar{S}$ can improve without degrading the other) undergoes the nonlinear test (4.8); failing candidates are discarded and the front rebuilt iteratively until all members pass. Final selection uses the full front, falling back to the safe front only if the full front is empty, via the product criterion:
+
+(4.9)  J = R_bar*S_bar
+[ J=\bar{R}\,\bar{S} ]
+
+Candidates within 3 % of the minimum $J$ are treated as tied and broken by linear screening rank (favoring higher phase margin). Product $J$ trades tracking error and noise on equal percentage footing, stays scale-invariant, and avoids arbitrary weights required by linear sums $a\bar{R}+b\bar{S}$. In log–log coordinates, minimizing (4.9) locates the front point tangent to the lowest line of slope $-1$; the 3 % tie band is a design choice of this thesis.
+
+4.2.5. Calibration results
+
+For Map, all 17 candidates satisfying $e_{rel,max}\le10\%$ failed the nonlinear perturbation test (4.8), leaving an empty full front and forcing selection from its 58-point safe front. By contrast, PID produced a 31-point full front and MapPID a 22-point full front. Under the bounds in Table B.1 and the imposed conditions (perturbation cap of 2, fixed dead zone $T_{s0}$, and 2 s CALIB holds), Map has no gain set that simultaneously passes nonlinear robustness checks and holds cornering error within 10 %. Two effects combine to cause this: map slope clipping (Section 3.3.2) and column dry friction slowing convergence (analyzed below). In the remaining evaluations, Map represents a baseline assist map paired with conventional compensators and no friction-compensation logic; its large offsets show the limits of this simplified structure under the test protocol of this thesis and do not describe commercial assist maps in general.
+
+Figure 4.1 shows the safe and full fronts of the three controllers. Those of PID and MapPID cross in the accuracy–noise plane. In the tight-tracking regime ($\bar{R}\le3\%$), minimum full-front noise stands at 0.871 N·m for PID against 0.749 N·m for MapPID; relaxing to $\bar{R}\le6\%$ lowers those floors to 0.669 and 0.606 N·m. Accepting larger tracking error shifts the advantage to PID, which reaches $\bar{S}=0.477$ N·m at $\bar{R}=11.5\%$. Which feedback structure is better therefore depends on the part of the trade-off that is chosen.
+
+[Figure 4.1: Pareto fronts of Map, PID and MapPID on the common seeds. Filled markers lie on the full front and hollow ones only on the safe front; the black circles are the designs selected by (4.9). The horizontal axis is logarithmic. | Documents/Thesis/eng/draft/ch4/Fig_4_1_Pareto.png@10.5]
+
+Table 4.2 lists the three designs picked by (4.9) and the tie-breaker. The first six rows are identical for Map and MapPID because MapPID keeps the calibrated Map table and lead–lag compensator unchanged and tunes only its parallel branch. Anti-windup gains $K_{aw}$ follow (3.30), and $K_{max}=6.77$ sits below the maximum natural slope at every speed (Section 3.3.2). Because $T_d$ for both PID and MapPID (23.3 ms) lands close to the 20 ms lower search bound, the selected optima remain partly shaped by that boundary. Table 4.3 summarizes their CALIB scores.
+
+@@W 34 22 22 22
+Table 4.2: Parameters of the selected designs. A dash means not applicable.
+Parameter | Map | PID | MapPID
+$K_{max}$ | 6.77 | - | 6.77
+$T_{s0}$ (N·m) | 0.300 | - | 0.300
+$\tau_{1,in}$ (ms) | 29.8 | - | 29.8
+$\tau_{1,out}$ (ms) | 1.49 | - | 1.49
+$\tau_{2,in}$ (ms) | 35.6 | - | 35.6
+$\tau_{2,out}$ (ms) | 93.6 | - | 93.6
+$K_p$ | - | 2.90 | 2.08
+$T_i$ (ms) | - | 34.2 | 24.0
+$T_d$ (ms) | - | 23.3 | 23.3
+$N$ | - | 19.3 | 14.2
+$K_i$ ($\mathrm{s}^{-1}$) | - | 84.9 | 86.7
+$K_d$ (s) | - | 0.0677 | 0.0485
+$\tau_f$ (ms) | - | 1.21 | 1.64
+$K_{aw}$ ($\mathrm{s}^{-1}$) | - | 35.4 | 42.3
+
+@@W 34 22 22 22
+Table 4.3: Metrics of the selected designs on CALIB. Means and the largest deviation are taken over five seeds, and the disturbance ratios are taken at seed 99990.
+Quantity | Map | PID | MapPID
+$\bar{R}$ (%) | 12.1 | 3.22 | 2.53
+$\bar{S}$ (N·m) | 0.440 | 0.778 | 0.795
+$J$ (%·N·m) | 5.31 | 2.51 | 2.01
+$e_{rel,max}$ (%) | 26.2 | 2.09 | 1.81
+$\rho_{gain}$ | 1.93 | 0.698 | 0.810
+$\rho_{delay}$ | 1.00 | 1.03 | 1.03
+Front used for selection | safe | full | full
+
+In Table 4.3, MapPID lowers $\bar{R}$ of Map by a factor of 4.77 (from 12.1 % to 2.53 %) and $e_{rel,max}$ from 26.2 % to 1.81 % without changing the base map, but its high-frequency noise $\bar{S}$ increases. Compared with PID, the selected MapPID point has a $J$ about 19.7 % smaller and an $\bar{S}$ 2.2 % larger, so the same rule (4.9) settles at different error–noise trade-offs on the two fronts.
+
+The cornering error of Map, 26.2 %, is far above the static upper bound of 5.73 % that the analysis of Section 3.3.4 gives over the 26 CALIB holds. Because static analysis omits column dry friction, a control run simulated the identical Map controller on CALIB with $T_f=0$ across seeds 99990 to 99994 (holding the map, filters, $T_{ref}$, and $T_{a,max}$ fixed). Across every seed and both $T_f$ values, peak error occurred in the same window predicted statically (0.30 g at 30 km/h). Setting $T_f=0$ dropped the five-seed mean worst error from 26.00 % to 6.01 %, closely matching the 5.73 % static estimate. Dry friction thus drives most of the 26.2 % offset, while map slope clipping accounts for the remaining ~6 % (Section 3.3.2). Although smooth friction $T_f\tanh(c\dot\theta_2)$ vanishes at zero velocity and does not shift true static equilibrium, it slows settling heavily: on zero-slope map regions (inside the dead zone or past saturation), the decay time constant reaches roughly $cT_f/K=1.4$ s, comparable to the 2 s hold. The 26.2 % figure is therefore the offset of a transient that is still decaying at the window, and not a pure static error. Integral action lets PID and MapPID cancel dry friction automatically without knowing $T_f$, holding $e_{rel,max}$ to 2.1 % and 1.8 %.
+
+4.3. Evaluation scenarios and metrics
+
+The frozen controllers of Table 4.2 are benchmarked on three 100 s evaluation scenarios that are separate from CALIB (Table 4.4), with changes of speed, steering dynamics and road friction. STEADY tests steady dry-road cornering ($\mu=0.8$) over 11 held turns at four speeds. SLIP combines cornering speed ramps, a descending friction stair, and a 2 s low-friction puddle. WEAVE probes dynamic tracking across four continuous maneuvers: gentle on-center oscillation, paired double lane changes, shrinking-period sine waves, and continuous low-friction steering.
+
+All three controllers share identical handwheel-angle profiles, plant dynamics, torque limits, and sensor chains. When road friction falls under a held steering angle, tire lateral-force capacity drops, shifting actual lateral acceleration, road reaction torque, and target torque $T_{ref}$ together. Time-domain examples examined in Sections 4.4 to 4.6 are sampled at 10 ms under seed 99999. Sections 4.4 to 4.7 hold vehicle parameters fixed; parameter sensitivity is investigated in Section 4.8, and real-vehicle model validation appears in Chapter 5.
+
+@@W 14 17 69
+Table 4.4: Segments of the three evaluation scenarios. The nominal lateral acceleration is used only to generate the steering angle; the real lateral acceleration and $T_{ref}$ are determined by the plant. The three scenarios have 11, 12 and 8 scoring windows.
+Scenario | Segment | Prescribed condition
+STEADY | 11 held turns | Dry road; speeds 25, 45, 65 and 85 km/h; nominal lateral acceleration from 0.15 to 0.38 g in magnitude; each level has 1 s of entry, 4 s of hold, 1 s of release and 1 s of straight driving
+SLIP | Deceleration and acceleration | From 90 down to 45 km/h in 13 s, held for 3 s, then back up to 90 km/h in 13 s; $\mu=0.8$; angle from the dry-road equilibrium table at 0.20 g
+SLIP | Friction stair | 60 km/h, angle for -0.30 g; $\mu$ of 0.8, 0.5, 0.33, 0.24 and back to 0.8; each level is held for 5 s and the last 2 s of the level are scored
+SLIP | Puddle | 80 km/h, angle for +0.25 g; $\mu$ falls from 0.8 to 0.2 in 2 s
+WEAVE | Around the center | 95 km/h, 0.05 g, 5 s period, four periods, dry road
+WEAVE | Double lane change | 80 km/h, 0.20 g, 2.5 s period, two identical maneuvers; the second has a $\mu=0.2$ puddle of 0.4 s right after the steering peak
+WEAVE | Shrinking period | 70 km/h, 0.10 g, periods of 3.3333, 1.2500 and 0.6667 s
+WEAVE | Low friction | 60 km/h, 0.15 g, $\mu=0.3$, 1.3333 s period, eight periods
+
+Each scenario runs across five shared sensor-noise seeds (99995 to 99999), separate from the CALIB seeds, reporting arithmetic means and sample standard deviations ($n-1$, $n=5$). Because only noise realizations vary on one vehicle model, standard deviations reflect noise sensitivity instead of vehicle-to-vehicle spread. Exposing all three controllers to identical noise per seed allows paired seed-by-seed differences that cancel common noise (Section 4.7).
+
+Excluding the opening 2 s startup transient, whole-scenario tracking error is measured by the RMS of $e_T$ from (3.13):
+
+(4.10)  E_RMS = sqrt( (1/|I|)*sum over k in I of e_T[k]^2 ),  I = {k: 2 s <= t_k <= 100 s}
+[ E_{RMS}=\sqrt{\frac{1}{|\mathcal I|}\sum_{k\in\mathcal I}e_T[k]^2},\qquad \mathcal I=\{k:2\,\mathrm{s}\le t_k\le100\,\mathrm{s}\} ]
+
+where $|\mathcal I|$ counts the scored samples. Unlike dimensionless CALIB score $R$ in (4.2), $E_{RMS}$ keeps the physical unit of N·m, so it can be compared directly across scenarios and with the 1.0 to 3.4 N·m range of target torque in Table 2.1. Noise metric $S$ keeps definitions (4.3) and (4.4) over roughly 2 to 100 s; because the residual mixes fast steering responses with sensor chatter, lower $S$ alone implies neither superior tracking nor smoother feel.
+
+Because $E_{RMS}$ blends sustained offsets with brief transients, windows where $T_{ref}$ keeps one sign and a nonzero mean also report a signed relative deviation:
+
+(4.11)  eps_w = 100*sgn(mean_w T_ref)*mean_w(e_T)/mean_w(|T_ref|)
+[ \epsilon_w=100\,\operatorname{sgn}\paren{\operatorname{mean}_w T_{ref}}\frac{\operatorname{mean}_w(e_T)}{\operatorname{mean}_w(|T_{ref}|)} ]
+
+Unlike (4.5), keeping sign distinguishes feel direction: $\epsilon_w>0$ indicates heavier-than-target torque, while $\epsilon_w<0$ indicates lighter torque, that is, over-assist. In reversing-steering windows where positive and negative errors cancel in a signed mean, window RMS is used instead. Relative differences between controllers A and B on any metric $E$ follow:
+
+(4.12)  Delta(A,B) = 100*(E_A - E_B)/E_B
+[ \Delta(A,B)=100\,\frac{E_A-E_B}{E_B} ]
+
+where negative values denote smaller $E$ for A, and gaps smaller than each controller's inter-seed spread count as ties. The 10.2 to 18 % JND band from [26] (Section 4.2.3) provides scale context for $\epsilon_w$; no human perception trials were conducted, so no direct subjective claims are drawn.
+
+4.4. Scenario 1: steady-state cornering on a dry road
+
+STEADY holds dry pavement ($\mu=0.8$) across 11 sustained turns at the four speeds in Table 4.4, scoring the final second of each 4 s hold. The three highest loads are 0.35 g at 45 and 65 km/h and 0.38 g at 85 km/h. Figure 4.2 shows the torsion-bar torque of the three controllers in this scenario. Over the full scenario, Map records $E_{RMS}=1.0585$ N·m, while PID and MapPID drop to 0.2496 and 0.2498 N·m (Table 4.5, Section 4.7).
+
+Map follows target torque only loosely. After large steering steps, its torque overshoots strongly and then decays slowly: at 45 km/h and +0.35 g, Map peaks at 6.06 N·m against a 2.51 N·m target, and by the closing second of the 4 s hold remains 32.30 % heavier than desired. Positive offsets recur at 65 km/h (10.78 %), 85 km/h (19.26 %), and even at a lighter load of -0.25 g at 25 km/h (9.53 %). Against the 10.2 to 18 % JND band of [26], the two largest offsets (32.30 % and 19.26 %) lie well above the band, 65 km/h sits inside it, and 25 km/h sits slightly below its lower edge.
+
+[Figure 4.2: Torsion-bar torque and target steering torque of the three controllers in STEADY: $T_s$ (solid) and $T_{ref}$ (dashed) of Map, PID and MapPID at seed 99999. (a) Whole scenario. (b) Zoomed view of the level at 45 km/h and +0.35 g, held from 35 to 39 s. | Documents/Thesis/eng/draft/ch4/Fig_4_2_STEADY.png@14.5]
+
+Static equilibrium analysis (Section 3.3.4) explains most of this behavior. With $K_{max}=6.77$ (Table 4.2), static predictions reach 29.47 %, 8.81 %, and 19.85 % at the three peak loads and 4.73 % at 25 km/h, within 4.8 percentage points of the full nonlinear simulation. At all four operating points, the natural slope demanded by ideal calibration (13.82 to 17.70) is 2.0 to 2.6 times $K_{max}$, so the clipped map gives less than the ideal assist and the driver supplies the difference. Across the seven lighter holds, static predictions stay below 1.3 % and simulated Map offsets remain within $|\epsilon_w|$ of 0.015 to 1.21 %. Inside CALIB's 0.1 to 0.3 g design range, Map's worst STEADY offset is 9.53 % (25 km/h, 0.25 g); the 32.3 % peak arises at 0.35 g, beyond the calibration range (Section 4.2.1).
+
+At light loads and in straight-ahead driving, however, the torque of Map is smoother. Across the five mildest holds, Map stays within 0.06 % with window RMS of 0.0010 to 0.0016 N·m, far below PID (0.011 to 0.024 N·m) and MapPID (0.007 to 0.020 N·m). During the closing straight segment (95 to 100 s), Map holds $T_s$ nearly flat (standard deviation 0.003 N·m), while PID and MapPID fluctuate by 0.11 and 0.13 N·m. The difference comes from the structure: the map dead zone clamps assist at $0$ on center, while active feedback keeps reacting to torque-sensor noise.
+
+Both feedback controllers bring $T_s$ tightly onto $T_{ref}$ across all 11 turns. Brief oscillations after each step die out rapidly, and $|\epsilon_w|$ stays below 0.05 % at the three heaviest loads and below 0.43 % in every window. That behavior matches integral error cancellation (Section 3.5.2), though the final second of a 4 s hold cannot show that the response has fully converged. Whole-scenario $E_{RMS}$ for PID and MapPID (roughly 0.25 N·m) is an order of magnitude above their hold-window RMS (0.004 to 0.024 N·m) due to one saturation episode between 9 and 10 s: turning rapidly to -130° at 25 km/h pushes the assist demand past $T_{a,max}=8.07$ N·m for roughly 0.6 s, and $T_s$ spikes to -5.58 N·m against a -1.66 N·m target. That single second generates 81 % of total squared error for both PID and MapPID (and 23 % for Map). Excluding it lowers $E_{RMS}$ for both feedback controllers to 0.110 N·m while Map stays at 0.935 N·m. Because actuator saturation dominates that transient identically for both, whole-scenario $E_{RMS}$ in STEADY is practically tied and does not separate PID from MapPID in steady cornering.
+
+4.5. Scenario 2: change of speed and friction
+
+SLIP tests the three segments listed in Table 4.4, and Figure 4.3 shows the response of the three controllers. Because the handwheel angle stays fixed throughout the friction stair and the puddle, the actual lateral acceleration and the target torque follow the available tire–road friction.
+
+During the speed ramps in the first half (Figure 4.3a), Map drifts away from $T_{ref}$ with opposite signs: +11.6 % heavier while decelerating (RMS 0.2986 N·m) and -9.3 % lighter while accelerating (RMS 0.2503 N·m). Static map offset cannot explain this sign flip, since Section 3.3.4 predicts only a minor positive offset of 0 to 2.9 % (mean 1.12 %) at 0.20 g across 45 to 90 km/h. Instead, the reversal follows column dry friction as handwheel angle moves in opposite directions (climbing from 12° to 35° during deceleration and returning to 12° during acceleration). Slow speed changes cause slow drift in road reaction torque and column velocity; near zero column speed, the smooth friction term adds equivalent damping $T_f c=200$ N·m·s/rad (Table 3.2, Section 3.1.4), dragging the column behind equilibrium as analyzed in Section 4.2.5.
+
+[Figure 4.3: Torsion-bar torque and target steering torque of the three controllers in SLIP: $T_s$ (solid) and $T_{ref}$ (dashed) of Map, PID and MapPID at seed 99999. The gray areas mark $\mu<0.8$, from 51.5 to 66.5 s and from 85 to 87 s. (a) Whole scenario. (b) Zoomed view around the puddle, from 83 to 91 s. | Documents/Thesis/eng/draft/ch4/Fig_4_3_SLIP.png@14.5]
+
+Re-simulating Map with $T_f=0$ supports this explanation: both window offsets collapse immediately to +1.49 % and +0.59 %, near the 1.12 % static estimate, and the sign reversal disappears. Column dry friction, uncompensated by a static map, therefore drives the +11.6 % and -9.3 % errors. Without knowing road or column friction, PID and MapPID keep both windows within 0.11 % via integral action.
+
+The friction stair shows the main limitation of a fixed map (Figure 4.4). Stepping $\mu$ down from 0.8 through 0.5 and 0.33 to 0.24 drives Map's signed offset progressively more negative: -1.52 %, -6.42 %, and -13.94 %, matching (3.24). As road reaction torque drops, the map backs off only partially, leaving $T_s$ below target and creating an abnormally light wheel (over-assist, Section 1.2); at $\mu=0.24$, the -13.94 % drop sits inside the 10.2 to 18 % JND band [26]. PID and MapPID track $T_{ref}$ tightly at every step within ±0.16 %, and on the low-$\mu$ steps their assist torque is smaller in magnitude than that of Map, as the static balance (3.33) requires.
+
+[Figure 4.4: Friction stair of SLIP at 60 km/h with the steering angle for -0.30 g, seed 99999: (a) torsion-bar torque of the three controllers and target steering torque, (b) assist torque, and the friction coefficient in the bottom panel. As $\mu$ steps through 0.8, 0.5, 0.33 and 0.24, the torque of Map becomes lighter than the target (over-assist), while PID and MapPID come back to the target after each step. When $\mu$ is restored to 0.8 at 66.5 s, all three controllers deviate strongly, Map the most. $T_{ref}$ is drawn from the MapPID run. | Documents/Thesis/eng/draft/ch4/Fig_4_4_SlipStair.png@12.0]
+
+Across the 2 s puddle ($\mu$ dropping from 0.8 to 0.2 at 80 km/h), Map averages -12.56 % signed error compared with -0.84 % for PID and -0.51 % for MapPID; window RMS values (including transients, hence not steady-state errors) are 0.3836, 0.0875, and 0.0462 N·m. The largest error spikes of every controller occur when the friction returns abruptly to $\mu=0.8$ (at 66.5 s and 87 s). At 87 s, Map surges to 12.78 N·m against a 3.30 N·m target while MapPID peaks at 6.69 N·m; at 66.5 s, peaks reach -8.19 N·m for Map and -4.80 N·m for MapPID. Consistent with Section 3.5.2, integral action reduces the assist during the low-friction segment according to (3.33), so the assist is briefly too small while the integrator recharges after the sudden return of friction (no separate experiment was run to isolate this mechanism). Across the entire SLIP scenario, MapPID cuts Map's $E_{RMS}$ by 3.51 times, from 0.6895 down to 0.196 N·m (Table 4.5).
+
+4.6. Scenario 3: continuous steering
+
+WEAVE probes continuous dynamic tracking across four sequential regimes (Table 4.4), from slow on-center waves (5 s period) to brisk 0.67 s steering at 70 km/h. Figure 4.5 shows the response of the three controllers.
+
+[Figure 4.5: Torsion-bar torque and target steering torque of the three controllers in WEAVE: $T_s$ (solid) and $T_{ref}$ (dashed) of Map, PID and MapPID at seed 99999. The two lane changes start at 30.0 and 34.5 s, the shrinking periods at 48.0 s, and $\mu=0.3$ applies from 66.0 s; the gray areas mark $\mu<0.8$ (the 0.4 s puddle at 35.3 s and the segment from 66.0 s). (a) Whole scenario. (b) Zoomed view of the second lane change, from 33 to 39 s. | Documents/Thesis/eng/draft/ch4/Fig_4_5_WEAVE.png@14.5]
+
+Throughout WEAVE, Map fails to follow the dynamic target waveform defined in Section 3.2.1. Even during gentle on-center oscillations where $T_{ref}$ peaks at 1.46 N·m, Map reaches 2.59 N·m with stepped, phase-leading transitions. The time traces do not separate the causes, although a central dead zone combined with a steep map gain (Section 3.3.2) can produce stepped assist transitions. PID and MapPID track the reference waveform closely in all segments, with small ripples that grow as the steering frequency rises.
+
+In the 70 km/h frequency sweep (periods 3.3333, 1.2500, and 0.6667 s), tracking error climbs steadily for every controller: window RMS increases across 1.71, 2.35, and 2.64 N·m for Map; 0.169, 0.276, and 0.462 N·m for PID; and 0.182, 0.309, and 0.522 N·m for MapPID. MapPID stays far below Map yet trails PID by a widening margin: paired relative difference (4.12) grows from +7.8 % to +11.9 % and +13.0 %. MapPID also shows higher RMS on center (+10.5 %), in the low-friction weave (+9.0 %), and across the full 2.5 s windows of both double lane changes (+6.1 % and +2.2 %). Because the 0.67 s window equals 1.5 Hz, above CALIB's fastest 1 s sine, both feedback designs operate outside their calibration bandwidth (Section 6.2).
+
+MapPID outperforms PID only during brief 0.4 s windows inside the two lane changes. In the second lane change's 0.4 s wet puddle (35.3 to 35.7 s), RMS stands at 0.0790 N·m for MapPID versus 0.1060 N·m for PID and 2.2962 N·m for Map. In the matching dry window of the first lane change (30.8 to 31.2 s), however, RMS is 0.0644, 0.0889, and 2.0899 N·m, so the advantage of MapPID in this maneuver does not come only from the low friction. For Map, dry-road error is already severe and shifts only from -76.59 % to -86.65 % (-10.06 percentage points), so the wet-window error cannot be blamed entirely on the puddle. Over the whole WEAVE run, MapPID records 10.9 % higher $E_{RMS}$ than PID alongside 15.1 % lower noise $S$; because $S$ includes rapid steering-reversal energy, pure sensor-noise savings cannot be separated from reduced dynamic bandwidth.
+
+No dedicated test isolated why MapPID trails PID in WEAVE. Two differences act simultaneously: MapPID includes a parallel map branch (though low target torques during fast weaves limit map output), and its PID branch carries lower gains than stand-alone PID ($K_p=2.08$ versus 2.90 in Table 4.2) because calibration took place with the map sharing static load.
+
+4.7. Summary and comparison of the results
+
+Table 4.5 compiles whole-scenario metrics for all three controllers across the three independent evaluation scenarios. Leaving the dry-road map and lead–lag filter untouched, MapPID's parallel branch cuts Map's tracking error $E_{RMS}$ by 4.24 times in STEADY, 3.51 times in SLIP, and 6.54 times in WEAVE, accompanied by higher high-frequency assist-torque noise $S$ (rising from 0.20–0.29 N·m for Map to 0.48–0.76 N·m for MapPID).
+
+@@W 18 18 32 32
+Table 4.5: Whole-scenario metrics (about 2 to 100 s) of the three controllers in the three scenarios. Mean ± sample standard deviation over five seeds, 99995 to 99999.
+Scenario | Controller | $E_{RMS}$ (N·m) | $S$ (N·m)
+STEADY | Map | 1.0585 ± 0.0007 | 0.1982 ± 0.0009
+STEADY | PID | 0.2496 ± 0.0039 | 0.565 ± 0.004
+STEADY | MapPID | 0.2498 ± 0.0049 | 0.515 ± 0.006
+SLIP | Map | 0.6895 ± 0.0001 | 0.2028 ± 0.0009
+SLIP | PID | 0.206 ± 0.001 | 0.490 ± 0.006
+SLIP | MapPID | 0.196 ± 0.002 | 0.482 ± 0.007
+WEAVE | Map | 1.4510 ± 0.0001 | 0.2896 ± 0.0006
+WEAVE | PID | 0.200 ± 0.004 | 0.890 ± 0.004
+WEAVE | MapPID | 0.222 ± 0.006 | 0.756 ± 0.007
+
+Against stand-alone PID, MapPID matches tracking error in STEADY, trims it modestly in SLIP, and trails in WEAVE, while delivering lower $S$ across all three scenarios (by 8.9 % in STEADY, 1.6 % in SLIP, and 15.1 % in WEAVE). Because CALIB showed the reverse noise ordering (MapPID $\bar{S}$ was 2.2 % higher in Table 4.3), the accuracy–noise balance depends on both excitation profile and Pareto-front operating point, and neither feedback design is quieter in every condition.
+
+Since every controller faces identical noise at each seed (Section 4.3), Table 4.6 computes paired seed-by-seed relative differences (4.12) between MapPID and PID before averaging, removing common-mode noise for a tighter comparison than unpaired means.
+
+@@W 18 41 41
+Table 4.6: Relative difference (4.12) of MapPID against PID by seed pair, in %. Each cell is the mean ± sample standard deviation, and the minimum and maximum over the five seeds are in brackets.
+Scenario | $E_{RMS}$ | $S$
+STEADY | +0.09 ± 0.42 (-0.55; +0.52) | -8.90 ± 0.68 (-9.69; -8.09)
+SLIP | -4.64 ± 0.55 (-5.39; -3.84) | -1.63 ± 0.48 (-2.30; -1.05)
+WEAVE | +10.93 ± 1.06 (+9.46; +12.11) | -15.09 ± 0.67 (-16.08; -14.23)
+
+The paired results in Table 4.6 show whether each ranking holds for every noise realization. For $E_{RMS}$, sign switches across seeds in STEADY indicate a tie, while MapPID stays lower at all five seeds in SLIP and higher at all five in WEAVE. For $S$, MapPID is lower on every seed in every scenario, though SLIP's 1.6 % gap is comparable to each controller's inter-seed spread (1.2 % for PID, 1.5 % for MapPID), making that margin small. Because the five seeds perturb only sensor noise on one vehicle set, Section 4.8 next checks sensitivity to vehicle parameters.
+
+4.8. Sensitivity to the vehicle parameters
+
+Sections 4.4 to 4.7 held vehicle parameters constant at Table 3.2, matching the plant used to build Map and $T_{ref}$. This section repeats all three evaluation scenarios across perturbed vehicle variants while keeping controller gains (Table 4.2), target torque (3.11), assist ceiling $T_{a,max}$ (3.17), sensor chain, and seeds 99995 to 99999 frozen, so every change from Table 4.5 comes from the vehicle variation alone.
+
+Perturbations follow the cornering torque relation (3.4), where column reaction torque scales with front lateral force and lever arm $e_c+t_p$, varying each factor individually. Lateral force changes via a fully loaded configuration carrying five 75 kg occupants: two in front 1.10 m behind the front axle and three in back 2.00 m behind it (assumed positions). Modeling occupants as point masses along the centerline raises vehicle mass to $m=1948$ kg, shifts $l_f$ to 1.204 m, and lifts $I_z$ to 3034 kg·m². Scaling axle cornering stiffness with vertical load via the load relation (4.E25) of [17, p. 187] with the coefficient set of the 205/60R15 tire in Table A3.1 of [17, p. 629] gives 172181 N/rad front and 196863 N/rad rear. Lever-arm components $t_0$ and $e_c$ are scaled independently by 0.50, 0.75, 1.25, and 1.50. Because $t_p$ shrinks with slip angle and falling $\mu$ per (3.2), $t_0$ dominates mild dry cornering while $e_c$ acts uniformly everywhere. The ±25 % and ±50 % sweeps measure parametric sensitivity instead of a specific vehicle tolerance; for context, the brush model [17, Eq. (3.13), p. 98] combined with load-dependent contact length [17, Eq. (9.207) and Table 9.3, pp. 461-462] indicates full-load front axle weight increases pneumatic trail by roughly 9.9 %, well inside ±25 %. The fully loaded run keeps nominal $t_0$.
+
+Table 4.7 gathers the sensitivity outcomes. Cornering deviation reports the worst $|\epsilon_w|$ across the eight STEADY holds up to 0.25 g, the subset falling inside the 0.1 to 0.3 g range where $e_{rel,max}\le10\%$ was defined (Section 4.2.3), and where all three controllers clear 10 % on the nominal car.
+
+Map is sensitive to every perturbed parameter. The nominal value of 9.53 % is already near the 10 % mark. Raising $t_0$ or $e_c$ by 25 % drives the worst offset to 54.27 % and 55.60 %, and by 50 % to 99.53 % and 102.15 %, while full passenger load gives 66.30 % (all positive, that is, a heavier wheel). Lowering $t_0$ or $e_c$ moves Map toward a lighter wheel: the offset stays under 10 % at -25 % (6.42 % and 6.30 %) but exceeds it at -50 % (-13.69 % and -13.41 % at 25 km/h, 0.15 g). Because Map sees only $T_s$ and $v$, unmodeled shifts in $T_r$ from load or lever arm go uncompensated and split between driver and motor per (3.24).
+
+@@W 22 13 13 13 13 13 13
+Table 4.7: Largest cornering deviation and tracking error in SLIP of the three controllers for changed vehicle parameters. $|\epsilon_w|_{max}$ is the largest absolute value of (4.11) over the eight STEADY holds with a nominal lateral acceleration of at most 0.25 g; $E_{RMS}$ of SLIP follows (4.10). All values are means over five seeds.
+Variant | $|\epsilon_w|_{max}$ Map (%) | $|\epsilon_w|_{max}$ PID (%) | $|\epsilon_w|_{max}$ MapPID (%) | $E_{RMS}$ Map (N·m) | $E_{RMS}$ PID (N·m) | $E_{RMS}$ MapPID (N·m)
+Nominal | 9.53 | 0.70 | 0.64 | 0.6895 | 0.2057 | 0.1962
+Fully loaded | 66.30 | 0.69 | 0.62 | 0.9467 | 0.3781 | 0.3719
+$t_0$ -50 % | 13.69 | 0.70 | 0.64 | 0.6811 | 0.1051 | 0.1021
+$t_0$ -25 % | 6.42 | 0.70 | 0.64 | 0.6416 | 0.1334 | 0.1249
+$t_0$ +25 % | 54.27 | 0.70 | 0.64 | 0.8090 | 0.3056 | 0.2980
+$t_0$ +50 % | 99.53 | 0.70 | 0.64 | 1.0360 | 0.4139 | 0.4086
+$e_c$ -50 % | 13.41 | 0.70 | 0.64 | 0.6809 | 0.0927 | 0.0927
+$e_c$ -25 % | 6.30 | 0.70 | 0.64 | 0.5985 | 0.1175 | 0.1123
+$e_c$ +25 % | 55.60 | 0.70 | 0.64 | 0.9666 | 0.3874 | 0.3810
+$e_c$ +50 % | 102.15 | 0.70 | 0.64 | 1.3724 | 0.6198 | 0.6113
+
+PID and MapPID keep a nearly flat hold-window accuracy across all nine variants, never exceeding 0.70 % and 0.64 % in the eight windows, consistent with integral compensation in (3.33). Across the stronger cornering holds (0.35 to 0.38 g) and SLIP holds, their worst offsets reach only 3.99 % and 3.40 % (85 km/h, 0.38 g at $e_c$ +50 %), against 117.78 % for Map (45 km/h, 0.35 g).
+
+Whole-scenario $E_{RMS}$ of PID and MapPID nevertheless climbs substantially whenever load, $t_0$, or $e_c$ increases: +56 to +62 % in STEADY at +50 %, and roughly threefold in SLIP at $e_c$ +50 % (Table 4.7). Since hold-window errors stay flat, the rise comes from transients and follows the longer time spent on the nominal assist ceiling ($|T_a|\ge0.98\,T_{a,max}$), which jumps from about 0.8 % nominally to 6.1–7.8 % in STEADY and 1.1–2.0 % in SLIP at +50 %. Because $T_{a,max}$ came from nominal demand (3.15) and (3.17), larger load or trail raises $T_r$ and drives more frequent saturation where integral action cannot compensate error. In the fully loaded SLIP run, saturated samples plus the following 1 s account for 95.2 % of PID's squared error and 94.7 % of MapPID's; Map never saturates in any variant. In WEAVE, no variant alters $E_{RMS}$ by more than 1.7 % for PID/MapPID or 6 % for Map.
+
+The rankings of Section 4.7 change little across the nine variants. Map has the worst $E_{RMS}$ in every scenario, 2.2 to 7.6 times the better feedback controller. Applying the five-seed same-sign rule from Section 4.7 between MapPID and PID, MapPID trails PID by 10.3 to 11.5 % in WEAVE across all variants, leads PID in seven SLIP variants (tying at both -50 % cases), and ties PID across STEADY except at $e_c$ -50 % (1.51 % higher). MapPID achieves lower noise $S$ than PID in every variant and every scenario.
+
+Because this sweep varies one parameter at a time under frozen controller gains, $T_{ref}$, and $T_{a,max}$, coupled real-car effects (such as $t_0$ shifting simultaneously with payload and tire pressure) are not modeled; tire stiffness, column friction, and inflation-pressure variations were omitted for lack of published coupling data (Section 6.2).
+
+4.9. Chapter conclusion
+
+Chapter 4 applied one calibration protocol to Map, PID, and MapPID, with the 140 s, 68-window CALIB scenario, metrics $R$, $S$, and $e_{rel}$, nested linear and nonlinear screening, coarse-to-fine grid search, and Pareto-front selection via $J=\bar{R}\bar{S}$ across five shared seeds. Both PID and MapPID satisfied $e_{rel,max}\le10\%$ on their full fronts, while no Map candidate met that limit and the nonlinear test together, so Map was selected from its safe front; column dry friction, which slows settling within the 2 s holds of CALIB, accounts for most of its 26.2 % cornering error. On CALIB, MapPID posted the lowest $\bar{R}$ and $J$ at higher $\bar{S}$ than Map.
+
+Across three independent evaluation scenarios under five new noise seeds, MapPID's parallel branch lowered Map's $E_{RMS}$ by 4.24 times in STEADY, 3.51 times in SLIP, and 6.54 times in WEAVE without altering the dry-road map or estimating road friction, while $S$ rose from 0.20–0.29 N·m to 0.48–0.76 N·m. Relative to stand-alone PID, MapPID matched $E_{RMS}$ in STEADY, lowered it by 4.6 % in SLIP, and raised it by 10.9 % in WEAVE, while lowering $S$ by 8.9 %, 1.6 %, and 15.1 %. Under full passenger load and ±25 %/±50 % shifts in $t_0$ and $e_c$, these rankings changed little: Map's cornering error broke past 10 % at +25 % in $t_0$ or $e_c$, while PID and MapPID stayed within 0.70 % up to 0.25 g, with their extra whole-scenario $E_{RMS}$ linked to longer saturation against nominal $T_{a,max}$ (Section 4.8). Outside this parametric sweep, all results belong to one modeled vehicle; Chapter 5 next compares the plant model with real-car measurements and verifies real-time microcontroller execution, while Section 6.2 summarizes study limitations.
