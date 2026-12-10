@@ -10,11 +10,20 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 178 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 181 commit)
 
 
-### 2026-12-09 (PC 1)
+### 2026-12-11 (PC 1)
 
+- 02:39 d65b5f58 [PC] Revise Vietnamese thesis after advisor comments, merge luanvan (116 pages), add review checks R0-R6
+
+### 2026-12-10 (PC 1)
+
+- 02:17 6b4e9c60 [PC] Complete English thesis draft (ch1-ch6, luanvan_eng) and standalone A/B/C reviewer report
+
+### 2026-12-09 (PC 2)
+
+- 01:01 c0e92b47 [PC] repo_history updated
 - 01:01 ce5998ff [PC] Thesis eng: abstract_mix (nen Gemini), tao lai others.txt, dung luanvan_eng 13 trang; them thu muc Thesis/eng, viet va nhat ky cac khung
 
 ### 2026-12-07 (PC 2)
@@ -348,3 +357,4 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 - 2026-12-07 09:34 [PC] Chua chep abstract_mix vao others.txt, cho nguoi dung chot
+- 2026-12-11 02:39 [PC] Luận văn Việt: sửa ch1-ch6, ghép viet/luanvan 116 trang. Chạy thêm R0-R6 (Result/Compare/Review, Result/Verification/RealData/GolfB/Review); tín hiệu thô *_sig/*_branch không commit, chỉ có trên PC.
