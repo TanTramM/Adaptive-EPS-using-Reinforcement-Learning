@@ -44,3 +44,24 @@ Quy ước: [n] trong mọi file .txt của Documents/ khớp đúng số ở đ
 [20] Åström, K. J., Hägglund, T. (1995). "PID Controllers: Theory, Design, and Tuning." 2nd ed. Instrument Society of America (mục 3.4, tr. 73-77: trọng số giá trị đặt b, c, c = 0 thường dùng để tránh xung điều khiển khi giá trị đặt đổi, dạng PI-D; giới hạn độ lợi cao tần của khâu D bằng bộ lọc bậc 1, Eq. 3.22, N thường 8-20). File: References/PID Controllers.pdf.
 ================================================================================
 ```
+
+## Sửa theo R1-R6 (10/12/2026 16:09, khung THESIS)
+
+Theo `Documents/Shared/kehoach/KeHoach_SuaLuanVan_viet.md` (V1-V5 lấy phương án "Đề xuất"). Số từ `Result/Compare/Review/`, `Result/Compare/Friction/`, `Result/Verification/RealData/GolfB/Review/`; báo cáo `BaoCao_ChayThem_PhanBien_eng.md`. Bản trước khi sửa: `Desktop/Adaptive-EPS_backup_2026-12-10_viet_truoc_sua_R1R6/`.
+
+| Chỗ | Sửa | Nguồn |
+|---|---|---|
+| Tóm tắt | Thêm: khoảng cách với Map một phần lớn do bù ma sát khô và giới hạn độ dốc, phần do hệ số bám nhỏ hơn (V2); MapPID kém PID khi đánh lái nhanh vì độ lợi nhánh PID nhỏ hơn; thứ tự sai số không đổi "ở trễ đo được của hệ thử"; hai kênh đo lệch thang nên độ cứng phụ thuộc kênh | Friction, R1, R6, T11 |
+| Danh mục ký hiệu | Thêm $c$ (hai nghĩa: hệ số tanh, trọng số đặt ở 2.7.2), $k_a$, $K_{us}$ | R4, R6 |
+
+Tóm tắt dài thêm khoảng 60 âm tiết (nay 420 âm tiết, một đoạn, không phần trăm). Phụ lục (T12, Q3) chưa sửa: chờ người dùng chốt Q3. "Map thuần (chỉ gồm bản đồ)" vẫn còn (câu hỏi cũ).
+
+## Sửa theo góp ý duyệt (10/12/2026 16:31, khung THESIS)
+
+Theo danh sách góp ý người dùng gửi sau đợt R1-R6: bớt khẳng định ở chỗ chỉ có một seed, tách đoạn dài, rút Tóm tắt. Không thêm số mới.
+
+| Chỗ | Sửa |
+|---|---|
+| Tóm tắt | Rút từ khoảng 420 xuống 356 âm tiết; câu cuối tách thành câu vi điều khiển và câu số đo xe; "phần do hệ số bám giảm nhỏ hơn" → "bên cạnh phần do hệ số bám giảm" (không có số nên viết nhẹ) |
+
+Bỏ khi rút gọn: "(chỉ gồm bản đồ)" sau "Map thuần", "khâu bù sớm – trễ pha", "theo mô hình xe đạp", "vì độ lợi nhánh PID nhỏ hơn", vế lệch thang hai kênh đo, "lốp bão hòa". Bản ABSTRACT tiếng Anh chưa sửa theo.

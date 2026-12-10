@@ -1,6 +1,6 @@
 # Kế hoạch và hiện trạng luận văn
 
-**Cập nhật lần cuối: 10/12/2026 01:48** (chi tiết ở mục 7).
+**Cập nhật lần cuối: 10/12/2026 16:31** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
@@ -59,6 +59,8 @@ C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đ�
 
 | Ngày giờ | Khung | Thay đổi |
 |---|---|---|
+| 10/12/2026 16:31 | THESIS (PC) | Bản tiếng Việt sửa theo góp ý duyệt: bớt khẳng định ở chỗ một seed (4.5 xung 87 s, trễ 10 ms ở 4.8, 5.2.4, 5.3, 6.1, 6.2), 3.5.2 "khoảng một nửa trở lên", 6.1 ý bốn tách hai đoạn và ghi "theo $E_{RMS}$ khi $T_f=0$", 6.2 giới hạn 1 tách đoạn ma sát, 4.9 và 5.3 chẻ câu chấm phẩy, Tóm tắt rút còn 356 âm tiết. `viet/luanvan` 119 trang, Word 0 vấn đề. Chưa commit. |
+| 10/12/2026 16:15 | THESIS (PC) | Bản tiếng Việt sửa theo `KeHoach_SuaLuanVan_viet.md` mục 2 (số R1-R6, Friction, Hold): Tóm tắt, 1.8, 3.1.2, 3.2.3, 3.5.2, 3.5.3, 4.2.3, 4.2.5, 4.4-4.9 (4.8 đổi tên, thêm Bảng 4.8, 4.9), 5.1.3-5.3, 6.1-6.3, danh mục ký hiệu ($c$, $k_a$, $K_{us}$); V1-V5 theo phương án "Đề xuất". `viet/luanvan` 118 trang, Word 0 vấn đề. Chưa sửa phụ lục (chờ Q3), chưa đụng bản Anh. Chưa commit. |
 | 10/12/2026 01:48 | THESIS (PC) | Bản tiếng Anh: b3 `_mix` cho ch4, ch5, ch6 (kiểm số và nguồn, humanizer, chèn hình, hình ch5 vẽ lại nhãn Anh), dịch Phụ lục A, B vào `eng/draft/others/others.txt` (phần PIL của Phụ lục B theo mã chạy như ECU hiện hành); `eng/luanvan_eng` 109 trang, Word 0 vấn đề, sáu chương đều `_mix`. Chưa commit. |
 | 05/12/2026 09:37 | THESIS (laptop) | Theo thầy: giãn dòng 1.5 (`txt2docx.py --thesis`), chú thích hình, bảng không bị tách và không vắt trang (keep-together); dời Bảng 1.1, 4.2, 4.4, Hình 3.1, 4.4, 4.5, 5.3, 5.5 để bớt khoảng trống. `luanvan` 113 trang, Word 0 vấn đề, kiểm trong Word: 0 chú thích bị tách. Quy tắc ghi vào `Tracking/CLAUDE.md`. Chưa commit. |
 | 05/12/2026 09:20 | THESIS (laptop) | K3 ghép bản ngắn: mục 4.8 "Độ nhạy theo thông số xe" trong `ch4_mix.txt` (chở đầy, $t_0$, $e_c$ ±25, ±50 %; Bảng 4.7; số tính từ `Result/Compare/Robust_v2/<biến thể>/*_metrics_*.csv`, không cần tín hiệu thô), kết luận chương thành 4.9; sửa câu trỏ ở ch1 (1.9), ch3, ch4 (4.3, 4.7), ch6 (6.1, 6.2 thứ ba, thứ tư). Dựng lại `luanvan` (101 trang, Word 0 vấn đề) và bốn bản mix lẻ. Chưa commit. |

@@ -139,8 +139,7 @@ plot(ax, [-0.075 xA + 0.075], [yd yd], 'k-', 'LineWidth', 1.6);
 arrowHead(ax, [-0.05 yd], [0 yd], 0.030, 0.012, 'k');
 arrowHead(ax, [xA + 0.05 yd], [xA yd], 0.030, 0.012, 'k');
 T(xA + 0.095, yd, lab.ec, 'left');
-T(-0.64, -0.205, lab.keyA, 'left', 'FontSize', 15);
-T(-0.64, -0.247, lab.keyP, 'left', 'FontSize', 15);
+% the key of A and P is written in the thesis caption
 exportgraphics(ax, file, 'Resolution', 220, 'BackgroundColor', 'white');
 close(fig);
 fprintf('wrote %s (e_c drawn = %.0f mm, caster drawn = %.0f deg)\n', file, 1000 * xA, rad2deg(nu));

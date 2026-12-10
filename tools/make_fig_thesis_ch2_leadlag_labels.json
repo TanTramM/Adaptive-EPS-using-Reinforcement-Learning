@@ -1,0 +1,12 @@
+{
+  "title_a": "(a) Thay đổi chậm: lệnh tăng đều rồi giữ",
+  "title_b": "(b) Thay đổi nhanh: lệnh dao động 10 lần mỗi giây",
+  "title_c": "(c) Thay đổi rất nhanh: lệnh ở (a) có thêm nhiễu",
+  "xlab": "Thời gian (giây)",
+  "ylab": "Lệnh (so với mức cuối)",
+  "ylab_b": "Lệnh",
+  "in": "Vào khâu bù (từ bản đồ)",
+  "lead": "Chỉ qua khâu sớm pha",
+  "lag": "Chỉ qua khâu trễ pha",
+  "both": "Qua cả hai khâu"
+}

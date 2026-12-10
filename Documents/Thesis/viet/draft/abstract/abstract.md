@@ -1,6 +1,6 @@
 # Kế hoạch: Tóm tắt và Abstract
 
-Nguồn thật của luận văn: hai khối `@@H TÓM TẮT` và `@@H ABSTRACT` trong `../others/others.txt` (chưa đổi). Thư mục này theo cấu trúc các chương: `abstract_claude.*` (bản của Claude, viết lại từ others 06/12/2026, có số câu ‹n› tiếng Việt, ‹En› tiếng Anh để góp ý theo số), `abstract_gemini.*` (Gemini sẽ làm), `abstract_mix.*` (ghép sau). Khi chốt bản mix thì chép vào `others.txt`.
+Nguồn thật của luận văn (từ 10/12/2026, tách giống bản eng): hai khối `@@H TÓM TẮT LUẬN VĂN THẠC SĨ` và `@@H ABSTRACT` trong `abstract_mix.txt`; `others/others.txt` chỉ có dòng `@@INCLUDE abstract/abstract_mix | TÓM TẮT LUẬN VĂN THẠC SĨ | ABSTRACT`. Tóm tắt trong `abstract_mix.txt` đã sửa theo góp ý viết tay của thầy (bản in tuần này); các bản `_claude`, `_gemini`, `_humanizer` bên dưới là bản cũ, không dùng để dựng. Thư mục này theo cấu trúc các chương: `abstract_claude.*` (bản của Claude, viết lại từ others 06/12/2026, có số câu ‹n› tiếng Việt, ‹En› tiếng Anh để góp ý theo số), `abstract_gemini.*` (Gemini sẽ làm), `abstract_mix.*` (ghép sau). Khi chốt bản mix thì chép vào `others.txt`.
 
 Quy tắc: mỗi bên MỘT đoạn khoảng 150-250 từ, không công thức, ký hiệu, trích dẫn, phần trăm (bội số và đơn vị đo được); không trộn từ Việt và Anh trong cùng câu ngoài tên riêng (C-EPS, Map, PID, MapPID, Pareto).
 

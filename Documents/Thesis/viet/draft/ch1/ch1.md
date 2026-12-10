@@ -55,3 +55,14 @@ Thầy góp ý 29/11 là dài dòng; bản rút gọn 29/11 lại cắt câu v�
 
 ## Số câu tạm (02/12)
 `ch1.txt`, `ch1.docx`, `ch1.pdf` đang có số câu ‹1›-‹131› để người dùng góp ý. PHẢI gỡ (mẫu "‹n› ") trước khi ghép vào `luanvan` và nộp.
+
+## Sửa theo R1-R6 (10/12/2026 16:09, khung THESIS)
+
+Theo `Documents/Shared/kehoach/KeHoach_SuaLuanVan_viet.md` (V1-V5 lấy phương án "Đề xuất"). Số từ `Result/Compare/Review/`, `Result/Compare/Friction/`, `Result/Verification/RealData/GolfB/Review/`; báo cáo `BaoCao_ChayThem_PhanBien_eng.md`. Bản trước khi sửa: `Desktop/Adaptive-EPS_backup_2026-12-10_viet_truoc_sua_R1R6/`.
+
+| Chỗ | Sửa | Nguồn |
+|---|---|---|
+| 1.8 ‹118› | Khoảng cách với Map một phần lớn do bù ma sát khô và phần bản đồ thiếu độ dốc; khác biệt với PID gắn với độ lợi nhánh PID, nhánh bản đồ, đoạn chạm trần | R1, R5, Friction |
+| 1.8 ‹119› | Bỏ "củng cố độ tin cậy"; xác thực một phần (lốp và thân xe), độ cứng phụ thuộc kênh đo | R6, T10 |
+
+Không sửa trong đợt này: ‹50›, ‹70› (Fan [10]) và "Map thuần" (câu hỏi cũ).

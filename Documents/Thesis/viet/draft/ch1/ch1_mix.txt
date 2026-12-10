@@ -36,7 +36,7 @@ CHƯƠNG 1. TỔNG QUAN
 
 ‹39› Bên cạnh mặt đường, mô-men phản hồi tại tay lái còn chịu tác động của ma sát trong cơ cấu lái [12]. ‹40› Riêng khi hệ số bám giảm, tuy bản đồ cũng tự động hạ mức trợ lực theo chiều giảm của mô-men thanh xoắn, cơ chế này chỉ bù được một phần lượng biến thiên của phản lực mặt đường. ‹41› Người lái vẫn cảm nhận phần sai lệch còn lại, và phần này càng nhỏ khi bản đồ càng dốc (mục 3.3.4). ‹42› Thế nhưng độ dốc của bản đồ không thể tăng tùy ý, bởi bản đồ càng dốc thì nhiễu cảm biến càng bị khuếch đại vào lệnh trợ lực và vòng điều khiển càng dễ dao động, thậm chí mất ổn định [2,7].
 
-1.3. Tình hình nghiên cứu
+1.3. Tình hình nghiên cứu hiện tại
 
 ‹43› Các công trình liên quan đến bài toán nâng cao chất lượng điều khiển EPS và khắc phục sai lệch trợ lực khi mặt đường thay đổi có thể chia thành ba hướng chính: hiệu chỉnh trợ lực theo điều kiện mặt đường, điều khiển mờ và mờ nơ-ron, và điều khiển phản hồi mô-men lái. ‹44› Chín công trình tiêu biểu cùng hạn chế của từng nghiên cứu đối với bài toán của luận văn được tổng hợp trong Bảng 1.1, bao gồm cả nhận xét do chính các tác giả nêu và đánh giá của luận văn.
 
@@ -102,7 +102,7 @@ Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối v�
 1.6.2. Phạm vi nghiên cứu
 
 @@L13 - ‹99› <b>Mức độ đánh giá:</b> đánh giá bằng mô phỏng số và chạy mã trên vi điều khiển trong vòng mô phỏng; chưa thử nghiệm trên hệ lái thật hay xe thật.
-@@L13 - ‹100› <b>Xác thực mô hình:</b> phương trình đối tượng chỉ được xác thực một phần bằng bộ số đo công khai của một mẫu xe khác (Chương 5).
+@@L13 - ‹100› <b>Đối chiếu mô hình:</b> phương trình đối tượng chỉ được đối chiếu một phần bằng bộ số đo công khai của một mẫu xe khác (Chương 5).
 @@L13 - ‹101› <b>Mô hình chuyển động xe:</b> chỉ xét chuyển động ngang và quay quanh trục đứng của thân xe, với vận tốc dọc xem là không đổi trong các phương trình ngang.
 @@L13 - ‹102› <b>Tín hiệu lái:</b> góc vô-lăng cho trước và không mô hình hóa người lái, nên mô-men thanh xoắn đáp ứng tự do khi mặt đường và bộ điều khiển thay đổi.
 @@L13 - ‹103› <b>Cảm biến và động cơ:</b> cảm biến gồm nhiễu đo, lượng tử hóa và chu kỳ cập nhật; động cơ trợ lực mô hình hóa bằng khâu quán tính bậc nhất.
@@ -111,20 +111,20 @@ Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối v�
 
 1.7. Phương pháp nghiên cứu
 
-‹106› Luận văn dùng phương pháp mô hình hóa và mô phỏng số, kết hợp xác thực một phần mô hình với số đo thực nghiệm và kiểm chứng trên vi điều khiển, theo bốn bước.
+‹106› Luận văn dùng phương pháp mô hình hóa và mô phỏng số, kết hợp đối chiếu một phần mô hình với số đo trên xe thực và cài đặt trên vi điều khiển, theo bốn bước.
 
 @@L13 - ‹107› <b>Mô hình hóa và thiết kế:</b> lập mô hình phi tuyến cột lái – lốp – thân xe cùng mô-men lái mục tiêu, rồi thiết kế ba bộ Map, PID và MapPID.
 @@L13 - ‹108› <b>Lựa chọn tham số:</b> quét tham số từng bộ trên kịch bản hiệu chỉnh 140 s (CALIB) theo hai chỉ tiêu: sai số bám (căn trung bình bình phương – RMS, Root Mean Square – của sai lệch theo phần trăm mục tiêu) và độ ồn mô-men trợ lực (RMS của phần dao động nhanh, trên 5 Hz, trong mô-men trợ lực). ‹109› CALIB là kịch bản do luận văn tự thiết kế để chọn tham số, tách riêng khỏi các kịch bản đánh giá, gồm các đoạn giữ cua ở gia tốc ngang 0.1 đến 0.3 g trên chín vận tốc từ 20 đến 100 km/h, các đoạn đánh lái hình sin chu kỳ 2 s và 1 s từ 40 km/h, và các bậc đổi hệ số bám (mục 4.2.1). ‹110› Tập bộ tham số không bị vượt trội đồng thời ở cả hai chỉ tiêu lập thành mặt Pareto; điểm cuối của cả ba bộ được chọn theo cùng quy tắc kèm điều kiện chung về ổn định và sai lệch giữ cua.
 @@L13 - ‹111› <b>Đánh giá mô phỏng:</b> so sánh ba bộ trên ba kịch bản 100 s độc lập với CALIB (giữ cua ổn định trên đường khô, đổi vận tốc và hệ số bám khi đang cua, đánh lái liên tục), mỗi kịch bản chạy với năm chuỗi nhiễu cảm biến để báo giá trị trung bình kèm độ lệch chuẩn.
-@@L13 - ‹112› <b>Xác thực và kiểm chứng:</b> đối chiếu phương trình lốp và thân xe với bộ số đo công khai của một xe Volkswagen Golf VII (nhận dạng độ cứng lốp trên một phần dữ liệu rồi đánh giá trên phần còn lại, đồng thời chạy bộ thông số của luận văn trên cùng đầu vào để so sánh). ‹113› Mã C của ba bộ chạy trên vi điều khiển STM32F411 nối với đối tượng trong Simulink theo mô hình bộ xử lý trong vòng mô phỏng (PIL, Processor-In-the-Loop) để kiểm chứng cài đặt, thời gian tính và mức trùng khớp với mô phỏng.
+@@L13 - ‹112› <b>Đối chiếu và cài đặt:</b> đối chiếu phương trình lốp và thân xe với bộ số đo công khai của một xe Volkswagen Golf VII (nhận dạng độ cứng lốp trên một phần dữ liệu rồi đánh giá trên phần còn lại, đồng thời chạy bộ thông số của luận văn trên cùng đầu vào để so sánh). ‹113› Mã C của ba bộ chạy trên vi điều khiển STM32F411 nối với đối tượng trong Simulink theo mô hình bộ xử lý trong vòng mô phỏng (PIL, Processor-In-the-Loop) để kiểm tra cài đặt, thời gian tính và mức trùng khớp với mô phỏng.
 
 1.8. Đóng góp của luận văn
 
 ‹114› Luận văn có ba đóng góp chính, gắn trực tiếp với ba khoảng trống nêu ở mục 1.4.
 
 @@L13 - ‹115› <b>Đề xuất cấu trúc MapPID:</b> đáp ứng hai khoảng trống đầu bằng cách mắc song song một nhánh PID với bản đồ trợ lực, giữ nguyên bản đồ cùng khâu bù đã hiệu chỉnh mà không cần ước lượng hệ số bám. ‹116› Với mỗi xe, cần hiệu chỉnh bốn tham số của nhánh PID và lập bảng mô-men lái mục tiêu khớp với bản đồ của xe (mục 3.5.3).
-@@L13 - ‹117› <b>So sánh đồng bộ Map, PID và MapPID trên mô hình phi tuyến:</b> đáp ứng khoảng trống thứ ba khi đánh giá ba bộ trên mô hình phi tuyến liên kết cột lái, lốp và thân xe trong điều kiện hệ số bám thay đổi, với tham số chọn trên mặt Pareto theo cùng quy tắc (Chương 3 và 4). ‹118› Kết quả cho thấy MapPID giữ sai số bám thấp hơn Map nhiều lần, còn khác biệt so với PID nhỏ hơn nhiều và phụ thuộc vào kịch bản.
-@@L13 - ‹119› <b>Xác thực mô hình và kiểm chứng trên vi điều khiển:</b> củng cố độ tin cậy của phép so sánh trên thông qua xác thực một phần phương trình đối tượng với số đo xe thật và kiểm chứng thực thi mã C của ba bộ điều khiển trên vi điều khiển (Chương 5).
+@@L13 - ‹117› <b>So sánh đồng bộ Map, PID và MapPID trên mô hình phi tuyến:</b> đáp ứng khoảng trống thứ ba khi đánh giá ba bộ trên mô hình phi tuyến liên kết cột lái, lốp và thân xe trong điều kiện hệ số bám thay đổi, với tham số chọn trên mặt Pareto theo cùng quy tắc (Chương 3 và 4). ‹118› Kết quả cho thấy MapPID giữ sai số bám thấp hơn Map nhiều lần, một phần lớn nhờ khâu tích phân bù ma sát khô cột lái và bù phần trợ lực mà bản đồ thiếu do giới hạn độ dốc; khác biệt so với PID nhỏ hơn nhiều, phụ thuộc vào kịch bản và gắn với độ lợi nhánh PID, nhánh bản đồ và các đoạn chạm giới hạn trợ lực.
+@@L13 - ‹119› <b>Đối chiếu mô hình và cài đặt trên vi điều khiển:</b> đối chiếu một phần phương trình đối tượng (cấu trúc lốp và thân xe) với số đo xe thật, trong đó độ cứng lốp nhận dạng phụ thuộc vào kênh đo dùng, và thử thực thi mã C của ba bộ điều khiển trên vi điều khiển (Chương 5).
 
 1.9. Cấu trúc luận văn
 
@@ -133,6 +133,6 @@ Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối v�
 @@L13 - ‹121› <b>Chương 1. ‹122› Tổng quan:</b> giới thiệu EPS, hiện tượng trợ lực thừa, tổng quan nghiên cứu, khoảng trống, mục tiêu, đối tượng, phạm vi, phương pháp và đóng góp.
 @@L13 - ‹123› <b>Chương 2. ‹124› Cơ sở lý thuyết:</b> trình bày nền tảng lý thuyết về động lực học cột lái, lốp, thân xe, mô-men lái mong muốn, bản đồ trợ lực và bộ điều khiển PID.
 @@L13 - ‹125› <b>Chương 3. ‹126› Mô hình hóa hệ thống và đề xuất bộ điều khiển MapPID:</b> xây dựng mô hình hệ thống, mô-men lái mục tiêu, ba bộ điều khiển và cấu trúc MapPID.
-@@L13 - ‹127› <b>Chương 4. ‹128› Mô phỏng và đánh giá:</b> trình bày quy trình hiệu chỉnh tham số, đánh giá so sánh ba bộ điều khiển bằng mô phỏng và độ nhạy của kết quả theo thông số xe.
-@@L13 - ‹129› <b>Chương 5. ‹130› Thực nghiệm kiểm chứng:</b> xác thực một phần mô hình với số đo xe thật và kiểm chứng chạy ba bộ điều khiển trên vi điều khiển.
+@@L13 - ‹127› <b>Chương 4. ‹128› Mô phỏng trên MATLAB:</b> trình bày quy trình hiệu chỉnh tham số, đánh giá so sánh ba bộ điều khiển bằng mô phỏng và độ nhạy của kết quả theo cánh tay đòn của lốp.
+@@L13 - ‹129› <b>Chương 5. ‹130› Đối chiếu với dữ liệu đo và cài đặt trên vi điều khiển:</b> đối chiếu một phần mô hình với số đo xe thật, và cài đặt ba bộ điều khiển trên vi điều khiển.
 @@L13 - ‹131› <b>Chương 6. ‹132› Kết luận và hướng phát triển:</b> tổng kết kết quả, phân tích hạn chế và đề xuất hướng phát triển.

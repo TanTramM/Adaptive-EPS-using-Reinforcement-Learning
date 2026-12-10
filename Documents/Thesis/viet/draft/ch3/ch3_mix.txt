@@ -1,12 +1,14 @@
 CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MAPPID
 
-3.1. Mô hình hệ thống nghiên cứu
+3.1. Mô hình hệ thống
 
 3.1.1. Cấu trúc tổng thể
 
 ‹1› Trong mô hình tổng thể, bộ điều khiển trợ lực được đặt tại vị trí tương đương ECU của hệ lái trên xe thật và chỉ tiếp nhận ba tín hiệu đo: mô-men thanh xoắn $T_s$ đọc trực tiếp từ cảm biến mô-men, cùng vận tốc xe $v$ và gia tốc ngang $a_y$ giả định truyền từ hệ ổn định điện tử (ESC, Electronic Stability Control) qua mạng truyền thông trên xe. ‹2› Vì không có cảm biến đo hệ số bám $\mu$, bộ điều khiển hoàn toàn không biết đại lượng này, đúng với ràng buộc bài toán ở mục 1.4. ‹3› Đầu ra của bộ điều khiển là lệnh mô-men trợ lực $T_{a,cmd}$, sau đó đi qua khâu giới hạn và động học của động cơ trợ lực. ‹4› Cả ba bộ điều khiển sử dụng chung khâu giới hạn (mục 3.2.3), mô hình động cơ, chuỗi cảm biến (mục 3.1.3) và tiêu chí ổn định (mục 4.2.3), do đó chỉ khác nhau ở thuật toán tính $T_{a,cmd}$. ‹5› Bộ điều khiển thực thi với chu kỳ 1 ms; phương pháp rời rạc hóa được trình bày ở mục 4.1.
 
-‹6› Phần còn lại là đối tượng điều khiển (plant), đóng vai trò môi trường mô phỏng thay thế xe thật để đánh giá và so sánh các bộ điều khiển. ‹7› Như minh họa ở Hình 3.1, đối tượng gồm ba khối liên kết vòng kín: cột lái, lốp và thân xe. ‹8› Khối cột lái nhận góc vô-lăng $\theta_1$ do người lái đặt và mô-men trợ lực $T_a$ từ động cơ để tính mô-men thanh xoắn $T_s$ và góc trục lái dưới $\theta_2$ dẫn động bánh trước. ‹9› Khối lốp nhận góc $\theta_2$ cùng vận tốc $v$, hệ số bám $\mu$ và trạng thái chuyển động thân xe để sinh ra các lực ngang $F_{yf}$, $F_{yr}$ và mô-men phản lực $T_r$ truyền ngược về cột lái. ‹10› Khối thân xe nhận lực ngang hai cầu để tính gia tốc ngang $a_y$, tốc độ quay quanh trục đứng $\gamma$ và góc trượt hông $\beta$; hai trạng thái $\beta$, $\gamma$ quay lại cập nhật góc trượt của lốp. ‹11› Nhờ vòng liên kết vật lý này, mọi thay đổi của hệ số bám $\mu$ đều phản ánh trực tiếp lên mô-men tại vô-lăng.
+‹6› Phần còn lại là đối tượng điều khiển (plant), mô hình mô phỏng thay cho xe thật để đánh giá và so sánh các bộ điều khiển. ‹7› Đối tượng gồm ba khối cột lái, lốp và thân xe liên kết vòng kín như Hình 3.1, trong đó hệ số bám $\mu$ chỉ tác động trực tiếp vào khối lốp rồi truyền tới tay lái qua mô-men phản lực $T_r$.
+
+[Hình 3.1: ‹12› Sơ đồ khối của đối tượng điều khiển. | Documents/Thesis/viet/draft/ch3/Hinh_2_1_Plant.png]
 
 3.1.2. Liên kết cột lái, lốp và thân xe
 
@@ -15,9 +17,7 @@ CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MA
 (3.1)  J_col*theta2_ddot = T_s + T_a - T_r - C_col*theta2_dot - T_f*tanh(c*theta2_dot)
 [ J_{col}\ddot\theta_2=T_s+T_a-T_r-C_{col}\dot\theta_2-T_f\tanh\paren{c\,\dot\theta_2} ]
 
-‹14› So với mô hình của Lee và cộng sự [2], phương trình (3.1) có ba điểm điều chỉnh. ‹15› Thứ nhất, ma sát khô được xấp xỉ trơn bằng $T_f\tanh(c\dot\theta_2)$ thay cho hàm ma sát Coulomb gián đoạn trong [2] nhằm đảm bảo ổn định khi giải số, với hệ số $c=100$ s/rad do luận văn chọn (ma sát đạt 96 % biên độ $T_f$ tại $\abs{\dot\theta_2}=0.02$ rad/s). ‹16› Thứ hai, mô-men phản lực $T_r$ được tính từ mô hình lốp phi tuyến thay vì giả thiết tỉ lệ tuyến tính với góc cột lái, cho phép xét ảnh hưởng của hệ số bám. ‹17› Thứ ba, góc vô-lăng $\theta_1$ được đặt làm đầu vào trực tiếp nên quán tính và hệ số cản của vô-lăng không xuất hiện trong phương trình. ‹18› Lý do chọn góc vô-lăng làm đầu vào là nếu đặt mô-men tay người lái làm đầu vào, mô-men thanh xoắn ở trạng thái xác lập sẽ bằng đúng mô-men đặt và không chịu ảnh hưởng của mô-men trợ lực, làm che khuất hiện tượng cần khảo sát. ‹19› Đổi lại, mô hình xem người lái như một nguồn góc cứng tuyệt đối không có phản xạ hiệu chỉnh theo cảm giác lái; giới hạn này đã nêu ở mục 1.6.2.
-
-[Hình 3.1: ‹12› Sơ đồ khối của đối tượng. Đối tượng gồm cột lái, lốp và thân xe hai bậc tự do; đầu vào là góc vô-lăng $\theta_1$, mô-men trợ lực $T_a$, vận tốc $v$ và hệ số bám $\mu$. | Documents/Thesis/viet/draft/ch3/Hinh_2_1_Plant.png]
+‹14› So với mô hình của Lee và cộng sự [2], phương trình (3.1) có ba điểm điều chỉnh. ‹15› Thứ nhất, ma sát khô được xấp xỉ trơn bằng $T_f\tanh(c\dot\theta_2)$ thay cho hàm ma sát Coulomb gián đoạn trong [2] nhằm đảm bảo ổn định khi giải số, với hệ số $c=100$ s/rad do luận văn chọn (ma sát đạt 96 % biên độ $T_f$ tại $\abs{\dot\theta_2}=0.02$ rad/s); ảnh hưởng của giá trị này tới độ lệch giữ cua của Map được nêu ở mục 4.2.5. ‹16› Thứ hai, mô-men phản lực $T_r$ được tính từ mô hình lốp phi tuyến thay vì giả thiết tỉ lệ tuyến tính với góc cột lái, cho phép xét ảnh hưởng của hệ số bám. ‹17› Thứ ba, góc vô-lăng $\theta_1$ được đặt làm đầu vào trực tiếp nên quán tính và hệ số cản của vô-lăng không xuất hiện trong phương trình. ‹18› Lý do chọn góc vô-lăng làm đầu vào là nếu đặt mô-men tay người lái làm đầu vào, mô-men thanh xoắn ở trạng thái xác lập sẽ bằng đúng mô-men đặt và không chịu ảnh hưởng của mô-men trợ lực, làm che khuất hiện tượng cần khảo sát. ‹19› Đổi lại, mô hình xem người lái như một nguồn góc cứng tuyệt đối không có phản xạ hiệu chỉnh theo cảm giác lái; giới hạn này đã nêu ở mục 1.6.2.
 
 ‹20› Khối lốp đưa thông tin mặt đường về cột lái qua hai cơ chế là giới hạn lực ngang và sự co ngắn cánh tay đòn hiệu dụng. ‹21› Lực ngang mỗi cầu tính theo công thức Magic Formula (2.9), (2.10) tại tải tĩnh (2.7), (2.8) với cùng hệ số bám $\mu$ cho hai cầu, tức $D_i=\mu F_{zi}$ và $B_i=C_{\alpha i}/(C\,D_i)$ với $i\in\{f,r\}$. ‹22› Luận văn chỉ giữ phần trượt ngang thuần túy ở tải tĩnh và lược bỏ bốn thành phần phụ của dạng tổng quát (4.49) trong [17] gồm độ dịch gốc, biến thiên tải trọng, góc nghiêng bánh xe (camber) và trượt dọc, do không có bộ số đo thực nghiệm cho một xe mẫu cụ thể và phạm vi đề tài giới hạn ở chế độ chạy đều tốc độ với gia tốc ngang không quá 0.4 g. ‹23› Cách rút gọn này mang theo ba hạn chế: bỏ qua chuyển tải ngang khi vào cua nên đỉnh lực ngang cầu trước có thể cao hơn thực tế và $T_r$ sụt muộn hơn gần giới hạn bám, tức mức trợ lực thừa ở vùng này có thể bị ước lượng thấp; không mô tả được chế độ phanh hoặc tăng tốc trong khúc cua nơi trượt dọc kết hợp làm giảm thêm lực ngang và mô-men tự lựa; và không xét lực kéo lệch khi đi thẳng. ‹24› Dù vậy, chiều biến thiên của hiện tượng trợ lực thừa không thay đổi (các hạn chế này được tổng hợp ở mục 6.2).
 
@@ -80,9 +80,9 @@ $a_y$ | Cảm biến MM5.10 [22] | 0.01 g | 0.01 g | 10 ms
 
 3.1.4. Thông số mô hình
 
-‹46› Toàn bộ thông số của đối tượng cùng nguồn tham chiếu được tổng hợp trong Bảng 3.2, trong đó cần lưu ý bốn điểm về nguồn gốc và các giá trị tự chọn. ‹47› Thứ nhất, các tham số cột lái lấy từ phép nhận dạng trên xe thật của Lee và cộng sự [2] ở trạng thái buông tự do vô-lăng, khác với điều kiện biên đặt cố định góc vô-lăng của luận văn nên chưa được kiểm chứng trực tiếp cho trường hợp này. ‹48› Thứ hai, hai hệ số Magic Formula $C=1.3$ và $E=-1$ lấy từ Bảng 4.2 của Pacejka [17, tr. 196] là bộ tham số giả định (minh họa, chưa khớp tối ưu cho một lốp thật cụ thể) và được dùng chung cho hai cầu. ‹49› Thứ ba, do tài liệu không cung cấp tỉ số truyền lái cho cấu hình này, luận văn chọn $n_{st}=16$, thấp hơn khoảng 3 % so với mức nhỏ nhất trong số đo trên ba xe thật của Ren và Deng [18] (16.5, 24.7 và 19). ‹50› Thứ tư, vệt khí nén $t_0=25$ mm và cánh tay đòn tổng 48 mm tại góc trượt bằng $0$ do luận văn chọn (mục 3.1.2), suy ra thành phần cơ khí $e_c=23$ mm.
+‹46› Toàn bộ thông số của đối tượng cùng nguồn tham chiếu được tổng hợp trong Bảng 3.2, trong đó cần lưu ý bốn điểm về nguồn gốc và các giá trị tự chọn. ‹47› Thứ nhất, các tham số cột lái lấy từ phép nhận dạng trên xe thật của Lee và cộng sự [2] ở trạng thái buông tự do vô-lăng, khác với điều kiện biên đặt cố định góc vô-lăng của luận văn nên chưa được kiểm tra trực tiếp cho trường hợp này. ‹48› Thứ hai, hai hệ số Magic Formula $C=1.3$ và $E=-1$ lấy từ Bảng 4.2 của Pacejka [17, tr. 196] là bộ tham số giả định (minh họa, chưa khớp tối ưu cho một lốp thật cụ thể) và được dùng chung cho hai cầu. ‹49› Thứ ba, do tài liệu không cung cấp tỉ số truyền lái cho cấu hình này, luận văn chọn $n_{st}=16$, thấp hơn khoảng 3 % so với mức nhỏ nhất trong số đo trên ba xe thật của Ren và Deng [18] (16.5, 24.7 và 19). ‹50› Thứ tư, vệt khí nén $t_0=25$ mm và cánh tay đòn tổng 48 mm tại góc trượt bằng $0$ do luận văn chọn (mục 3.1.2), suy ra thành phần cơ khí $e_c=23$ mm.
 
-‹51› @@W 16 38 14 17 27
+@@W 16 38 14 17 27
 Bảng 3.2: ‹52› Thông số của mô hình và nguồn. "Chọn" là giá trị do luận văn chọn, "tính" là giá trị tính từ các thông số khác.
 Ký hiệu | Ý nghĩa | Giá trị | Đơn vị | Nguồn
 $K$ | Độ cứng thanh xoắn | 143.24 | N·m/rad | [2], PT (14)
@@ -108,7 +108,7 @@ $f_m$ | Băng thông động cơ | 100 | Hz | [2], Bảng III
 $\tau_m$ | Hằng số thời gian động cơ | 1.592 | ms | tính, PT (3.9)
 $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | [21], [22], [23] và giả định
 
-‹53› Với bộ tham số ở Bảng 3.2, cột lái có chu kỳ dao động riêng $2\pi\sqrt{J_{col}/K}=0.174$ s và tỉ số cản $C_{col}/(2\sqrt{KJ_{col}})=0.17$, tức là một cơ cấu tắt dần chậm và dễ dao động nếu vòng điều khiển thiếu bù ổn định.
+‹53› Với bộ tham số ở Bảng 3.2, cột lái có chu kỳ dao động riêng $2\pi\sqrt{J_{col}/K}=0.174$ s và tỉ số cản $C_{col}/(2\sqrt{KJ_{col}})=0.17$, tức là một cơ cấu tắt dần chậm và dễ dao động nếu vòng điều khiển thiếu bù ổn định. ‹53a› Mô hình đối tượng, động cơ, cảm biến và bộ thông số trên được dùng chung cho cả ba bộ điều khiển; trong mô hình này hệ số bám $\mu$ làm thay đổi mô-men phản lực $T_r$ nhưng không được đo.
 
 3.2. Mô-men lái mục tiêu và giới hạn trợ lực
 
@@ -157,7 +157,7 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 (3.17)  T_a,max(v) = max over 0 <= a_y <= a_y,lim(v) of T_a,req(v, a_y, 0.8) + T_f
 [ T_{a,max}(v)=\max_{0\le a_y\le a_{y,lim}(v)}T_{a,req}(v,a_y,0.8)+T_f ]
 
-‹72› Giới hạn $T_{a,max}(v)$ được tính tại 17 mốc vận tốc từ 20 đến 100 km/h (bước 5 km/h) và nội suy tuyến tính ở giữa: cực đại đạt 9.8 N·m tại 30 km/h rồi giảm dần về 8.5 N·m tại 100 km/h (riêng tại 20 và 25 km/h thấp hơn do $a_{y,max}<0.4$ g, còn 5.7 N·m tại 20 km/h). ‹73› Các mức này suy từ phương trình mô hình chứ không đại diện cho khả năng mô-men của một động cơ thật: cụm C-EPS tiêu chuẩn của Nexteer cấp 40 đến 95 N·m [20] nhằm đáp ứng lực đánh lái lớn khi đỗ xe [2].
+‹72› Giới hạn $T_{a,max}(v)$ được tính tại 17 mốc vận tốc từ 20 đến 100 km/h (bước 5 km/h) và nội suy tuyến tính ở giữa: cực đại đạt 9.8 N·m tại 30 km/h rồi giảm dần về 8.5 N·m tại 100 km/h (riêng tại 20 và 25 km/h thấp hơn do $a_{y,max}<0.4$ g, còn 5.7 N·m tại 20 km/h). ‹72a› Độ lõm này là hệ quả của giới hạn bám ở vận tốc thấp trong (3.16), và ảnh hưởng của dạng bảng $T_{a,max}$ lên sai số bám được nêu ở mục 4.4 và 4.5. ‹73› Các mức này suy từ phương trình mô hình chứ không đại diện cho khả năng mô-men của một động cơ thật: cụm C-EPS tiêu chuẩn của Nexteer cấp 40 đến 95 N·m [20] nhằm đáp ứng lực đánh lái lớn khi đỗ xe [2]. ‹73a› Như vậy, $T_{ref}(v,a_y)$ là chuẩn chung để dựng bản đồ, làm giá trị đặt cho phản hồi và chấm điểm, còn $T_{a,max}(v)$ là giới hạn lệnh áp dụng như nhau cho cả ba bộ điều khiển.
 
 3.3. Bộ điều khiển bản đồ trợ lực (Map)
 
@@ -197,11 +197,9 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 (3.21)  M(v, T_s) = sgn(T_s)*Mbar(v, |T_s|)
 [ M(v,T_s)=\operatorname{sgn}(T_s)\,\bar{M}(v,\abs{T_s}) ]
 
-[Hình 3.3: ‹95› Minh họa quy trình dựng bản đồ trợ lực của Map tại vận tốc 60 km/h. Các chấm là dãy điểm tính ngược đường khô $(T_{ref}, T_r - T_{ref})$ theo (3.18)–(3.19), vẽ cách nhau 0.02 g; đường liền là bản đồ sau khi áp vùng chết $\abs{T_s}\le 0.3$ N·m (vùng xám), nối thẳng tới điểm đầu tiên (0.1 g), chặn độ dốc tối đa $K_{max}=6.77$ theo (3.20) và giữ hằng trên điểm cuối; vùng tô màu giữa chấm và đường liền là phần thiếu trợ lực trên đường khô. | Documents/Thesis/viet/draft/ch3/Hinh_3_3_Map_60.png@11]
-
 3.3.3. Thiết kế khâu bù sớm – trễ pha
 
-‹96› Theo dòng tín hiệu của Map (Hình 3.2), mô-men đo $T_{s,m}$ đi qua bản đồ cho ra $M(v_m,T_{s,m})$, sau đó lần lượt đi qua khâu sớm pha (ra tín hiệu trung gian $w$) rồi khâu trễ pha (ra lệnh $u_{map}$) trước khi tới khâu giới hạn và động cơ. ‹97› Hai khâu đảm nhiệm hai vai trò bổ trợ (xem nguyên lý ở mục 2.6): khâu sớm pha đi trước cộng thêm một thành phần theo tốc độ biến thiên của $M$ (tương tự tác dụng vi phân nhẹ), giúp vòng kín giảm dao động do cột lái tắt dần chậm (mục 3.1.4); khâu trễ pha đi sau làm mượt tín hiệu và hạn chế khuếch đại nhiễu đo tần số cao, được chọn chậm hơn khâu sớm pha nhưng vẫn đủ nhanh so với thao tác đánh lái (kiểm soát bằng ràng buộc đáp ứng hình sin chu kỳ 0.5 s ở mục 4.2.3) để không làm méo cảm giác lái [2, mục III.D; 7, mục 1].
+‹96› Theo dòng tín hiệu của Map (Hình 3.2), mô-men đo $T_{s,m}$ đi qua bản đồ cho ra $M(v_m,T_{s,m})$, sau đó lần lượt đi qua khâu sớm pha (ra tín hiệu trung gian $w$) rồi khâu trễ pha (ra lệnh $u_{map}$) trước khi tới khâu giới hạn và động cơ. ‹97› Vai trò của hai khâu đã được giải thích ở mục 2.6.2: khâu sớm pha, đặt trước, giúp vòng kín giảm dao động do cột lái tắt dần chậm (mục 3.1.4); khâu trễ pha, đặt sau, hạn chế khuếch đại nhiễu đo và được chọn chậm hơn khâu sớm pha nhưng vẫn đủ nhanh so với thao tác đánh lái (kiểm soát bằng ràng buộc đáp ứng hình sin chu kỳ 0.5 s ở mục 4.2.3) để không làm méo cảm giác lái [2, mục III.D; 7, mục 1].
 
 ‹98› Trong miền thời gian, cả hai khâu đều là khâu bậc nhất có chung dạng phương trình:
 
@@ -209,6 +207,8 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 [ \tau_{out}\dot y+y=\tau_{in}\dot x+x ]
 
 ‹99› trong đó khâu sớm pha có $\tau_{1,in}>\tau_{1,out}$ (vào $x=M(v_m,T_{s,m})$, ra $y=w$) và khâu trễ pha có $\tau_{2,in}<\tau_{2,out}$ (vào $x=w$, ra $y=u_{map}$). ‹100› Ở trạng thái xác lập ($\dot x=\dot y=0$), cả hai khâu đều cho $y=x$ (độ lợi tĩnh bằng 1), nên khâu bù không làm thay đổi đặc tính tĩnh của bản đồ. ‹101› Bốn hằng số thời gian ($\tau_{1,in}, \tau_{1,out}, \tau_{2,in}, \tau_{2,out}$) được chọn đồng thời cùng $K_{max}$ ở mục 4.2.4.
+
+[Hình 3.3: ‹95› Minh họa quy trình dựng bản đồ trợ lực của Map tại vận tốc 60 km/h. Các chấm là dãy điểm tính ngược đường khô $(T_{ref}, T_r - T_{ref})$ theo (3.18)–(3.19), vẽ cách nhau 0.02 g; đường liền là bản đồ sau khi áp vùng chết $\abs{T_s}\le 0.3$ N·m (vùng xám), nối thẳng tới điểm đầu tiên (0.1 g), chặn độ dốc tối đa $K_{max}=6.77$ theo (3.20) và giữ hằng trên điểm cuối; vùng tô màu giữa chấm và đường liền là phần thiếu trợ lực trên đường khô. Hình vẽ bằng MATLAB. | Documents/Thesis/viet/draft/ch3/Hinh_3_3_Map_60.png@9.8]
 
 3.3.4. Phân tích sai lệch tĩnh khi hệ số bám thay đổi
 
@@ -226,7 +226,7 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 ‹107› Ví dụ tính giải tích từ (3.23) tại 60 km/h và 0.3 g ($T_{ref}=2.80$ N·m, minh họa cùng các mức gia tốc ngang khác trên Hình 3.4): khi $\mu$ giảm từ 0.8 xuống 0.35, mô-men phản lực $T_r$ giảm từ 7.64 xuống 6.59 N·m (tức giảm 1.047 N·m hay 13.7 %). ‹108› Với $K_{max}=6.77$, bản đồ bù được 85 % lượng giảm này, để lại mức sụt $\Delta T_s=-0.158$ N·m trên tay lái (bằng 5.6 % mục tiêu). ‹109› Muốn giảm thêm sai lệch này bằng cách nâng $K_{max}$ sẽ vấp phải giới hạn khuếch đại nhiễu và dự trữ ổn định đã nêu ở mục 3.3.2.
 
-[Hình 3.4: ‹110› Mô-men thanh xoắn xác lập của Map ở ba hệ số bám. Đường cong theo gia tốc ngang ở 60 km/h là nghiệm của (3.23) với bản đồ có $K_{max}$ chọn ở mục 4.2.5, so với mô-men lái mục tiêu $T_{ref}$. Bỏ qua ma sát khô và động học. PID và MapPID cho $T_s=T_{ref}$ ở mọi điểm nếu vòng ổn định và động cơ không bão hòa. | Documents/Thesis/viet/draft/ch3/Hinh_3_4_Ts_static_Map.png@8.5]
+[Hình 3.4: ‹110› Mô-men thanh xoắn xác lập của Map ở ba hệ số bám. Đường cong theo gia tốc ngang ở 60 km/h là nghiệm của (3.23) với bản đồ có $K_{max}$ chọn ở mục 4.2.5, so với mô-men lái mục tiêu $T_{ref}$. Bỏ qua ma sát khô và động học. PID và MapPID cho $T_s=T_{ref}$ ở mọi điểm nếu vòng ổn định và động cơ không bão hòa. Hình vẽ bằng MATLAB. | Documents/Thesis/viet/draft/ch3/Hinh_3_4_Ts_static_Map.png@8.2]
 
 ‹111› Ngược lại, nếu phản hồi sai số $e_T$ qua một bộ điều khiển có khâu tích phân thì sai lệch xác lập tự động triệt tiêu bất kể độ dốc bản đồ (mục 2.7.1). ‹112› Đây là cơ sở thiết kế hai bộ điều khiển ở mục 3.4 và 3.5.
 
@@ -234,13 +234,13 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 3.4.1. Cơ sở lựa chọn
 
-‹113› Phản hồi sai số mô-men cần một luật điều khiển khử được sai lệch xác lập mà không cần biết hệ số bám. ‹114› Bộ điều khiển PID đáp ứng trực tiếp yêu cầu này nhờ thành phần tích phân (mục 2.7.1) và đã có tiền lệ ứng dụng cho phản hồi mô-men trong EPS [4,7] (như tổng quan ở [7, mục 1], Kim và Song (2002) là những người đầu tiên đề xuất bám mô-men lái mục tiêu bằng bộ PI). ‹115› Lựa chọn PID không hàm ý đây là bộ phản hồi tối ưu nhất: Åström và Hägglund [24, tr. 1] lưu ý PID đủ dùng cho nhiều bài toán khi động học của đối tượng thuận lợi, trong khi cột lái tắt dần chậm (mục 3.1.4), và thực nghiệm ở [7] ghi nhận khâu bù sớm – trễ pha đạt sai số bám nhỏ hơn PID. ‹116› Tuy nhiên, trọng tâm luận văn là kiểm chứng cấu trúc ghép song song một nhánh phản hồi vào bản đồ sẵn có chứ không nhằm tối ưu riêng thuật toán phản hồi, và cấu trúc PID gọn nhẹ với đúng bốn tham số chỉnh.
+‹113› Phản hồi sai số mô-men cần một luật điều khiển khử được sai lệch xác lập mà không cần biết hệ số bám. ‹114› Bộ điều khiển PID đáp ứng trực tiếp yêu cầu này nhờ thành phần tích phân (mục 2.7.1) và đã có tiền lệ ứng dụng cho phản hồi mô-men trong EPS [4,7] (như tổng quan ở [7, mục 1], Kim và Song (2002) là những người đầu tiên đề xuất bám mô-men lái mục tiêu bằng bộ PI). ‹115› Lựa chọn PID không hàm ý đây là bộ phản hồi tối ưu nhất: Åström và Hägglund [24, tr. 1] lưu ý PID đủ dùng cho nhiều bài toán khi động học của đối tượng thuận lợi, trong khi cột lái tắt dần chậm (mục 3.1.4), và thực nghiệm ở [7] ghi nhận khâu bù sớm – trễ pha đạt sai số bám nhỏ hơn PID. ‹116› Tuy nhiên, trọng tâm luận văn là đánh giá cấu trúc ghép song song một nhánh phản hồi vào bản đồ sẵn có chứ không nhằm tối ưu riêng thuật toán phản hồi, và cấu trúc PID gọn nhẹ với đúng bốn tham số chỉnh.
 
 3.4.2. Cấu hình bộ điều khiển
 
 ‹117› Bộ điều khiển PID cho hệ C-EPS được cấu hình trực tiếp từ nguyên lý và ba cải tiến thực tế ở mục 2.7 (trọng số giá trị đặt $b=1, c=0$, lọc khâu vi phân bậc nhất và chống bão hòa tích phân tính ngược). ‹118› Do tăng trợ lực làm giảm mô-men thanh xoắn, dấu sai số đảo ngược so với quy ước (2.19): $e_T=T_{s,m}-T_{ref}(v_m,a_{y,m})$, tức (3.13) tính trên tín hiệu đo.
 
-‹119› <b>Áp dụng $c=0$ cho bài toán EPS:</b> bên cạnh lý do tránh xung vi phân chung (mục 2.7.2), lựa chọn chỉ lấy đạo hàm theo mô-men đo $T_{s,m}$ đặc biệt cần thiết vì giá trị đặt $T_{ref}(v_m,a_{y,m})$ chứa sai số lượng tử của hai cảm biến (Bảng 3.1): chỉ một bước nhảy 0.01 g của $a_{y,m}$ đã làm $T_{ref}$ nhảy 0.12–0.36 N·m (gấp 12–34 lần độ lệch chuẩn nhiễu của $T_{s,m}$), nên lấy đạo hàm theo sai số sẽ biến các nấc lượng tử đó thành xung trợ lực gay gắt. ‹120› Việc loại $T_{ref}$ khỏi khâu vi phân không làm giảm khả năng khử nhiễu tải [24, tr. 74], mà đối với bộ điều khiển, sự sụt giảm hệ số bám tác động như một nhiễu tải thông qua $T_r$.
+‹119› <b>Áp dụng $c=0$ cho bài toán EPS:</b> khâu vi phân chỉ lấy đạo hàm của mô-men đo $T_{s,m}$ và không lấy đạo hàm của $T_{ref}$, vì lý do đã phân tích ở mục 2.7.2.
 
 ‹121› <b>Phương trình cài đặt của ba thành phần:</b> kết hợp khâu vi phân có lọc bậc nhất hằng số thời gian $\tau_f=T_d/N$ (mục 2.7.2, giới hạn đáp ứng ban đầu với bước nhảy $\Delta T_{s,m}$ ở mức $NK_p\Delta T_{s,m}$ [24, tr. 76-77]) và tín hiệu chống bão hòa $\Delta T_a$, ba thành phần và lệnh tổng chưa chặn của PID là:
 
@@ -270,6 +270,8 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 [Hình 3.5: ‹126› Sơ đồ vòng kín của bộ điều khiển PID phản hồi mô-men lái. Khối mục tiêu tính $T_{ref}(v_m,a_{y,m})$ theo (3.11). Khối bộ điều khiển gồm ba thành phần tỉ lệ, tích phân và vi phân; lệnh $T_{a,cmd}$ qua khâu giới hạn trợ lực, và lệnh đã chặn $T_{a,lim}$ điều khiển động cơ. Các thành phần tỉ lệ và tích phân tác dụng lên sai số $e_T=T_{s,m}-T_{ref}$, còn thành phần vi phân chỉ tác dụng lên mô-men đo $T_{s,m}$. Vận tốc đo là $v_m=H_v(v)$. Đường chống bão hòa (3.29), đưa $\Delta T_a$ về khâu tích phân, không vẽ trong hình. | Documents/Thesis/viet/draft/ch3/Hinh_3_5_PID.png]
 
+‹126a› Bộ PID này thay hẳn bản đồ bằng phản hồi sai số mô-men nên khử được sai lệch xác lập khi vòng ổn định và chưa bão hòa, nhưng khâu tích phân phải tạo ra toàn bộ trợ lực ở trạng thái xác lập; mục 3.5 xét cách giữ bản đồ làm phần trợ lực nền.
+
 3.5. Bộ điều khiển MapPID đề xuất
 
 3.5.1. Cấu trúc điều khiển song song
@@ -297,7 +299,7 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 ‹139› Phương trình (3.33) chỉ ra hai đặc tính quan trọng. ‹140› Thứ nhất, độ chính xác xác lập không còn phụ thuộc vào bản đồ, bởi khâu tích phân ép $e_T=0$ với mọi độ dốc hay cách hiệu chỉnh bản đồ. ‹141› Thứ hai, nhánh PID chỉ đảm nhận phần bù còn lại ngoài khả năng của bản đồ: tại các điểm bản đồ khớp chính xác đường hiệu chỉnh khô, (3.19) cho $M(v,T_{ref})=T_r(v,a_y,0.8)-T_{ref}$, khiến $u_{PID,ss}=T_r(v,a_y,\mu)-T_r(v,a_y,0.8)$. ‹142› Giá trị này bằng $0$ trên đường khô và nhận dấu âm khi hệ số bám giảm với biên độ đúng bằng lượng sụt giảm mô-men phản lực, tức nhánh PID rút bớt chính xác lượng trợ lực thừa. ‹143› Tại những vùng bị giới hạn độ dốc làm bản đồ thấp hơn điểm hiệu chỉnh, $u_{PID,ss}$ đồng thời bù đắp phần trợ lực thiếu hụt đó. ‹144› So với PID độc lập ($M=0$ nên $u_{PID,ss}=T_r-T_{ref}$), nơi khâu tích phân phải gánh toàn bộ mô-men trợ lực xác lập, ở MapPID phần trợ lực nền trên đường khô đã do bản đồ đảm nhiệm.
 
-‹145› Các kết luận xác lập trên yêu cầu khâu giới hạn (3.14) không bị kích hoạt ở trạng thái tĩnh. ‹146› Do $T_{a,max}(v)$ trong (3.17) được thiết lập theo nhu cầu lớn nhất trên đường khô trong khi $T_r$ luôn giảm theo $\mu$ ở cùng $a_y$, nhu cầu tĩnh $T_{a,req}$ (3.15) trên đường trơn không vượt $T_{a,max}$ với mọi $a_y\le a_{y,lim}(v)$; khâu bão hòa vì thế chỉ có thể tác động trong các pha quá độ. ‹147› Mặt khác, khi $T_r<T_{ref}$, việc duy trì $T_s=T_{ref}$ đòi hỏi tổng mô-men trợ lực mang dấu âm (động cơ tạo mô-men cản ngược tay lái); ràng buộc đối xứng (3.14) cho phép chế độ này.
+‹145› Các kết luận xác lập trên yêu cầu khâu giới hạn (3.14) không bị kích hoạt ở trạng thái tĩnh. ‹146› Do $T_{a,max}(v)$ trong (3.17) được thiết lập theo nhu cầu lớn nhất trên đường khô trong khi $T_r$ luôn giảm theo $\mu$ ở cùng $a_y$, nhu cầu tĩnh $T_{a,req}$ (3.15) trên đường trơn không vượt $T_{a,max}$ với mọi $a_y\le a_{y,lim}(v)$; khâu bão hòa vì thế chỉ có thể tác động trong các pha quá độ. ‹146a› Tuy vậy, các pha quá độ này chiếm khoảng một nửa trở lên sai số toàn kịch bản của PID và MapPID ở STEADY và SLIP (mục 4.4, 4.5). ‹147› Mặt khác, khi $T_r<T_{ref}$, việc duy trì $T_s=T_{ref}$ đòi hỏi tổng mô-men trợ lực mang dấu âm (động cơ tạo mô-men cản ngược tay lái); ràng buộc đối xứng (3.14) cho phép chế độ này.
 
 ‹148› Tuy nhiên, giữ chặt mô-men theo $T_{ref}(v,a_y)$ có một mặt trái. ‹149› Khi hệ số bám giảm với góc lái giữ nguyên, gia tốc ngang giảm kéo mục tiêu giảm theo nên vô-lăng vẫn nhẹ đi tương ứng. ‹150› Nhưng khi lốp cận giới hạn bám mà người lái đánh thêm góc lái, gia tốc ngang bão hòa khiến $T_{ref}$ gần như đứng yên và nhánh PID giữ nguyên mô-men thanh xoắn. ‹151› Tín hiệu vô-lăng nhẹ đi báo lốp sắp trượt (mục 1.2) vì vậy bị che khuất. ‹152› Luận văn giữ quan hệ mô-men theo gia tốc ngang thực và chưa khảo sát vùng này; giới hạn biên độ bù hoặc mục tiêu xét độ bám là hướng cần thử.
 
@@ -305,13 +307,13 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 ‹153› Về mặt động học, bản đồ không trung hòa với nhánh PID: quanh điểm làm việc, đường truyền từ mô-men đo tới lệnh trợ lực là tổng song song giữa nhánh bản đồ (độ dốc $s_m$ qua khâu bù) và nhánh PID, nên đáp ứng vòng kín phụ thuộc vào bản đồ nền. ‹154› Vì vậy, bốn tham số nhánh PID phải được hiệu chỉnh cho từng xe trên cả vòng kín với bản đồ và khâu bù cố định (Chương 4), và không trùng với bộ tham số của PID độc lập.
 
-‹155› Khi áp dụng thực tế, Map đại diện cho bản đồ và khâu bù đã cài sẵn trên ECU xe. ‹156› Để không đổi cảm giác lái tĩnh đường khô vốn có, bảng mô-men lái mục tiêu phải tái tạo đúng mô-men xác lập đường khô của chính bản đồ xe đó tương tự (3.18)–(3.19): theo (3.33), nhánh PID chỉ về $0$ trên đường khô khi $T_{ref}+M(v,T_{ref})=T_r(v,a_y,0.8)$; nếu sai khác, nhánh sẽ cấp hoặc rút thêm mô-men ngay trên đường khô. ‹157› Như vậy, lắp MapPID lên xe có sẵn bản đồ cần hai bước: lập bảng mục tiêu khớp bản đồ đường khô và chỉnh bốn tham số nhánh PID.
+‹155› Khi áp dụng thực tế, Map đại diện cho bản đồ và khâu bù đã cài sẵn trên ECU xe. ‹156› Để không đổi cảm giác lái tĩnh đường khô vốn có, bảng mô-men lái mục tiêu phải tái tạo đúng mô-men xác lập đường khô của chính bản đồ xe đó tương tự (3.18)–(3.19): theo (3.33), nhánh PID chỉ về $0$ trên đường khô khi $T_{ref}+M(v,T_{ref})=T_r(v,a_y,0.8)$; nếu sai khác, nhánh sẽ cấp hoặc rút thêm mô-men ngay trên đường khô. ‹156a› Trong luận văn, bảng mô-men lái mục tiêu (3.11) không khớp với bản đồ đã bị giới hạn độ dốc (mục 3.3.2), nên ở các điểm bản đồ thấp hơn đường hiệu chỉnh, nhánh PID cấp thêm trợ lực ngay trên đường khô và cảm giác lái tĩnh của MapPID giống PID chứ không giống Map. ‹157› Như vậy, lắp MapPID lên xe có sẵn bản đồ cần hai bước: lập bảng mục tiêu khớp bản đồ đường khô và chỉnh bốn tham số nhánh PID. ‹157a› Về cấu trúc, MapPID giữ nguyên bản đồ làm phần trợ lực nền và để nhánh PID song song bù phần sai lệch mà bản đồ không tự khử được.
 
 3.6. So sánh cấu trúc ba bộ điều khiển
 
 Bảng 3.3 so sánh cấu trúc ba bộ điều khiển. Các hàng về sai lệch và trợ lực xác lập suy từ (3.23), (3.24) và (3.33), áp dụng khi vòng ổn định, động cơ chưa bão hòa và bỏ qua ma sát khô. Vì khâu giới hạn, động cơ và cảm biến dùng chung, mọi khác biệt ở Chương 4 chỉ đến từ cách tính $T_{a,cmd}$: ‹158› Map không khử được sai lệch tĩnh khi $\mu$ giảm, còn PID và MapPID khử được; đáp ứng động và độ ồn phụ thuộc tham số chọn ở mục 4.2.
 
-‹159› @@W 24 22 26 28
+@@W 24 22 26 28
 Bảng 3.3: ‹160› So sánh cấu trúc của ba bộ điều khiển. Khâu giới hạn trợ lực, động cơ và cảm biến dùng chung.
 Tiêu chí | Map | PID | MapPID
 Tín hiệu đo vào bộ điều khiển | $T_{s,m}$, $v_m$ | $T_{s,m}$, $v_m$, $a_{y,m}$ | $T_{s,m}$, $v_m$, $a_{y,m}$
@@ -321,8 +323,4 @@ Tham số phải chỉnh | $K_{max}$, mức làm chậm của khâu trễ pha (b
 Thay đổi $T_s$ khi $\mu$ giảm ở cùng $a_y$ | $\Delta T_r/(1+\bar{s})$ (3.24) | Bằng 0 | Bằng 0
 Trợ lực xác lập trên đường khô do | Bản đồ | Khâu tích phân, $T_r-T_{ref}$ | Bản đồ; nhánh PID bù phần dư (3.33)
 
-3.7. Kết luận chương
-
-‹161› Chương 3 đã xây dựng mô hình phi tuyến hệ C-EPS liên kết cột lái, lốp và thân xe một vết, kèm động cơ, cảm biến và bộ thông số có dẫn nguồn. ‹162› Trên mô hình đó, luận văn thiết lập mô-men lái mục tiêu từ bảng của Li và Xia [13] cùng giới hạn trợ lực tính theo nhu cầu đường khô; các giới hạn của mô hình được tổng hợp ở mục 6.2.
-
-‹163› Về điều khiển, phân tích tĩnh khẳng định Map (bản đồ đường khô có vùng chết, trần độ dốc $K_{max}$ và khâu bù sớm – trễ pha) luôn còn sai lệch $\Delta T_r/(1+\bar{s})$ với $\bar{s}\le K_{max}$ khi hệ số bám giảm. ‹164› Ngược lại, PID và cấu trúc song song MapPID đề xuất đều khử được sai lệch xác lập nhờ khâu tích phân khi vòng ổn định và chưa bão hòa; riêng MapPID giữ nguyên bản đồ nền và để nhánh PID chỉ bù phần còn lại. ‹165› Quy trình chọn tham số thống nhất và đánh giá ba bộ điều khiển được trình bày ở Chương 4.
+‹165› Ba cấu trúc này được chọn tham số theo cùng một quy trình và đánh giá ở Chương 4.

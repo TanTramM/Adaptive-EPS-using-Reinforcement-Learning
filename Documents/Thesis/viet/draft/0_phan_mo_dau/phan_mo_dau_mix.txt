@@ -1,0 +1,31 @@
+@@H LỜI CẢM ƠN
+
+Tôi xin bày tỏ lòng biết ơn sâu sắc đến TS. Phùng Thanh Huy, người đã trực tiếp hướng dẫn, định hướng đề tài và góp ý cho tôi trong suốt quá trình thực hiện luận văn.
+
+Tôi xin cảm ơn quý thầy cô Trường Đại học Bách khoa, Đại học Quốc gia Thành phố Hồ Chí Minh, đã giảng dạy và tạo điều kiện cho tôi học tập. Tôi cũng xin cảm ơn gia đình và bạn bè đã động viên tôi trong thời gian học tập và hoàn thành luận văn.
+
+@@TWOCOL <b></b> || Học viên /  /  /  / <b>Trầm Minh Tân</b>
+
+@@H LỜI CAM ĐOAN
+
+Tôi cam đoan luận văn này là công trình nghiên cứu của riêng tôi, được thực hiện dưới sự hướng dẫn của TS. Phùng Thanh Huy. Các kết quả mô phỏng và số liệu trình bày trong luận văn là trung thực và do chính tôi thực hiện, trừ số đo của bộ dữ liệu công khai được trích dẫn ở Chương 5. Các công thức và thông số lấy từ tài liệu đã công bố được trích dẫn đầy đủ trong danh mục tài liệu tham khảo, và mọi giá trị do tôi tự chọn được ghi rõ là lựa chọn của luận văn. Một phần nội dung của luận văn có trong bản thảo bài báo do tôi và người hướng dẫn cùng viết (xem danh mục công trình khoa học ở cuối luận văn).
+
+Tôi xin hoàn toàn chịu trách nhiệm về lời cam đoan này.
+
+@@TWOCOL <b></b> || TP. Hồ Chí Minh, ngày    tháng    năm 2026 / Học viên /  /  /  / <b>Trầm Minh Tân</b>
+
+@@H ACKNOWLEDGEMENTS
+
+I would like to express my deep gratitude to Dr. Phung Thanh Huy, who directly supervised me, set the direction of the research and gave me comments throughout the work on this thesis.
+
+I would like to thank the lecturers of Ho Chi Minh City University of Technology, Vietnam National University Ho Chi Minh City, for teaching me and for providing the conditions for my studies. I would also like to thank my family and friends, who encouraged me while I was studying and completing this thesis.
+
+@@TWOCOL <b></b> || Student /  /  /  / <b>Tram Minh Tan</b>
+
+@@H DECLARATION
+
+I declare that this thesis is my own research work, carried out under the supervision of Dr. Phung Thanh Huy. The simulation results and data presented in the thesis are truthful and were produced by me, except for the measurements from the public dataset cited in Chapter 5. The formulas and parameters taken from published sources are fully cited in the list of references, and every value that I chose myself is clearly stated as a choice of this thesis. Part of the content of this thesis appears in a manuscript written jointly by my supervisor and me (see the list of scientific publications at the end of the thesis).
+
+I take full responsibility for this declaration.
+
+@@TWOCOL <b></b> || Ho Chi Minh City,                    2026 / Student /  /  /  / <b>Tram Minh Tan</b>

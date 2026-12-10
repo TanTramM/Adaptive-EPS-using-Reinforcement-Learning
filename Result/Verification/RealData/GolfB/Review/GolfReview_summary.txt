@@ -1,0 +1,38 @@
+R6 start 2026-12-10 12:01:27
+S0 R6a (yaw only): Caf 51441 Car 50011 delta0 0.0414 deg resnorm 450.15 (401 s)
+S0 R6b (both + ka): Caf 71454 Car 80266 delta0 -0.0289 deg ka 0.8926 resnorm 4419.7 (440 s)
+S0 R6a_yaw_only           pooled 0.1-0.4 g: NRMSE ay 32.3 % (0.0453 g) yaw 8.0 % slope ay 1.144 yaw 0.984
+S0 R6b_both_ka            pooled 0.1-0.4 g: NRMSE ay 21.1 % (0.0295 g) yaw 8.9 % slope ay 0.969 yaw 0.944
+S0 R6b_both_ka_unscaled   pooled 0.1-0.4 g: NRMSE ay 24.9 % (0.0348 g) yaw 8.9 % slope ay 1.085 yaw 0.944
+S0 thesis                 pooled 0.1-0.4 g: NRMSE ay 35.2 % (0.0494 g) yaw 8.3 % slope ay 1.180 yaw 0.987
+S0 thesis_with_ka         pooled 0.1-0.4 g: NRMSE ay 27.6 % (0.0386 g) yaw 8.3 % slope ay 1.053 yaw 0.987
+S0 runGolfB_fit           pooled 0.1-0.4 g: NRMSE ay 20.6 % (0.0288 g) yaw 11.9 % slope ay 1.025 yaw 0.911
+S0 Kus (deg/g): R6a 1.31, R6b 1.62, thesis 0.99
+S1 R6a (yaw only): Caf 54073 Car 53177 delta0 0.0360 deg resnorm 464.9 (358 s)
+S1 R6b (both + ka): Caf 73239 Car 82581 delta0 -0.0301 deg ka 0.8732 resnorm 4348.3 (451 s)
+S1 R6a_yaw_only           pooled 0.1-0.4 g: NRMSE ay 29.6 % (0.0428 g) yaw 7.3 % slope ay 1.137 yaw 0.976
+S1 R6b_both_ka            pooled 0.1-0.4 g: NRMSE ay 20.1 % (0.0291 g) yaw 9.1 % slope ay 0.937 yaw 0.944
+S1 R6b_both_ka_unscaled   pooled 0.1-0.4 g: NRMSE ay 23.1 % (0.0334 g) yaw 9.1 % slope ay 1.073 yaw 0.944
+S1 thesis                 pooled 0.1-0.4 g: NRMSE ay 33.0 % (0.0477 g) yaw 8.2 % slope ay 1.165 yaw 0.980
+S1 thesis_with_ka         pooled 0.1-0.4 g: NRMSE ay 25.0 % (0.0361 g) yaw 8.2 % slope ay 1.018 yaw 0.980
+S1 runGolfB_fit           pooled 0.1-0.4 g: NRMSE ay 18.7 % (0.0271 g) yaw 12.5 % slope ay 1.002 yaw 0.908
+S1 Kus (deg/g): R6a 1.33, R6b 1.60, thesis 0.99
+S2 R6a (yaw only): Caf 48538 Car 47760 delta0 -0.0145 deg resnorm 417.43 (397 s)
+S2 R6b (both + ka): Caf 69740 Car 78077 delta0 -0.0741 deg ka 0.8471 resnorm 3845.6 (408 s)
+S2 R6a_yaw_only           pooled 0.1-0.4 g: NRMSE ay 19.6 % (0.0300 g) yaw 8.2 % slope ay 1.038 yaw 0.937
+S2 R6b_both_ka            pooled 0.1-0.4 g: NRMSE ay 21.9 % (0.0335 g) yaw 12.1 % slope ay 0.851 yaw 0.918
+S2 R6b_both_ka_unscaled   pooled 0.1-0.4 g: NRMSE ay 18.9 % (0.0290 g) yaw 12.1 % slope ay 1.004 yaw 0.918
+S2 thesis                 pooled 0.1-0.4 g: NRMSE ay 28.6 % (0.0438 g) yaw 9.7 % slope ay 1.099 yaw 0.953
+S2 thesis_with_ka         pooled 0.1-0.4 g: NRMSE ay 23.7 % (0.0364 g) yaw 9.7 % slope ay 0.931 yaw 0.953
+S2 runGolfB_fit           pooled 0.1-0.4 g: NRMSE ay 17.1 % (0.0262 g) yaw 16.3 % slope ay 0.925 yaw 0.879
+S2 Kus (deg/g): R6a 1.48, R6b 1.65, thesis 0.99
+S3 R6a (yaw only): Caf 45103 Car 44288 delta0 -0.0195 deg resnorm 325.6 (157 s)
+S3 R6b (both + ka): Caf 59719 Car 69682 delta0 -0.0917 deg ka 0.9169 resnorm 5263 (212 s)
+S3 R6a_yaw_only           pooled 0.1-0.4 g: NRMSE ay 20.4 % (0.0316 g) yaw 9.1 % slope ay 1.085 yaw 0.936
+S3 R6b_both_ka            pooled 0.1-0.4 g: NRMSE ay 17.4 % (0.0270 g) yaw 16.3 % slope ay 0.905 yaw 0.876
+S3 R6b_both_ka_unscaled   pooled 0.1-0.4 g: NRMSE ay 16.0 % (0.0248 g) yaw 16.3 % slope ay 0.988 yaw 0.876
+S3 thesis                 pooled 0.1-0.4 g: NRMSE ay 32.6 % (0.0505 g) yaw 11.7 % slope ay 1.191 yaw 0.970
+S3 thesis_with_ka         pooled 0.1-0.4 g: NRMSE ay 25.9 % (0.0401 g) yaw 11.7 % slope ay 1.092 yaw 0.970
+S3 runGolfB_fit           pooled 0.1-0.4 g: NRMSE ay 15.9 % (0.0246 g) yaw 19.1 % slope ay 0.934 yaw 0.847
+S3 Kus (deg/g): R6a 1.58, R6b 2.13, thesis 0.99
+R6 finished 2026-12-10 12:51:10

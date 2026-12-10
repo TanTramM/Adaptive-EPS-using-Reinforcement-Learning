@@ -43,3 +43,22 @@ Nguồn: `ch3.txt` (sửa ở đây). `ch3.docx`, `ch3.pdf` sinh bằng `python 
 ## Ghi chú
 Đã thêm ngày 29/11: giới hạn của mô-men lái mục tiêu (3.2.1), Map không bù ma sát (3.3), mặt trái của việc giữ mô-men theo mục tiêu (3.5.2), ghép Magic Formula với vệt khí nén (3.1.2).
 Hình sinh bằng `tools/make_fig_thesis_ch3.m`, `make_fig_thesis_ch3_diagrams.py`, `make_fig_thesis_add.m`.
+
+## Sửa theo R1-R6 (10/12/2026 16:09, khung THESIS)
+
+Theo `Documents/Shared/kehoach/KeHoach_SuaLuanVan_viet.md` (V1-V5 lấy phương án "Đề xuất"). Số từ `Result/Compare/Review/`, `Result/Compare/Friction/`, `Result/Verification/RealData/GolfB/Review/`; báo cáo `BaoCao_ChayThem_PhanBien_eng.md`. Bản trước khi sửa: `Desktop/Adaptive-EPS_backup_2026-12-10_viet_truoc_sua_R1R6/`.
+
+| Chỗ | Sửa | Nguồn |
+|---|---|---|
+| 3.1.2 ‹15› | Thêm vế: ảnh hưởng của $c$ (30-1000 s/rad) xét ở 4.8 | R4 |
+| 3.2.3 ‹72a› | Độ lõm $T_{a,max}$ ở 20-25 km/h là hệ quả giới hạn bám (3.16); ảnh hưởng xét ở 4.8 | R5, T8 |
+| 3.5.2 ‹146a› | Các pha quá độ chạm giới hạn chiếm phần lớn sai số toàn kịch bản ở STEADY, SLIP (4.4, 4.5) | R5 |
+| 3.5.3 ‹156a› | T2: bảng mục tiêu không khớp bản đồ đã giới hạn độ dốc nên nhánh PID cấp thêm trợ lực trên đường khô, cảm giác tĩnh của MapPID giống PID | T2 |
+
+## Sửa theo góp ý duyệt (10/12/2026 16:31, khung THESIS)
+
+Theo danh sách góp ý người dùng gửi sau đợt R1-R6: bớt khẳng định ở chỗ chỉ có một seed, tách đoạn dài, rút Tóm tắt. Không thêm số mới.
+
+| Chỗ | Sửa |
+|---|---|
+| 3.5.2 ‹146a› | "phần lớn" → "khoảng một nửa trở lên" sai số ở STEADY, SLIP (khớp mục 4.8, Bảng 4.9: trần phẳng giảm khoảng một nửa ở SLIP, hơn một nửa ở STEADY) |

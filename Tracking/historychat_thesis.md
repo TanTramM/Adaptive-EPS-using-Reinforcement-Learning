@@ -1,6 +1,6 @@
 # Nhật ký khung THESIS (chỉnh sửa nội dung luận văn theo góp ý của thầy)
 
-## TRẠNG THÁI HIỆN TẠI (10/12/2026 01:20, sau Lượt 63)
+## TRẠNG THÁI HIỆN TẠI (10/12/2026 16:33, sau Lượt 66)
 
 ### BÀN GIAO CHO KHUNG CHAT MỚI (đọc phần này trước)
 
@@ -8,12 +8,16 @@
 
 **Quy tắc luận văn:** đọc `Documents/Shared/quytac/QuyTac_LuanVan.md` (nơi duy nhất, lập 10/12/2026) trước mọi việc với `Documents/Thesis/`. Bản eng VIẾT LẠI, không dịch từng câu (cả Abstract). Flow ba bước: b1 `_claude` (khung OVERALL viết, KHÔNG hình, không câu dẫn "Figure n.n", hình cần chèn ghi trong `chN.md`) -> b2 `_gemini` (Gemini viết lại văn phong) -> b3 `_mix` (khung THESIS: nền là bản Gemini; đọc lại nguồn gốc ở `References/`/`Result/`, sửa chỗ nói quá hoặc sai nguồn, humanizer, tái cấu trúc đoạn nếu còn lộ khung dịch, chèn hình và câu dẫn, bảng các chỗ sửa trong `chN.md`; không sửa `_claude`, `_gemini`). Phần mở đầu (cảm ơn, cam đoan) chỉ cần `_claude`. Trước khi ghi vào `eng/`: kiểm giờ sửa file và lượt mới nhất của `historychat_overall.md`.
 
-**Hiện trạng `eng/` (10/12 01:20):**
+**Hiện trạng `eng/` (10/12 01:50):**
 - `abstract/abstract_mix.*` (b3, 248 từ; ba con số đã kiểm với `PIL/results/rt_ecu/`, `PIL/results/PIL_ranking_s99999.csv`, `Result/Verification/RealData/GolfB/GolfB_compare.csv`).
 - `ch1/ch1_mix.*` (b3 Lượt 61: 21 chỗ sửa, Hình 1.1, Bảng 1.1 sau đoạn đầu 1.3.1; 11 trang, 0 vấn đề).
 - `ch2/ch2_mix.*` (b3 Lượt 62: 25 phép thay, Hình 2.1-2.4; 12 trang, 0 vấn đề).
-- `ch3/ch3_mix.*` (b3 Lượt 63: 40 phép thay, Hình 3.1-3.6 chép vào `eng/draft/ch3/Fig_3_*.png`; 20 trang, 0 vấn đề). `ch4`, `ch5`, `ch6`: đã có `_gemini` (chưa b3).
-- `luanvan_eng.*` dựng lúc 01:15: 98 trang, 0 vấn đề, 30 tài liệu được trích, [27], [30] không trích (ch1-3 mix; ch4-6 gemini).
+- `ch3/ch3_mix.*` (b3 Lượt 63: 40 phép thay, Hình 3.1-3.6 chép vào `eng/draft/ch3/Fig_3_*.png`; 20 trang, 0 vấn đề). 
+- `ch4/ch4_mix.*` (b3 Lượt 64: 48+13+11 phép thay, Hình 4.1-4.5 relabel; 22 trang). `ch5/ch5_mix.*` (b3 Lượt 64: 36 phép thay, Hình 5.1, 5.2, 5.4, 5.5 vẽ lại bằng MATLAB nhãn Anh, ảnh 5.3 thay chú thích; 12 trang). `ch6/ch6_mix.*` (b3 Lượt 64: 25 phép thay; 6 trang). Tất cả 0 vấn đề.
+- `others/others.txt` có Phụ lục A, B tiếng Anh (Lượt 64).
+- `luanvan_eng.*` dựng lúc 01:47: 109 trang, 0 vấn đề, sáu chương đều `_mix`, có Phụ lục A, B; 30 tài liệu được trích, [27], [30] không trích. CHƯA có các sửa theo R1-R6 của bản Việt (Lượt 65).
+
+**Hiện trạng `viet/` (10/12 16:20, Lượt 65):** đã sửa theo `Documents/Shared/kehoach/KeHoach_SuaLuanVan_viet.md` mục 2 (số R1-R6 của khung OVERALL, `Result/Compare/Review/`, `Friction/`, `GolfB/Review/`): Tóm tắt, 1.8, ch3, ch4 (4.8 đổi tên "Độ nhạy theo thông số xe và giả thiết mô hình", thêm Bảng 4.8, 4.9 sinh bằng `tools/make_table_ch4_sensitivity.py`), ch5, ch6, danh mục ký hiệu. `viet/luanvan.*` 118 trang, 0 vấn đề; `chN_mix.docx/pdf` của ch1, ch3-ch6 sinh lại. Bảng sửa ở `viet/draft/chN/chN.md` mục "Sửa theo R1-R6". Sao lưu trước khi sửa: `Desktop/Adaptive-EPS_backup_2026-12-10_viet_truoc_sua_R1R6/`. Lượt 66 (16:31) sửa tiếp theo góp ý duyệt của người dùng (một seed, tách đoạn, Tóm tắt 356 âm tiết, dời Hình 4.4); `viet/luanvan.*` nay 119 trang, 0 vấn đề; bảng sửa ở mục "Sửa theo góp ý duyệt" của `chN.md`. Bản ABSTRACT tiếng Anh trong `viet/others` chưa sửa theo Tóm tắt mới.
 
 **Quy tắc làm việc (người dùng đã chốt):**
 - Chỉ làm khi được bảo; câu hỏi hay đề xuất thì chỉ trả lời. Chỉ commit, push khi được bảo (`bash tools/sync_repo.sh`, ghi nhật ký trước).
@@ -31,14 +35,15 @@
 
 ### VIỆC TREO
 
-1. Hỏi người dùng có sửa bản Việt không: ch1 ‹50›, ‹70› (Fan [10] 25 % là giới hạn mức tăng lực lái, không phải mức bù); "Map thuần" (Map = bản đồ cùng khâu bù); ch2 ‹55› (Bảng 2.1 không tỉ lệ theo tốc độ), ‹57› ("ánh xạ một-một" sai vì có vùng chết), ‹62› ([2] không nói độ dốc khuếch đại nhiễu); ch3 ‹43› (σ vận tốc 0.37-0.38 km/h không có sẵn trong [23], chỉ tính được từ đường phương sai lắp tới khoảng 52 km/h), ‹47› ([2] nhận dạng ở lift-on và free-handle), ‹114› ([4] dùng PID cho mô-men động cơ, không phải phản hồi mô-men lái).
-2. b3 các chương tiếp theo: ch4, ch5, ch6 đã có `_gemini`. ch5 viết lại phải nói rõ hai thư mục PIL `rt` (4.68/8.56/12.86 µs) và `rt_ecu` (6.90/10.64/15.07 µs).
+1. Hỏi người dùng có sửa bản Việt không: ch1 ‹50›, ‹70› (Fan [10] 25 % là giới hạn mức tăng lực lái, không phải mức bù); "Map thuần" (Map = bản đồ cùng khâu bù); ch2 ‹55› (Bảng 2.1 không tỉ lệ theo tốc độ), ‹57› ("ánh xạ một-một" sai vì có vùng chết), ‹62› ([2] không nói độ dốc khuếch đại nhiễu); ch3 ‹43› (σ vận tốc 0.37-0.38 km/h không có sẵn trong [23], chỉ tính được từ đường phương sai lắp tới khoảng 52 km/h), ‹47› ([2] nhận dạng ở lift-on và free-handle), ‹114› ([4] dùng PID cho mô-men động cơ, không phải phản hồi mô-men lái); ch4 ‹5› (Δt·K_aw<2 gán nhầm cho [25]), ‹196› ((4.E25) của [17] là thật, tr. 187), dải lái 0.2-2 Hz [15]; ch5 ‹1›-‹2›, ‹53›, ‹57›, ‹123› ("đường khô" không có trong trang JKK, nên ghi là giả định μ = 1), ‹26› (1380 kg là giá trị giả định); Phụ lục B bản Việt mô tả phần PIL theo mã cũ (run_pil_all, analyze_pil, plot_pil), kết quả 5.2 hiện hành từ run_pil_ecu, analyze_pil_ecu, make_fig_thesis_pil_ecu.m.
+2. b3 đủ sáu chương và Phụ lục (xong Lượt 64). Người dùng đọc duyệt `eng/luanvan_eng.pdf`; phần mở đầu (cảm ơn, cam đoan) vẫn dùng `_claude`.
 3. Sửa hình SAU KHI thầy xem: nhãn "Motor" (Hình 1.1, 2.1, Hình 3.2, 3.5, 3.6); mũi tên F_yf Hình 2.2 (bản eng dùng ảnh như bản Việt).
 4. Các ô [điền] của người dùng (chuyên ngành, mã ngành, ngày, lý lịch, hội đồng); công trình chưa công bố có đưa vào danh mục không.
-5. Phụ lục A, Bảng B.2 chưa đối chiếu hết với csv; Phụ lục B chưa chạy thử từng script. Đề mục Chương 5, 6 và phụ lục khác mục lục duyệt 26/11.
+5. Bảng B.2 đã khớp `ParetoCommon_<bộ>_points` (Lượt 64); các tên script của Phụ lục B có thật trên đĩa nhưng chưa chạy thử từng script. Đề mục Chương 5, 6 và phụ lục khác mục lục duyệt 26/11.
 6. Phản biện B1, B2, B3, B6 trong `PhanBien_LuanVan.md` (chưa được yêu cầu). Ngưỡng e_rel 5 % lên 10 %: nếu hội đồng hỏi, ngưỡng nâng trước lần tìm cuối, cả ba bộ tìm lại.
 7. Bản viet: năm chỗ trống 4.2-6.7 dòng cuối trang (Hình 2.3, Bảng 3.3, 4.7, 5.5, B.2); `viet/draft/others/others.txt` còn địa chỉ JTEKT [5] cũ.
 8. Từ Lượt 54 tới nay chưa commit thay đổi nào của khung này.
+9. (Lượt 65) Kế hoạch sửa bản Việt còn treo: phụ lục (T12, chờ Q3), T14 và mục 4 (T6, T7, T9, T13, T15, T16, cần P1, P3, P5), V5 (viết lại các mục đã sửa của bản Anh hay không), cờ hunting và kiểm bộ giải của R4 (văn bản đã nói chưa kiểm). V1-V5 đã lấy phương án "Đề xuất" khi người dùng bảo "sửa lại các phần theo trong đó"; nếu người dùng chọn khác thì sửa lại.
 
 ## BẢN NÉN
 
@@ -91,3 +96,23 @@ Nén lần cuối: Lượt 62. Bản đầy đủ trước khi nén: `Desktop/Ad
 - Tính lại mọi số của chương từ `Model/shared/data/map.json`, `ref.json` và các công thức: khớp hết (60 km/h, độ dốc 7.87-16.22, T_a,max, dốc ngang 2 %, nấc lượng tử 0.12-0.36 N·m, ví dụ −0.158 N·m và 85 %).
 - Tạo `eng/draft/ch3/ch3_mix.txt/.docx/.pdf` bằng scratchpad `mix3.py` (40 phép thay): sửa [23], [2] (điều kiện nhận dạng), [4,7] (tiền lệ PID), [7] (bench thành thử trên xe có DOB), [20] (standard CEPS, of assist), [1], [24] (đủ điều kiện tr. 1, tr. 63, tr. 76-77), "grip", "essential", "precisely", "structural", "confirmed", các mệnh đề -ing; chèn Hình 3.1-3.6 kèm câu dẫn. Sửa ảnh: chữ $T_{ref}$ bị cắt ở Hình 3.5 và vết dấu tiếng Việt ở Hình 3.6 (`fixfig.py`). Thử vị trí bằng `figpos3b.py`: Hình 3.3 sau đoạn Step 1, câu dẫn và Hình 3.4 dời lên sau đoạn (3.24), Bảng 3.3 `@@W 21 33 20 26`. Bảng 23 dòng trong `ch3.md`.
 - `ch3_mix`: 20 trang, đầy 81-92 % (trang cuối 45 %), 0 vấn đề; xem ảnh trang 2, 9, 11, 13, 15-20. `luanvan_eng`: 98 trang, 0 vấn đề, 30 tài liệu. Treo câu hỏi bản Việt ‹43›, ‹47›, ‹114›. Chưa commit.
+
+### Lượt 64 (2026-12-10 01:20-01:50, PC) - Người dùng: "/loop làm tất cả các chương còn lại, ghép thành luận văn hoàn chỉnh, phần others dịch qua luôn, cũng chạy humanizer", rồi "tiếp tục những gì đang làm dang dở"
+- ch4 b3: `ch4_mix` (mix4, mix4b humanizer, mix4c lặp từ; dời khối bằng `lay.py`), kiểm nguồn [8], [15], [17], [25], [26], [2] và `Result/Compare/Robust_v2`, `Pareto_common`, `Friction`; 5 hình relabel (`relabel_ch4.py`); 22 trang, 0 vấn đề; bảng sửa trong `ch4.md`.
+- ch5 b3: kiểm mọi số với `PIL/results/rt_ecu/*.csv` và `Result/Verification/RealData/GolfB/` (đều đúng); [29], [31], [32] qua tác tử web-fetch: trang JKK không ghi đường khô, không có thông số xe. Vẽ lại Hình 5.1 (in ra Dr002 62A, 37-79 km/h, 0.36 g, 0.200 m/s²) và 5.2, 5.4, 5.5 bằng bản chép script MATLAB với nhãn Anh; ảnh 5.3 thay ba ô chú thích (Pillow). `mix5.py`, `mix5b.py`; 12 trang, 0 vấn đề; bảng trong `ch5.md`.
+- ch6 b3: mọi số khớp ch2-ch5 mix; [3] tr. 12, Ch. 4, Mục 5.4; [8] Mục 5 và tr. 163; [28] mục 1.1 tr. 2 đúng; `mix6.py`; 6 trang, 0 vấn đề; bảng trong `ch6.md`.
+- Phụ lục A, B dịch (viết lại) vào `eng/draft/others/others.txt`; Bảng B.1 khớp `pid_u2x.m`, Bảng B.2 khớp csv; phần PIL của B.2 viết theo mã ECU hiện hành (khác bản Việt). Dựng `luanvan_eng`: 109 trang, 0 vấn đề. Cập nhật `KeHoach_LuanVan.md` mục 7. Chưa commit.
+
+### Lượt 65 (2026-12-10 15:55-16:20, PC) - Người dùng: "đọc KeHoach_SuaLuanVan_viet, sửa lại các phần theo trong đó"
+- Đọc kế hoạch (khung OVERALL lập 15:20, Lượt 17 của họ), báo cáo `BaoCao_ChayThem_PhanBien_eng.md`, quy tắc Phần I. Kế hoạch còn V1-V5 chưa chốt: lấy phương án "Đề xuất" (V1 a, V2 có, V3 chỉ số trong đoạn, V4 chỉ mục 2, V5 không đụng bản Anh) và ghi rõ trong kế hoạch.
+- Kiểm lại mọi số tại csv: R1 (`R1_table_whole`, per-seed Cases_ssw: STEADY 2/5, SLIP 5/5, WEAVE 0/5), R2 (`R2_table`), R3 (khoảng S MapPID so PID ở 0 ms là +2.1 % theo seed 99990, kế hoạch ghi +2.2 %), R4 (e_rel max trên 5 seed 6.0/56.0/75.7 %), R5, R6 (`GolfReview_summary`: độ cứng 28-52 %, K_us 1.31-2.13), Friction (tỉ số 3.46/2.32/3.38; WEAVE ctr +9.6 → −0.2 %, lane −76.6 → −24.3 %), Hold (25.4/11.1/5.9 %). T11 lấy từ `PIL/`: gcc 13.3 STM32CubeIDE, -O2, FPU cứng, 921 600 baud 8N1.
+- Sao lưu `viet/` ra `Desktop/Adaptive-EPS_backup_2026-12-10_viet_truoc_sua_R1R6/`; sửa bằng Edit (nhãn mới ‹na›): ch4 (4.2.3, 4.2.5, 4.4, 4.5 thay giải thích khâu tích phân, 4.6 thay giải thích bậc gãy và câu "chưa tách", 4.7, 4.8 đổi tên và thêm Bảng 4.8, 4.9, 4.9), ch3 (3.1.2, 3.2.3, 3.5.2, 3.5.3), ch5 (5.1.3, 5.1.4, 5.1.5, 5.2.1, 5.2.4, 5.3; dời đoạn hồi quy sau Hình 5.1 bỏ khoảng trống trang 91), ch6 (6.1-6.3, hướng 3 viết lại), ch1 1.8, Tóm tắt (420 âm tiết), danh mục ký hiệu ($c$ hai nghĩa, $k_a$, $K_{us}$). Viết `tools/make_table_ch4_sensitivity.py`. Tránh câu "phần lớn" khi số không đủ: dùng "một phần lớn".
+- Dựng `viet/luanvan` (118 trang, 0 vấn đề; xem ảnh trang 83-85 có Bảng 4.8, 4.9) và `chN_mix.docx/pdf` ch1, ch3-ch6 (0 vấn đề). Cập nhật `chN.md`, `others.md` (bảng sửa), `KeHoach_SuaLuanVan_viet.md` (dòng cập nhật), `KeHoach_LuanVan.md` mục 7. Không sửa phụ lục (chờ Q3), không đụng các câu hỏi cũ (đường khô, 1380 kg, Fan [10], Map thuần). Chưa commit.
+
+### Lượt 66 (2026-12-10 16:22-16:33, PC) - Người dùng: danh sách góp ý duyệt ("Nên sửa trước khi thầy ký ...") rồi "sửa lại các point này"
+- Đã sửa (bản Việt, nguồn `viet/draft/`): 4.5 ‹159a› "chủ yếu đi cùng việc lệnh chạm giới hạn trợ lực (một seed)"; trễ 10 ms ở 4.8 ‹223m›, Bảng 4.8, 5.2.4 ‹120a›, 5.3 ‹130a›, 6.1 ‹23a›, 6.2 ‹49› thành "trong phép chạy (MIL) một seed, cả ba bộ vẫn ổn định và giữ thứ hạng $R$"; 3.5.2 ‹146a› "khoảng một nửa trở lên"; 6.1 ‹12a› thêm "theo $E_{RMS}$ khi đặt $T_f=0$" và câu ‹12b› (tỉ số chỉ giảm xuống 3.46/2.32/3.38); ý thứ tư tách hai đoạn (Map so MapPID; MapPID so PID và độ bền); "cũng" ở mức 6.0 % thứ hai (4.2.5 ‹94b›, 6.1 ‹10a›); 6.2 giới hạn 1 tách đoạn ma sát và $c$ (‹31a›, ‹32a›); 6.2 ‹46a› "chủ yếu … một seed"; 4.9 viết lại bốn đoạn không chấm phẩy; 5.3 ‹125› chẻ ba câu.
+- Tóm tắt: 420 → 356 âm tiết, câu cuối tách thành câu vi điều khiển và câu số đo xe, "phần do hệ số bám giảm nhỏ hơn" → "bên cạnh phần do hệ số bám giảm". Bỏ khi rút: "(chỉ gồm bản đồ)", "khâu bù sớm – trễ pha", "theo mô hình xe đạp", "vì độ lợi nhánh PID nhỏ hơn", vế lệch thang hai kênh, "lốp bão hòa". ABSTRACT tiếng Anh chưa sửa theo.
+- Dàn trang: dời Hình 4.4 lên trước đoạn vũng nước ‹157› (trang 75 trống 54 % → trang 74 đầy 83 %, trang 76 đầy 63 %). Trang 49 (50 %, trước Hình 3.3) có từ trước, chưa xử lý.
+- Dựng: `build_thesis.py --lang viet --docs --only ch3,ch4,ch5,ch6,others,luanvan`, rồi txt2docx và docx2pdf_word cho ch3-ch6: 119 trang, 0 vấn đề. Bảng sửa thêm vào `chN.md` (ch3-ch6, others); KeHoach_LuanVan.md mục 7 dòng 16:31. Script tạm: scratchpad `fix_review1-4.py`, `move_fig44.py`, `append_md2.py`.
+- Bài học: kiểm câu "nhân quả" mỗi khi chỉ dựa trên một seed; đếm âm tiết Tóm tắt sau mỗi lần sửa.
+- Đọc Lượt 21 của khung OVERALL: thầy có góp ý viết tay trên bản in cũ (Tóm tắt: "rồi" -> "sau đó", gạch vế độ ồn tăng, dấu hỏi ở "một cách nhất quán", khoanh đoạn cuối vi điều khiển và Golf; bỏ các mục "Kết luận chương"; đổi tên chương 5; 5.2 dời hoặc bỏ; Hình 2.4 ghi nguồn). Khung OVERALL đang hỏi lại người dùng chỗ chưa rõ; lượt này chưa áp, đã báo người dùng. Chưa commit.
