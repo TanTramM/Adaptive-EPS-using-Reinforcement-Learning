@@ -18,7 +18,9 @@ Lập 10/12/2026 theo yêu cầu người dùng: gộp quy tắc luận văn t�
 ## 2. Thứ tự và định dạng
 
 - Thứ tự: bìa, trang xác nhận, nhiệm vụ (không số trang); lời cảm ơn, tóm tắt, abstract, cam đoan, mục lục, danh mục hình, bảng, viết tắt, ký hiệu (số La Mã); các chương; danh mục công trình; tài liệu tham khảo; phụ lục; lý lịch.
-- A4, lề trái 3 cm, còn lại 2 cm, Times 13, giãn dòng 1.5 (thầy yêu cầu 05/12/2026); tiêu đề chương hoa đậm giữa trang mới; phương trình đánh số (chương.số); chú thích hình dưới, bảng trên; mục tới cấp 3.
+- A4, lề theo BIỂU MẪU 4: trái 3 cm, phải 1.5 cm, trên và dưới 2 cm; đầu mỗi đoạn văn thụt 1 cm (thầy yêu cầu 11/12/2026; câu viết tiếp sau phương trình không thụt); Times 13, giãn dòng 1.5 (thầy yêu cầu 05/12/2026); tiêu đề chương hoa đậm giữa trang mới; phương trình đánh số (chương.số); chú thích hình dưới, bảng trên; mục tới cấp 3.
+- Bìa và trang 1 (phụ bìa) theo BIỂU MẪU 4 (`Documents/BIỂU MẪU 4_...doc`): cùng nội dung, có khung; ĐHQG 12, TRƯỜNG 13 đậm, họ tên 16 đậm, tên đề tài 20 đậm, chuyên ngành và mã ngành 16, LUẬN VĂN THẠC SĨ 20 đậm, địa danh và tháng 13. Chưa in trang "Công trình được hoàn thành tại" và tờ nhiệm vụ (người dùng chốt 11/12/2026).
+- Văn xuôi, gạch đầu dòng, tài liệu tham khảo và chú thích BẢNG căn đều hai bên; chỉ chú thích HÌNH căn giữa (người dùng chốt 11/12/2026).
 - KHÔNG chú thích nào bị tách khỏi hình hay bảng của nó hoặc vắt qua hai trang (thầy yêu cầu 05/12/2026; `txt2docx.py` đã đặt keep-with-next và keep-together). Hình hoặc bảng bị đẩy sang trang sau để lại khoảng trống lớn thì dời vị trí trong nguồn, vẫn sau lần nhắc đầu tiên, không chen giữa câu dẫn và phương trình.
 - Số hình, bảng liên tục theo chương; mọi hình, bảng được nhắc trước khi xuất hiện.
 - Đề mục là cụm danh từ nói thẳng đối tượng, không câu hỏi, không "đặt vấn đề".

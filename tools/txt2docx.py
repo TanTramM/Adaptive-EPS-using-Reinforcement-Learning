@@ -416,6 +416,15 @@ CAPTION_NUM = re.compile(r'^(Hình|Bảng|Figure|Table)\s+((?:[A-Z]\.)?\d+(?:\.\
 FIRST_SENTENCE = re.compile(r'\.\s+(?=\S)')
 
 
+def soft_breaks(text):
+    """Allow a line break inside long paths and URLs (zero-width space after '/' and '_'), so that justified lines are not stretched.
+    Tags such as </i> and $latex$ are left alone."""
+    parts = re.split(r'(<[^>]+>|\$[^$]*\$)', text)
+    for k in range(0, len(parts), 2):
+        parts[k] = re.sub(r'\S{18,}', lambda m_: re.sub(r'([/_])(?![/_])', lambda x_: x_.group(1) + chr(0x200B), m_.group(0)), parts[k])
+    return ''.join(parts)
+
+
 def short_caption(text):
     """The first sentence of a caption (up to the first '. ' that is not inside an abbreviation), for the lists of figures and tables."""
     for mm in FIRST_SENTENCE.finditer(text):
@@ -440,8 +449,9 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     sec = doc.sections[0]
     sec.page_height, sec.page_width = Cm(29.7), Cm(21.0)
     lm = 2.0 if paper else 3.0
-    sec.left_margin, sec.right_margin, sec.top_margin, sec.bottom_margin = Cm(lm), Cm(2.0), Cm(2.0), Cm(2.0)
-    text_width = 21.0 - lm - 2.0
+    rm = 1.5 if thesis else 2.0                                          # thesis: template BIỂU MẪU 4 (left 3, right 1.5, top and bottom 2 cm)
+    sec.left_margin, sec.right_margin, sec.top_margin, sec.bottom_margin = Cm(lm), Cm(rm), Cm(2.0), Cm(2.0)
+    text_width = 21.0 - lm - rm
 
     normal = doc.styles['Normal']
     set_font(normal, 13)
@@ -465,7 +475,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     figcap = re.compile(r'^\s*\[((?:Hình|Figure)\s+(?:[A-Z]\.)?\d+[.:].*)\]\s*$')
 
     t_h1 = re.compile(r'^(CHƯƠNG\s+\d+\.\s+.+|CHAPTER\s+\d+\.\s+.+|REFERENCES|TÀI LIỆU THAM KHẢO|PHỤ LỤC.*|APPENDIX\s+[A-Z]\..*|DANH MỤC CÔNG TRÌNH.*|'
-                      r'LIST OF PUBLICATIONS|LÝ LỊCH TRÍCH NGANG|CURRICULUM VITAE)$')
+                      r'LIST OF PUBLICATIONS|(?:PHẦN )?LÝ LỊCH TRÍCH NGANG|CURRICULUM VITAE)$')
     t_h2 = re.compile(r'^(?:\d+|[A-Z])\.\d+\.\s+\S.*$')                # '5.3. Title' and, in an appendix, 'A.1. Title'
     t_h3 = re.compile(r'^(?:\d+|[A-Z])\.\d+\.\d+\.\s+\S.*$')
     t_ref = re.compile(r'^\[\d+\]\s+\S')
@@ -482,12 +492,20 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             set_font(st_, sz_, bold=bold_); st_.font.italic = ital_
             st_.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
             st_.paragraph_format.keep_together = True              # a caption is never split over two pages
-        for nm, ind, bold_ in (('toc 1', 0.0, True), ('toc 2', 0.7, False), ('toc 3', 1.4, False)):      # Word's built-in styles of the table of contents
+            if nm == 'CaptionTab':
+                st_.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY      # only the figure captions are centred (user, 11/12/2026)
+        for nm, ind, bold_ in (('toc 2', 0.7, False), ('toc 3', 1.4, False)):      # Word's built-in styles of the table of contents
             st_ = doc.styles.add_style(nm, WD_STYLE_TYPE.PARAGRAPH); st_.base_style = normal
             set_font(st_, 13, bold=bold_)
             pf_ = st_.paragraph_format
             pf_.left_indent = Cm(ind); pf_.right_indent = Cm(1.0); pf_.space_after = Pt(3); pf_.line_spacing = 1.15
             pf_.tab_stops.add_tab_stop(Cm(text_width), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+        # Word builds the chapter lines of the table of contents with its own style id 'TOC1' (the 'toc 1' above is not picked up). This one carries that id
+        # and only a right indent, so that a long chapter title wraps with some words next to the dot leader and page number; the look stays that of Normal.
+        st1_ = doc.styles.add_style('TOC 1 chapter', WD_STYLE_TYPE.PARAGRAPH, builtin=True); st1_.base_style = normal
+        st1_.element.styleId = 'TOC1'; st1_.element.name_val = 'toc 1'
+        st1_.paragraph_format.right_indent = Cm(2.0)
+        st1_.paragraph_format.tab_stops.add_tab_stop(Cm(text_width), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
         fh = doc.styles['FrontHeading'].paragraph_format
         fh.page_break_before = True; fh.space_before = Pt(0); fh.space_after = Pt(18); fh.keep_with_next = True
         ol_ = OxmlElement('w:outlineLvl'); ol_.set(qn('w:val'), '0')
@@ -521,7 +539,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     def emit_table(rows, caption=None):
         """A grid table (first row = header); the text of every cell may hold $latex$."""
         if caption:
-            cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY if thesis else WD_ALIGN_PARAGRAPH.CENTER
             cap.paragraph_format.keep_with_next = True; cap.paragraph_format.keep_together = True   # caption stays whole and on the page of the table
             add_rich(cap, caption, 12, italic=True)
             tag_caption(cap, caption)
@@ -576,6 +594,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
     title_idx = seps[0] + 1 if len(seps) >= 2 else None
     title_text = lines[title_idx].strip() if title_idx is not None else ''
     n_sections = [0]
+    cur_section = ['']
 
     i = 0
     while i < len(lines):
@@ -598,6 +617,7 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                         add_page_number_footer(sec)
                         set_section_numbering(sec, 'lowerRoman' if arg.strip() == 'front' else 'decimal', 1)
                 n_sections[0] += 1
+                cur_section[0] = arg.strip()
             elif cmd == 'BORDER':
                 pb_ = OxmlElement('w:pgBorders'); pb_.set(qn('w:offsetFrom'), 'page')
                 for side_ in ('top', 'left', 'bottom', 'right'):
@@ -607,11 +627,18 @@ def build(txt_path, docx_path, paper=False, thesis=False):
                 sec._sectPr.find(qn('w:pgMar')).addnext(pb_)
             elif cmd == 'L':
                 size = int(num_) if num_ else 13
-                pl = doc.add_paragraph(); pl.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                pl.paragraph_format.space_after = Pt(3); pl.paragraph_format.line_spacing = 1.1
+                pl = doc.add_paragraph(); pl.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                if cur_section[0] != 'body':
+                    pl.paragraph_format.space_after = Pt(3); pl.paragraph_format.line_spacing = 1.1
                 if re.match(r'^(- |• |\d+\. )', arg):
-                    pl.paragraph_format.left_indent = Cm(1.0); pl.paragraph_format.first_line_indent = Cm(-0.6)
+                    pl.paragraph_format.left_indent = Cm(1.6 if cur_section[0] == 'body' else 1.0); pl.paragraph_format.first_line_indent = Cm(-0.6)
                 add_rich(pl, arg, size, bold=(bold_ == 'b'))
+            elif cmd == 'LT':
+                size = int(num_) if num_ else 13
+                pt_ = doc.add_paragraph(); pt_.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                pt_.paragraph_format.left_indent = Cm(1.0); pt_.paragraph_format.space_after = Pt(0)
+                pt_.paragraph_format.tab_stops.add_tab_stop(Cm(10.5))
+                add_rich(pt_, arg.replace(' || ', '\t'), size, bold=(bold_ == 'b'))
             elif cmd in ('TWOCOL', 'KV'):
                 a_, _, b2_ = arg.partition(' || ')
                 size_tc = int(num_) if num_ else 13
@@ -633,19 +660,21 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             elif cmd == 'SP':
                 for _ in range(int(num_ or arg or 1)):
                     sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(0)
-            elif cmd in ('C', 'CB', 'I', 'R'):
+            elif cmd in ('C', 'CB', 'I', 'IN', 'R'):
                 size = int(num_) if num_ else 13
                 bold_ = bold_ == 'b' or cmd == 'CB'
                 pc = doc.add_paragraph()
-                pc.alignment = {'C': WD_ALIGN_PARAGRAPH.CENTER, 'CB': WD_ALIGN_PARAGRAPH.CENTER, 'I': WD_ALIGN_PARAGRAPH.LEFT, 'R': WD_ALIGN_PARAGRAPH.RIGHT}[cmd]
+                pc.alignment = {'C': WD_ALIGN_PARAGRAPH.CENTER, 'CB': WD_ALIGN_PARAGRAPH.CENTER, 'I': WD_ALIGN_PARAGRAPH.LEFT, 'IN': WD_ALIGN_PARAGRAPH.LEFT, 'R': WD_ALIGN_PARAGRAPH.RIGHT}[cmd]
                 if cmd == 'I':
                     pc.paragraph_format.left_indent = Cm(6.5)
+                if cmd == 'IN':
+                    pc.paragraph_format.left_indent = Cm(3.0)
                 pc.paragraph_format.space_after = Pt(4)
                 add_rich(pc, arg, size, bold=bold_)
             elif cmd == 'TITLE':
                 size = int(num_) if num_ else 18
                 pc = doc.add_paragraph(); pc.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                pc.paragraph_format.space_before = Pt(12); pc.paragraph_format.space_after = Pt(12)
+                pc.paragraph_format.space_before = Pt(12); pc.paragraph_format.space_after = Pt(12); pc.paragraph_format.line_spacing = 1.3
                 add_rich(pc, re.sub(r'(?<=\w)-(?=\w)', '\u2011', title_text), size, bold=True)      # non-breaking hyphens: no line break inside 'MÔ-MEN'
             elif cmd == 'H':
                 ph = doc.add_paragraph(style='FrontHeading')
@@ -680,8 +709,13 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             mc = t_h1.match(s)
             if mc:
                 hh = doc.add_heading('', level=1); hh.paragraph_format.page_break_before = True
-                hh.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                add_rich(hh, s, 16, bold=True); i += 1; continue
+                left_ = s.startswith('PHẦN LÝ LỊCH')                        # template BIỂU MẪU 4: this title is flush left, 13 pt
+                hh.alignment = WD_ALIGN_PARAGRAPH.LEFT if left_ else WD_ALIGN_PARAGRAPH.CENTER
+                add_rich(hh, s, 13 if left_ else 16, bold=True)
+                if left_:
+                    for r_ in hh.runs:
+                        r_.font.size = Pt(13)
+                i += 1; continue
             m3 = t_h3.match(s)
             if m3 and len(s) < 150:
                 add_rich(doc.add_heading('', level=3), s, 13, bold=True); i += 1; continue
@@ -689,9 +723,9 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             if m2 and len(s) < 150:
                 add_rich(doc.add_heading('', level=2), s, 14, bold=True); i += 1; continue
             if t_ref.match(s):
-                p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
                 p.paragraph_format.left_indent = Cm(1.0); p.paragraph_format.first_line_indent = Cm(-1.0)
-                add_rich(p, s, 13); i += 1; continue
+                add_rich(p, soft_breaks(s), 13); i += 1; continue
         mh3 = h3.match(raw)
         if mh3 and len(mh3.group(3)) < 120:
             ttl = mh3.group(3).strip()
@@ -752,7 +786,13 @@ def build(txt_path, docx_path, paper=False, thesis=False):
             emit_table(rows, caption=mt.group(1))
             i = j; continue
         p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        add_rich(p, s, 13)
+        add_rich(p, soft_breaks(s) if thesis else s, 13)
+        if thesis and cur_section[0] not in ('cover', 'plain'):
+            first_ = re.sub(r'^(‹[^›]*›\s*|<[^>]+>)+', '', s)
+            prev_ = next((lines[k_].strip() for k_ in range(i - 1, -1, -1) if lines[k_].strip()), '')
+            goes_on = first_[:1].islower() or (first_.startswith('$') and latex.match(prev_) is not None)
+            if not goes_on:
+                p.paragraph_format.first_line_indent = Cm(1.0)
         i += 1
     doc.save(docx_path)
     print('Wrote', docx_path)

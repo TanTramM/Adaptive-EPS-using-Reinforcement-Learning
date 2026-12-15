@@ -77,3 +77,13 @@ Theo danh sách góp ý người dùng gửi sau đợt R1-R6: bớt khẳng đ�
 | 4.8 ‹223m›, Bảng 4.8 | "trong phép chạy một seed, cả ba bộ vẫn ổn định và giữ thứ hạng $R$"; ba dòng trễ ghi "một seed" |
 | 4.9 | Chẻ câu nối bằng chấm phẩy thành bốn đoạn (‹225b› ‹225c› ‹226b› ‹227b› ‹228b›-‹228d› ‹229a›); ‹226a› ghi "theo $E_{RMS}$ khi đặt $T_f=0$" |
 | 4.5 bố cục | Dời Hình 4.4 lên trước đoạn vũng nước ‹157›: trang trống 54 % thành 83 % và 63 % |
+
+## Sửa theo góp ý thầy 11/12 (11/12/2026 14:58)
+
+- tên chương "MÔ PHỎNG VÀ ĐÁNH GIÁ"; "vệt lốp" (1 chỗ).
+
+## Sửa theo chỉ tiêu 1.7 và gộp hình (11/12/2026 15:42)
+
+- ‹52› dẫn về mốc 10 % ở 1.7; bỏ ‹53›, ‹54›, ‹127› (giải thích JND lặp); viết lại ‹119›, ‹153› (Map −13.94 % ở $\mu$ = 0.24 vượt 10 %).
+- Thêm ‹183a›-‹183c› và Bảng 4.7 chấm đạt/không đạt (số từ `Result/Compare/Friction/Friction_SSW_windows.csv`, seed 99995-99999); bảng cũ thành Bảng 4.8.
+- Bỏ "Hình vẽ bằng MATLAB" ở 5 chú thích.

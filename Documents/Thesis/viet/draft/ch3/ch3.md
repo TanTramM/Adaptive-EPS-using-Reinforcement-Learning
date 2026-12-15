@@ -62,3 +62,11 @@ Theo danh sách góp ý người dùng gửi sau đợt R1-R6: bớt khẳng đ�
 | Chỗ | Sửa |
 |---|---|
 | 3.5.2 ‹146a› | "phần lớn" → "khoảng một nửa trở lên" sai số ở STEADY, SLIP (khớp mục 4.8, Bảng 4.9: trần phẳng giảm khoảng một nửa ở SLIP, hơn một nửa ở STEADY) |
+
+## Sửa theo góp ý thầy 11/12 (11/12/2026 14:58)
+
+- "vệt lốp" (3 chỗ).
+
+## Sửa theo chỉ tiêu 1.7 và gộp hình (11/12/2026 15:42)
+
+- Bỏ " Hình vẽ bằng MATLAB." ở 2 chú thích.

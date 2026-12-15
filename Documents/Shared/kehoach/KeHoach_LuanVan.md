@@ -1,6 +1,6 @@
 # Kế hoạch và hiện trạng luận văn
 
-**Cập nhật lần cuối: 10/12/2026 16:31** (chi tiết ở mục 7).
+**Cập nhật lần cuối: 11/12/2026 15:42** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
@@ -32,6 +32,10 @@ Dựng: `C:/Users/ADMIN/anaconda3/python.exe -I -X utf8 tools/build_thesis.py` (
 
 | Gói | Góp ý | Trạng thái | Nơi ghi chi tiết | Vào luận văn |
 |---|---|---|---|---|
+| 11/12/2026 11:11 | THESIS (laptop) | Lề theo BIỂU MẪU 4 (trái 3, phải 1.5, trên dưới 2 cm); đầu đoạn văn thụt 1 cm (thầy yêu cầu); dời Hình 3.3, 4.4, 4.5 cho bớt khoảng trống. `viet/luanvan` 116 trang, 0 vấn đề, 0 chú thích tách; dựng lại sáu bản mix lẻ. Chưa commit. |
+| 11/12/2026 10:58 | THESIS (laptop) | Phần lý lịch làm theo BIỂU MẪU 4 ("PHẦN LÝ LỊCH TRÍCH NGANG" lề trái, ngày sinh và nơi sinh một dòng, hai đề mục quá trình). `viet/luanvan` 117 trang, 0 vấn đề. Lề đo từ ảnh `luanvan_mau.pptx`: trên, dưới khoảng 3 cm, trái cộng phải khoảng 5.5 cm; CHƯA đổi, chờ người dùng. Chưa commit. |
+| 11/12/2026 10:52 | THESIS (laptop) | Theo BIỂU MẪU 4: bìa và trang 1 đúng cỡ chữ (chưa có trang công trình hoàn thành và tờ nhiệm vụ); căn đều hai bên cho gạch đầu dòng, tài liệu tham khảo, chú thích bảng (chỉ chú thích hình căn giữa); gạch đầu dòng trong chương giãn 1.5 (trước 1.1). `viet/luanvan` 117 trang, Word 0 vấn đề, 0 chú thích tách. Chưa commit. |
+| 11/12/2026 10:14 | THESIS (laptop) | Bản Việt: thay hết "một vết" (ch3, ch5, ch6, tờ nhiệm vụ trong `others.txt`) bằng "mô hình xe đạp" hoặc "thân xe"; sửa mục lục dòng Chương 5 bị đẩy dấu chấm và số trang xuống hàng riêng (`txt2docx.py`: kiểu TOC1 có lề phải 2 cm, "VI ĐIỀU KHIỂN" giữ liền). `viet/luanvan` 116 trang, Word 0 vấn đề. Chưa commit. |
 | 06/12/2026 19:50 | THESIS (laptop) | Sửa Tóm tắt và Abstract theo `Documents/Thesis/GopYCuaThay.txt` (tra bản đồ thay "đổi", bỏ "người lái nhận trợ lực", nêu mục đích nhánh PID, "Map thuần", "mô hình xe đạp", "tuy nhiên độ ồn", gộp câu 8 và 9 kèm số 15.1 µs, 0.025-0.029 g); bỏ trang "Công trình được hoàn thành tại" khỏi `others.txt`; thêm thư mục `draft/abstract/` (txt đánh số câu, md dàn ý, docx, pdf; bản duyệt, nguồn vẫn là `others.txt`). `luanvan` 112 trang, Word 0 vấn đề, 0 chú thích tách. Chưa commit. |
 | K1 | Vi điều khiển chưa chạy thời gian thực, đo thời gian trên chip | chip chạy phần điều khiển của ECU theo thời gian thực, đo xong 01/12; 02/12 người dùng chốt giữ 5.2, làm gọn khoảng 5 trang và sửa sáu điểm tự phản biện (VERIFY_P2 Lượt 65), hạn tối 03/12; chưa sửa; bỏ 5.2 chỉ khi không kịp (xét 04/12) | `PIL/docs/KeHoach_PIL.md` mục 11, `draft/ch5/ch5_2/ch5_2.md` | 5.2 |
 | K2 | Phương pháp đánh giá, chênh lệch có ý nghĩa không | đã chốt phần chính 29/11; khung ROBUST đang làm (người dùng báo 02/12) | `Documents/Shared/kehoach/KeHoach_DoNhay_K2K3.md` | thay mục 4.3 |
@@ -59,6 +63,9 @@ C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đ�
 
 | Ngày giờ | Khung | Thay đổi |
 |---|---|---|
+| 11/12/2026 15:42 | THESIS | Chỉ tiêu đánh giá (góp ý thầy 11/12): 1.7 đổi tên "Phương pháp nghiên cứu và chỉ tiêu đánh giá", đạt khi $|\varepsilon_w| \le$ 10 % theo JND [26]; Chương 4 bỏ giải thích JND lặp, thêm Bảng 4.7 chấm đạt/không đạt; 6.1, 6.2 sửa theo; gộp Hình 2.3 vệt lốp (bánh xe + cánh tay đòn), caster thành Hình 2.4 ở 2.3.4; bỏ "Hình vẽ bằng MATLAB" ở mọi chú thích. viet/luanvan 118 trang, 0 vấn đề. |
+| 11/12/2026 14:58 | THESIS | Góp ý thầy 11/12 (trừ ý đầu bài, bàn sau): "vệt khí nén" -> "vệt lốp" (16 chỗ); Hình caster lên đầu 2.3.3 (nay Hình 2.3), hình cánh tay đòn thành Hình 2.4 ở cuối 2.3.4; bỏ Hình 2.5 và đoạn giải thích nó; 1.7 thêm cách chạy MATLAB R2023a/Simulink và nguồn dữ liệu JKK (Golf VII); tên Chương 4 "MÔ PHỎNG VÀ ĐÁNH GIÁ"; tên Chương 5 "THỬ NGHIỆM VỚI DỮ LIỆU ĐO VÀ CÀI ĐẶT TRÊN VI ĐIỀU KHIỂN". viet/luanvan 116 trang, 0 vấn đề. |
+| 11/12/2026 11:28 | THESIS | Rà soát trích dẫn bản Việt: bỏ nguồn thừa, thêm nguồn thiếu, sửa câu gán nguồn sai; luanvan 116 trang, 32 tài liệu. Bản eng chưa sửa theo. |
 | 10/12/2026 16:31 | THESIS (PC) | Bản tiếng Việt sửa theo góp ý duyệt: bớt khẳng định ở chỗ một seed (4.5 xung 87 s, trễ 10 ms ở 4.8, 5.2.4, 5.3, 6.1, 6.2), 3.5.2 "khoảng một nửa trở lên", 6.1 ý bốn tách hai đoạn và ghi "theo $E_{RMS}$ khi $T_f=0$", 6.2 giới hạn 1 tách đoạn ma sát, 4.9 và 5.3 chẻ câu chấm phẩy, Tóm tắt rút còn 356 âm tiết. `viet/luanvan` 119 trang, Word 0 vấn đề. Chưa commit. |
 | 10/12/2026 16:15 | THESIS (PC) | Bản tiếng Việt sửa theo `KeHoach_SuaLuanVan_viet.md` mục 2 (số R1-R6, Friction, Hold): Tóm tắt, 1.8, 3.1.2, 3.2.3, 3.5.2, 3.5.3, 4.2.3, 4.2.5, 4.4-4.9 (4.8 đổi tên, thêm Bảng 4.8, 4.9), 5.1.3-5.3, 6.1-6.3, danh mục ký hiệu ($c$, $k_a$, $K_{us}$); V1-V5 theo phương án "Đề xuất". `viet/luanvan` 118 trang, Word 0 vấn đề. Chưa sửa phụ lục (chờ Q3), chưa đụng bản Anh. Chưa commit. |
 | 10/12/2026 01:48 | THESIS (PC) | Bản tiếng Anh: b3 `_mix` cho ch4, ch5, ch6 (kiểm số và nguồn, humanizer, chèn hình, hình ch5 vẽ lại nhãn Anh), dịch Phụ lục A, B vào `eng/draft/others/others.txt` (phần PIL của Phụ lục B theo mã chạy như ECU hiện hành); `eng/luanvan_eng` 109 trang, Word 0 vấn đề, sáu chương đều `_mix`. Chưa commit. |

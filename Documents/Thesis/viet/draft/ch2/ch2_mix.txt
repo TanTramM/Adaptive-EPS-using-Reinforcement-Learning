@@ -48,7 +48,7 @@ CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 (2.6)  alpha_r = -beta + l_r*gamma/v
 [ \alpha_r=-\beta+\frac{l_r\gamma}{v} ]
 
-‹22› trong đó $l_f$ và $l_r$ lần lượt là khoảng cách từ trọng tâm xe tới cầu trước và cầu sau. ‹23› Khi bỏ qua hiện tượng chuyển tải dọc và chuyển tải ngang, tải trọng thẳng đứng tĩnh trên mỗi cầu được suy từ điều kiện cân bằng mô-men quanh điểm tiếp xúc của cầu đối diện:
+‹22› trong đó $l_f$ và $l_r$ lần lượt là khoảng cách từ trọng tâm xe tới cầu trước và cầu sau. ‹23› Khi bỏ qua hiện tượng chuyển tải dọc và chuyển tải ngang, tải trọng thẳng đứng tĩnh trên mỗi cầu được suy từ điều kiện cân bằng mô-men quanh điểm tiếp xúc của cầu đối diện, là trường hợp riêng đứng yên, đường phẳng của công thức tải bánh xe trong [16, mục 4.1.5, tr. 97-98]:
 
 (2.7)  F_zf = m*g*l_r/(l_f + l_r)
 [ F_{zf}=mg\,\frac{l_r}{l_f+l_r} ]
@@ -72,9 +72,11 @@ CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 
 ‹28› trong đó $\alpha$ là góc trượt, $\mu$ là hệ số bám, $C_\alpha$ là độ cứng góc trượt (độ dốc của đường cong lực tại gốc tọa độ), $D$ là giá trị đỉnh của lực ngang, $B$ là hệ số độ cứng, $C$ là hệ số hình dạng và $E$ là hệ số độ cong. ‹29› Vì $D$ tỉ lệ thuận với $\mu$ trong khi $B$ chứa $D$ ở mẫu số, tích $BCD$ luôn giữ nguyên bằng $C_\alpha$ nên độ dốc ban đầu không đổi, còn đỉnh lực ngang giảm tỉ lệ theo $\mu$: trên mặt đường trơn, lốp chạm ngưỡng bão hòa ở góc trượt nhỏ hơn nhiều. ‹30› Dạng đầy đủ trong [17] còn mở rộng cho độ dịch gốc, ảnh hưởng của tải thẳng đứng, góc nghiêng bánh xe và trượt dọc kết hợp.
 
-2.3.3. Vệt khí nén và cánh tay đòn hiệu dụng
+2.3.3. Vệt lốp và cánh tay đòn hiệu dụng
 
-‹31› Cánh tay đòn mà lực ngang bánh trước tác dụng lên trục quay đứng của bánh gồm hai thành phần: thành phần cơ khí $e_c$ sinh ra do góc đặt trụ đứng (góc caster, được coi là hằng số) và vệt khí nén (pneumatic trail) $t_p$. ‹32› Vệt khí nén là khoảng cách từ tâm vùng tiếp xúc tới điểm đặt hợp lực ngang và co ngắn dần khi lốp bắt đầu trượt. ‹33› Hai thành phần này, mô-men mà lực ngang tạo ra quanh trục quay đứng và sự thay đổi của chúng theo góc trượt được thể hiện trên Hình 2.3. ‹34› Li và cộng sự [1, PT (3) và (4)] biểu diễn mô-men tự lựa bằng tích lực ngang với tổng hai thành phần cánh tay đòn, trong đó vệt khí nén giảm theo $\tan\alpha$. ‹35› Viết theo ký hiệu của luận văn ($e_c$ ứng với $e_m$, vệt khí nén ban đầu $t_0$ tại góc trượt bằng $0$ ứng với $e_{p0}$, độ cứng góc trượt $C_\alpha$ ứng với $k_\alpha$ và tải $F_z$ ứng với $W$ trong [1]):
+‹31› Cánh tay đòn mà lực ngang bánh trước tác dụng lên trục quay đứng của bánh gồm hai thành phần: thành phần cơ khí $e_c$ sinh ra do góc đặt trụ đứng (góc caster, được coi là hằng số) và vệt lốp (pneumatic trail) $t_p$. ‹32› Vệt lốp là khoảng cách từ tâm vùng tiếp xúc tới điểm đặt hợp lực ngang và co ngắn dần khi lốp bắt đầu trượt. ‹32b› Theo mô hình lốp dạng lông bàn chải, gai lốp được xem như các phần tử đàn hồi gắn trên vành lốp (Hình 2.3a). ‹32c› Khi bánh xe lăn với góc trượt, mỗi phần tử bám vào mặt đường từ mép trước của vết tiếp xúc rồi bị kéo lệch ngang dần khi đi về phía sau; ở phần sau, lực bám không giữ nổi độ lệch lớn nên phần tử trượt (Hình 2.3c). ‹32d› Lực ngang vì vậy phân bố lệch về nửa sau của vết tiếp xúc, và hợp lực $F_y$ đặt sau tâm $P$ một đoạn $t_p$ [17, tr. 93-94]. ‹33› Hai thành phần này, mô-men mà lực ngang tạo ra quanh trục quay đứng và sự thay đổi của chúng theo góc trượt được thể hiện trên Hình 2.3b và 2.3c.
+
+‹34› Li và cộng sự [1, PT (3) và (4)] biểu diễn mô-men tự lựa bằng tích lực ngang với tổng hai thành phần cánh tay đòn, trong đó vệt lốp giảm theo $\tan\alpha$. ‹35› Viết theo ký hiệu của luận văn ($e_c$ ứng với $e_m$, vệt lốp ban đầu $t_0$ tại góc trượt bằng $0$ ứng với $e_{p0}$, độ cứng góc trượt $C_\alpha$ ứng với $k_\alpha$ và tải $F_z$ ứng với $W$ trong [1]):
 
 (2.11)  T_z = F_y*(e_c + t_p)
 [ T_z=F_y\paren{e_c+t_p} ]
@@ -82,20 +84,20 @@ CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 (2.12)  t_p = t_0 - sgn(alpha)*t_0*C_alpha*tan(alpha)/(3*mu*F_z)
 [ t_p=t_0-\operatorname{sgn}(\alpha)\,\frac{t_0\,C_\alpha\tan\alpha}{3\mu F_z} ]
 
-‹37› Từ (2.12) thấy rằng vệt khí nén giảm khi góc trượt tăng, tốc độ giảm càng nhanh khi hệ số bám $\mu$ càng nhỏ, và triệt tiêu tại góc trượt hoàn toàn thỏa $\abs{\tan\alpha}=3\mu F_z/C_\alpha$. ‹38› Chính sự co ngắn của cánh tay đòn này làm cho mô-men tự lựa bắt đầu giảm trước cả khi lực ngang đạt tới đỉnh [17]. ‹38a› Biểu thức (2.12) chỉ dùng tới góc trượt hoàn toàn nói trên, vì vượt quá góc này nó cho $t_p$ âm. ‹38b› Theo mô hình lốp dạng lông bàn chải, góc mà cả vết tiếp xúc bắt đầu trượt có cùng biểu thức đó, và từ góc này trở đi mô-men tự lựa của lốp cùng vệt khí nén đều bằng $0$ [17, PT (3.9), (3.12a) và (3.13a), tr. 98]; vì vậy luận văn lấy $t_p=0$ trong vùng này, khi đó cánh tay đòn chỉ còn thành phần cơ khí $e_c$, đúng như phép chặn trong (3.2) ở mục 3.1.2. ‹39› Hình 2.3 so sánh vị trí điểm đặt lực và cánh tay đòn tại hai góc trượt.
+[Hình 2.3: Vệt lốp theo mô hình lốp dạng lông bàn chải. (a) Bánh xe nhìn từ bên cạnh: gai lốp là các phần tử đàn hồi gắn trên vành lốp, vết tiếp xúc dài $2a$. (b), (c) Vết tiếp xúc nhìn từ trên ở góc trượt rất nhỏ và lớn hơn: $A$ là giao điểm của trục quay đứng với mặt đường, $P$ là tâm vết tiếp xúc, $\Delta$ là phần bị trừ khỏi $t_0$ trong (2.12), điểm đặt lực vẽ theo (2.12). Hình minh họa, không theo tỉ lệ. Tác giả vẽ theo [1] và [17, Hình 3.2, tr. 94]. | Documents/Thesis/viet/draft/ch2/Hinh_2_3_Vet_lop.png@14]
 
-[Hình 2.3: ‹40› Cánh tay đòn của lực ngang quanh trục quay đứng của bánh trước ở hai góc trượt. Hình nhìn từ trên. $A$ là giao điểm của trục quay đứng với mặt đường, $P$ là tâm vết tiếp xúc, $\Delta$ là phần bị trừ khỏi $t_0$ trong (2.12). Điểm đặt lực vẽ theo (2.12), hình dạng vùng bám và vùng trượt theo mô hình lốp dạng lông bàn chải [17]; hình không theo tỉ lệ. Tác giả vẽ theo [1] và [17]. | Documents/Thesis/viet/draft/ch2/Hinh_2_canh_tay_don_drawio.png@11]
+‹37› Từ (2.12) thấy rằng vệt lốp giảm khi góc trượt tăng, tốc độ giảm càng nhanh khi hệ số bám $\mu$ càng nhỏ, và triệt tiêu tại góc trượt hoàn toàn thỏa $\abs{\tan\alpha}=3\mu F_z/C_\alpha$. ‹38› Chính sự co ngắn của cánh tay đòn này làm cho mô-men tự lựa bắt đầu giảm trước cả khi lực ngang đạt tới đỉnh [17]. ‹38a› Biểu thức (2.12) chỉ dùng tới góc trượt hoàn toàn nói trên, vì vượt quá góc này nó cho $t_p$ âm. ‹38b› Theo mô hình lốp dạng lông bàn chải, góc mà cả vết tiếp xúc bắt đầu trượt có cùng biểu thức đó, và từ góc này trở đi mô-men tự lựa của lốp cùng vệt lốp đều bằng $0$ [17, PT (3.9), (3.12a) và (3.13a), tr. 98]; vì vậy luận văn lấy $t_p=0$ trong vùng này, khi đó cánh tay đòn chỉ còn thành phần cơ khí $e_c$, đúng như phép chặn trong (3.2) ở mục 3.1.2. ‹39› Hình 2.3b và 2.3c so sánh vị trí điểm đặt lực và cánh tay đòn tại hai góc trượt.
 
 2.3.4. Mô-men phản lực mặt đường
 
-‹41› Mô-men tự lựa $T_z$ của cầu trước (tính theo (2.11) với lực ngang $F_{yf}$) được truyền ngược từ trục quay đứng của bánh xe về trục lái dưới thông qua cơ cấu bánh răng – thanh răng. ‹42› Trục quay đứng này nghiêng về phía sau một góc caster, tạo nên thành phần $e_c$ của cánh tay đòn như trên Hình 2.4. ‹43› Khi bỏ qua tổn hao ma sát bên trong cặp ăn khớp, định luật bảo toàn công suất cho mô-men phản lực quy đổi bằng mô-men tự lựa tại bánh chia cho tỉ số truyền lái:
+‹41› Mô-men tự lựa $T_z$ của cầu trước (tính theo (2.11) với lực ngang $F_{yf}$) được truyền ngược từ trục quay đứng của bánh xe về trục lái dưới thông qua cơ cấu bánh răng – thanh răng. ‹42› Trục quay đứng nghiêng về phía sau một góc caster, nên giao điểm $A$ của trục này với mặt đường nằm phía trước tâm vùng tiếp xúc $P$ một đoạn bằng $e_c$, như trên Hình 2.4. ‹43› Khi bỏ qua tổn hao ma sát bên trong cặp ăn khớp, định luật bảo toàn công suất cho mô-men phản lực quy đổi bằng mô-men tự lựa tại bánh chia cho tỉ số truyền lái:
 
 (2.13)  T_r = T_z/n_st = F_yf*(e_c + t_p)/n_st
 [ T_r=\frac{T_z}{n_{st}}=\frac{F_{yf}\paren{e_c+t_p}}{n_{st}} ]
 
-‹44› Trong (2.13), hệ số bám $\mu$ tác động đồng thời lên cả hai thừa số: đỉnh lực ngang tỉ lệ với $\mu$ theo (2.10), còn vệt khí nén ngắn lại nhanh hơn khi $\mu$ nhỏ theo (2.12). ‹45› Cơ chế tác động kép này truyền trực tiếp sự suy giảm độ bám mặt đường về cột lái và giải thích bản chất vật lý của việc lực cản lái tụt mạnh trên đường trơn như đã phân tích ở mục 1.2. ‹45a› Nhờ chuỗi từ góc trượt, lực ngang và cánh tay đòn tới $T_r$, hệ số bám đi được vào phương trình cột lái.
+[Hình 2.4: ‹46› Góc caster và thành phần cơ khí $e_c$ của cánh tay đòn, nhìn từ bên phải xe (góc và chiều dài được phóng đại). $A$ là giao điểm của trục quay đứng với mặt đường, $P$ là tâm vùng tiếp xúc của lốp. Thành phần $e_c$ theo [1]. | Documents/Thesis/viet/draft/ch2/Hinh_2_Caster_thuc.png@9]
 
-[Hình 2.4: ‹46› Góc caster và thành phần cơ khí $e_c$ của cánh tay đòn, nhìn từ bên phải xe (góc và chiều dài được phóng đại). $A$ là giao điểm của trục quay đứng với mặt đường, $P$ là tâm vùng tiếp xúc của lốp. Hình vẽ bằng MATLAB, thành phần $e_c$ theo [1]. | Documents/Thesis/viet/draft/ch2/Hinh_2_Caster_thuc.png@10.2]
+‹44› Trong (2.13), hệ số bám $\mu$ tác động đồng thời lên cả hai thừa số: đỉnh lực ngang tỉ lệ với $\mu$ theo (2.10), còn vệt lốp ngắn lại nhanh hơn khi $\mu$ nhỏ theo (2.12). ‹45› Cơ chế tác động kép này truyền trực tiếp sự suy giảm độ bám mặt đường về cột lái và giải thích bản chất vật lý của việc lực cản lái tụt mạnh trên đường trơn như đã phân tích ở mục 1.2. ‹45a› Nhờ chuỗi từ góc trượt, lực ngang và cánh tay đòn tới $T_r$, hệ số bám đi được vào phương trình cột lái.
 
 2.4. Mô hình động lực học ngang của thân xe
 
@@ -123,20 +125,20 @@ Gia tốc ngang | 20 km/h | 40 km/h | 60 km/h | 80 km/h | 100 km/h
 0.3 g | 1.6 | 2.3 | 2.8 | 3.1 | 3.3
 0.4 g | 1.8 | 2.4 | 2.9 | 3.3 | 3.4
 
-‹55› Quy luật biến thiên của Bảng 2.1 tương đồng với kết quả thử đường trên ba xe thật của Ren và Deng [18]: tại cùng một vận tốc, mô-men lái cần thiết tăng theo gia tốc ngang với độ dốc giảm dần; tại cùng một gia tốc ngang, mô-men này gần như tỉ lệ thuận với vận tốc. ‹56› Ngoài cách tra theo vận tốc và gia tốc ngang, các bộ điều khiển phản hồi mô-men lái ở mục 1.3.3 còn xây dựng mô-men lái mục tiêu từ dữ liệu thử trên các xe có cảm giác lái được đánh giá cao [8] hoặc trực tiếp từ lực thanh răng [7]. ‹56a› Luận văn dùng Bảng 2.1 làm cơ sở vì chỉ cần hai đại lượng đo được trên xe; cách lập mô-men lái mục tiêu từ bảng này được trình bày ở mục 3.2.1.
+‹55› Xu hướng của Bảng 2.1 phù hợp với kết quả thử đường trên ba xe thật của Ren và Deng [18]: tại cùng một vận tốc, mô-men lái cần thiết tăng theo gia tốc ngang với độ dốc giảm dần; tại cùng một gia tốc ngang, mô-men này tăng theo vận tốc. Khác ở chỗ [18] ghi nhận quan hệ với vận tốc gần như tỉ lệ thuận, còn các giá trị của Bảng 2.1 tăng chậm hơn tỉ lệ thuận. ‹56› Ngoài cách tra theo vận tốc và gia tốc ngang, các bộ điều khiển phản hồi mô-men lái ở mục 1.3.3 còn xây dựng mô-men lái mục tiêu từ dữ liệu thử trên các xe có cảm giác lái được đánh giá cao [8] hoặc trực tiếp từ lực thanh răng [7]. ‹56a› Luận văn dùng Bảng 2.1 làm cơ sở vì chỉ cần hai đại lượng đo được trên xe; cách lập mô-men lái mục tiêu từ bảng này được trình bày ở mục 3.2.1.
 
 2.6. Bản đồ trợ lực và khâu bù sớm – trễ pha
 
 2.6.1. Bản đồ trợ lực
 
-‹57› Trong bộ điều khiển EPS truyền thống, bản đồ trợ lực định nghĩa một ánh xạ một-một từ mô-men thanh xoắn đo được sang mô-men trợ lực động cơ, tham số hóa theo vận tốc xe [2, mục III.A]. ‹58› Lee và cộng sự [2, PT (15)] sử dụng dạng bản đồ tuyến tính từng đoạn có vùng chết, viết cho nhánh mô-men thanh xoắn dương như sau:
+‹57› Trong bộ điều khiển EPS truyền thống, bản đồ trợ lực định nghĩa một ánh xạ từ mô-men thanh xoắn đo được sang mô-men trợ lực động cơ, tham số hóa theo vận tốc xe [2, mục III.A]. ‹58› Lee và cộng sự [2, PT (15)] sử dụng dạng bản đồ tuyến tính từng đoạn có vùng chết, viết cho nhánh mô-men thanh xoắn dương như sau:
 
 (2.17)  T_a* = 0 khi 0 <= T_s <= T_s0,  T_a* = K_v(v)*(T_s - T_s0) khi T_s > T_s0
 [ T_a^{*}=\begin{cases}0, & 0\le T_s\le T_{s0}\\ K_v(v)\paren{T_s-T_{s0}}, & T_s>T_{s0}\end{cases} ]
 
 ‹59› trong đó $T_a^{*}$ là mô-men trợ lực trước khâu bù, $T_{s0}$ là ngưỡng vùng chết và $K_v(v)$ là độ dốc bản đồ. ‹60› Độ dốc $K_v(v)$ giảm dần khi vận tốc tăng để đảm bảo trợ lực lớn lúc đỗ xe nhưng vẫn giữ tay lái đầm chắc ở tốc độ cao [2], còn vùng chết giúp hệ tránh phản ứng quá nhạy trước các mô-men tay lái nhỏ, đặc biệt khi chạy nhanh [2, mục III.A]. ‹61› Trên xe thông thường, các đường đặc tính thường có dạng cong trơn hơn [2] và được hiệu chỉnh bằng thực nghiệm trên xe thật [8].
 
-‹62› Về mặt vòng kín, độ dốc của bản đồ đóng vai trò là độ lợi của nhánh phản hồi mô-men thanh xoắn: độ dốc càng lớn thì vòng điều khiển càng dễ mất ổn định và càng khuếch đại mạnh nhiễu cảm biến, do đó bản đồ phải đi kèm khâu bù ổn định [2, mục I và III].
+‹62› Về mặt vòng kín, độ dốc của bản đồ đóng vai trò là độ lợi của nhánh phản hồi mô-men thanh xoắn: độ dốc càng lớn thì vòng điều khiển càng dễ mất ổn định, do đó bản đồ phải đi kèm khâu bù ổn định [2, mục I và III]; độ dốc lớn cũng khuếch đại mạnh hơn nhiễu cảm biến đi qua bản đồ.
 
 2.6.2. Khâu bù sớm – trễ pha
 
@@ -148,8 +150,6 @@ Gia tốc ngang | 20 km/h | 40 km/h | 60 km/h | 80 km/h | 100 km/h
 
 ‹62k› Khâu trễ pha làm việc theo hướng ngược lại: lệnh ra không đổi ngay theo lệnh vào mà đổi từ từ. ‹62l› Một gợn nhiễu vừa xuất hiện đã đổi chiều thì lệnh ra chưa kịp chạy theo nên gợn bị làm nhỏ đi, trong khi thay đổi chậm do người lái đánh lái vẫn đi qua. ‹62m› Đổi lại, lệnh trợ lực tới chậm hơn.
 
-‹62n› Khâu bù của bộ điều khiển Map mắc nối tiếp hai khâu này, và chúng không triệt tiêu nhau vì mỗi khâu tác dụng mạnh nhất ở một tốc độ thay đổi khác nhau: khâu trễ pha ở những thay đổi lặp lại vài lần mỗi giây, còn khâu sớm pha ở những thay đổi nhanh hơn, từ khoảng mười đến vài chục lần mỗi giây, là vùng có dao động của cột lái. ‹62o› Bảng 2.2 tóm tắt tác dụng chung với bộ giá trị chọn cho Map (mục 4.2.4, Bảng 4.2).
-
 @@W 24 28 48
 Bảng 2.2: ‹62p› Tác dụng chung của khâu bù sớm – trễ pha theo tốc độ thay đổi của lệnh trợ lực, với giá trị của bộ điều khiển Map.
 Lệnh thay đổi | Tình huống | Khâu bù làm gì
@@ -159,11 +159,11 @@ Khá nhanh, 2 lần mỗi giây | Đánh lái dồn dập | Còn khoảng 76 % g
 Nhanh, khoảng 10 lần mỗi giây | Cột lái dao động | Đưa lệnh đi trước để hãm dao động
 Rất nhanh | Nhiễu cảm biến | Phóng to nhiều nhất khoảng 7.6 lần (chỉ riêng khâu sớm pha là 20 lần)
 
-‹62q› Hình 2.5 cho thấy cùng các tác dụng đó theo thời gian. ‹62r› Ở Hình 2.5(a) lệnh tăng đều, đường của khâu sớm pha đi trước đường vào, đường của khâu trễ pha đi sau, đường qua cả hai khâu cũng đi sau một chút, và khi lệnh đã đứng yên một lúc thì tất cả trùng nhau. ‹62s› Ở Hình 2.5(b) lệnh dao động nhanh, đường qua cả hai khâu lại đạt đỉnh trước đường vào, và đây chính là phần giúp hãm dao động. ‹62t› Ở Hình 2.5(c) khâu trễ pha làm gợn nhiễu nhỏ đi rõ so với khi chỉ có khâu sớm pha, tuy gợn vẫn lớn hơn ở đầu vào.
+‹62n› Khâu bù của bộ điều khiển Map mắc nối tiếp hai khâu này, và chúng không triệt tiêu nhau vì mỗi khâu tác dụng mạnh nhất ở một tốc độ thay đổi khác nhau: khâu trễ pha ở những thay đổi lặp lại vài lần mỗi giây, còn khâu sớm pha ở những thay đổi nhanh hơn, từ khoảng mười đến vài chục lần mỗi giây, là vùng có dao động của cột lái. ‹62o› Bảng 2.2 tóm tắt tác dụng chung với bộ giá trị chọn cho Map (mục 4.2.4, Bảng 4.2).
 
 ‹63a› Khâu bù không được làm vòng điều khiển mất ổn định, và còn phải chừa lại một khoảng an toàn. ‹63b› Vòng điều khiển là đường đi khép kín của tín hiệu: cảm biến đo mô-men thanh xoắn, bản đồ và khâu bù tính lệnh, động cơ tạo mô-men làm cột lái chuyển động, và chuyển động đó lại làm thay đổi mô-men mà cảm biến đo được. ‹63c› Giả sử mô-men đo có một dao động nhỏ lặp đi lặp lại; sau khi đi hết một vòng, nó quay về nơi xuất phát với độ lớn đã khác và chậm hơn một khoảng. ‹63d› Vòng được nối sao cho phần quay về chống lại dao động ban đầu, nhưng nếu dọc đường nó bị chậm đúng nửa chu kỳ thì khi về tới nơi, nó lại cùng chiều và tiếp thêm cho dao động. ‹63e› Lúc đó, nếu phần quay về nhỏ hơn dao động ban đầu thì dao động vẫn tắt dần, còn nếu bằng hoặc lớn hơn thì dao động kéo dài mãi hoặc lớn dần, tức tay lái tự rung và hệ mất ổn định.
 
-‹63f› Như vậy hệ mất ổn định khi hai việc xảy ra cùng lúc, đó là dao động đi hết vòng mà không nhỏ đi và bị chậm đủ nửa chu kỳ; dự trữ pha và dự trữ biên độ đo xem hệ còn cách tình trạng đó bao xa.
+‹63f› Như vậy hệ mất ổn định khi hai việc xảy ra cùng lúc, đó là dao động đi hết vòng mà không nhỏ đi và bị chậm đủ nửa chu kỳ; dự trữ pha và dự trữ biên độ đo xem hệ còn cách tình trạng đó bao xa [25, mục 14.7, tr. 256].
 
 ‹63g› <b>Dự trữ pha</b> xét ở tần số mà dao động đi hết một vòng vẫn giữ nguyên độ lớn, và cho biết còn có thể làm nó chậm thêm bao nhiêu thì mới đủ nửa chu kỳ. ‹63h› Đại lượng này tính bằng độ, với một chu kỳ là $360^{\circ}$ và nửa chu kỳ là $180^{\circ}$; chẳng hạn dự trữ pha $45^{\circ}$ nghĩa là hệ còn chịu được thêm một độ chậm bằng một phần tám chu kỳ.
 
@@ -177,8 +177,6 @@ Rất nhanh | Nhiễu cảm biến | Phóng to nhiều nhất khoảng 7.6 lần
 [ G_i(s)=\frac{s/z_i+1}{s/p_i+1} ]
 
 ‹65› với $z_i$ và $p_i$ lần lượt là điểm không và điểm cực của khâu thứ $i$, hai hằng số cho biết khâu bắt đầu tác dụng từ tần số nào. ‹66› Khi $p_i>z_i$, khâu đóng vai trò sớm pha nhằm bổ sung dự trữ pha; ngược lại khi $p_i<z_i$, khâu đóng vai trò trễ pha nhằm suy giảm độ lợi (tỉ số giữa độ lớn tín hiệu ra và tín hiệu vào) ở tần số cao và hạn chế khuếch đại nhiễu [2, mục III.A]. ‹66a› Viết theo hằng số thời gian $\tau_{i,in}=1/z_i$ và $\tau_{i,out}=1/p_i$ (đơn vị giây) thì được dạng dùng ở mục 3.3.3, trong đó khâu 1 là sớm pha, khâu 2 là trễ pha, và tỉ số $\tau_{i,in}/\tau_{i,out}$ là số lần một thay đổi rất nhanh được nhân lên. ‹66b› Với Map, tỉ số này bằng khoảng 20 ở khâu sớm pha và 0.38 ở khâu trễ pha, nên tích của chúng là khoảng 7.6 như ở Bảng 2.2.
-
-[Hình 2.5: ‹62u› Tác dụng của khâu bù sớm – trễ pha trên lệnh trợ lực, với bốn hằng số thời gian của bộ điều khiển Map (Bảng 4.2). Lệnh vào và nhiễu là tín hiệu minh họa, không phải kết quả mô phỏng xe. Hình vẽ bằng MATLAB. | Documents/Thesis/viet/draft/ch2/Hinh_2_5_LeadLag.png@11.5]
 
 ‹63› Lee và cộng sự [2] đánh giá ổn định theo hai tiêu chí. ‹63m› Tiêu chí thứ nhất thay bản đồ cong bằng một đường thẳng có độ dốc lớn nhất của nó, rồi yêu cầu hệ còn cả hai dự trữ, tức dự trữ pha lớn hơn $0^{\circ}$ và dự trữ biên độ lớn hơn 1 lần [2, mục III.B]. ‹63n› Tiêu chí thứ hai xét đúng bản đồ thật, có độ dốc thay đổi từ $0$ đến giá trị lớn nhất trong lúc đánh lái: tách phần thay đổi đó ra, phần còn lại của vòng phải làm mọi dao động đi qua nó nhỏ đi ở mọi tần số, gọi là điều kiện độ lợi nhỏ [2, mục III.C]. ‹67› Lee và cộng sự [2, mục III.D] thiết kế khâu bù tại trạng thái đỗ xe (điểm bất lợi nhất về ổn định do bản đồ dốc nhất) với yêu cầu dự trữ pha lớn hơn 45°; trong đó khâu trễ pha được bố trí ở dải tần thấp hơn khâu sớm pha để không làm suy yếu tác dụng bù pha, nhưng vẫn cao hơn dải tần đánh lái của người lái nhằm tránh làm méo cảm giác lái. ‹67a› Bản đồ trợ lực kèm khâu bù sớm – trễ pha là cấu trúc của bộ điều khiển Map ở mục 3.3.
 

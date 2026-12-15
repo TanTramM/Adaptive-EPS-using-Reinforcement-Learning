@@ -45,3 +45,6 @@ References/Dataset_JKK/*
 
 # Office lock files
 ~$*
+
+# graphify output (regenerate: python tools/graphify_code.py)
+graphify-out/

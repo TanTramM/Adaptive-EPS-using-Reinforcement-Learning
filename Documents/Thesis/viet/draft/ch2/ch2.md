@@ -30,3 +30,13 @@ Cơ sở lý thuyết từ tài liệu đã công bố; phần của luận văn
 ## Việc còn lại
 - Hình 2.2 vẽ mũi tên F_yf ngược chiều khi alpha_f > 0 (phải hướng về phía bánh đang chỉ); cùng ảnh với `Figures/main/Fig_3_Tire_force.png`. Sửa sau khi thầy xem.
 - Nhãn "Motor" còn trong Hình 1.1, 2.1 và sơ đồ vòng kín Chương 3 (thuật ngữ đang dùng là "động cơ").
+
+## Sửa theo góp ý thầy 11/12 (11/12/2026 14:58)
+
+- "vệt lốp" (8 chỗ); Hình caster dời lên đầu 2.3.3 (Hình 2.3, thêm câu ‹32a›, bỏ ‹42›); hình cánh tay đòn thành Hình 2.4, đặt cuối 2.3.4; bỏ Hình 2.5 và đoạn ‹62q›-‹62t›.
+
+## Sửa theo chỉ tiêu 1.7 và gộp hình (11/12/2026 15:42)
+
+- Gộp hình bánh xe nhìn từ bên cạnh (vẽ mới, `tools/make_fig_thesis_ch2_tire.py`) với hình cánh tay đòn thành Hình 2.3 (a), (b), (c), đặt sau (2.12) ở 2.3.3; thay ‹32a› bằng ‹32b›-‹32d› (mô hình lông bàn chải [17, tr. 93-94]); ‹33›, ‹39› dẫn "Hình 2.3b và 2.3c".
+- Hình caster thành Hình 2.4, đặt sau (2.13) ở 2.3.4, thêm ‹42›; bỏ "Hình vẽ bằng MATLAB" trong chú thích.
+- Bảng 2.2 dời lên trước ‹62n› để không trống trang.

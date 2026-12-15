@@ -66,3 +66,12 @@ Theo `Documents/Shared/kehoach/KeHoach_SuaLuanVan_viet.md` (V1-V5 lấy phương
 | 1.8 ‹119› | Bỏ "củng cố độ tin cậy"; xác thực một phần (lốp và thân xe), độ cứng phụ thuộc kênh đo | R6, T10 |
 
 Không sửa trong đợt này: ‹50›, ‹70› (Fan [10]) và "Map thuần" (câu hỏi cũ).
+
+## Sửa theo góp ý thầy 11/12 (11/12/2026 14:58)
+
+- tên Chương 4, 5 ở 1.9; 1.7 thêm câu ‹107a›, ‹111a›, viết lại ‹112› và thêm ‹112a›, ‹112b› (nguồn dữ liệu JKK).
+
+## Sửa theo chỉ tiêu 1.7 và gộp hình (11/12/2026 15:42)
+
+- Tên mục 1.7 thành "Phương pháp nghiên cứu và chỉ tiêu đánh giá"; thêm ‹113a›-‹113l›: định nghĩa $\varepsilon_w$, hiện trạng Map (định tính), đạt khi $|\varepsilon_w| \le$ 10 % ở cửa sổ giữ cua khi hệ số bám giảm, cơ sở JND [26, Bảng 2, tr. 5], vì sao chọn mức chặt, giới hạn đo tĩnh, quá độ và độ ồn chỉ so sánh, ràng buộc không dùng hệ số bám.
+- ‹86›, ‹87›, ‹115›: bỏ ràng buộc giữ nhánh bản đồ (giữ ý không cần biết hệ số bám). Khoảng trống thứ hai ‹80›-‹85› giữ nguyên.

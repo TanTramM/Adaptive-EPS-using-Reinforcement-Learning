@@ -32,9 +32,9 @@ CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MA
 (3.4)  T_r = (e_eff/n_st)*F_yf
 [ T_r=\frac{e_{eff}}{n_{st}}\,F_{yf} ]
 
-‹26› Phép chặn $t_p\ge 0$ cùng hai kích thước $t_0$, $e_c$ là lựa chọn của luận văn (không thuộc [1]); do thiếu số đo góc caster và vệt khí nén của một xe cụ thể, $t_0$ và $e_c$ được chọn cố định (Bảng 3.2) và chỉ ảnh hưởng độ lớn mức giảm mô-men khi mất bám chứ không làm đổi chiều biến thiên; ảnh hưởng của hai giá trị này đến kết quả so sánh được khảo sát ở mục 4.8.
+‹26› Phép chặn $t_p\ge 0$ cùng hai kích thước $t_0$, $e_c$ là lựa chọn của luận văn (không thuộc [1]); do thiếu số đo góc caster và vệt lốp của một xe cụ thể, $t_0$ và $e_c$ được chọn cố định (Bảng 3.2) và chỉ ảnh hưởng độ lớn mức giảm mô-men khi mất bám chứ không làm đổi chiều biến thiên; ảnh hưởng của hai giá trị này đến kết quả so sánh được khảo sát ở mục 4.8.
 
-‹27› Khối thân xe áp dụng mô hình một vết (2.14)–(2.16) với hai biến trạng thái $\beta$, $\gamma$, sử dụng lực ngang phi tuyến Magic Formula thay cho quan hệ tuyến tính của Rajamani [16] để phản ánh giới hạn bám $\mu F_z$ khi lốp trượt:
+‹27› Khối thân xe áp dụng mô hình xe đạp (2.14)–(2.16) với hai biến trạng thái $\beta$, $\gamma$, sử dụng lực ngang phi tuyến Magic Formula thay cho quan hệ tuyến tính của Rajamani [16] để phản ánh giới hạn bám $\mu F_z$ khi lốp trượt:
 
 (3.5)  a_y = (F_yf + F_yr)/m
 [ a_y=\frac{F_{yf}+F_{yr}}{m} ]
@@ -70,7 +70,7 @@ CHƯƠNG 3. MÔ HÌNH HÓA HỆ THỐNG VÀ ĐỀ XUẤT BỘ ĐIỀU KHIỂN MA
 
 ‹40› trong đó $x$ là tín hiệu thật, $\Delta$ là bước lượng tử, $T_u$ là chu kỳ cập nhật và $n_k$ là nhiễu trắng Gauss có kỳ vọng bằng $0$ và độ lệch chuẩn $\sigma$. ‹41› Chỉ ba tín hiệu có cảm biến đi qua (3.10) (các biến $\beta$, $\mu$ và $T_r$ không có cảm biến đo, còn $T_a$ do cơ cấu chấp hành sinh ra). ‹42› Mô phỏng hỗ trợ hai chế độ cảm biến: không truyền seed (số khởi tạo bộ sinh nhiễu) là cảm biến lý tưởng, còn có seed là có đầy đủ nhiễu, lượng tử hóa và chu kỳ cập nhật.
 
-‹43› Các thông số cảm biến trong Bảng 3.1 tham chiếu theo bậc độ lớn từ thiết bị thực tế: cảm biến mô-men Valeo có độ phân giải dưới 0.008 N·m [21], cảm biến gia tốc Bosch Motorsport MM5.10 có độ phân giải 0.01 g [22], và vận tốc đọc qua cổng chẩn đoán OBD-II thường biểu diễn bằng số nguyên km/h với sai số đo thực tế $\sigma$ từ 0.37 đến 0.38 km/h [23]. ‹44› Độ lệch chuẩn nhiễu của $T_s$ và $a_y$ được luận văn đặt bằng một bước lượng tử; chu kỳ cập nhật 1 ms của $T_s$ trùng với chu kỳ điều khiển, còn chu kỳ 10 ms của $v$ và $a_y$ là giả định về tốc độ cập nhật tín hiệu ESC qua mạng truyền thông trên xe, áp dụng đồng nhất cho cả ba bộ điều khiển.
+‹43› Các thông số cảm biến trong Bảng 3.1 tham chiếu theo bậc độ lớn từ thiết bị thực tế: cảm biến mô-men Valeo có độ phân giải dưới 0.008 N·m [21], cảm biến gia tốc Bosch Motorsport MM5.10 có độ phân giải 0.01 g [22], và vận tốc đọc qua cổng chẩn đoán OBD-II thường biểu diễn bằng số nguyên km/h với độ lệch chuẩn sai số $\sigma$ khoảng 0.38 km/h ở 40 đến 50 km/h (luận văn tính từ đường phương sai khớp trong [23]). ‹44› Độ lệch chuẩn nhiễu của $T_s$ và $a_y$ được luận văn đặt bằng một bước lượng tử; chu kỳ cập nhật 1 ms của $T_s$ trùng với chu kỳ điều khiển, còn chu kỳ 10 ms của $v$ và $a_y$ là giả định về tốc độ cập nhật tín hiệu ESC qua mạng truyền thông trên xe, áp dụng đồng nhất cho cả ba bộ điều khiển.
 
 Bảng 3.1: ‹45› Thông số của chuỗi cảm biến trong mô hình. $\Delta$ là bước lượng tử, $\sigma$ là độ lệch chuẩn của nhiễu, $T_u$ là chu kỳ cập nhật.
 Tín hiệu | Cơ sở của bước lượng tử | $\Delta$ | $\sigma$ | $T_u$
@@ -80,7 +80,7 @@ $a_y$ | Cảm biến MM5.10 [22] | 0.01 g | 0.01 g | 10 ms
 
 3.1.4. Thông số mô hình
 
-‹46› Toàn bộ thông số của đối tượng cùng nguồn tham chiếu được tổng hợp trong Bảng 3.2, trong đó cần lưu ý bốn điểm về nguồn gốc và các giá trị tự chọn. ‹47› Thứ nhất, các tham số cột lái lấy từ phép nhận dạng trên xe thật của Lee và cộng sự [2] ở trạng thái buông tự do vô-lăng, khác với điều kiện biên đặt cố định góc vô-lăng của luận văn nên chưa được kiểm tra trực tiếp cho trường hợp này. ‹48› Thứ hai, hai hệ số Magic Formula $C=1.3$ và $E=-1$ lấy từ Bảng 4.2 của Pacejka [17, tr. 196] là bộ tham số giả định (minh họa, chưa khớp tối ưu cho một lốp thật cụ thể) và được dùng chung cho hai cầu. ‹49› Thứ ba, do tài liệu không cung cấp tỉ số truyền lái cho cấu hình này, luận văn chọn $n_{st}=16$, thấp hơn khoảng 3 % so với mức nhỏ nhất trong số đo trên ba xe thật của Ren và Deng [18] (16.5, 24.7 và 19). ‹50› Thứ tư, vệt khí nén $t_0=25$ mm và cánh tay đòn tổng 48 mm tại góc trượt bằng $0$ do luận văn chọn (mục 3.1.2), suy ra thành phần cơ khí $e_c=23$ mm.
+‹46› Toàn bộ thông số của đối tượng cùng nguồn tham chiếu được tổng hợp trong Bảng 3.2, trong đó cần lưu ý bốn điểm về nguồn gốc và các giá trị tự chọn. ‹47› Thứ nhất, các tham số cột lái lấy từ phép nhận dạng trên xe thật của Lee và cộng sự [2] ở trạng thái nâng xe cho bánh rời mặt đường và buông tự do vô-lăng, khác với điều kiện biên đặt cố định góc vô-lăng của luận văn nên chưa được kiểm tra trực tiếp cho trường hợp này. ‹48› Thứ hai, hai hệ số Magic Formula $C=1.3$ và $E=-1$ lấy từ Bảng 4.2 của Pacejka [17, tr. 196] là bộ tham số giả định (minh họa, chưa khớp tối ưu cho một lốp thật cụ thể) và được dùng chung cho hai cầu. ‹49› Thứ ba, do tài liệu không cung cấp tỉ số truyền lái cho cấu hình này, luận văn chọn $n_{st}=16$, thấp hơn khoảng 3 % so với mức nhỏ nhất trong số đo trên ba xe thật của Ren và Deng [18] (16.5, 24.7 và 19). ‹50› Thứ tư, vệt lốp $t_0=25$ mm và cánh tay đòn tổng 48 mm tại góc trượt bằng $0$ do luận văn chọn (mục 3.1.2), suy ra thành phần cơ khí $e_c=23$ mm.
 
 @@W 16 38 14 17 27
 Bảng 3.2: ‹52› Thông số của mô hình và nguồn. "Chọn" là giá trị do luận văn chọn, "tính" là giá trị tính từ các thông số khác.
@@ -99,7 +99,7 @@ $g$ | Gia tốc trọng trường | 9.81 | m/s² | hằng số
 $C_{\alpha f}=C_{\alpha r}$ | Độ cứng góc trượt của mỗi cầu | 160 000 | N/rad | [16], tr. 48 (2 × 80 000)
 $C$ | Hệ số hình dạng của Magic Formula | 1.3 | – | [17], Bảng 4.2
 $E$ | Hệ số độ cong của Magic Formula | −1 | – | [17], Bảng 4.2
-$t_0$ | Vệt khí nén ở góc trượt bằng 0 | 0.025 | m | chọn (mục 3.1.2)
+$t_0$ | Vệt lốp ở góc trượt bằng 0 | 0.025 | m | chọn (mục 3.1.2)
 $e_c+t_0$ | Cánh tay đòn tổng ở góc trượt bằng 0 | 0.048 | m | chọn (mục 3.1.2)
 $e_c$ | Thành phần cơ khí của cánh tay đòn | 0.023 | m | tính từ hai dòng trên
 $F_{zf}$ | Tải tĩnh cầu trước | 9097.46 | N | tính, PT (2.7)
@@ -194,6 +194,8 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 ‹94› <b>Bước 3 – Lập bảng tra hai chiều và đối xứng lẻ:</b> bản đồ $\bar{M}(v,\abs{T_s})$ được lưu trên lưới 17 vận tốc và $\abs{T_s}$ từ $0$ đến 5 N·m (bước 0.005 N·m), nội suy tuyến tính theo hai chiều (đã kiểm tra đơn điệu không giảm ở cả 17 vận tốc) và mở rộng đối xứng lẻ cho hai chiều đánh lái:
 
+[Hình 3.3: ‹95› Minh họa quy trình dựng bản đồ trợ lực của Map tại vận tốc 60 km/h. Các chấm là dãy điểm tính ngược đường khô $(T_{ref}, T_r - T_{ref})$ theo (3.18)–(3.19), vẽ cách nhau 0.02 g; đường liền là bản đồ sau khi áp vùng chết $\abs{T_s}\le 0.3$ N·m (vùng xám), nối thẳng tới điểm đầu tiên (0.1 g), chặn độ dốc tối đa $K_{max}=6.77$ theo (3.20) và giữ hằng trên điểm cuối; vùng tô màu giữa chấm và đường liền là phần thiếu trợ lực trên đường khô. | Documents/Thesis/viet/draft/ch3/Hinh_3_3_Map_60.png@8.8]
+
 (3.21)  M(v, T_s) = sgn(T_s)*Mbar(v, |T_s|)
 [ M(v,T_s)=\operatorname{sgn}(T_s)\,\bar{M}(v,\abs{T_s}) ]
 
@@ -207,8 +209,6 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 [ \tau_{out}\dot y+y=\tau_{in}\dot x+x ]
 
 ‹99› trong đó khâu sớm pha có $\tau_{1,in}>\tau_{1,out}$ (vào $x=M(v_m,T_{s,m})$, ra $y=w$) và khâu trễ pha có $\tau_{2,in}<\tau_{2,out}$ (vào $x=w$, ra $y=u_{map}$). ‹100› Ở trạng thái xác lập ($\dot x=\dot y=0$), cả hai khâu đều cho $y=x$ (độ lợi tĩnh bằng 1), nên khâu bù không làm thay đổi đặc tính tĩnh của bản đồ. ‹101› Bốn hằng số thời gian ($\tau_{1,in}, \tau_{1,out}, \tau_{2,in}, \tau_{2,out}$) được chọn đồng thời cùng $K_{max}$ ở mục 4.2.4.
-
-[Hình 3.3: ‹95› Minh họa quy trình dựng bản đồ trợ lực của Map tại vận tốc 60 km/h. Các chấm là dãy điểm tính ngược đường khô $(T_{ref}, T_r - T_{ref})$ theo (3.18)–(3.19), vẽ cách nhau 0.02 g; đường liền là bản đồ sau khi áp vùng chết $\abs{T_s}\le 0.3$ N·m (vùng xám), nối thẳng tới điểm đầu tiên (0.1 g), chặn độ dốc tối đa $K_{max}=6.77$ theo (3.20) và giữ hằng trên điểm cuối; vùng tô màu giữa chấm và đường liền là phần thiếu trợ lực trên đường khô. Hình vẽ bằng MATLAB. | Documents/Thesis/viet/draft/ch3/Hinh_3_3_Map_60.png@9.8]
 
 3.3.4. Phân tích sai lệch tĩnh khi hệ số bám thay đổi
 
@@ -226,7 +226,7 @@ $\Delta$, $\sigma$, $T_u$ | Thông số của cảm biến | Bảng 3.1 | – | 
 
 ‹107› Ví dụ tính giải tích từ (3.23) tại 60 km/h và 0.3 g ($T_{ref}=2.80$ N·m, minh họa cùng các mức gia tốc ngang khác trên Hình 3.4): khi $\mu$ giảm từ 0.8 xuống 0.35, mô-men phản lực $T_r$ giảm từ 7.64 xuống 6.59 N·m (tức giảm 1.047 N·m hay 13.7 %). ‹108› Với $K_{max}=6.77$, bản đồ bù được 85 % lượng giảm này, để lại mức sụt $\Delta T_s=-0.158$ N·m trên tay lái (bằng 5.6 % mục tiêu). ‹109› Muốn giảm thêm sai lệch này bằng cách nâng $K_{max}$ sẽ vấp phải giới hạn khuếch đại nhiễu và dự trữ ổn định đã nêu ở mục 3.3.2.
 
-[Hình 3.4: ‹110› Mô-men thanh xoắn xác lập của Map ở ba hệ số bám. Đường cong theo gia tốc ngang ở 60 km/h là nghiệm của (3.23) với bản đồ có $K_{max}$ chọn ở mục 4.2.5, so với mô-men lái mục tiêu $T_{ref}$. Bỏ qua ma sát khô và động học. PID và MapPID cho $T_s=T_{ref}$ ở mọi điểm nếu vòng ổn định và động cơ không bão hòa. Hình vẽ bằng MATLAB. | Documents/Thesis/viet/draft/ch3/Hinh_3_4_Ts_static_Map.png@8.2]
+[Hình 3.4: ‹110› Mô-men thanh xoắn xác lập của Map ở ba hệ số bám. Đường cong theo gia tốc ngang ở 60 km/h là nghiệm của (3.23) với bản đồ có $K_{max}$ chọn ở mục 4.2.5, so với mô-men lái mục tiêu $T_{ref}$. Bỏ qua ma sát khô và động học. PID và MapPID cho $T_s=T_{ref}$ ở mọi điểm nếu vòng ổn định và động cơ không bão hòa. | Documents/Thesis/viet/draft/ch3/Hinh_3_4_Ts_static_Map.png@8.2]
 
 ‹111› Ngược lại, nếu phản hồi sai số $e_T$ qua một bộ điều khiển có khâu tích phân thì sai lệch xác lập tự động triệt tiêu bất kể độ dốc bản đồ (mục 2.7.1). ‹112› Đây là cơ sở thiết kế hai bộ điều khiển ở mục 3.4 và 3.5.
 

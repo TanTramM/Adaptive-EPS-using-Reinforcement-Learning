@@ -6,3 +6,16 @@ Phần Abstact-tóm tắt luận văn
 [6]: thay đổi "thân xe 1 vết" nghe kì quá , ba bộ Map thuần, thêm chứ "thuần"
 [7]: "với cái giá là đọ ồn" -> tuy nhiên, ồn ... 
 Cân nhắc gộp 8 và 9, đồng thời dẫn chứng 1 vài còn số vào chỗ này 
+
+
+12.11
+- thầy kêu không dùng từ vệt khí nén, cân nhắc từ khác
+- đem hình 2.4 lên đầu mục 2.3.3 để làm sao làm rõ được vệt đó trước về mặt hình dung khi vào phân tích lực
+- bỏ hình 2.5, trong 2 là không có biểu đồ nào hết, các biểu đồ k phải do ta chạy ra, có đóng góp cho luận văn thì không cần 
+- phần 1.7 pp nghuên cứu phải có mô tả chạy matlab ntn, data lấy ntn từ xe nào trên mạng
+- ta chưa có đầu bài, mục tiêu giải quyết, đặt lại vấn đề cà đóng góp của ta giải quyết được vấn đề đó ntn, thầy gọi là chỉ tiêu đánh giá, bộ đk đạt hay không đạt
+- thay chữ đối chiếu thành thử nghiệm
+
+
+
+

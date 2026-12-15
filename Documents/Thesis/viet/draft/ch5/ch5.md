@@ -36,3 +36,11 @@ Theo danh sách góp ý người dùng gửi sau đợt R1-R6: bớt khẳng đ�
 |---|---|
 | 5.2.4 ‹120a›, 5.3 ‹130a› | Trễ 10 ms: "trong phép chạy MIL một seed, cả ba bộ vẫn ổn định và giữ thứ hạng $R$" |
 | 5.3 ‹125› | Chẻ câu ba vế chấm phẩy thành ‹125›, ‹125a›, ‹125b› |
+
+## Sửa theo góp ý thầy 11/12 (11/12/2026 14:58)
+
+- tên chương "THỬ NGHIỆM VỚI ..."; "vệt lốp" (1 chỗ).
+
+## Sửa theo chỉ tiêu 1.7 và gộp hình (11/12/2026 15:42)
+
+- "đối chiếu" thành "thử nghiệm" (13 chỗ, Lượt 76); bỏ "Hình vẽ bằng MATLAB" ở 4 chú thích.

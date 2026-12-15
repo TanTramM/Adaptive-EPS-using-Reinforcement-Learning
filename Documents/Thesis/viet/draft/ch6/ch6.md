@@ -48,3 +48,11 @@ Theo danh sách góp ý người dùng gửi sau đợt R1-R6: bớt khẳng đ�
 | 6.1 ‹23a›, 6.2 ‹49› | Trễ 10 ms: một seed, ổn định, giữ thứ hạng $R$ |
 | 6.2 giới hạn 1 | Tách phần ma sát khô và $c$ thành đoạn riêng (‹31a› ‹32› ‹32a› ‹33›) |
 | 6.2 ‹46a› | "chủ yếu đi cùng … (mục 4.5, một seed)" |
+
+## Sửa theo góp ý thầy 11/12 (11/12/2026 14:58)
+
+- "vệt lốp" (3 chỗ).
+
+## Sửa theo chỉ tiêu 1.7 và gộp hình (11/12/2026 15:42)
+
+- Thêm ‹13a› (kết quả theo chỉ tiêu 1.7, Bảng 4.7); viết lại ‹35›, ‹45› (10 % dựa trên JND của [26]).
