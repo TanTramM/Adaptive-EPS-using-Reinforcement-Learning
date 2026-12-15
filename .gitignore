@@ -48,3 +48,6 @@ References/Dataset_JKK/*
 
 # graphify output (regenerate: python tools/graphify_code.py)
 graphify-out/
+
+# Personal documents (assignment sheet with student ID and birth date): keep outside the repository
+Documents/*Nhiemvu_LVTS*

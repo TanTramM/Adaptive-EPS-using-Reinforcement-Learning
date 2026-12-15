@@ -91,3 +91,7 @@ Nén lần cuối: Lượt 51. (Trước khi tách nhánh: `historychat_common.m
 
 ## Lượt 55 (11/12/2026)
 - Người dùng: commit hết và push. Dùng tools/sync_repo.sh. Tín hiệu thô Result/Compare/Review/**/*_sig_*, *_branch_* (khoảng 360 MB, sinh lại bằng run_review_checks.m) để ngoài git bằng .git/info/exclude; chỉ có trên PC. Repo riêng tư (kiểm bằng ls-remote không đăng nhập).
+
+## Lượt 56 (16/12/2026)
+- Người dùng chuyển repo public, bỏ thông tin cá nhân (giữ tên). Xóa ngày sinh, địa chỉ khỏi others.txt và luanvan (dựng lại 117 trang). Viết lại lịch sử 4 commit sau 6b4e9c6 (thay luanvan/others bằng bản sạch, gỡ tờ Nhiệm vụ PDF có mã số học viên và ngày sinh do laptop vừa push), force push main. Sao lưu lịch sử cũ: D:/Adaptive-EPS_rewrite/orig (mirror). Laptop phải reset: git fetch origin; git reset --hard origin/main.
+- Tờ Nhiệm vụ PDF để ở Desktop, ngoài repo, đã thêm vào .gitignore. Kho PC có gói git hỏng (blob Slotine-Li.pdf); dùng clone mới nếu cần thao tác lịch sử. Chưa xử lý: PDF sách, bài báo trong References/ (bản quyền) và bộ dữ liệu JKK (giấy phép) khi public.
