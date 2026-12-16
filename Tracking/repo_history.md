@@ -364,3 +364,4 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 - 2026-12-07 09:34 [PC] Chua chep abstract_mix vao others.txt, cho nguoi dung chot
 - 2026-12-11 02:39 [PC] Luận văn Việt: sửa ch1-ch6, ghép viet/luanvan 116 trang. Chạy thêm R0-R6 (Result/Compare/Review, Result/Verification/RealData/GolfB/Review); tín hiệu thô *_sig/*_branch không commit, chỉ có trên PC.
 - 2026-12-15 15:13 [laptop] Khung THESIS Luot 79; xem KeHoach_SuaLuanVan_11.12.md
+- 2026-12-16 22:40 [cloud] Khung PPT (Claude cloud): thêm Documents/Thesis/viet/thuyet_trinh/ (KeHoach_ThuyetTrinh_BaoVe.md, BaoVe_LuanVan_TramMinhTan.pptx 28 slide + 6 dự phòng, bản PDF xem trước) và tools/ppt_baove/ (build.js pptxgenjs, eqs.py matplotlib; đường dẫn đang là /tmp/ppt của máy cloud). Phần tự động chưa dựng lại vì bản clone cloud là shallow (51 commit); lần sync_repo.sh kế tiếp trên PC/laptop sẽ dựng lại.
