@@ -2,33 +2,34 @@
 
 Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng file PowerPoint bảo vệ luận văn (bản tiếng Việt đã nộp). Khung chạy trên Claude cloud (không có MATLAB, không có Word), chỉ ghi file nhật ký này và các file trong `Documents/Thesis/viet/thuyet_trinh/` và `tools/ppt_baove/`. Quy tắc chung theo `Tracking/CLAUDE.md`.
 
-## TRẠNG THÁI HIỆN TẠI (16/12/2026)
+## TRẠNG THÁI HIỆN TẠI (18/12/2026)
 
-- Tan đã nộp bản Việt (luanvan 118 trang, commit `96ecf39`). Việc còn lại: thuyết trình bảo vệ 20-25 phút, trọng tâm thuật toán, phương pháp hiệu chỉnh (calib) và đánh giá.
-- Kế hoạch nói: `Documents/Thesis/viet/thuyet_trinh/KeHoach_ThuyetTrinh_BaoVe.md` (bản 2). 28 slide khoảng 23 phút: A mở đầu 1-2, B mô hình hóa 3-7, C thuật toán 8-12, D hiệu chỉnh 13-18, E đánh giá 19-24, F dữ liệu Golf và PIL 25-26, G kết luận 27-28. Có bảng slide dự phòng, cách cắt còn 20 phút và 13 câu hỏi hội đồng kèm gợi ý trả lời.
-- File slide: `Documents/Thesis/viet/thuyet_trinh/BaoVe_LuanVan_TramMinhTan.pptx` (28 slide chính và 6 slide dự phòng, có ghi chú lời nói trong Notes), bản xem nhanh `BaoVe_LuanVan_TramMinhTan_xemtruoc.pdf` (xuất bằng LibreOffice nên font có thể hơi khác PowerPoint).
-- Giao diện: nền trắng, tiêu đề Cambria màu xanh đậm 23415A, chữ Calibri; Map 0072BD, PID D95319, MapPID 77AC30 đúng màu hình MATLAB trong luận văn. Tiêu đề mỗi slide là một câu kết luận. Biểu đồ PowerPoint gốc (sửa số được) ở slide 14, 18, 23, 24, 25; hình còn lại lấy từ `Documents/Thesis/viet/draft/chN/`.
-- Mã dựng: `tools/ppt_baove/eqs.py` (vẽ công thức thành PNG bằng matplotlib mathtext, fontset stix) và `tools/ppt_baove/build.js` (pptxgenjs, `node build.js [đường ra]`). Đường dẫn trong hai file đang là `/tmp/ppt/...` của máy cloud (hình ở `/tmp/ppt/img/`, công thức ở `/tmp/ppt/eq/`, kích thước ở `/tmp/ppt/sizes.json`) và `apply_theme.js` của skill pptx; chạy lại trên PC phải sửa các đường này trước.
-- Ví dụ số tự tính cho phần mô hình hóa (không có sẵn trong luận văn, chưa chạy lại trên Simulink): 60 km/h, 0.3 g, F_yf = 2729 N với mọi μ; μ = 0.8 / 0.5 / 0.35 cho α_f = 1.00 / 1.06 / 1.28°, t_p = 21.8 / 19.6 / 15.7 mm, T_r = 7.64 / 7.26 / 6.59 N·m (T_r giảm 13.7 %); ở 0.1 g T_r = 2.67 / 2.63 / 2.59 N·m. Cột lái: chu kỳ riêng 0.174 s, tỉ số cản 0.17; T_s = 2.8 N·m xoắn thanh xoắn khoảng 1.1°.
-- Treo: Tan xem thử file và góp ý; đối chiếu nhanh ví dụ T_r ở trên với mô hình trước khi nói; slide 28 ghi bài JSTT là bản thảo chưa công bố, sửa nếu có thư chấp nhận.
+- Bản Việt đã nộp (`96ecf39`). Việc còn lại: thuyết trình bảo vệ 20-25 phút.
+- Kế hoạch: `thuyet_trinh/KeHoach_ThuyetTrinh_BaoVe.md` bản 3 (29 slide, 23 phút, mỗi slide có "Trên slide" và "Lời nói"; 6 đợt dựng).
+- Theme đã chốt: phương án 03 (bìa navy 0B2545, vạch vàng F2A900, Calibri; nội dung nền trắng tiêu đề navy). Không dùng màu theo phong thủy. 15 phương án để tra lại: `thuyet_trinh/tt/Theme_15_phuong_an.pptx`, mã `tools/ppt_baove/make_themes.py`.
+- Đợt 1 (slide 1-5) đã dựng, CHỜ DUYỆT: `thuyet_trinh/BaoVe_LuanVan_v3.pptx`, mã `tools/ppt_baove/build_v3.py` (Notes đọc từ file kế hoạch). Đợt sau thêm hàm slideNN vào cùng file mã. Sửa tay trên pptx sẽ mất khi dựng lại.
+- File bản 2 cũ (`BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py`) không dùng nữa.
+- Treo: câu hỏi hội đồng chép lại sau khi xong slide; slide cảm ơn ghi JSTT là bản thảo chưa công bố; logo trường chưa có trong repo; lý lịch trích ngang trong luận văn còn ô [điền] ngày sinh, nơi sinh (repo public nên đã xóa có chủ ý, không ghi lại vào repo). Chưa commit.
 
 ## BẢN NÉN
 
-Nén lần cuối: Lượt 0 (chưa nén).
+Nén lần cuối: Lượt 10 (sao lưu: Desktop/Adaptive-EPS_backup_2026-12-18_historychat_ppt).
+
+- Lượt 1-5 (16/12, cloud): kiểm repo (main `96ecf39`, chuyển public, lịch sử viết lại); viết kế hoạch bản 1 rồi bản 2 (28 slide, mở đầu 2 slide, mô hình hóa 5 slide); dựng pptx 28+6 slide bằng pptxgenjs (`build.js`, `eqs.py`, đường dẫn `/tmp/ppt` của cloud); mở khung PPT, commit `733aaa2`. Bản 2 có ví dụ số tự tính (alpha_f, t_p ở mu 0.5, T_r 0.1 g) KHÔNG có trong luận văn; 13 câu hỏi hội đồng nằm trong kế hoạch bản 2.
 
 ## NHẬT KÝ NGUYÊN VĂN
 
-### Lượt 1 (16/12/2026)
-Người dùng bảo pull repo, kiểm lại, dừng các khung khác, không chạy gì. Kiểm: repo đã chuyển PUBLIC, lịch sử main đã viết lại và force-push, đầu main `96ecf39` (6 commit sau `c0e92b4`). Không có khung cloud nào đang chạy; công cụ không cho khung này lưu trữ phiên khác. Không sửa file.
+### Lượt 6 (16/12/2026 23:00, PC)
+Người dùng giao khung này làm khung ppt luận văn, bảo pull code mới và đọc file lấy ngữ cảnh. Pull `96ecf39` -> `7781715`; đọc nhật ký này, kế hoạch bản 2, `build.js`, `eqs.py`, xem toàn bộ 34 trang PDF xem trước, lượt mới nhất của khung THESIS. Máy này: có PowerPoint và LibreOffice, chưa có node trong PATH, nên `build.js` chưa chạy lại được (và còn đường dẫn `/tmp/ppt` của máy cloud, hình và `sizes.json` không có trong repo). Chưa sửa slide, chưa commit.
 
-### Lượt 2 (16/12/2026)
-Người dùng đã nộp bản Việt, cần kế hoạch thuyết trình 20-25 phút, trọng tâm thuật toán, calib, đánh giá, viết thành file md chi tiết. Đọc luanvan.txt bản nộp, viết `KeHoach_ThuyetTrinh_BaoVe.md` bản 1 (28 slide, slide dự phòng, 13 câu hỏi hội đồng).
+### Lượt 7 (18/12/2026, PC)
+Tân chê bản slide cũ: lỗi font, nội dung trông như AI; yêu cầu làm lại từng phần, duyệt rồi mới qua phần sau, trước hết lên lại kế hoạch md theo thứ tự vấn đề (ngắn) -> giải pháp -> mô hình -> thuật toán -> hiệu chỉnh -> đánh giá -> chạy thêm, mỗi slide ghi nội dung trên slide và lời nói. Đọc lại luanvan.txt chương 1, 3, 4, đầu chương 6, đối chiếu số chương 5; xem lại 34 trang PDF cũ để tìm lỗi (font Cambria/Calibri + ảnh công thức STIX; tiêu đề câu dài, thẻ màu, huy hiệu số, ô số to). Ghi đè `KeHoach_ThuyetTrinh_BaoVe.md` thành bản 3 (xem TRẠNG THÁI). Kiểm lại các số đã điền (K = 143.24, T_f = 2, m = 1573, Bảng 2.1 1.0-3.4 N·m, τ_f ≤ 79.6 ms, PM ≥ 30° GM ≥ 2 theo [22], cT_f/K = 1.4 s, ρ_delay ≤ 1.45, 9.53 % ở 25 km/h 0.25 g): khớp; bỏ số trang tự ghi. Chưa dựng slide, chưa commit.
 
-### Lượt 3 (16/12/2026)
-Người dùng muốn phần mở đầu gộp còn tối đa 2 slide và phải giải thích kỹ phần mô hình hóa vì khó hiểu. Sửa kế hoạch thành bản 2: mở đầu 2 slide (bìa và vấn đề, mục tiêu), mô hình hóa 5 slide (sơ đồ tổng, cột lái, lốp và vết lốp, thân xe động cơ cảm biến, mô-men mục tiêu và giới hạn) kèm ví dụ số ở 60 km/h, 0.3 g; gộp khâu bù sớm - trễ pha vào slide Map.
+### Lượt 8 (18/12/2026, PC)
+Tân muốn chọn theme và font trước, chỉ cần slide bìa và slide cảm ơn. Làm 5 bản, sau đó theo yêu cầu bỏ vào `thuyet_trinh/tt/` mỗi theme một file. Tân báo lỗi font, chữ to chữ nhỏ: kiểm bảng ký tự thì Georgia và Trebuchet MS thiếu 92/148 chữ có dấu nên PowerPoint lấy font khác bù (báo cáo trước nói đủ dấu là sai). Làm lại 10 bản chỉ dùng font đủ 148 chữ (01 Cambria+Calibri, 02 Segoe UI, 03 Calibri nền navy, 04 Cambria+Arial dải trái, 05 Palatino nền kem, 06 Arial băng trên, 07 Times New Roman kiểu bìa luận văn, 08 Calibri Light băng đáy, 09 Segoe UI Light nền xám than, 10 Tahoma), đặt cả latin/ea/cs/sym và lang vi-VN; đã thay 5 file cũ. Mã: `tools/ppt_baove/make_themes.py`. Bài học: chọn font phải kiểm cmap bằng fontTools trước. Chờ Tân chọn. Chưa commit.
 
-### Lượt 4 (16/12/2026)
-Người dùng bảo dựa vào Word và các hình dựng file ppt chỉnh chu, đẹp nhưng không màu mè, coi như file đem đi bảo vệ. Lấy hình từ `Documents/Thesis/viet/draft/`, vẽ công thức bằng matplotlib, dựng bằng pptxgenjs theo bố cục kế hoạch bản 2: 28 slide và 6 slide dự phòng (Bảng 3.2, Bảng 1.1, Bảng B.1 và số ứng viên, Bảng 4.2 đầy đủ, trần 40 N·m và trễ lệnh, Bảng 5.2/5.3 Golf). Kiểm bằng validate.py (PASS) và xuất ảnh từng slide soát bố cục; sửa tiêu đề căn trái, chữ đậm có chỉ số dưới, công thức mảnh, đường ngưỡng 10 % ở slide 24, ghi chú giới hạn PIL ở slide 26. Gửi pptx và pdf xem trước.
+### Lượt 9 (18/12/2026, PC)
+Tân bảo gộp các theme vào một file, thích nền tối chữ nổi, hỏi chọn màu theo phong thủy, rồi bảo làm thêm 5 bản. Thêm phương án 11-15 (đỏ đô, nâu đất, băng đỏ, bìa đỏ viền vàng, tím mận) vào `tools/ppt_baove/make_themes.py`; file duy nhất `thuyet_trinh/tt/Theme_15_phuong_an.pptx` (30 slide, mỗi phương án bìa và cảm ơn, góc dưới ghi số và font). Lệnh PowerShell xuất ảnh: không gọi `$app.Quit()` khi người dùng đang mở file. Chờ Tân chọn. Chưa commit.
 
-### Lượt 5 (16/12/2026 22:38)
-Người dùng bảo cập nhật file lịch sử, mở khung mới cho lịch sử làm ppt, commit và push hết. Tạo file này, thêm dòng khai báo khung PPT vào `Tracking/CLAUDE.md`, đưa kế hoạch, pptx, pdf vào `Documents/Thesis/viet/thuyet_trinh/` và mã dựng vào `tools/ppt_baove/`, thêm ghi chú vào `Tracking/repo_history.md` (không dựng lại phần tự động vì bản clone cloud là shallow, chỉ 51 commit), commit `733aaa2` và push lên main.
+### Lượt 10 (18/12/2026, PC)
+Tân bỏ các màu phong thủy (chói), chọn theme 03, bảo dựng đợt 1 (slide 1-5) "tự nhiên, không giống ai". Dựng bằng `tools/ppt_baove/build_v3.py` ra `thuyet_trinh/BaoVe_LuanVan_v3.pptx` (5 slide, lời nói lấy thẳng từ file kế hoạch vào Notes). Theme: bìa nền navy 0B2545 vạch vàng F2A900, slide nội dung trắng tiêu đề navy, Calibri, công thức Equation gốc (OMML bọc mc:AlternateContent), sơ đồ vẽ bằng hình khối; chân slide là "con đường" 8 chặng báo đang ở phần nào; slide 5 có trục ngưỡng JND 10.2-18 %. Không có logo trường trong repo. Xuất ảnh soát bằng PowerPoint, sửa lỗi chữ xuống dòng, khung đè nút cộng, ký hiệu a_y. Chờ Tân duyệt đợt 1. Chưa commit. Đã nén nhật ký ở lượt này.
