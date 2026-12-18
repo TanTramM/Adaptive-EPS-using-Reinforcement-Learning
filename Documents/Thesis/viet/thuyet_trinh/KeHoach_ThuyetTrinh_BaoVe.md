@@ -32,8 +32,8 @@ Mạch nói một câu: *bản đồ trợ lực không biết mặt đường n
 
 | Phần | Nội dung | Slide | Thời gian |
 |---|---|---|---|
-| A | Vấn đề | 1–3 | 2.0 phút |
-| B | Giải pháp đề xuất và cách đánh giá | 4–5 | 1.5 phút |
+| A | Vấn đề | 1–2 | 1.5 phút |
+| B | Giải pháp đề xuất và cách đánh giá | 3 | 1.5 phút |
 | C | Mô hình hệ thống | 6–10 | 4.0 phút |
 | D | Ba bộ điều khiển | 11–14 | 4.0 phút |
 | E | Chọn tham số (hiệu chỉnh) | 15–19 | 4.5 phút |
@@ -41,6 +41,8 @@ Mạch nói một câu: *bản đồ trợ lực không biết mặt đường n
 | G | Các phần chạy thêm | 25–27 | 2.0 phút |
 | H | Kết luận | 28–29 | 1.0 phút |
 | | **Tổng** | **29 slide** | **23 phút** |
+
+*Sửa 18/12 (Tân): phần 00 (A + B) cô đọng từ 5 xuống 3 slide (slide 1-3), hình nhỏ lại, ít slide hơn. Các phần sau cũng sẽ cô đọng khi dựng, số slide và tổng thời gian đánh lại lúc đó; tạm giữ số cũ (6, 7, ...) cho các phần chưa dựng.*
 
 Thứ tự này khác bản 2 ở chỗ: giải pháp MapPID được nêu sớm (phần B), ngay sau vấn đề, để hội đồng biết từ đầu luận văn đề xuất gì. Phần thuật toán (D) quay lại giải thích kỹ MapPID sau khi đã có mô hình.
 
@@ -57,42 +59,24 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 **Lời nói:** "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày luận văn về bù trợ lực cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."
 
-#### Slide 2. Hệ thống lái trợ lực điện kiểu cột lái (40 giây)
+#### Slide 2. Trợ lực thừa khi mặt đường trơn (1 phút 15 giây)
 **Trên slide:**
-- Giữa: sơ đồ khối vẽ bằng hình khối PowerPoint: `T_s, v → [Bản đồ trợ lực, tra bảng, chỉnh sẵn trên đường khô] → T_a`, kèm một dòng giải thích ký hiệu.
-- Một dòng dưới: "Không có thông tin về mặt đường."
-- Không dùng ảnh cụm cột lái (Hình 1.1 là ảnh Wikimedia, không phải của Tân) và không vẽ đường cong bản đồ minh họa (sửa 18/12).
+- Trái: ảnh cụm cột lái (Hình 1.1, ảnh Wikimedia CC BY-SA, Tân đồng ý dùng 18/12), cỡ vừa, ghi nguồn nhỏ bên dưới.
+- Phải trên: sơ đồ khối nhỏ `T_s, v → [Bản đồ trợ lực, chỉnh sẵn trên đường khô] → T_a`; dòng "Không biết mặt đường khô hay trơn".
+- Phải dưới: chuỗi nhân quả hai dòng `μ giảm → T_r giảm → bản đồ chỉ bù một phần → T_s giảm: vô-lăng nhẹ đi (trợ lực thừa)` và công thức cân bằng tĩnh `T_s = T_r − T_a` (3.8).
+- Không đưa bảng nghiên cứu của người khác, không vẽ đường cong bản đồ minh họa.
 
-**Lời nói:** "Trên xe du lịch, động cơ điện của hệ trợ lực thường gắn ngay trên cột lái. Bộ điều khiển đo mô-men trên thanh xoắn, tức lực tay người lái, và vận tốc xe, rồi tra một bảng gọi là bản đồ trợ lực để ra mô-men động cơ cần cấp. Bản đồ này được chỉnh trên xe thật cho đường khô. Điểm em muốn nhấn là bản đồ chỉ biết hai đại lượng đó, nó không biết mặt đường đang khô hay trơn."
-
-#### Slide 3. Trợ lực thừa khi mặt đường trơn (1 phút)
-**Trên slide:**
-- Trên: chuỗi nhân quả vẽ bằng hình khối, một hàng ngang: `μ giảm → mô-men phản lực T_r giảm → bản đồ chỉ bù một phần → mô-men tay lái T_s giảm`.
-- Giữa: công thức cân bằng tĩnh của cột lái `T_s = T_r − T_a` (3.8).
-- Dưới: một dòng hệ quả "người lái dễ đánh lái quá tay ở khúc cua trơn".
-- Không đưa bảng các nghiên cứu trước (Bảng 1.1): phần tổng quan để trong quyển thuyết minh (Tân chốt 18/12). Nếu hội đồng hỏi thì trả lời miệng.
-
-**Lời nói:** "Khi xe vào cua, mặt đường đẩy ngược lên cột lái một mô-men phản lực T_r. Ở trạng thái đứng yên, mô-men người lái cảm nhận bằng T_r trừ mô-men trợ lực. Khi đường trơn, T_r giảm. Bản đồ có giảm trợ lực theo, nhưng chỉ bù được một phần, nên mô-men trên tay lái giảm xuống, vô-lăng nhẹ đi bất thường. Hiện tượng này gọi là trợ lực thừa. Người lái ít kinh nghiệm dễ đánh lái quá tay ở khúc cua."
+**Lời nói:** "Trên xe du lịch, động cơ điện của hệ trợ lực thường gắn ngay trên cột lái như ảnh này. Bộ điều khiển đo mô-men trên thanh xoắn, tức lực tay người lái, và vận tốc xe, rồi tra bản đồ trợ lực để ra mô-men động cơ cần cấp. Bản đồ này chỉnh sẵn cho đường khô và không biết mặt đường đang khô hay trơn. Khi xe vào cua, mặt đường đẩy ngược lên cột lái một mô-men phản lực T_r, và ở trạng thái ổn định người lái cảm nhận T_r trừ mô-men trợ lực. Khi đường trơn, T_r giảm. Bản đồ có giảm trợ lực theo nhưng chỉ bù được một phần, nên mô-men trên tay lái giảm, vô-lăng nhẹ đi bất thường. Hiện tượng này gọi là trợ lực thừa, người lái dễ đánh lái quá tay ở khúc cua."
 
 ### PHẦN B. GIẢI PHÁP ĐỀ XUẤT
 
-#### Slide 4. Ý tưởng MapPID (50 giây)
+#### Slide 3. Đề xuất MapPID và mục tiêu (1 phút 15 giây)
 **Trên slide:**
-- Hình lớn: sơ đồ khối rút gọn của MapPID vẽ lại bằng hình khối (không dùng Hình 3.6 đầy đủ ở đây): nhánh trên `Bản đồ + khâu bù` (giữ nguyên), nhánh dưới `PID` nhận `e_T = T_s − T_ref`, hai nhánh cộng lại ra `T_a,cmd`. Khối `T_ref(v, a_y)` vẽ riêng.
-- Ba dòng chữ bên phải:
-  - Giữ nguyên bản đồ và khâu bù đã chỉnh
-  - Thêm nhánh PID bám mô-men lái mục tiêu T_ref
-  - Không cần biết hệ số bám μ
+- Trái: sơ đồ khối rút gọn của MapPID vẽ bằng hình khối: nhánh trên `Bản đồ + khâu bù` (giữ nguyên), nhánh dưới `PID` nhận `e_T = T_s − T_ref`, cộng lại ra `T_a,cmd`; khối `T_ref(v, a_y)` riêng.
+- Phải: ba ý ngắn (giữ bản đồ; PID bám mô-men mục tiêu; không cần μ) và một dòng mục tiêu: `|ε_w| ≤ 10 %` khi giữ cua trên đường trơn, so với Map và PID trên cùng mô hình, cùng cách chọn tham số.
+- Không đưa trục ngưỡng của nghiên cứu khác lên slide; nguồn mốc 10 % nói miệng. Chi tiết MapPID để slide phần Bộ điều khiển, định nghĩa ε_w để phần Đánh giá.
 
-**Lời nói:** "Luận văn đề xuất cấu trúc MapPID. Bản đồ và khâu bù của xe giữ nguyên, vẫn cấp phần trợ lực nền. Em mắc thêm một nhánh PID song song. Nhánh này so mô-men đo trên thanh xoắn với một mô-men lái mục tiêu, là mô-men mà người lái nên cảm nhận ở vận tốc và gia tốc ngang hiện tại. Phần sai lệch nào bản đồ không tự khử được thì khâu tích phân của PID khử. Mục tiêu chỉ cần vận tốc và gia tốc ngang, hai tín hiệu có sẵn trên xe, nên không cần biết hệ số bám."
-
-#### Slide 5. Mục tiêu và cách đánh giá (40 giây)
-**Trên slide:**
-- Trên: "So sánh ba bộ trên cùng mô hình, cùng cách chọn tham số: **Map** (bản đồ + khâu bù), **PID** (phản hồi thay bản đồ), **MapPID** (đề xuất)." Ba tên viết đúng màu của từng bộ.
-- Giữa: chỉ tiêu đạt: `|ε_w| ≤ 10 %` ở các đoạn giữ cua khi μ giảm, không dùng μ. Ghi nguồn: "ngưỡng phân biệt mô-men trên vô-lăng 10.2–18 % [21]".
-- Dưới: lộ trình một hàng: `Mô hình → Thiết kế ba bộ → Chọn tham số chung → Đánh giá → Chạy thêm`.
-
-**Lời nói:** "Để biết giữ bản đồ được gì và mất gì, em so MapPID với hai bộ còn lại: Map là bản đồ cộng khâu bù như trên xe hiện nay, PID là phản hồi mô-men thay hẳn bản đồ. Cả ba chạy trên cùng một mô hình và được chọn tham số theo cùng một quy trình. Thước đo chính là độ lệch có dấu giữa mô-men tay lái và mục tiêu, tính theo phần trăm, ở các đoạn giữ cua khi hệ số bám giảm. Bộ nào giữ độ lệch này không quá 10 % thì đạt. Mốc 10 % lấy từ ngưỡng phân biệt mô-men của Deborne: người lái nhận ra chênh lệch từ khoảng 10 đến 18 %, nên 10 % là mức người lái gần như không phân biệt được. Phần còn lại em trình bày theo thứ tự trên màn hình."
+**Lời nói:** "Luận văn đề xuất cấu trúc MapPID. Bản đồ và khâu bù của xe giữ nguyên, vẫn cấp phần trợ lực nền. Em mắc thêm một nhánh PID song song, so mô-men đo trên thanh xoắn với mô-men lái mục tiêu tính từ vận tốc và gia tốc ngang. Phần lệch nào bản đồ không tự khử được thì khâu tích phân của PID khử, và vì mục tiêu chỉ cần hai tín hiệu có sẵn trên xe nên không cần biết hệ số bám. Để biết giữ bản đồ được gì và mất gì, em so MapPID với Map như trên xe hiện nay và với PID thay hẳn bản đồ, cả ba trên cùng mô hình và cùng quy trình chọn tham số. Bộ nào giữ độ lệch mô-men tay lái so với mục tiêu không quá 10 % khi giữ cua trên đường trơn thì đạt; mốc 10 % là ngưỡng người lái bắt đầu nhận ra chênh lệch mô-men."
 
 ### PHẦN C. MÔ HÌNH HỆ THỐNG
 

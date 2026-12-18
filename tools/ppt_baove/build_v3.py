@@ -222,62 +222,45 @@ def slide01(prs):
 
 
 def slide02(prs):
-    # Only drawings made for this talk: no photos or figures by other people (Tan, 18/12).
+    # Part 00 condensed to 3 slides (Tan, 18/12): photo, map and the over-assist chain on one slide.
     s = new_slide(prs)
-    header(s, "Trợ lực điện kiểu cột lái (C\u2011EPS)", 0, 2)
-    text(s, 0.7, 1.65, 11.9, 0.4, "Bộ điều khiển trên xe hiện nay", size=20, color=NAVY, bold=True)
-    # inputs -> assist map -> motor torque, drawn large in the middle
-    equation(s, 2.2, 2.55, 0.9, 0.6, [msub("T", "s")], "T_s", size=26)
-    text(s, 2.2, 3.75, 0.9, 0.6, "v", size=26, italic=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
-    line(s, 3.1, 2.85, 4.6, 2.85, arrow=True, width=1.5)
-    line(s, 3.1, 4.05, 4.6, 4.05, arrow=True, width=1.5)
-    box(s, 4.6, 2.3, 4.3, 2.3, fill="FFFFFF", line=INK, lw=1.75)
-    text(s, 4.75, 2.3, 4.0, 2.3, [[("Bản đồ trợ lực", NAVY, True)], "tra bảng, chỉnh sẵn", "trên đường khô"],
-         size=20, align=C, anchor=MSO_ANCHOR.MIDDLE, spacing=1.3)
-    line(s, 8.9, 3.45, 10.2, 3.45, arrow=True, width=1.5)
-    equation(s, 10.2, 3.15, 0.9, 0.6, [msub("T", "a")], "T_a", size=26)
-    text(s, 2.2, 4.95, 9.0, 0.4,
-         "T\u209b: mô-men đo trên thanh xoắn    v: vận tốc xe    T\u2090: mô-men động cơ trợ lực",
-         size=16, color=GREY, align=C)
-    box(s, 3.6, 5.75, 0.07, 0.5, fill=GOLD)
-    text(s, 3.8, 5.75, 6.5, 0.5, "Không có thông tin về mặt đường", size=24, color=NAVY,
+    header(s, "Trợ lực thừa khi mặt đường trơn", 0, 2)
+    photo = os.path.join(DRAFT, "ch1", "Hinh_1_1_EPAS_column.jpg")
+    s.shapes.add_picture(photo, Inches(0.7), Inches(1.55), width=Inches(5.0))
+    text(s, 0.7, 5.35, 5.0, 0.22, "Ảnh: Samf4u, Wikimedia Commons, CC BY-SA 4.0; chú thích thêm.",
+         size=10, color=GREY)
+
+    x0 = 6.3
+    text(s, x0, 1.45, 6.3, 0.4, "Bộ điều khiển trên xe hiện nay", size=18, color=NAVY, bold=True)
+    equation(s, x0, 1.95, 0.7, 0.45, [msub("T", "s")], "T_s", size=20)
+    text(s, x0, 2.5, 0.7, 0.45, "v", size=20, italic=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
+    line(s, x0 + 0.7, 2.18, x0 + 1.35, 2.18, arrow=True)
+    line(s, x0 + 0.7, 2.72, x0 + 1.35, 2.72, arrow=True)
+    box(s, x0 + 1.35, 1.9, 3.2, 1.1, fill="FFFFFF", line=INK, lw=1.5)
+    text(s, x0 + 1.35, 1.9, 3.2, 1.1, [[("Bản đồ trợ lực", NAVY, True)], "chỉnh sẵn trên đường khô"],
+         size=16, align=C, anchor=MSO_ANCHOR.MIDDLE, spacing=1.15)
+    line(s, x0 + 4.55, 2.45, x0 + 5.25, 2.45, arrow=True)
+    equation(s, x0 + 5.25, 2.2, 0.7, 0.5, [msub("T", "a")], "T_a", size=20)
+    box(s, x0, 3.25, 0.07, 0.4, fill=GOLD)
+    text(s, x0 + 0.2, 3.25, 6.0, 0.4, "Không biết mặt đường khô hay trơn", size=18, color=NAVY,
          bold=True, anchor=MSO_ANCHOR.MIDDLE)
+
+    line(s, x0, 3.95, 12.65, 3.95, color=PALE, width=1)
+    text(s, x0, 4.1, 6.3, 0.9,
+         [[("Đường trơn: μ giảm  →  T\u1d63 giảm  →  bản đồ chỉ bù một phần", INK, False)],
+          [("→  T\u209b giảm: vô-lăng nhẹ đi (trợ lực thừa)", "A6192E", True)]],
+         size=17, spacing=1.3)
+    text(s, x0, 5.25, 2.6, 0.5, "Cân bằng tĩnh của cột lái", size=15, color=GREY,
+         anchor=MSO_ANCHOR.MIDDLE)
+    equation(s, x0 + 2.6, 5.15, 3.4, 0.7,
+             [msub("T", "s"), mrun("=", True), msub("T", "r"), mrun("−", True), msub("T", "a")],
+             "T_s = T_r − T_a", size=26, color=NAVY)
     return s
 
 
 def slide03(prs):
-    # No literature table here: related work stays in the thesis (Tan, 18/12).
     s = new_slide(prs)
-    header(s, "Trợ lực thừa khi mặt đường trơn", 0, 3)
-    steps = [("Đường trơn", "hệ số bám μ giảm"),
-             ("Đường đẩy lại yếu đi", "mô-men phản lực T\u1d63 giảm"),
-             ("Trợ lực giảm chưa đủ", "bản đồ chỉ bù một phần"),
-             ("Vô-lăng nhẹ đi", "mô-men tay lái T\u209b giảm")]
-    y0 = 2.2
-    for i, (head, sub) in enumerate(steps):
-        x = 0.7 + i * 3.17
-        col = "A6192E" if i == 3 else NAVY
-        line(s, x, y0, x + 2.55, y0, color=col, width=2.5)
-        text(s, x, y0 + 0.15, 2.6, 0.45, head, size=20, color=col, bold=True)
-        text(s, x, y0 + 0.62, 2.6, 0.35, sub, size=16, color=GREY)
-        if i < 3:
-            line(s, x + 2.65, y0, x + 3.05, y0, color=GREY, width=1.5, arrow=True)
-
-    line(s, 0.7, 4.05, 12.65, 4.05, color=PALE, width=1)
-    text(s, 0.7, 4.65, 3.6, 0.4, "Cân bằng tĩnh của cột lái", size=18, color=GREY)
-    equation(s, 3.9, 4.4, 3.4, 0.9,
-             [msub("T", "s"), mrun("=", True), msub("T", "r"), mrun("−", True), msub("T", "a")],
-             "T_s = T_r − T_a", size=32, color=NAVY)
-    text(s, 7.8, 4.65, 4.9, 0.4, "Người lái cảm nhận phần động cơ không gánh.", size=18,
-         color=GREY)
-    text(s, 0.7, 5.75, 11.9, 0.45,
-         "Hệ quả: người lái dễ đánh lái quá tay ở khúc cua trơn.", size=20, color=INK)
-    return s
-
-
-def slide04(prs):
-    s = new_slide(prs)
-    header(s, "Đề xuất MapPID: giữ bản đồ, thêm nhánh PID", 1, 4)
+    header(s, "Đề xuất MapPID: giữ bản đồ, thêm nhánh PID", 1, 3)
     # upper branch: the car's own map (kept)
     y1, y2 = 2.25, 4.55
     equation(s, 0.6, y1 - 0.28, 1.1, 0.55,
@@ -319,72 +302,19 @@ def slide04(prs):
               ("Nhánh PID bám mô-men mục tiêu", "khâu tích phân khử phần lệch còn lại"),
               ("Không cần biết hệ số bám μ", "chỉ dùng vận tốc và gia tốc ngang")]
     for i, (head, sub) in enumerate(points):
-        y = 2.85 + i * 1.15
+        y = 2.7 + i * 0.95
         box(s, 8.95, y + 0.05, 0.07, 0.75, fill=GOLD)
         text(s, 9.15, y, 3.8, 0.4, head, size=18, color=NAVY, bold=True)
         text(s, 9.15, y + 0.45, 3.8, 0.4, sub, size=14, color=GREY)
-    return s
-
-
-def slide05(prs):
-    s = new_slide(prs)
-    header(s, "Ba bộ đem so và chỉ tiêu đạt", 1, 5)
-
-    def mini(x0, name, col, caption, use_map, use_pid):
-        text(s, x0, 1.45, 3.6, 0.45, name, size=26, color=col, bold=True)
-        y = 2.45
-        line(s, x0, y, x0 + 0.45, y, arrow=True)
-        if use_map and not use_pid:
-            block(s, x0 + 0.45, y - 0.35, 1.7, 0.7, "Bản đồ", color=col)
-            line(s, x0 + 2.15, y, x0 + 3.05, y, arrow=True)
-        elif use_pid and not use_map:
-            block(s, x0 + 0.45, y - 0.35, 1.7, 0.7, "PID", color=col)
-            line(s, x0 + 2.15, y, x0 + 3.05, y, arrow=True)
-        else:
-            block(s, x0 + 0.45, y - 0.35, 1.7, 0.7, "Bản đồ", color=MAP)
-            block(s, x0 + 0.45, y + 0.5, 1.7, 0.7, "PID", color=col)
-            line(s, x0 + 0.22, y, x0 + 0.22, y + 0.85)
-            line(s, x0 + 0.22, y + 0.85, x0 + 0.45, y + 0.85, arrow=True)
-            line(s, x0 + 2.15, y, x0 + 2.45, y)
-            summing(s, x0 + 2.6, y, 0.15)
-            text(s, x0 + 2.45, y - 0.17, 0.3, 0.3, "+", size=16, align=C, anchor=MSO_ANCHOR.MIDDLE)
-            line(s, x0 + 2.15, y + 0.85, x0 + 2.6, y + 0.85)
-            line(s, x0 + 2.6, y + 0.85, x0 + 2.6, y + 0.15, arrow=True)
-            line(s, x0 + 2.75, y, x0 + 3.05, y, arrow=True)
-        equation(s, x0 + 3.0, y - 0.25, 0.55, 0.5, [msub("T", "a")], "T_a", size=20)
-        text(s, x0, 3.8, 3.7, 0.35, caption, size=16, color=GREY)
-
-    mini(0.7, "Map", MAP, "như xe hiện nay", True, False)
-    mini(4.9, "PID", PID, "phản hồi mô-men thay bản đồ", False, True)
-    mini(9.1, "MapPID", MAPPID, "bản đồ và PID song song (đề xuất)", True, True)
-    text(s, 0.7, 4.25, 11.9, 0.3, "Cùng một mô hình xe, cùng một quy trình chọn tham số.",
-         size=18, color=INK)
-    line(s, 0.7, 4.7, 12.65, 4.7, color=PALE, width=1)
-
-    text(s, 0.7, 4.85, 3.7, 0.35, "Đạt khi giữ cua trên đường trơn", size=17, color=NAVY,
-         bold=True)
-    equation(s, 0.7, 5.25, 3.0, 0.6,
+    line(s, 8.95, 5.6, 12.65, 5.6, color=PALE, width=1)
+    text(s, 8.95, 5.7, 1.6, 0.5, "Mục tiêu", size=16, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
+    equation(s, 10.2, 5.65, 2.4, 0.6,
              [mrun("|", True), msub("ε", "w"), mrun("|≤10 %", True)], "|ε_w| ≤ 10 %",
-             size=30, color=NAVY)
-    text(s, 0.7, 5.95, 3.7, 0.5, "độ lệch mô-men tay lái so với mục tiêu; không được dùng μ",
-         size=13, color=GREY)
-
-    # threshold a driver can feel, measured values on one axis
-    x0, per, y = 4.95, 0.37, 5.75          # inches per percent
-    box(s, x0, y - 0.28, 10 * per, 0.28, fill="FCEBC0")
-    text(s, x0, y - 0.27, 10 * per, 0.26, "vùng đạt", size=13, color=NAVY, align=C)
-    line(s, x0, y, x0 + 20 * per, y, color=INK, width=1.25)
-    for v in (0, 5, 10, 15, 20):
-        line(s, x0 + v * per, y, x0 + v * per, y + 0.08, color=INK, width=1)
-        text(s, x0 + v * per - 0.35, y + 0.12, 0.7, 0.22, f"{v} %", size=12, color=GREY,
-             align=C)
-    line(s, x0 + 10 * per, y - 0.45, x0 + 10 * per, y, color=GOLD, width=3)
-    for v in (10.2, 11.2, 12.7, 13.3, 14.8, 18.0):
-        box(s, x0 + v * per - 0.065, y - 0.2, 0.13, 0.13, fill=NAVY, kind=MSO_SHAPE.OVAL)
-    text(s, x0 + 10.2 * per, y - 0.85, 4.0, 0.5,
-         ["người lái bắt đầu nhận ra: 10.2 – 18 %", "(Deborne và cộng sự, đo trên vô-lăng)"],
-         size=13, color=INK, spacing=1.0)
+             size=24, color=NAVY)
+    text(s, 8.95, 6.2, 3.8, 0.3, "giữ cua trên đường trơn; so với Map và PID", size=13,
+         color=GREY)
     return s
+
 
 
 def main():
@@ -392,7 +322,7 @@ def main():
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     notes = read_notes()
-    for number, make in enumerate((slide01, slide02, slide03, slide04, slide05), 1):
+    for number, make in enumerate((slide01, slide02, slide03), 1):
         s = make(prs)
         s.notes_slide.notes_text_frame.text = notes[number]
     prs.save(out)

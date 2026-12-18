@@ -11,7 +11,7 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Mỗi đợt thêm hàm `slideNN` vào `build_v3.py`; sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py` (bản 2 bị chê lỗi font và trông như AI).
 
-- **Chia thư mục theo phần nội dung, giống `draft/` của luận văn nhưng theo nội dung chứ không theo chương (người dùng chốt 18/12):** mỗi phần một thư mục `thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần), trong đó đúng ba file cùng tên: `NN_<tên>.pptx` (slide), `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng xong, gửi người dùng xem), `NN_<tên>_loinoi.md` (script tập nói). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch. Đã có: `00_DatVanDe_DeXuat/` (đặt vấn đề + đề xuất, slide 1-5). Thư mục `tt/` giữ nguyên, chỉ chứa 15 phương án theme.
+- **Chia thư mục theo phần nội dung, giống `draft/` của luận văn nhưng theo nội dung chứ không theo chương (người dùng chốt 18/12):** mỗi phần một thư mục `thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần), trong đó đúng ba file cùng tên: `NN_<tên>.pptx` (slide), `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng xong, gửi người dùng xem), `NN_<tên>_loinoi.md` (script tập nói). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch. Đã có: `00_DatVanDe_DeXuat/` (đặt vấn đề + đề xuất, slide 1-3). Thư mục `tt/` giữ nguyên, chỉ chứa 15 phương án theme.
 - **PDF xem thử:** xong phần nào sinh PDF phần đó ngay. Cloud chỉ có LibreOffice nên PDF cloud dùng để xem bố cục; công thức (Equation gốc) hiện thành chữ thường, font Calibri thay bằng Carlito. Bản soát chính thức vẫn là PDF xuất từ PowerPoint trên PC.
 
 ## 2. Nội dung
@@ -20,9 +20,10 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Tám phần, thanh tiến trình ở chân slide báo đang ở phần nào: Vấn đề, Đề xuất, Mô hình, Bộ điều khiển, Hiệu chỉnh, Đánh giá, Chạy thêm, Kết luận.
 - **Mọi con số phải có trong luận văn đã nộp (`luanvan.txt`), ghi rõ mục/bảng/hình nguồn trong kế hoạch.** Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước.
 - Kết luận chính là MapPID so với Map; so với PID thì nói thẳng chỗ MapPID kém (WEAVE: E_RMS kém 10.9 %), không nói quá (xem `QuyTac_LuanVan.md` phần chống nói quá).
-- **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, sơ đồ của luận văn, hoặc sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh hay hình của người khác (ví dụ Hình 1.1 ảnh Wikimedia), KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu (Tân chốt 18/12).
+- **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, sơ đồ của luận văn, hoặc sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh hay hình của người khác, trừ ảnh cụm cột lái Hình 1.1 (Wikimedia CC BY-SA, Tân đồng ý dùng 18/12, ghi nguồn dưới ảnh); KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu (Tân chốt 18/12).
 - **Không đưa tổng quan nghiên cứu của người khác lên slide** (bảng các hướng đã có, tên tác giả): để trong quyển thuyết minh, hội đồng hỏi thì trả lời miệng. Phần 00 chỉ nói vấn đề và đề xuất của luận văn (Tân chốt 18/12).
-- **Không lặp giữa các phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển (slide 14), định nghĩa chỉ tiêu ε_w ở phần Đánh giá (slide 20); hình nào đã dùng ở một phần thì phần khác không dùng lại (ví dụ Hình 3.3, 3.4 thuộc slide 11-12).
+- **Cô đọng, ít slide (Tân chốt 18/12):** hình vừa phải, không chiếm cả slide; gộp các ý cùng mạch vào một slide, được phép ít slide hơn kế hoạch. Phần 00 còn 3 slide (bìa; vấn đề: ảnh + bản đồ + chuỗi trợ lực thừa; đề xuất MapPID + mục tiêu 10 %).
+- **Không lặp giữa các phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển, định nghĩa chỉ tiêu ε_w ở phần Đánh giá; hình nào đã dùng ở một phần thì phần khác không dùng lại (ví dụ Hình 3.3, 3.4 thuộc phần Bộ điều khiển).
 - Slide cảm ơn ghi bài JSTT là bản thảo chưa công bố. Chưa có logo trường trong repo: không tự vẽ logo.
 - Repo là PUBLIC: không đưa thông tin cá nhân (ngày sinh, nơi sinh, địa chỉ) vào slide hay file nào trong repo.
 - Câu hỏi hội đồng (13 câu) chép lại sau khi xong slide.
@@ -68,3 +69,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 - 18/12/2026: thêm quy tắc chia file theo phần `NN_<tên>.pptx` kèm `_loinoi.md`.
 - 18/12/2026: đổi sang cấu trúc `thuyet_trinh/NN_<tên>/` (pptx + pdf + loinoi.md); thêm quy tắc sinh PDF xem thử.
 - 18/12/2026: thêm quy tắc chỉ dùng hình của Tân, không đưa tổng quan nghiên cứu, không lặp giữa các phần.
+- 18/12/2026: cho dùng lại ảnh Hình 1.1; thêm quy tắc cô đọng, ít slide; phần 00 còn 3 slide.

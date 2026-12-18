@@ -46,3 +46,6 @@ Tân bảo sinh PDF để xem ngay và chia thư mục theo nội dung kiểu dr
 
 ### Lượt 14 (18/12/2026, cloud, CompanyMachine)
 Tân chê slide 2 (đường cong bản đồ vẽ minh họa, ảnh không phải của Tân) và slide 3 (bảng nghiên cứu của người khác), hỏi nói đề xuất ở đây có lặp phần sau không. Sửa `build_v3.py`: slide 2 bỏ ảnh Hình 1.1 (Wikimedia) và đường cong giả, chỉ còn sơ đồ khối lớn; slide 3 bỏ bảng Bảng 1.1, thêm dòng hệ quả. Sửa kế hoạch slide 2, 3 (Trên slide, lời nói bỏ đoạn ba hướng nghiên cứu), sinh lại pptx, pdf, loinoi.md phần 00. Thêm vào QuyTac_PPT: chỉ hình của Tân, không tổng quan, không lặp giữa các phần. Trả lời lặp: slide 4 (ý tưởng) với slide 14 (chi tiết MapPID), slide 5 (mục tiêu 10 %) với slide 17/20 (chỉ tiêu) có chồng; đề xuất 00 chỉ nêu ý, phần sau mới chi tiết.
+
+### Lượt 15 (18/12/2026, cloud, CompanyMachine)
+Tân bảo ảnh cột lái vẫn ổn, thêm lại; hình quá to, quá nhiều slide, cô đọng lại, ít slide cũng được. Gộp phần 00 từ 5 xuống 3 slide: slide 2 = ảnh Hình 1.1 (cỡ vừa) + sơ đồ bản đồ nhỏ + chuỗi trợ lực thừa + T_s = T_r − T_a; slide 3 = sơ đồ MapPID + ba ý + mục tiêu |ε_w| ≤ 10 % (bỏ ba sơ đồ mini và trục ngưỡng Deborne). Sửa build_v3.py (slide01-03), kế hoạch (bảng phần A 1–2, B 3; ghi chú các phần sau sẽ đánh số lại khi dựng), QuyTac_PPT (ngoại lệ ảnh 1.1, quy tắc cô đọng). Sinh lại pptx, pdf, loinoi.md.
