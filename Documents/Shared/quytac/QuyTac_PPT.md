@@ -10,6 +10,7 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng),
   - `NN_<tên>_loinoi.md` (script tập nói, lời nói từng slide).
 - Đã có: `00_DatVanDe_DeXuat/` (slide 1-3), `01_MoHinh/` (slide 4-7), `02_BoDieuKhien/` (slide 8-11). Số slide nối tiếp giữa các phần; kế hoạch `KeHoach_ThuyetTrinh_BaoVe.md` được đánh số lại cho phần nào vừa dựng. Phần chưa dựng giữ số cũ trong kế hoạch.
+- **Thử nghiệm:** mọi thứ thử (slide thử, so sánh kiểu chữ, kiểu công thức, bố cục, phương án chưa chốt) đặt trong `Documents/Thesis/viet/thuyet_trinh/test/` (pptx và pdf xem thử; mã dựng ở `tools/ppt_baove/test_*.py`). KHÔNG đặt thử nghiệm vào thư mục các phần `NN_<tên>/`. Chốt phương án rồi mới sửa mã chính, dựng lại các phần, và ghi lý do vào mục 10.
 - `tt/` chỉ chứa 15 phương án theme (`Theme_15_phuong_an.pptx`). Mã dựng ở `tools/ppt_baove/` (`build_v3.py`, `make_themes.py`). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md` và hai thư mục này.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx` và pdf xem trước, `BaoVe_LuanVan_v3.pptx` (đợt 1 cũ), `build.js`, `eqs.py`.
 
@@ -28,6 +29,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 3. Nội dung
 
+- **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong luận văn thuyết minh** (Tân, 18/12): chữ nào luận văn gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ; chọn tên theo đề mục luận văn).
 - Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; luận văn giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
 - Tám phần, thanh tiến trình ở chân slide báo đang ở phần nào: Vấn đề, Đề xuất, Mô hình, Bộ điều khiển, Hiệu chỉnh, Đánh giá, Chạy thêm, Kết luận.
 - **Mọi con số phải có trong luận văn đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong luận văn đã nộp (ví dụ hình F_y, T_r theo góc trượt).
@@ -83,3 +85,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 18/12/2026: lập file (gộp từ kế hoạch bản 3 mục 1, nhật ký PPT Lượt 6-10); font Arial → Calibri, theme 03.
 - 18/12/2026: thư mục theo phần `NN_<tên>/` (pptx + pdf + loinoi.md); chỉ dùng hình của Tân (ngoại lệ ảnh Hình 1.1); không đưa tổng quan nghiên cứu; cô đọng, không lặp; công thức là chữ có chỉ số dưới thật, bỏ Equation gốc; soát PDF bằng ảnh.
 - 18/12/2026: viết lại gọn file; thêm quy trình làm một phần, quy tắc bố cục, chế độ CompanyMachine, quy tắc ký hiệu (không chấm trên chữ, khoảng trắng quanh toán tử), thêm phần 02 (slide 8-11).
+- 18/12/2026 (Tân): mọi thử nghiệm đặt trong `thuyet_trinh/test/` (mục 1); tên phần/slide dùng đúng chữ trong luận văn thuyết minh. Thử chỉ số dưới: `test/test_chiso_duoi.pptx`.
