@@ -2,6 +2,7 @@
 import copy
 import os
 import re
+import mathtext
 import sys
 
 from lxml import etree
@@ -95,7 +96,7 @@ def style_run(run, size, color, bold=False, italic=False):
 
 
 def text(s, x, y, w, h, lines, size=18, color=INK, bold=False, italic=False, align=L,
-         anchor=MSO_ANCHOR.TOP, spacing=1.1):
+         anchor=MSO_ANCHOR.TOP, spacing=1.1, math=False):
     """lines: str, or list of paragraphs; a paragraph is str or [(text, color, bold), ...]."""
     shp = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = shp.text_frame
@@ -108,14 +109,7 @@ def text(s, x, y, w, h, lines, size=18, color=INK, bold=False, italic=False, ali
         for seg in (para if isinstance(para, list) else [(para, color, bold)]):
             # "T_{r}" is written as a real subscript run: Unicode subscript letters are
             # missing from Calibri, so they would fall back to another font.
-            for k, piece in enumerate(re.split(r"_\{(.*?)\}", seg[0])):
-                if not piece:
-                    continue
-                run = p.add_run()
-                run.text = piece
-                style_run(run, size, seg[1], seg[2], italic)
-                if k % 2:
-                    run._r.get_or_add_rPr().set("baseline", "-25000")
+            mathtext.add_runs(p, seg[0], size, seg[1], seg[2], italic, style_run, math)
     return shp
 
 
@@ -181,7 +175,7 @@ def equation(s, x, y, w, h, items, plain, size=24, color=INK, align="centerGroup
     up as T_r with underscores in his PowerPoint, so formulas are plain text with baseline
     subscripts, identical everywhere). `plain` is kept for old callers and not used."""
     return text(s, x, y, w, h, _math_text(items), size=size, color=color,
-                align=C if align == "centerGroup" else L, anchor=MSO_ANCHOR.MIDDLE)
+                align=C if align == "centerGroup" else L, anchor=MSO_ANCHOR.MIDDLE, math=True)
 
 
 # ---------------------------------------------------------------- page parts

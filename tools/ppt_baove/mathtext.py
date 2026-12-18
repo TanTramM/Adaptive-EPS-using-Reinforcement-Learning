@@ -1,0 +1,61 @@
+"""Công thức dạng chữ (Tân chốt kiểu 4, 18/12): chữ cái chính nghiêng, chỉ số đứng và to hơn
+chỗ PowerPoint tự thu. Viết T_{a,cal}, x^{2}. Dùng chung cho build_v3.py và part_0N.py."""
+import re
+
+SUB_SCALE = 1.15          # PowerPoint tự thu chỉ số còn ~2/3; nhân 1.15 để chỉ số ~0.77 cỡ chữ chính
+LETTER = "A-Za-zÀ-ỹα-ωΑ-Ω"
+_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])" % (LETTER, LETTER))
+_KEEP = ("N·m", "km/h")    # đơn vị: giữ đứng
+
+
+def _italic_pieces(s, math):
+    """Tách s thành [(chuỗi, nghiêng?)]. math=True: chữ cái đứng riêng cũng nghiêng."""
+    if not math or not s:
+        return [(s, False)] if s else []
+    out, pos = [], 0
+    protected = [(m.start(), m.end()) for k in _KEEP for m in re.finditer(re.escape(k), s)]
+    for m in _SINGLE.finditer(s):
+        if any(a <= m.start() < b for a, b in protected):
+            continue
+        if m.start() > pos:
+            out.append((s[pos:m.start()], False))
+        out.append((m.group(1), True))
+        pos = m.end()
+    if pos < len(s):
+        out.append((s[pos:], False))
+    return out
+
+
+def add_runs(p, s, size, color, bold, italic, style_run, math=False):
+    """Thêm các run vào đoạn p. Chữ ngay trước _{..} / ^{..} (một chữ cái) được nghiêng."""
+    parts = re.split(r"([_^])\{(.*?)\}", s)
+    for k in range(0, len(parts), 3):
+        pre = parts[k]
+        has_script = k + 2 < len(parts)
+        base = ""
+        if has_script:
+            m = re.search(r"([%s]+)$" % LETTER, pre)
+            if m:
+                base, pre = m.group(1), pre[:m.start()]
+        for text, it in _italic_pieces(pre, math):
+            _run(p, text, size, color, bold, italic or it, style_run)
+        if base:
+            if len(base) == 1:
+                _run(p, base, size, color, bold, True, style_run)
+            elif len(base) == 2 and base[0] == "d":      # dθ, dt: d đứng, chữ sau nghiêng khi là biến
+                _run(p, "d", size, color, bold, italic, style_run)
+                _run(p, base[1], size, color, bold, True if base[1] != "t" else italic, style_run)
+            else:                                        # RMS, mean, max...: đứng
+                _run(p, base, size, color, bold, italic, style_run)
+        if has_script:
+            r = _run(p, parts[k + 2], size * SUB_SCALE, color, bold, italic, style_run)
+            r._r.get_or_add_rPr().set("baseline", "-25000" if parts[k + 1] == "_" else "30000")
+
+
+def _run(p, text, size, color, bold, italic, style_run):
+    if not text:
+        return None
+    r = p.add_run()
+    r.text = text
+    style_run(r, size, color, bold, italic)
+    return r

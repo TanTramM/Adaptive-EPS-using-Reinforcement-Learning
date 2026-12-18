@@ -57,6 +57,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 - **Font: Calibri cho mọi chữ** (đặt cả latin, ea, cs, sym và ngôn ngữ vi-VN). Không dùng Georgia, Trebuchet MS (thiếu 92/148 chữ Việt có dấu). Đổi font phải kiểm bảng ký tự (cmap, fontTools) đủ 148 chữ Việt có dấu TRƯỚC.
 - **Công thức là chữ thường có chỉ số dưới thật, KHÔNG dùng Equation gốc/OMML** (trên máy Tân Equation hiện `T_r` có gạch dưới) và KHÔNG dùng công thức dạng ảnh. Trong mã viết `T_{r}`: hàm `text()` đổi thành chỉ số dưới thật (baseline); hàm `equation()` ghép từ các phần tử `mrun`, `msub`, `mfrac`. Phân số viết một dòng `a / (b)`.
 - KHÔNG dùng ký tự chỉ số Unicode (ᵣ, ₛ, ₀...) vì Calibri thiếu, PowerPoint lấy font khác bù. KHÔNG dùng dấu chấm/hai chấm kết hợp trên chữ (θ̈, θ̇): hiển thị lệch; viết đạo hàm là `dθ_{2}/dt`, `d²θ_{2}/dt²`.
+- **Kiểu công thức (Tân chốt 18/12, kiểu 4 trong `test/test_chiso_duoi.pptx`):** chữ cái biến nghiêng (T, μ, v, a...), chỉ số đứng, cỡ chỉ số bằng 1.15 lần cỡ do PowerPoint tự thu (≈ 0.77 cỡ chữ chính, để cùng đậm nhạt với chữ chính); tên hàm và viết tắt nhiều chữ (tanh, sgn, RMS, max) đứng; đơn vị đứng. Mã nằm trong `tools/ppt_baove/mathtext.py`, mọi phần dùng chung.
 - Công thức có khoảng trắng quanh `=`, `+`, `−`, `≤` và quanh dấu nhân `·` giữa các đại lượng (`C_{col} · dθ_{2}/dt`), không để dính chữ (`tanα`, `nstFyf`).
 - Cỡ chữ công thức cùng một slide nên bằng nhau (khoảng 18-22), công thức dài thì giảm cỡ để vừa MỘT dòng.
 
@@ -86,3 +87,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 18/12/2026: thư mục theo phần `NN_<tên>/` (pptx + pdf + loinoi.md); chỉ dùng hình của Tân (ngoại lệ ảnh Hình 1.1); không đưa tổng quan nghiên cứu; cô đọng, không lặp; công thức là chữ có chỉ số dưới thật, bỏ Equation gốc; soát PDF bằng ảnh.
 - 18/12/2026: viết lại gọn file; thêm quy trình làm một phần, quy tắc bố cục, chế độ CompanyMachine, quy tắc ký hiệu (không chấm trên chữ, khoảng trắng quanh toán tử), thêm phần 02 (slide 8-11).
 - 18/12/2026 (Tân): mọi thử nghiệm đặt trong `thuyet_trinh/test/` (mục 1); tên phần/slide dùng đúng chữ trong luận văn thuyết minh. Thử chỉ số dưới: `test/test_chiso_duoi.pptx`.
+- 18/12/2026 (Tân): chốt kiểu công thức 4 (chữ nghiêng, chỉ số đứng to hơn); dựng lại cả 7 phần bằng `mathtext.py`.
