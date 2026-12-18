@@ -6,7 +6,7 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 
 - Slide bảo vệ luận văn bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút, 29 slide (23 phút) + slide dự phòng.
 - Thư mục: kế hoạch và file pptx ở `Documents/Thesis/viet/thuyet_trinh/`, mã dựng ở `tools/ppt_baove/`. Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md` và hai thư mục này.
-- **Kế hoạch trước, slide sau:** `KeHoach_ThuyetTrinh_BaoVe.md` là nguồn duy nhất của nội dung. Mỗi slide có hai phần: "Trên slide" (chữ, hình hiện trên màn hình) và "Lời lẽ nói" (đưa vào Notes). Notes đọc thẳng từ file kế hoạch, KHÔNG gõ lại trong mã.
+- **Kế hoạch trước, slide sau:** `KeHoach_ThuyetTrinh_BaoVe.md` là nguồn duy nhất của nội dung. Mỗi slide có hai phần: "Trên slide" (chữ, hình hiện trên màn hình) và "Lời nói" (đưa vào Notes). Notes đọc thẳng từ file kế hoạch, KHÔNG gõ lại trong mã.
 - **Dựng theo đợt, duyệt rồi mới làm tiếp (người dùng chốt 18/12):** 6 đợt theo thứ tự vấn đề -> giải pháp -> mô hình -> thuật toán -> hiệu chỉnh -> đánh giá -> chạy thêm. Xong một đợt thì gửi PDF xuất từ PowerPoint, người dùng duyệt rồi mới dựng đợt sau.
 - Mỗi đợt thêm hàm `slideNN` vào `build_v3.py`; sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py` (bản 2 bị chê lỗi font và trông như AI).
