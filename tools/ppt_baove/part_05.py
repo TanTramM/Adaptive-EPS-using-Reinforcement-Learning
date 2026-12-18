@@ -1,4 +1,4 @@
-# Build part 05 (Chạy thêm, slides 20-22) of the defence deck. Helpers copied from build_v3.py so parallel threads do not collide. Usage: python part_05.py [out.pptx]
+# Build part 05 (Thử nghiệm, slides 20-22) of the defence deck. Helpers copied from build_v3.py so parallel threads do not collide. Usage: python part_05.py [out.pptx]
 import copy
 import os
 import re
@@ -23,7 +23,7 @@ MAP, PID, MAPPID = "0072BD", "D95319", "77AC30"
 FONT = "Calibri"
 L, C, R = PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.RIGHT
 SECTIONS = ["Vấn đề", "Đề xuất", "Mô hình", "Bộ điều khiển", "Hiệu chỉnh", "Đánh giá",
-            "Chạy thêm", "Kết luận"]
+            "Thử nghiệm", "Kết luận"]
 
 NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
@@ -217,8 +217,8 @@ def summing(s, cx, cy, r=0.2):
 
 # ---------------------------------------------------------------- notes (single source for Notes and _loinoi.md)
 NOTES = {
-    20: ("Chạy thêm để tìm nguyên nhân (1 phút)",
-         "Ngoài các kịch bản chính, em chạy thêm một số phép thử để kiểm nguyên nhân, không dùng để chọn tham số. "
+    20: ("Nguyên nhân chênh lệch giữa các bộ (1 phút)",
+         "Ngoài các kịch bản chính, em làm thêm một số phép thử để kiểm nguyên nhân, không dùng để chọn tham số. "
          "Thứ nhất, khoảng một nửa sai số của Map ở STEADY và WEAVE là do ma sát khô của cột lái mà khâu tích phân tự bù. "
          "Cột xanh là tỉ số sai số của Map so với MapPID: 4.24, 3.51 và 6.54 lần. Bỏ ma sát khô ở cả ba bộ thì còn 3.46, 2.32 và 3.38 lần. "
          "MapPID vẫn tốt hơn Map nhiều lần, nhưng em nói thẳng là một phần lợi thế không đến từ hệ số bám. "
@@ -247,7 +247,7 @@ NOTES = {
 # ---------------------------------------------------------------- slides
 def slide20(prs):
     s = new_slide(prs)
-    header(s, "Chạy thêm để tìm nguyên nhân", 6, 20)
+    header(s, "Nguyên nhân chênh lệch giữa các bộ", 6, 20)
     # left: grouped bars, E_RMS(Map) / E_RMS(MapPID), drawn with shapes from the text of section 4.7
     text(s, 0.7, 1.45, 5.9, 0.6,
          ["Sai số của Map do μ hay do ma sát khô?", "E_{RMS} của Map chia E_{RMS} của MapPID (lần)"],
@@ -374,7 +374,7 @@ def slide22(prs):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TALK, "05_ChayThem", "05_ChayThem.pptx")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TALK, "05_ThuNghiem", "05_ThuNghiem.pptx")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -382,10 +382,10 @@ def main():
         s = make(prs)
         s.notes_slide.notes_text_frame.text = NOTES[number][1]
     prs.save(out)
-    md = os.path.join(os.path.dirname(out), "05_ChayThem_loinoi.md")
+    md = os.path.join(os.path.dirname(out), "05_ThuNghiem_loinoi.md")
     with open(md, "w", encoding="utf-8") as f:
-        f.write("# 05 Chạy thêm: lời nói (script thuyết trình)\n\n"
-                "File slide: `05_ChayThem.pptx` (slide 20-22, khoảng 2 phút 40 giây, không có slide bìa). "
+        f.write("# 05 Thử nghiệm: lời nói (script thuyết trình)\n\n"
+                "File slide: `05_ThuNghiem.pptx` (slide 20-22, khoảng 2 phút 40 giây, không có slide bìa). "
                 "Nối tiếp phần 04 (slide 16-19), sau phần này là kết luận. "
                 "Lời nói cũng nằm trong Notes. Tập nói: giữ đúng con số, đổi câu chữ theo cách nói của mình.\n")
         for number in (20, 21, 22):

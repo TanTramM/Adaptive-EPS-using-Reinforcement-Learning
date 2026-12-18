@@ -24,7 +24,7 @@ MAP, PID, MAPPID = "0072BD", "D95319", "77AC30"
 FONT = "Calibri"
 L, C, R = PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.RIGHT
 SECTIONS = ["Vấn đề", "Đề xuất", "Mô hình", "Bộ điều khiển", "Hiệu chỉnh", "Đánh giá",
-            "Chạy thêm", "Kết luận"]
+            "Thử nghiệm", "Kết luận"]
 
 NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"

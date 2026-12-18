@@ -38,7 +38,7 @@ Mạch nói một câu: *bản đồ trợ lực không biết mặt đường n
 | D | Ba bộ điều khiển | 8–11 | 4.0 phút |
 | E | Chọn tham số (hiệu chỉnh) | 15–19 | 4.5 phút |
 | F | Đánh giá và kết quả | 20–24 | 4.0 phút |
-| G | Các phần chạy thêm | 25–27 | 2.0 phút |
+| G | Thử nghiệm | 25–27 | 2.0 phút |
 | H | Kết luận | 28–29 | 1.0 phút |
 | | **Tổng** | **29 slide** | **23 phút** |
 
@@ -103,7 +103,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 - Phải, ba công thức đánh số 1-2-3 theo đường đi của μ: đỉnh lực ngang `D = μF_z` (2.9); vệt lốp (3.2) `t_p = max(0, t₀ − t₀C_αf|tan α_f| / (3μF_zf))`; mô-men phản lực (3.3)-(3.4) `T_r = (e_c + t_p)F_yf / n_st`.
 - Dưới: ví dụ "60 km/h, 0.3 g: μ 0.8 → 0.35 ⇒ T_r 7.64 → 6.59 N·m (−13.7 %)" (mục 3.3.4); một dòng nhỏ: t₀ = 0.025 m và phần cơ khí 0.023 m do luận văn chọn.
 
-**Lời nói:** "Đây là chỗ hệ số bám đi lên tay lái, qua hai đường. Thứ nhất, lực ngang của lốp có đỉnh bằng μ nhân tải, nên đường trơn thì lốp chỉ tạo được ít lực ngang hơn. Thứ hai, lực ngang không đặt đúng tâm bánh mà lệch về phía sau một đoạn gọi là vệt lốp. Khi lốp trượt nhiều, vệt lốp co ngắn lại, và μ nằm ở mẫu số nên đường càng trơn thì vệt lốp co càng nhanh. Mô-men phản lực bằng lực ngang nhân cánh tay đòn, gồm phần cơ khí e_c và vệt lốp, chia cho tỉ số truyền lái. Ví dụ ở 60 km/h, 0.3 g, khi hệ số bám giảm từ 0.8 xuống 0.35 thì mô-men phản lực giảm từ 7.64 xuống 6.59 N·m, tức 13.7 %. Hai kích thước t₀ và e_c do em chọn vì không có số đo của một xe cụ thể, nên ở cuối em có chạy thêm phép thử độ nhạy theo hai đại lượng này."
+**Lời nói:** "Đây là chỗ hệ số bám đi lên tay lái, qua hai đường. Thứ nhất, lực ngang của lốp có đỉnh bằng μ nhân tải, nên đường trơn thì lốp chỉ tạo được ít lực ngang hơn. Thứ hai, lực ngang không đặt đúng tâm bánh mà lệch về phía sau một đoạn gọi là vệt lốp. Khi lốp trượt nhiều, vệt lốp co ngắn lại, và μ nằm ở mẫu số nên đường càng trơn thì vệt lốp co càng nhanh. Mô-men phản lực bằng lực ngang nhân cánh tay đòn, gồm phần cơ khí e_c và vệt lốp, chia cho tỉ số truyền lái. Ví dụ ở 60 km/h, 0.3 g, khi hệ số bám giảm từ 0.8 xuống 0.35 thì mô-men phản lực giảm từ 7.64 xuống 6.59 N·m, tức 13.7 %. Hai kích thước t₀ và e_c do em chọn vì không có số đo của một xe cụ thể, nên ở phần Thử nghiệm em có phép thử độ nhạy theo hai đại lượng này."
 
 #### Slide 7. Mô-men lái mục tiêu và giới hạn trợ lực (50 giây)
 **Trên slide:**
@@ -261,9 +261,9 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 **Lời nói:** "Tổng hợp lại, MapPID giảm sai số bám của Map 4.24 lần ở STEADY, 3.51 lần ở SLIP và 6.54 lần ở WEAVE, đổi lại độ ồn tăng từ khoảng 0.2 lên 0.5 đến 0.76 N·m. So với PID đứng riêng, MapPID êm hơn ở cả ba kịch bản. Về sai số bám thì ngang nhau ở STEADY, tốt hơn 4.6 % ở SLIP và kém 10.9 % ở WEAVE. Em không kết luận MapPID tốt hơn PID một cách chung chung. Ưu điểm thực tế của MapPID là giữ được bản đồ đã chỉnh sẵn và chỉ thêm bốn tham số."
 
-### PHẦN G. CÁC PHẦN CHẠY THÊM
+### PHẦN G. THỬ NGHIỆM
 
-#### Slide 25. Chạy thêm để tìm nguyên nhân (1 phút)
+#### Slide 25. Nguyên nhân chênh lệch giữa các bộ (1 phút)
 **Trên slide:** một bảng ba cột, mỗi dòng một câu hỏi:
 
 | Câu hỏi | Phép chạy thêm | Kết quả |

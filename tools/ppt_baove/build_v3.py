@@ -23,7 +23,7 @@ MAP, PID, MAPPID = "0072BD", "D95319", "77AC30"
 FONT = "Calibri"
 L, C, R = PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.RIGHT
 SECTIONS = ["Vấn đề", "Đề xuất", "Mô hình", "Bộ điều khiển", "Hiệu chỉnh", "Đánh giá",
-            "Chạy thêm", "Kết luận"]
+            "Thử nghiệm", "Kết luận"]
 
 NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
@@ -417,7 +417,7 @@ def slide06(prs):
          [[("Ví dụ 60 km/h, 0.3 g:  ", GREY, False), ("μ 0.8 → 0.35  ⇒  T_{r} 7.64 → 6.59 N·m (−13.7 %)", INK, True)]],
          size=18)
     text(s, 0.7, 6.2, 11.9, 0.3,
-         "Vệt lốp t_{0} = 0.025 m và phần cơ khí của cánh tay đòn 0.023 m do luận văn chọn; độ nhạy theo hai đại lượng này ở phần Chạy thêm.",
+         "Vệt lốp t_{0} = 0.025 m và phần cơ khí của cánh tay đòn 0.023 m do luận văn chọn; độ nhạy theo hai đại lượng này ở phần Thử nghiệm.",
          size=13, color=GREY)
     return s
 

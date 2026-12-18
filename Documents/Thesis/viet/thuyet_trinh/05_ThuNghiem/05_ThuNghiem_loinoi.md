@@ -1,10 +1,10 @@
-# 05 Chạy thêm: lời nói (script thuyết trình)
+# 05 Thử nghiệm: lời nói (script thuyết trình)
 
-File slide: `05_ChayThem.pptx` (slide 20-22, khoảng 2 phút 40 giây, không có slide bìa). Nối tiếp phần 04 (slide 16-19), sau phần này là kết luận. Lời nói cũng nằm trong Notes. Tập nói: giữ đúng con số, đổi câu chữ theo cách nói của mình.
+File slide: `05_ThuNghiem.pptx` (slide 20-22, khoảng 2 phút 40 giây, không có slide bìa). Nối tiếp phần 04 (slide 16-19), sau phần này là kết luận. Lời nói cũng nằm trong Notes. Tập nói: giữ đúng con số, đổi câu chữ theo cách nói của mình.
 
-## Slide 20. Chạy thêm để tìm nguyên nhân (1 phút)
+## Slide 20. Nguyên nhân chênh lệch giữa các bộ (1 phút)
 
-"Ngoài các kịch bản chính, em chạy thêm một số phép thử để kiểm nguyên nhân, không dùng để chọn tham số. Thứ nhất, khoảng một nửa sai số của Map ở STEADY và WEAVE là do ma sát khô của cột lái mà khâu tích phân tự bù. Cột xanh là tỉ số sai số của Map so với MapPID: 4.24, 3.51 và 6.54 lần. Bỏ ma sát khô ở cả ba bộ thì còn 3.46, 2.32 và 3.38 lần. MapPID vẫn tốt hơn Map nhiều lần, nhưng em nói thẳng là một phần lợi thế không đến từ hệ số bám. Thứ hai, khi tắt nhánh bản đồ thì MapPID ở WEAVE vẫn kém PID 13.0 %, nên khoảng kém là do độ lợi nhánh PID nhỏ hơn, 2.08 so với 2.90. Thứ ba, lợi thế 4.6 % ở SLIP gắn với các đoạn lệnh chạm giới hạn trợ lực; nâng giới hạn lên 40 N·m thì hai bộ ngang nhau. Cuối cùng, cho lệnh trễ tới 10 ms trong mô phỏng thì cả ba vẫn ổn định."
+"Ngoài các kịch bản chính, em làm thêm một số phép thử để kiểm nguyên nhân, không dùng để chọn tham số. Thứ nhất, khoảng một nửa sai số của Map ở STEADY và WEAVE là do ma sát khô của cột lái mà khâu tích phân tự bù. Cột xanh là tỉ số sai số của Map so với MapPID: 4.24, 3.51 và 6.54 lần. Bỏ ma sát khô ở cả ba bộ thì còn 3.46, 2.32 và 3.38 lần. MapPID vẫn tốt hơn Map nhiều lần, nhưng em nói thẳng là một phần lợi thế không đến từ hệ số bám. Thứ hai, khi tắt nhánh bản đồ thì MapPID ở WEAVE vẫn kém PID 13.0 %, nên khoảng kém là do độ lợi nhánh PID nhỏ hơn, 2.08 so với 2.90. Thứ ba, lợi thế 4.6 % ở SLIP gắn với các đoạn lệnh chạm giới hạn trợ lực; nâng giới hạn lên 40 N·m thì hai bộ ngang nhau. Cuối cùng, cho lệnh trễ tới 10 ms trong mô phỏng thì cả ba vẫn ổn định."
 
 ## Slide 21. Độ nhạy theo cánh tay đòn của lốp (40 giây)
 
