@@ -50,6 +50,7 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 
 - Mã Python (`python-pptx`, lxml), chạy `python tools/ppt_baove/build_v3.py <phần> [out.pptx]` (phần = 00, 01..., bảng `PARTS` trong mã; mặc định ghi vào `thuyet_trinh/NN_<tên>/NN_<tên>.pptx`) trên PC (PowerPoint có sẵn). Cloud không có PowerPoint nên chỉ viết mã, không soát hình.
 - **Soát bằng chính PowerPoint** (xuất PDF/ảnh qua PowerPoint), KHÔNG dùng LibreOffice để soát chính thức (LibreOffice làm vỡ công thức); cloud không có PowerPoint nên chỉ dùng LibreOffice sinh PDF xem thử bố cục. Lỗi thường gặp đã sửa: chữ xuống dòng sai, khung đè nút cộng, ký hiệu a_y.
+- **Soát PDF bằng ẢNH, không bằng trích chữ (Tân chốt 18/12):** sau khi sinh PDF, xuất từng trang ra PNG (khoảng 110 dpi) và nhìn từng trang: công thức có chỉ số dưới đúng không, chữ có tràn hay xuống dòng ngoài ý muốn không, hình có lệch, chồng chữ không. PDF phải giống slide; chỉ nhìn văn bản trích ra là chưa đủ. Mỗi lần sửa mã thì soát lại các trang bị ảnh hưởng.
 - Khi xuất ảnh bằng PowerShell: không gọi `$app.Quit()` nếu người dùng đang mở file.
 - Mỗi lần xong đợt: ghi mục "Lượt N" vào `historychat_ppt.md`, cập nhật TRẠNG THÁI HIỆN TẠI, rồi commit (chế độ CompanyMachine thì push nhánh `release/company-machine`).
 
@@ -74,3 +75,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 - 18/12/2026: cho dùng lại ảnh Hình 1.1; thêm quy tắc cô đọng, ít slide; phần 00 còn 3 slide.
 - 18/12/2026: thêm phần 01 (slide 4-7), mã dựng theo phần, quy tắc chỉ số dưới và không nhắc lại công thức.
 - 18/12/2026: bỏ Equation gốc, công thức là chữ có chỉ số dưới thật.
+- 18/12/2026: thêm quy tắc soát PDF bằng ảnh.

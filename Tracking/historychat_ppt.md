@@ -55,3 +55,6 @@ Tân bảo làm tiếp phần 01 chỉn chu, thứ tự hợp lý, không gây n
 
 ### Lượt 17 (18/12/2026, cloud, CompanyMachine)
 Tân báo công thức vẫn hiện T_r có gạch dưới, muốn T với r là chỉ số dưới thật. Nguyên nhân: Equation gốc (OMML) hiện bản dự phòng chữ thô trên máy Tân. Đổi `equation()` trong build_v3.py thành chữ thường có chỉ số dưới thật (baseline), thêm khoảng trắng quanh = + − ≤, phân số viết một dòng. Dựng lại phần 00 và 01 (pptx, pdf). Cập nhật QuyTac_PPT (bỏ Equation gốc).
+
+### Lượt 18 (18/12/2026, cloud, CompanyMachine)
+Tân bảo tự kiểm tra lại trong PDF, bằng hình ảnh chứ không trích chữ. Xuất 7 trang (phần 00, 01) ra PNG 110 dpi và xem từng trang. Lỗi tìm thấy và sửa: PT (3.1) slide 5 viết chấm trên θ làm lệch (đổi thành d²θ₂/dt², dθ₂/dt, cỡ 18 để một dòng); công thức slide 6, 7 thiếu khoảng trắng (thêm ' · '), t_p xuống dòng (cỡ 16). Còn lại đạt: chỉ số dưới đúng ở mọi slide, không tràn chữ. PDF sinh bằng LibreOffice (Carlito thay Calibri, cùng độ rộng chữ) nên khớp pptx về bố cục; chưa so với PowerPoint thật. Thêm quy tắc soát bằng ảnh vào QuyTac_PPT.

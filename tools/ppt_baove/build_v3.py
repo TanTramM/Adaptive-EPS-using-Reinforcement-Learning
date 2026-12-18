@@ -362,19 +362,19 @@ def slide05(prs):
     x0 = 6.0
     text(s, x0, 1.55, 6.6, 0.35, "Cân bằng mô-men trên trục lái dưới (3.1)", size=16, color=GREY)
     equation(s, x0, 1.95, 6.6, 0.7,
-             [msub("J", "col", True), msub("θ\u0308", "2"), mrun("=", True),
+             [msub("J", "col", True), mrun(" · d²θ"), msub("", "2"), mrun("/dt²"), mrun("=", True),
               msub("T", "s"), mrun("+", True), msub("T", "a"), mrun("−", True), msub("T", "r"),
-              mrun("−", True), msub("C", "col", True), msub("θ\u0307", "2"),
-              mrun("−", True), msub("T", "f"), mrun("tanh", True), mrun("(", True), mrun("c"),
-              msub("θ\u0307", "2"), mrun(")", True)],
-             "J_col θ̈2 = T_s + T_a − T_r − C_col θ̇2 − T_f tanh(c θ̇2)", size=22, color=NAVY,
+              mrun("−", True), msub("C", "col", True), mrun(" · dθ"), msub("", "2"),
+              mrun("/dt"), mrun("−", True), msub("T", "f"), mrun(" · tanh(c · dθ", True),
+              msub("", "2"), mrun("/dt)", True)],
+             "J_col θ̈2 = T_s + T_a − T_r − C_col θ̇2 − T_f tanh(c θ̇2)", size=18, color=NAVY,
              align="left")
     text(s, x0, 2.95, 6.6, 0.35, "Mô-men thanh xoắn, đại lượng bộ điều khiển đo (2.2)", size=16,
          color=GREY)
     equation(s, x0, 3.35, 6.6, 0.6,
              [msub("T", "s"), mrun("=", True), mrun("K"), mrun("(", True), msub("θ", "1"),
               mrun("−", True), msub("θ", "2"), mrun(")", True)],
-             "T_s = K(θ1 − θ2)", size=22, color=NAVY, align="left")
+             "T_s = K(θ1 − θ2)", size=18, color=NAVY, align="left")
     line(s, x0, 4.3, 12.65, 4.3, color=PALE, width=1)
     rows = [("K = 143.24 N·m/rad, ma sát khô 2 N·m", "thông số nhận dạng trên xe thật [2]"),
             ("Chu kỳ riêng 0.174 s, tỉ số cản 0.17", "cột lái dễ dao động: bản đồ cần khâu bù"),
@@ -397,25 +397,25 @@ def slide06(prs):
     x0 = 7.75
     text(s, x0, 1.5, 5.0, 0.3, "1. Đỉnh lực ngang tỉ lệ với μ (2.9)", size=15, color=GREY)
     equation(s, x0, 1.82, 5.0, 0.55,
-             [mrun("D"), mrun("=", True), mrun("μ"), msub("F", "z")], "D = μ F_z", size=22,
+             [mrun("D"), mrun("=", True), mrun("μ · "), msub("F", "z")], "D = μ F_z", size=22,
              color=NAVY, align="left")
     text(s, x0, 2.55, 5.0, 0.3, "2. Vệt lốp co ngắn khi trượt, μ ở mẫu số (3.2)", size=15,
          color=GREY)
     equation(s, x0, 2.85, 5.0, 0.95,
              [msub("t", "p"), mrun("=", True), mrun("max", True), mrun("(0, ", True),
               msub("t", "0"), mrun("−", True),
-              mfrac([msub("t", "0"), msub("C", "αf"), mrun("|tan", True), msub("α", "f"),
+              mfrac([msub("t", "0"), mrun(" · "), msub("C", "αf"), mrun(" · |tan ", True), msub("α", "f"),
                      mrun("|", True)],
-                    [mrun("3", True), mrun("μ"), msub("F", "zf")]),
+                    [mrun("3 · μ · ", True), msub("F", "zf")]),
               mrun(")", True)],
-             "t_p = max(0, t_0 − t_0 C_αf |tan α_f| / (3 μ F_zf))", size=20, color=NAVY,
+             "t_p = max(0, t_0 − t_0 C_αf |tan α_f| / (3 μ F_zf))", size=16, color=NAVY,
              align="left")
     text(s, x0, 3.95, 5.0, 0.3, "3. Mô-men phản lực về trục lái (3.3), (3.4)", size=15,
          color=GREY)
     equation(s, x0, 4.25, 5.0, 0.85,
              [msub("T", "r"), mrun("=", True),
               mfrac([msub("e", "c"), mrun("+", True), msub("t", "p")], [msub("n", "st", True)]),
-              msub("F", "yf")],
+              mrun(" · "), msub("F", "yf")],
              "T_r = (e_c + t_p) / n_st · F_yf", size=22, color=NAVY, align="left")
 
     line(s, 0.7, 5.6, 12.65, 5.6, color=PALE, width=1)
@@ -458,7 +458,7 @@ def slide07(prs):
     text(s, x0, 1.5, 5.7, 0.3, "Mô-men lái mục tiêu (3.11)", size=15, color=GREY)
     equation(s, x0, 1.82, 5.7, 0.6,
              [msub("T", "ref", True), mrun("=", True), mrun("sgn", True), mrun("(", True),
-              msub("a", "y"), mrun(")", True), mrun("T\u0302"), mrun("(", True), mrun("v"),
+              msub("a", "y"), mrun(")", True), mrun(" · T\u0302"), mrun("(", True), mrun("v"),
               mrun(", |", True), msub("a", "y"), mrun("|)", True)],
              "T_ref = sgn(a_y) T̂(v, |a_y|)", size=22, color=NAVY, align="left")
     text(s, x0, 2.65, 5.7, 0.3, "Giới hạn trợ lực (3.17)", size=15, color=GREY)
