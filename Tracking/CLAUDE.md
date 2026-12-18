@@ -9,6 +9,16 @@ tượng trợ lực thừa (over-assist) khi hệ số bám mu thay đổi, dù
 Toàn bộ giao tiếp, tài liệu, code comment (nếu có) đều bằng **tiếng Việt**,
 trừ tên biến/ký hiệu kỹ thuật giữ nguyên tiếng Anh/công thức gốc.
 
+## CHẾ ĐỘ CompanyMachine (người dùng chốt 2026-12-18)
+
+Máy công ty của người dùng KHÔNG chạy được code local, chỉ `git pull` repo và xem file. Khi người dùng nói đang ở chế độ **CompanyMachine** (hoặc "máy cty", "CompanyMachine"), mọi khung/phiên làm như sau, và việc này thay cho quy tắc "chỉ commit/push khi được bảo" trong chế độ này:
+
+- **Cuối MỖI lượt làm xong việc: commit và push thẳng lên `main`** để người dùng pull về xem; không hỏi lại. Chỉ commit các file mình đã đổi (không `git add -A`), kèm mục "Lượt N" trong nhật ký khung của mình (ghi nhật ký TRƯỚC khi commit).
+- Phiên chạy ở cloud (không có MATLAB/Word) thì dùng `git` trực tiếp, tag `[cloud]` đầu thông điệp commit; không chạy `tools/update_repo_history.py` trên bản clone nông (nó làm mất commit cũ). Trên PC/laptop vẫn dùng `bash tools/sync_repo.sh "..."`.
+- Trước khi push: `git pull --rebase` (hoặc merge) để không ghi đè; KHÔNG force-push, không viết lại lịch sử.
+- Kết quả để người dùng xem phải là file đọc được khi chỉ pull (md, txt, png, pdf, docx đã dựng sẵn); cuối câu trả lời nêu đường dẫn file và hash commit.
+- Thoát chế độ khi người dùng nói rõ (ví dụ "hết CompanyMachine", "quay lại máy nhà"); khi đó trở về quy tắc cũ: chỉ commit/push khi được bảo.
+
 ## Cấu trúc thư mục
 
 **GHI CHÚ 2026-11-29:** các file khác trong `Documents/Shared/` được nhắc ở dưới (KeHoach_Plant_VDB, DoBenThamSo, WEAVE_HaiNhanh, SoMatPareto...) đã đóng và xóa khỏi thư mục; tóm tắt ở `Documents/Shared/tiendo/TienDo.md`.
