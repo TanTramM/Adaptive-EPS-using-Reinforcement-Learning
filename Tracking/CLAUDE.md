@@ -11,11 +11,12 @@ trừ tên biến/ký hiệu kỹ thuật giữ nguyên tiếng Anh/công thức
 
 ## CHẾ ĐỘ CompanyMachine (người dùng chốt 2026-12-18)
 
-Máy công ty của người dùng KHÔNG chạy được code local, chỉ `git pull` repo và xem file. Khi người dùng nói đang ở chế độ **CompanyMachine** (hoặc "máy cty", "CompanyMachine"), mọi khung/phiên làm như sau, và việc này thay cho quy tắc "chỉ commit/push khi được bảo" trong chế độ này:
+Máy công ty của người dùng KHÔNG chạy được code local, chỉ `git pull` nhánh `release/company-machine` và xem file. Khi người dùng nói đang ở chế độ **CompanyMachine** (hoặc "máy cty", "CompanyMachine"), mọi khung/phiên làm như sau, và việc này thay cho quy tắc "chỉ commit/push khi được bảo" trong chế độ này:
 
-- **Cuối MỖI lượt làm xong việc: commit và push thẳng lên `main`** để người dùng pull về xem; không hỏi lại. Chỉ commit các file mình đã đổi (không `git add -A`), kèm mục "Lượt N" trong nhật ký khung của mình (ghi nhật ký TRƯỚC khi commit).
+- **Cuối MỖI lượt làm xong việc: commit và push lên nhánh `release/company-machine`** (KHÔNG push `main`) để người dùng pull nhánh đó về xem; không hỏi lại. Chỉ commit các file mình đã đổi (không `git add -A`), kèm mục "Lượt N" trong nhật ký khung của mình (ghi nhật ký TRƯỚC khi commit).
 - Phiên chạy ở cloud (không có MATLAB/Word) thì dùng `git` trực tiếp, tag `[cloud]` đầu thông điệp commit; không chạy `tools/update_repo_history.py` trên bản clone nông (nó làm mất commit cũ). Trên PC/laptop vẫn dùng `bash tools/sync_repo.sh "..."`.
-- Trước khi push: `git pull --rebase` (hoặc merge) để không ghi đè; KHÔNG force-push, không viết lại lịch sử.
+- Nhánh `release/company-machine` và `main` được merge qua lại (người dùng yêu cầu 2026-12-18): đầu mỗi phiên ở chế độ này, `git fetch` rồi merge `origin/main` vào nhánh release nếu main có commit mới; chỉ merge release vào `main` khi người dùng bảo. Dùng merge (không rebase, không force-push) để hai nhánh đi chung lịch sử.
+- Trước khi push: `git pull` (merge) để không ghi đè; KHÔNG force-push, không viết lại lịch sử.
 - Kết quả để người dùng xem phải là file đọc được khi chỉ pull (md, txt, png, pdf, docx đã dựng sẵn); cuối câu trả lời nêu đường dẫn file và hash commit.
 - Thoát chế độ khi người dùng nói rõ (ví dụ "hết CompanyMachine", "quay lại máy nhà"); khi đó trở về quy tắc cũ: chỉ commit/push khi được bảo.
 
