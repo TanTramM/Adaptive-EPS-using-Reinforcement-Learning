@@ -4,6 +4,7 @@ Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng fil
 
 ## TRẠNG THÁI HIỆN TẠI (18/12/2026)
 
+- Quy tắc làm PPT gộp vào MỘT file: `Documents/Shared/quytac/QuyTac_PPT.md` (cloud, Lượt 11). Đọc file đó đầu phiên.
 - Bản Việt đã nộp (`96ecf39`). Việc còn lại: thuyết trình bảo vệ 20-25 phút.
 - Kế hoạch: `thuyet_trinh/KeHoach_ThuyetTrinh_BaoVe.md` bản 3 (29 slide, 23 phút, mỗi slide có "Trên slide" và "Lời nói"; 6 đợt dựng).
 - Theme đã chốt: phương án 03 (bìa navy 0B2545, vạch vàng F2A900, Calibri; nội dung nền trắng tiêu đề navy). Không dùng màu theo phong thủy. 15 phương án để tra lại: `thuyet_trinh/tt/Theme_15_phuong_an.pptx`, mã `tools/ppt_baove/make_themes.py`.
@@ -33,3 +34,6 @@ Tân bảo gộp các theme vào một file, thích nền tối chữ nổi, h�
 
 ### Lượt 10 (18/12/2026, PC)
 Tân bỏ các màu phong thủy (chói), chọn theme 03, bảo dựng đợt 1 (slide 1-5) "tự nhiên, không giống ai". Dựng bằng `tools/ppt_baove/build_v3.py` ra `thuyet_trinh/BaoVe_LuanVan_v3.pptx` (5 slide, lời nói lấy thẳng từ file kế hoạch vào Notes). Theme: bìa nền navy 0B2545 vạch vàng F2A900, slide nội dung trắng tiêu đề navy, Calibri, công thức Equation gốc (OMML bọc mc:AlternateContent), sơ đồ vẽ bằng hình khối; chân slide là "con đường" 8 chặng báo đang ở phần nào; slide 5 có trục ngưỡng JND 10.2-18 %. Không có logo trường trong repo. Xuất ảnh soát bằng PowerPoint, sửa lỗi chữ xuống dòng, khung đè nút cộng, ký hiệu a_y. Chờ Tân duyệt đợt 1. Chưa commit. Đã nén nhật ký ở lượt này.
+
+### Lượt 11 (18/12/2026, cloud, chế độ CompanyMachine)
+Tân bảo làm một file rule làm ppt và đưa mọi rule liên quan vào. Lập `Documents/Shared/quytac/QuyTac_PPT.md` (gộp từ kế hoạch bản 3 mục 1, nhật ký Lượt 6-10, mã build_v3.py), thêm con trỏ ở đầu kế hoạch và ở `Tracking/CLAUDE.md`. Sửa chỗ kế hoạch ghi Arial thành Calibri (theme 03). Không dựng slide.

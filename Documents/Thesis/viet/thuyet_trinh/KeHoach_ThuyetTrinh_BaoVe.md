@@ -1,5 +1,7 @@
 # Kế hoạch slide bảo vệ luận văn (bản 3, 18/12/2026)
 
+**Quy tắc làm slide (font, màu, phong cách, quy trình) nằm ở `Documents/Shared/quytac/QuyTac_PPT.md`; mục 1 dưới đây chỉ là lý do, nếu khác thì theo file đó (font nay là Calibri, theme 03).**
+
 Viết cho: Tân, để duyệt từng phần trước khi dựng slide, và để tập nói.
 
 Nguồn số liệu: `Documents/Thesis/viet/luanvan.txt` (bản đã nộp). Mỗi số trong file này có ghi mục, bảng hoặc hình của luận văn để tra lại. Bản này bỏ hết các số "tính thêm" của bản 2 (góc trượt, vệt lốp ở μ = 0.5, T_r ở 0.1 g), vì chúng chưa có trong luận văn và chưa chạy lại trên mô hình. Bản 1 và bản 2 vẫn còn trong lịch sử git.
