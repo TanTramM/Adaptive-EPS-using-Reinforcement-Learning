@@ -40,3 +40,6 @@ Tân bảo làm một file rule làm ppt và đưa mọi rule liên quan vào. L
 
 ### Lượt 12 (18/12/2026, cloud, CompanyMachine)
 Tân muốn làm ppt từng phần, đánh số 00, 01... kèm script để tập nói; phần 00 = đặt vấn đề + đề xuất giải pháp, hỏi có giống kế hoạch không: giống (kế hoạch phần A slide 1-3 + phần B slide 4-5). Dựng `thuyet_trinh/00_DatVanDe_DeXuat.pptx` (cùng nội dung đợt 1, chạy build_v3.py) và `00_DatVanDe_DeXuat_loinoi.md` (lời nói 5 slide trích từ kế hoạch). Chưa soát bằng PowerPoint (cloud không có). Ghi quy tắc đặt tên vào QuyTac_PPT.md.
+
+### Lượt 13 (18/12/2026, cloud, CompanyMachine)
+Tân bảo sinh PDF để xem ngay và chia thư mục theo nội dung kiểu draft của luận văn. Chuyển phần 00 vào `thuyet_trinh/00_DatVanDe_DeXuat/` gồm .pptx, .pdf (LibreOffice, chỉ để xem bố cục; công thức hiện chữ thường), _loinoi.md. Xem lại slide 3, 4: bố cục ổn. Sửa QuyTac_PPT.md (cấu trúc thư mục, PDF xem thử). `tt/` giữ nguyên cho theme. Lưu ý: khi hiểu "tt" là thư mục thuyet_trinh, nếu Tân muốn các thư mục NN_ nằm TRONG `tt/` thì chuyển.

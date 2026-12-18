@@ -11,7 +11,8 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Mỗi đợt thêm hàm `slideNN` vào `build_v3.py`; sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py` (bản 2 bị chê lỗi font và trông như AI).
 
-- **Chia file theo phần (người dùng chốt 18/12):** mỗi phần một file `NN_<tên>.pptx` (NN = 00, 01, 02... đánh số tăng dần) kèm lời nói `NN_<tên>_loinoi.md`, cùng thư mục `thuyet_trinh/`. 00 = Đặt vấn đề + Đề xuất giải pháp (slide 1-5). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch.
+- **Chia thư mục theo phần nội dung, giống `draft/` của luận văn nhưng theo nội dung chứ không theo chương (người dùng chốt 18/12):** mỗi phần một thư mục `thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần), trong đó đúng ba file cùng tên: `NN_<tên>.pptx` (slide), `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng xong, gửi người dùng xem), `NN_<tên>_loinoi.md` (script tập nói). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch. Đã có: `00_DatVanDe_DeXuat/` (đặt vấn đề + đề xuất, slide 1-5). Thư mục `tt/` giữ nguyên, chỉ chứa 15 phương án theme.
+- **PDF xem thử:** xong phần nào sinh PDF phần đó ngay. Cloud chỉ có LibreOffice nên PDF cloud dùng để xem bố cục; công thức (Equation gốc) hiện thành chữ thường, font Calibri thay bằng Carlito. Bản soát chính thức vẫn là PDF xuất từ PowerPoint trên PC.
 
 ## 2. Nội dung
 
@@ -42,7 +43,7 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 ## 5. Dựng và kiểm
 
 - Mã Python (`python-pptx`, lxml), chạy `python tools/ppt_baove/build_v3.py [out.pptx]` trên PC (PowerPoint có sẵn). Cloud không có PowerPoint nên chỉ viết mã, không soát hình.
-- **Soát bằng chính PowerPoint** (xuất PDF/ảnh qua PowerPoint), KHÔNG dùng LibreOffice (LibreOffice làm vỡ dấu và công thức). Lỗi thường gặp đã sửa: chữ xuống dòng sai, khung đè nút cộng, ký hiệu a_y.
+- **Soát bằng chính PowerPoint** (xuất PDF/ảnh qua PowerPoint), KHÔNG dùng LibreOffice để soát chính thức (LibreOffice làm vỡ công thức); cloud không có PowerPoint nên chỉ dùng LibreOffice sinh PDF xem thử bố cục. Lỗi thường gặp đã sửa: chữ xuống dòng sai, khung đè nút cộng, ký hiệu a_y.
 - Khi xuất ảnh bằng PowerShell: không gọi `$app.Quit()` nếu người dùng đang mở file.
 - Mỗi lần xong đợt: ghi mục "Lượt N" vào `historychat_ppt.md`, cập nhật TRẠNG THÁI HIỆN TẠI, rồi commit (chế độ CompanyMachine thì push nhánh `release/company-machine`).
 
@@ -62,3 +63,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 
 - 18/12/2026: lập file, gộp từ kế hoạch bản 3 mục 1 và nhật ký PPT Lượt 6-10. Đổi so với kế hoạch bản 3: font Arial -> Calibri, màu "nền trắng một màu xanh" -> theme 03 (bìa navy + vạch vàng).
 - 18/12/2026: thêm quy tắc chia file theo phần `NN_<tên>.pptx` kèm `_loinoi.md`.
+- 18/12/2026: đổi sang cấu trúc `thuyet_trinh/NN_<tên>/` (pptx + pdf + loinoi.md); thêm quy tắc sinh PDF xem thử.
