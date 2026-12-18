@@ -61,3 +61,6 @@ Tân bảo tự kiểm tra lại trong PDF, bằng hình ảnh chứ không trí
 
 ### Lượt 19 (18/12/2026, cloud, CompanyMachine)
 Tân bảo làm tiếp 02 và kiểm tra tương tự. Dựng `thuyet_trinh/02_BoDieuKhien/` (pptx, pdf, loinoi.md), 4 slide đánh số 8-11: Map dựng bản đồ (Hình 3.3, 3.19, 3.20, 3.22), vì sao Map không khử được (3.24, Hình 3.4, 85 %, −0.158 N·m), PID (Hình 3.5, 3.25-3.27), MapPID (Hình 3.6, 3.31, 3.33, bảng ba trường hợp). Số đã đối chiếu luanvan.txt (7.87-16.22, K_max 6.77, 0.3 N·m, 1.047, 13.7 %, 85 %, 0.158, 5.6 %). Soát PDF bằng ảnh, sửa: thiếu ngoặc (1 + s), chú thích hình đè hình, bảng sát thanh tiến trình. Slide 11 không nhắc lại ý tưởng đã nói ở slide 3.
+
+### Lượt 20 (18/12/2026, cloud, CompanyMachine)
+Tân bảo cập nhật tất cả rule làm ppt vào quytac. Viết lại gọn `Documents/Shared/quytac/QuyTac_PPT.md` thành 10 mục (cấu trúc thư mục, quy trình một phần, nội dung, phong cách, theme/font/công thức, bố cục, soát, CompanyMachine, số liệu đã kiểm, lịch sử): bỏ các dòng đã cũ (đợt 1 chờ duyệt, Equation gốc, soát chính thức bằng PowerPoint), thêm quy tắc đã chốt trong Lượt 14-19 (không chấm trên chữ, khoảng trắng quanh toán tử, chú thích không đè hình, hình rộng 9.6 in, Lời nói trong một cặp nháy kép, đối chiếu số với luanvan.txt, báo người dùng việc chưa soát được). Chưa dựng thêm slide; phần 03 (Hiệu chỉnh) là việc tiếp theo.
