@@ -11,6 +11,8 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Mỗi đợt thêm hàm `slideNN` vào `build_v3.py`; sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py` (bản 2 bị chê lỗi font và trông như AI).
 
+- **Chia file theo phần (người dùng chốt 18/12):** mỗi phần một file `NN_<tên>.pptx` (NN = 00, 01, 02... đánh số tăng dần) kèm lời nói `NN_<tên>_loinoi.md`, cùng thư mục `thuyet_trinh/`. 00 = Đặt vấn đề + Đề xuất giải pháp (slide 1-5). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch.
+
 ## 2. Nội dung
 
 - Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; luận văn giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
@@ -59,3 +61,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 ## 9. Lịch sử sửa file này
 
 - 18/12/2026: lập file, gộp từ kế hoạch bản 3 mục 1 và nhật ký PPT Lượt 6-10. Đổi so với kế hoạch bản 3: font Arial -> Calibri, màu "nền trắng một màu xanh" -> theme 03 (bìa navy + vạch vàng).
+- 18/12/2026: thêm quy tắc chia file theo phần `NN_<tên>.pptx` kèm `_loinoi.md`.

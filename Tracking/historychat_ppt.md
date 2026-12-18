@@ -37,3 +37,6 @@ Tân bỏ các màu phong thủy (chói), chọn theme 03, bảo dựng đợt 1
 
 ### Lượt 11 (18/12/2026, cloud, chế độ CompanyMachine)
 Tân bảo làm một file rule làm ppt và đưa mọi rule liên quan vào. Lập `Documents/Shared/quytac/QuyTac_PPT.md` (gộp từ kế hoạch bản 3 mục 1, nhật ký Lượt 6-10, mã build_v3.py), thêm con trỏ ở đầu kế hoạch và ở `Tracking/CLAUDE.md`. Sửa chỗ kế hoạch ghi Arial thành Calibri (theme 03). Không dựng slide.
+
+### Lượt 12 (18/12/2026, cloud, CompanyMachine)
+Tân muốn làm ppt từng phần, đánh số 00, 01... kèm script để tập nói; phần 00 = đặt vấn đề + đề xuất giải pháp, hỏi có giống kế hoạch không: giống (kế hoạch phần A slide 1-3 + phần B slide 4-5). Dựng `thuyet_trinh/00_DatVanDe_DeXuat.pptx` (cùng nội dung đợt 1, chạy build_v3.py) và `00_DatVanDe_DeXuat_loinoi.md` (lời nói 5 slide trích từ kế hoạch). Chưa soát bằng PowerPoint (cloud không có). Ghi quy tắc đặt tên vào QuyTac_PPT.md.
