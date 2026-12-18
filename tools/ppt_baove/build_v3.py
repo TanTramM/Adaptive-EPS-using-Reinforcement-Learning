@@ -222,83 +222,56 @@ def slide01(prs):
 
 
 def slide02(prs):
+    # Only drawings made for this talk: no photos or figures by other people (Tan, 18/12).
     s = new_slide(prs)
     header(s, "Trợ lực điện kiểu cột lái (C\u2011EPS)", 0, 2)
-    photo = os.path.join(DRAFT, "ch1", "Hinh_1_1_EPAS_column.jpg")
-    s.shapes.add_picture(photo, Inches(0.7), Inches(1.5), width=Inches(6.4))
-    text(s, 0.7, 6.34, 6.4, 0.22, "Ảnh: Samf4u, Wikimedia Commons, CC BY-SA 4.0; chú thích thêm.",
-         size=10, color=GREY)
-
-    text(s, 7.7, 1.75, 5.0, 0.4, "Bộ điều khiển trên xe hiện nay", size=20, color=NAVY, bold=True)
-    # inputs -> assist map -> motor torque
-    equation(s, 7.55, 2.7, 0.75, 0.5, [msub("T", "s")], "T_s", size=22)
-    text(s, 7.55, 3.55, 0.75, 0.5, "v", size=22, italic=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
-    line(s, 8.3, 2.95, 9.0, 2.95, arrow=True)
-    line(s, 8.3, 3.8, 9.0, 3.8, arrow=True)
-    box(s, 9.0, 2.5, 2.6, 1.85, fill="FFFFFF", line=INK, lw=1.75)
-    # schematic assist curves inside the block
-    line(s, 9.35, 3.75, 11.3, 3.75, color=GREY, width=1)
-    line(s, 9.55, 3.9, 9.55, 2.7, color=GREY, width=1)
-    for top, col in ((2.72, NAVY), (3.05, "5B7DB1"), (3.35, "9DB4D6")):
-        line(s, 9.85, 3.75, 10.45, (3.75 + top) / 2 + 0.1, color=col, width=2)
-        line(s, 10.45, (3.75 + top) / 2 + 0.1, 11.15, top, color=col, width=2)
-    text(s, 9.0, 4.0, 2.6, 0.3, "bản đồ trợ lực", size=15, align=C)
-    line(s, 11.6, 3.4, 12.25, 3.4, arrow=True)
-    equation(s, 12.25, 3.15, 0.65, 0.5, [msub("T", "a")], "T_a", size=22)
-
-    text(s, 7.7, 4.85, 5.0, 0.6,
-         ["T\u209b: mô-men đo trên thanh xoắn, v: vận tốc xe", "Tra bảng, chỉnh sẵn trên đường khô"],
-         size=16, color=GREY, spacing=1.25)
-    box(s, 7.7, 5.75, 0.07, 0.45, fill=GOLD)
-    text(s, 7.9, 5.75, 4.9, 0.45, "Không có thông tin về mặt đường", size=22, color=NAVY,
+    text(s, 0.7, 1.65, 11.9, 0.4, "Bộ điều khiển trên xe hiện nay", size=20, color=NAVY, bold=True)
+    # inputs -> assist map -> motor torque, drawn large in the middle
+    equation(s, 2.2, 2.55, 0.9, 0.6, [msub("T", "s")], "T_s", size=26)
+    text(s, 2.2, 3.75, 0.9, 0.6, "v", size=26, italic=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
+    line(s, 3.1, 2.85, 4.6, 2.85, arrow=True, width=1.5)
+    line(s, 3.1, 4.05, 4.6, 4.05, arrow=True, width=1.5)
+    box(s, 4.6, 2.3, 4.3, 2.3, fill="FFFFFF", line=INK, lw=1.75)
+    text(s, 4.75, 2.3, 4.0, 2.3, [[("Bản đồ trợ lực", NAVY, True)], "tra bảng, chỉnh sẵn", "trên đường khô"],
+         size=20, align=C, anchor=MSO_ANCHOR.MIDDLE, spacing=1.3)
+    line(s, 8.9, 3.45, 10.2, 3.45, arrow=True, width=1.5)
+    equation(s, 10.2, 3.15, 0.9, 0.6, [msub("T", "a")], "T_a", size=26)
+    text(s, 2.2, 4.95, 9.0, 0.4,
+         "T\u209b: mô-men đo trên thanh xoắn    v: vận tốc xe    T\u2090: mô-men động cơ trợ lực",
+         size=16, color=GREY, align=C)
+    box(s, 3.6, 5.75, 0.07, 0.5, fill=GOLD)
+    text(s, 3.8, 5.75, 6.5, 0.5, "Không có thông tin về mặt đường", size=24, color=NAVY,
          bold=True, anchor=MSO_ANCHOR.MIDDLE)
     return s
 
 
 def slide03(prs):
+    # No literature table here: related work stays in the thesis (Tan, 18/12).
     s = new_slide(prs)
     header(s, "Trợ lực thừa khi mặt đường trơn", 0, 3)
-    # cause and effect chain
     steps = [("Đường trơn", "hệ số bám μ giảm"),
              ("Đường đẩy lại yếu đi", "mô-men phản lực T\u1d63 giảm"),
              ("Trợ lực giảm chưa đủ", "bản đồ chỉ bù một phần"),
              ("Vô-lăng nhẹ đi", "mô-men tay lái T\u209b giảm")]
+    y0 = 2.2
     for i, (head, sub) in enumerate(steps):
         x = 0.7 + i * 3.17
         col = "A6192E" if i == 3 else NAVY
-        line(s, x, 1.6, x + 2.55, 1.6, color=col, width=2.5)
-        text(s, x, 1.72, 2.6, 0.4, head, size=18, color=col, bold=True)
-        text(s, x, 2.14, 2.6, 0.3, sub, size=15, color=GREY)
+        line(s, x, y0, x + 2.55, y0, color=col, width=2.5)
+        text(s, x, y0 + 0.15, 2.6, 0.45, head, size=20, color=col, bold=True)
+        text(s, x, y0 + 0.62, 2.6, 0.35, sub, size=16, color=GREY)
         if i < 3:
-            line(s, x + 2.65, 1.6, x + 3.05, 1.6, color=GREY, width=1.5, arrow=True)
+            line(s, x + 2.65, y0, x + 3.05, y0, color=GREY, width=1.5, arrow=True)
 
-    text(s, 0.7, 3.05, 3.6, 0.3, "Cân bằng tĩnh của cột lái", size=16, color=GREY)
-    equation(s, 3.9, 2.85, 3.4, 0.7,
+    line(s, 0.7, 4.05, 12.65, 4.05, color=PALE, width=1)
+    text(s, 0.7, 4.65, 3.6, 0.4, "Cân bằng tĩnh của cột lái", size=18, color=GREY)
+    equation(s, 3.9, 4.4, 3.4, 0.9,
              [msub("T", "s"), mrun("=", True), msub("T", "r"), mrun("−", True), msub("T", "a")],
-             "T_s = T_r − T_a", size=28, color=NAVY)
-    text(s, 7.8, 3.05, 4.9, 0.3, "Người lái cảm nhận phần động cơ không gánh.", size=16,
+             "T_s = T_r − T_a", size=32, color=NAVY)
+    text(s, 7.8, 4.65, 4.9, 0.4, "Người lái cảm nhận phần động cơ không gánh.", size=18,
          color=GREY)
-
-    rows = [("Hướng đã có", "Nghiên cứu tiêu biểu", "Còn thiếu"),
-            ("Đổi bản đồ theo mặt đường", "Li & Xia 2012, Fan 2014, Li 2020, Li 2023",
-             "Phải ước lượng hệ số bám"),
-            ("Phản hồi mô-men thay hẳn bản đồ", "Lee 2018, Lee 2021",
-             "Bỏ bản đồ đã chỉnh sẵn"),
-            ("PID bám đầu ra của bản đồ", "Zhao 2011",
-             "Không bám mô-men người lái cần")]
-    widths = (3.7, 4.5, 3.75)
-    y = 4.0
-    line(s, 0.7, y, 12.65, y, color=NAVY, width=1.5)
-    for i, row in enumerate(rows):
-        x = 0.7
-        h = 0.45 if i == 0 else 0.6
-        for j, cell in enumerate(row):
-            text(s, x + 0.05, y, widths[j] - 0.1, h, cell, size=14 if i == 0 else 17,
-                 color=GREY if i == 0 or j == 1 else INK, bold=j == 0 and i > 0,
-                 anchor=MSO_ANCHOR.MIDDLE)
-            x += widths[j]
-        y += h
-        line(s, 0.7, y, 12.65, y, color=PALE if i < 3 else NAVY, width=1 if i < 3 else 1.5)
+    text(s, 0.7, 5.75, 11.9, 0.45,
+         "Hệ quả: người lái dễ đánh lái quá tay ở khúc cua trơn.", size=20, color=INK)
     return s
 
 

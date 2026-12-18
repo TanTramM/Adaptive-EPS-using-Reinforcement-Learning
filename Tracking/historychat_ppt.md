@@ -43,3 +43,6 @@ Tân muốn làm ppt từng phần, đánh số 00, 01... kèm script để tậ
 
 ### Lượt 13 (18/12/2026, cloud, CompanyMachine)
 Tân bảo sinh PDF để xem ngay và chia thư mục theo nội dung kiểu draft của luận văn. Chuyển phần 00 vào `thuyet_trinh/00_DatVanDe_DeXuat/` gồm .pptx, .pdf (LibreOffice, chỉ để xem bố cục; công thức hiện chữ thường), _loinoi.md. Xem lại slide 3, 4: bố cục ổn. Sửa QuyTac_PPT.md (cấu trúc thư mục, PDF xem thử). `tt/` giữ nguyên cho theme. Lưu ý: khi hiểu "tt" là thư mục thuyet_trinh, nếu Tân muốn các thư mục NN_ nằm TRONG `tt/` thì chuyển.
+
+### Lượt 14 (18/12/2026, cloud, CompanyMachine)
+Tân chê slide 2 (đường cong bản đồ vẽ minh họa, ảnh không phải của Tân) và slide 3 (bảng nghiên cứu của người khác), hỏi nói đề xuất ở đây có lặp phần sau không. Sửa `build_v3.py`: slide 2 bỏ ảnh Hình 1.1 (Wikimedia) và đường cong giả, chỉ còn sơ đồ khối lớn; slide 3 bỏ bảng Bảng 1.1, thêm dòng hệ quả. Sửa kế hoạch slide 2, 3 (Trên slide, lời nói bỏ đoạn ba hướng nghiên cứu), sinh lại pptx, pdf, loinoi.md phần 00. Thêm vào QuyTac_PPT: chỉ hình của Tân, không tổng quan, không lặp giữa các phần. Trả lời lặp: slide 4 (ý tưởng) với slide 14 (chi tiết MapPID), slide 5 (mục tiêu 10 %) với slide 17/20 (chỉ tiêu) có chồng; đề xuất 00 chỉ nêu ý, phần sau mới chi tiết.

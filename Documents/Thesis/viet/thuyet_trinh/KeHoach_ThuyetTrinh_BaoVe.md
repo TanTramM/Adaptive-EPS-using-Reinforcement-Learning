@@ -59,25 +59,20 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 #### Slide 2. Hệ thống lái trợ lực điện kiểu cột lái (40 giây)
 **Trên slide:**
-- Trái: ảnh cụm cột lái (Hình 1.1).
-- Phải: một sơ đồ nhỏ vẽ bằng hình khối PowerPoint: `T_s, v → [Bản đồ trợ lực] → T_a`, kèm chú thích "ECU tra bảng theo mô-men thanh xoắn và vận tốc".
+- Giữa: sơ đồ khối vẽ bằng hình khối PowerPoint: `T_s, v → [Bản đồ trợ lực, tra bảng, chỉnh sẵn trên đường khô] → T_a`, kèm một dòng giải thích ký hiệu.
 - Một dòng dưới: "Không có thông tin về mặt đường."
+- Không dùng ảnh cụm cột lái (Hình 1.1 là ảnh Wikimedia, không phải của Tân) và không vẽ đường cong bản đồ minh họa (sửa 18/12).
 
-**Lời nói:** "Trên xe du lịch, động cơ điện của hệ trợ lực thường gắn ngay trên cột lái như ảnh này. Bộ điều khiển đo mô-men trên thanh xoắn, tức lực tay người lái, và vận tốc xe, rồi tra một bảng gọi là bản đồ trợ lực để ra mô-men động cơ cần cấp. Bản đồ này được chỉnh trên xe thật cho đường khô. Điểm em muốn nhấn là bản đồ chỉ biết hai đại lượng đó, nó không biết mặt đường đang khô hay trơn."
+**Lời nói:** "Trên xe du lịch, động cơ điện của hệ trợ lực thường gắn ngay trên cột lái. Bộ điều khiển đo mô-men trên thanh xoắn, tức lực tay người lái, và vận tốc xe, rồi tra một bảng gọi là bản đồ trợ lực để ra mô-men động cơ cần cấp. Bản đồ này được chỉnh trên xe thật cho đường khô. Điểm em muốn nhấn là bản đồ chỉ biết hai đại lượng đó, nó không biết mặt đường đang khô hay trơn."
 
 #### Slide 3. Trợ lực thừa khi mặt đường trơn (1 phút)
 **Trên slide:**
-- Giữa: chuỗi nhân quả vẽ bằng hình khối, một hàng ngang: `μ giảm → mô-men phản lực T_r giảm → bản đồ vẫn cấp gần như cũ → mô-men tay lái T_s giảm`.
-- Dưới chuỗi: công thức cân bằng tĩnh của cột lái `T_s = T_r − T_a` (3.8).
-- Dưới cùng, bảng ba dòng rất gọn về các hướng đã có (Bảng 1.1 rút gọn):
+- Trên: chuỗi nhân quả vẽ bằng hình khối, một hàng ngang: `μ giảm → mô-men phản lực T_r giảm → bản đồ chỉ bù một phần → mô-men tay lái T_s giảm`.
+- Giữa: công thức cân bằng tĩnh của cột lái `T_s = T_r − T_a` (3.8).
+- Dưới: một dòng hệ quả "người lái dễ đánh lái quá tay ở khúc cua trơn".
+- Không đưa bảng các nghiên cứu trước (Bảng 1.1): phần tổng quan để trong quyển thuyết minh (Tân chốt 18/12). Nếu hội đồng hỏi thì trả lời miệng.
 
-| Hướng đã có | Còn thiếu |
-|---|---|
-| Đổi bản đồ theo mặt đường [1, 10, 11, 13] | Phải ước lượng μ |
-| Phản hồi mô-men thay hẳn bản đồ [7, 8] | Bỏ bản đồ đã chỉnh sẵn |
-| PID bám đầu ra bản đồ [3] | Không bám mô-men người lái cần |
-
-**Lời nói:** "Khi xe vào cua, mặt đường đẩy ngược lên cột lái một mô-men phản lực T_r. Ở trạng thái đứng yên, mô-men người lái cảm nhận bằng T_r trừ mô-men trợ lực. Khi đường trơn, T_r giảm. Bản đồ có giảm trợ lực theo, nhưng chỉ bù được một phần, nên mô-men trên tay lái giảm xuống, vô-lăng nhẹ đi bất thường. Hiện tượng này gọi là trợ lực thừa. Người lái ít kinh nghiệm dễ đánh lái quá tay ở khúc cua. Các nghiên cứu trước giải quyết theo ba hướng. Hướng thứ nhất đổi bản đồ theo mặt đường, nhưng phải ước lượng được hệ số bám. Hướng thứ hai dùng phản hồi mô-men để thay hẳn bản đồ, nên bỏ mất phần đã chỉnh sẵn trên xe. Hướng thứ ba có PID nhưng lại bám theo chính đầu ra của bản đồ."
+**Lời nói:** "Khi xe vào cua, mặt đường đẩy ngược lên cột lái một mô-men phản lực T_r. Ở trạng thái đứng yên, mô-men người lái cảm nhận bằng T_r trừ mô-men trợ lực. Khi đường trơn, T_r giảm. Bản đồ có giảm trợ lực theo, nhưng chỉ bù được một phần, nên mô-men trên tay lái giảm xuống, vô-lăng nhẹ đi bất thường. Hiện tượng này gọi là trợ lực thừa. Người lái ít kinh nghiệm dễ đánh lái quá tay ở khúc cua."
 
 ### PHẦN B. GIẢI PHÁP ĐỀ XUẤT
 

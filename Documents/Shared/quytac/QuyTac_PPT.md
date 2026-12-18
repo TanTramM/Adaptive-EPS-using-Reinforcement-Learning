@@ -20,6 +20,9 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Tám phần, thanh tiến trình ở chân slide báo đang ở phần nào: Vấn đề, Đề xuất, Mô hình, Bộ điều khiển, Hiệu chỉnh, Đánh giá, Chạy thêm, Kết luận.
 - **Mọi con số phải có trong luận văn đã nộp (`luanvan.txt`), ghi rõ mục/bảng/hình nguồn trong kế hoạch.** Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước.
 - Kết luận chính là MapPID so với Map; so với PID thì nói thẳng chỗ MapPID kém (WEAVE: E_RMS kém 10.9 %), không nói quá (xem `QuyTac_LuanVan.md` phần chống nói quá).
+- **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, sơ đồ của luận văn, hoặc sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh hay hình của người khác (ví dụ Hình 1.1 ảnh Wikimedia), KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu (Tân chốt 18/12).
+- **Không đưa tổng quan nghiên cứu của người khác lên slide** (bảng các hướng đã có, tên tác giả): để trong quyển thuyết minh, hội đồng hỏi thì trả lời miệng. Phần 00 chỉ nói vấn đề và đề xuất của luận văn (Tân chốt 18/12).
+- **Không lặp giữa các phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển (slide 14), định nghĩa chỉ tiêu ε_w ở phần Đánh giá (slide 20); hình nào đã dùng ở một phần thì phần khác không dùng lại (ví dụ Hình 3.3, 3.4 thuộc slide 11-12).
 - Slide cảm ơn ghi bài JSTT là bản thảo chưa công bố. Chưa có logo trường trong repo: không tự vẽ logo.
 - Repo là PUBLIC: không đưa thông tin cá nhân (ngày sinh, nơi sinh, địa chỉ) vào slide hay file nào trong repo.
 - Câu hỏi hội đồng (13 câu) chép lại sau khi xong slide.
@@ -64,3 +67,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 - 18/12/2026: lập file, gộp từ kế hoạch bản 3 mục 1 và nhật ký PPT Lượt 6-10. Đổi so với kế hoạch bản 3: font Arial -> Calibri, màu "nền trắng một màu xanh" -> theme 03 (bìa navy + vạch vàng).
 - 18/12/2026: thêm quy tắc chia file theo phần `NN_<tên>.pptx` kèm `_loinoi.md`.
 - 18/12/2026: đổi sang cấu trúc `thuyet_trinh/NN_<tên>/` (pptx + pdf + loinoi.md); thêm quy tắc sinh PDF xem thử.
+- 18/12/2026: thêm quy tắc chỉ dùng hình của Tân, không đưa tổng quan nghiên cứu, không lặp giữa các phần.
