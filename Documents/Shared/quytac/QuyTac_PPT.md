@@ -11,7 +11,7 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Mỗi đợt thêm hàm `slideNN` vào `build_v3.py`; sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py` (bản 2 bị chê lỗi font và trông như AI).
 
-- **Chia thư mục theo phần nội dung, giống `draft/` của luận văn nhưng theo nội dung chứ không theo chương (người dùng chốt 18/12):** mỗi phần một thư mục `thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần), trong đó đúng ba file cùng tên: `NN_<tên>.pptx` (slide), `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng xong, gửi người dùng xem), `NN_<tên>_loinoi.md` (script tập nói). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch. Đã có: `00_DatVanDe_DeXuat/` (đặt vấn đề + đề xuất, slide 1-3). Thư mục `tt/` giữ nguyên, chỉ chứa 15 phương án theme.
+- **Chia thư mục theo phần nội dung, giống `draft/` của luận văn nhưng theo nội dung chứ không theo chương (người dùng chốt 18/12):** mỗi phần một thư mục `thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần), trong đó đúng ba file cùng tên: `NN_<tên>.pptx` (slide), `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng xong, gửi người dùng xem), `NN_<tên>_loinoi.md` (script tập nói). Định dạng .pptx (python-pptx không ghi được .ppt cũ). Số slide giữ theo số trong kế hoạch. Đã có: `00_DatVanDe_DeXuat/` (đặt vấn đề + đề xuất, slide 1-3), `01_MoHinh/` (mô hình, slide 4-7: toàn hệ → cột lái → lốp → mô-men mục tiêu). Số slide nối tiếp giữa các phần. Thư mục `tt/` giữ nguyên, chỉ chứa 15 phương án theme.
 - **PDF xem thử:** xong phần nào sinh PDF phần đó ngay. Cloud chỉ có LibreOffice nên PDF cloud dùng để xem bố cục; công thức (Equation gốc) hiện thành chữ thường, font Calibri thay bằng Carlito. Bản soát chính thức vẫn là PDF xuất từ PowerPoint trên PC.
 
 ## 2. Nội dung
@@ -42,11 +42,13 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Ba bộ điều khiển giữ đúng màu hình MATLAB trong luận văn: Map `0072BD`, PID `D95319`, MapPID `77AC30`. Không dùng màu khác.
 - Không dùng màu chọn theo phong thủy, không dùng màu chói (người dùng loại 18/12). 15 phương án để tra lại: `thuyet_trinh/tt/Theme_15_phuong_an.pptx`, mã `make_themes.py`.
 - **Font: Calibri cho mọi chữ** (đã đặt cả latin, ea, cs, sym và ngôn ngữ vi-VN). Không dùng Georgia, Trebuchet MS (thiếu 92/148 chữ có dấu tiếng Việt nên PowerPoint lấy font khác bù). Đổi font phải kiểm bảng ký tự (cmap, fontTools) đủ 148 chữ Việt có dấu TRƯỚC.
+- Chỉ số dưới trong chữ thường viết `T_{r}` trong mã (hàm `text` đổi thành chữ chỉ số dưới thật); KHÔNG dùng ký tự chỉ số Unicode (ᵣ, ₛ...) vì Calibri thiếu, PowerPoint lấy font khác bù.
+- Thứ tự trong một phần đi theo đường của tín hiệu hoặc của lập luận; không nhắc lại công thức đã có ở slide trước (chỉ trỏ lại).
 - Công thức: Equation gốc của PowerPoint (OMML bọc `mc:AlternateContent`, Cambria Math), sửa được, cùng cỡ chữ. KHÔNG dùng ảnh công thức.
 
 ## 5. Dựng và kiểm
 
-- Mã Python (`python-pptx`, lxml), chạy `python tools/ppt_baove/build_v3.py [out.pptx]` trên PC (PowerPoint có sẵn). Cloud không có PowerPoint nên chỉ viết mã, không soát hình.
+- Mã Python (`python-pptx`, lxml), chạy `python tools/ppt_baove/build_v3.py <phần> [out.pptx]` (phần = 00, 01..., bảng `PARTS` trong mã; mặc định ghi vào `thuyet_trinh/NN_<tên>/NN_<tên>.pptx`) trên PC (PowerPoint có sẵn). Cloud không có PowerPoint nên chỉ viết mã, không soát hình.
 - **Soát bằng chính PowerPoint** (xuất PDF/ảnh qua PowerPoint), KHÔNG dùng LibreOffice để soát chính thức (LibreOffice làm vỡ công thức); cloud không có PowerPoint nên chỉ dùng LibreOffice sinh PDF xem thử bố cục. Lỗi thường gặp đã sửa: chữ xuống dòng sai, khung đè nút cộng, ký hiệu a_y.
 - Khi xuất ảnh bằng PowerShell: không gọi `$app.Quit()` nếu người dùng đang mở file.
 - Mỗi lần xong đợt: ghi mục "Lượt N" vào `historychat_ppt.md`, cập nhật TRẠNG THÁI HIỆN TẠI, rồi commit (chế độ CompanyMachine thì push nhánh `release/company-machine`).
@@ -70,3 +72,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 - 18/12/2026: đổi sang cấu trúc `thuyet_trinh/NN_<tên>/` (pptx + pdf + loinoi.md); thêm quy tắc sinh PDF xem thử.
 - 18/12/2026: thêm quy tắc chỉ dùng hình của Tân, không đưa tổng quan nghiên cứu, không lặp giữa các phần.
 - 18/12/2026: cho dùng lại ảnh Hình 1.1; thêm quy tắc cô đọng, ít slide; phần 00 còn 3 slide.
+- 18/12/2026: thêm phần 01 (slide 4-7), mã dựng theo phần, quy tắc chỉ số dưới và không nhắc lại công thức.

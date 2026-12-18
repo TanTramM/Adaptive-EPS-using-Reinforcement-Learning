@@ -34,7 +34,7 @@ Mạch nói một câu: *bản đồ trợ lực không biết mặt đường n
 |---|---|---|---|
 | A | Vấn đề | 1–2 | 1.5 phút |
 | B | Giải pháp đề xuất và cách đánh giá | 3 | 1.5 phút |
-| C | Mô hình hệ thống | 6–10 | 4.0 phút |
+| C | Mô hình hệ thống | 4–7 | 4.0 phút |
 | D | Ba bộ điều khiển | 11–14 | 4.0 phút |
 | E | Chọn tham số (hiệu chỉnh) | 15–19 | 4.5 phút |
 | F | Đánh giá và kết quả | 20–24 | 4.0 phút |
@@ -78,46 +78,40 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 **Lời nói:** "Luận văn đề xuất cấu trúc MapPID. Bản đồ và khâu bù của xe giữ nguyên, vẫn cấp phần trợ lực nền. Em mắc thêm một nhánh PID song song, so mô-men đo trên thanh xoắn với mô-men lái mục tiêu tính từ vận tốc và gia tốc ngang. Phần lệch nào bản đồ không tự khử được thì khâu tích phân của PID khử, và vì mục tiêu chỉ cần hai tín hiệu có sẵn trên xe nên không cần biết hệ số bám. Để biết giữ bản đồ được gì và mất gì, em so MapPID với Map như trên xe hiện nay và với PID thay hẳn bản đồ, cả ba trên cùng mô hình và cùng quy trình chọn tham số. Bộ nào giữ độ lệch mô-men tay lái so với mục tiêu không quá 10 % khi giữ cua trên đường trơn thì đạt; mốc 10 % là ngưỡng người lái bắt đầu nhận ra chênh lệch mô-men."
 
-### PHẦN C. MÔ HÌNH HỆ THỐNG
+### PHẦN C. MÔ HÌNH HỆ THỐNG (file `01_MoHinh/`, 4 slide, khoảng 3.5 phút)
 
-#### Slide 6. Sơ đồ tổng thể của đối tượng (50 giây)
+*Sửa 18/12: cô đọng từ 5 xuống 4 slide (slide 4-7). Thứ tự đi theo đường của tín hiệu: toàn hệ → cột lái (nơi đo T_s) → lốp (nơi μ đi vào, sinh T_r) → mục tiêu (T_s nên bằng bao nhiêu). Thân xe, động cơ, cảm biến gộp vào slide tổng thể. Không nhắc lại T_s = T_r − T_a (đã ở slide 2) và e_T (đã ở slide 3).*
+
+#### Slide 4. Mô hình đối tượng (50 giây)
 **Trên slide:**
-- Hình 3.1 chiếm gần hết slide.
-- Một dòng dưới: "Vào: góc vô-lăng θ₁, vận tốc v, hệ số bám μ. Bộ điều khiển chỉ đo T_s, v, a_y. Bốn biến trạng thái θ₂, θ̇₂, β, γ."
+- Hình 3.1 (sơ đồ khối cột lái → lốp → thân xe) rộng gần hết slide.
+- Dưới, ba cột ngắn: Đầu vào (θ₁, v, μ); Bộ điều khiển đo (T_s, v, a_y qua cảm biến có nhiễu, lượng tử, chu kỳ cập nhật, Bảng 3.1); Thân xe, động cơ (xe đạp 2 bậc tự do, m = 1573 kg, đến 0.4 g; động cơ bậc nhất τ_m = 1.592 ms).
 
-**Lời nói:** "Đối tượng gồm ba khối nối vòng kín: cột lái, lốp và thân xe. Góc vô-lăng làm xoắn thanh xoắn, trục lái dưới quay làm bánh trước bẻ góc, lốp sinh lực ngang, xe quay vòng. Lực ngang ở bánh trước lại tạo mô-men phản lực đẩy ngược lên cột lái. Hệ số bám chỉ đi vào khối lốp, và từ đó lên tay lái qua mô-men phản lực. Em chọn góc vô-lăng làm đầu vào chứ không phải lực tay. Nếu đặt lực tay làm đầu vào thì mô-men thanh xoắn luôn bằng lực tay, không phụ thuộc trợ lực, và hiện tượng trợ lực thừa sẽ không thấy được. Đổi lại, mô hình chưa có phản xạ của người lái."
+**Lời nói:** "Đối tượng gồm ba khối nối vòng kín: cột lái, lốp và thân xe. Góc vô-lăng làm xoắn thanh xoắn, trục lái dưới quay làm bánh trước bẻ góc, lốp sinh lực ngang, xe quay vòng, và lực ngang ở bánh trước lại tạo mô-men phản lực đẩy ngược lên cột lái. Hệ số bám chỉ đi vào khối lốp, rồi lên tay lái qua mô-men phản lực. Em chọn góc vô-lăng làm đầu vào chứ không phải lực tay, vì nếu đặt lực tay làm đầu vào thì mô-men thanh xoắn luôn bằng lực tay và không thấy được trợ lực thừa; đổi lại mô hình chưa có phản xạ của người lái. Thân xe là mô hình xe đạp hai bậc tự do, động cơ trợ lực là khâu quán tính bậc nhất. Cảm biến có nhiễu, lượng tử hóa và chu kỳ cập nhật, vì nhiễu đo mô-men đi thẳng vào bộ điều khiển; đó là lý do phần sau có thêm chỉ tiêu độ ồn."
 
-#### Slide 7. Cột lái (50 giây)
+#### Slide 5. Cột lái (50 giây)
 **Trên slide:**
 - Trái: Hình 2.1 (sơ đồ cơ khí cột lái).
-- Phải: phương trình (3.1) `J_col θ̈₂ = T_s + T_a − T_r − C_col θ̇₂ − T_f tanh(c θ̇₂)` và (2.2) `T_s = K(θ₁ − θ₂)`.
-- Ba dòng thông số: "K = 143.24 N·m/rad, T_f = 2 N·m [2]"; "Chu kỳ riêng 0.174 s, tỉ số cản 0.17"; "Đứng yên: T_s = T_r − T_a".
+- Phải: (3.1) `J_col θ̈₂ = T_s + T_a − T_r − C_col θ̇₂ − T_f tanh(c θ̇₂)` và (2.2) `T_s = K(θ₁ − θ₂)`.
+- Ba dòng: K = 143.24 N·m/rad, ma sát khô 2 N·m [2]; chu kỳ riêng 0.174 s, tỉ số cản 0.17 (dễ dao động, bản đồ cần khâu bù); ma sát khô làm trơn bằng tanh.
 
-**Lời nói:** "Phương trình cột lái là cân bằng mô-men trên trục lái dưới: mô-men thanh xoắn và mô-men trợ lực, trừ mô-men phản lực mặt đường, trừ cản nhớt và ma sát khô. Thông số cột lái lấy từ nhận dạng trên xe thật của Lee và cộng sự. Em làm trơn ma sát khô bằng hàm tanh để bộ giải số chạy ổn định. Với bộ thông số này, cột lái có tỉ số cản chỉ 0.17, tức là rất dễ dao động, nên bản đồ phải đi kèm khâu bù. Số hạng ma sát khô lát nữa sẽ giải thích phần lớn sai lệch của Map."
+**Lời nói:** "Phương trình cột lái là cân bằng mô-men trên trục lái dưới: mô-men thanh xoắn và mô-men trợ lực, trừ mô-men phản lực mặt đường, trừ cản nhớt và ma sát khô. Mô-men thanh xoắn là đại lượng bộ điều khiển đo được, bằng độ cứng nhân độ xoắn. Thông số cột lái lấy từ nhận dạng trên xe thật của Lee và cộng sự. Với bộ thông số này cột lái có tỉ số cản chỉ 0.17, tức là rất dễ dao động, nên bản đồ phải đi kèm khâu bù. Ma sát khô em làm trơn bằng hàm tanh để bộ giải số chạy ổn định; số hạng này lát nữa sẽ giải thích phần lớn sai lệch của Map."
 
-#### Slide 8. Lốp và mô-men phản lực (1 phút 10 giây). Slide quan trọng nhất phần C
+#### Slide 6. Lốp: hệ số bám đi lên tay lái (1 phút 10 giây). Slide quan trọng nhất phần C
 **Trên slide:**
 - Trái: Hình 2.3 (vệt lốp, mô hình lông bàn chải).
-- Phải, ba công thức theo thứ tự: lực ngang Magic Formula với đỉnh `D = μF_z` (2.9); vệt lốp (3.2) `t_p = max(0, t₀ − t₀C_αf|tan α_f| / (3μF_zf))`; mô-men phản lực (3.4) `T_r = (e_c + t_p)F_yf / n_st`.
-- Dưới: một dòng ví dụ: "60 km/h, 0.3 g: μ 0.8 → 0.35 thì T_r 7.64 → 6.59 N·m (−13.7 %)" (mục 3.3.4).
+- Phải, ba công thức đánh số 1-2-3 theo đường đi của μ: đỉnh lực ngang `D = μF_z` (2.9); vệt lốp (3.2) `t_p = max(0, t₀ − t₀C_αf|tan α_f| / (3μF_zf))`; mô-men phản lực (3.3)-(3.4) `T_r = (e_c + t_p)F_yf / n_st`.
+- Dưới: ví dụ "60 km/h, 0.3 g: μ 0.8 → 0.35 ⇒ T_r 7.64 → 6.59 N·m (−13.7 %)" (mục 3.3.4); một dòng nhỏ: t₀ = 0.025 m và phần cơ khí 0.023 m do luận văn chọn.
 
-**Lời nói:** "Đây là chỗ hệ số bám đi lên tay lái, qua hai đường. Thứ nhất, lực ngang của lốp có đỉnh bằng μ nhân tải, nên đường trơn thì lốp chỉ tạo được ít lực ngang hơn. Thứ hai, lực ngang không đặt đúng tâm bánh mà lệch về phía sau một đoạn gọi là vệt lốp. Khi lốp trượt nhiều, vệt lốp co ngắn lại, và μ nằm ở mẫu số nên đường càng trơn thì vệt lốp co càng nhanh. Mô-men phản lực bằng lực ngang nhân cánh tay đòn, gồm phần cơ khí e_c và vệt lốp. Ví dụ ở 60 km/h, 0.3 g, khi hệ số bám giảm từ 0.8 xuống 0.35 thì mô-men phản lực giảm từ 7.64 xuống 6.59 N·m, tức 13.7 %. Hai kích thước t₀ và e_c do em chọn vì không có số đo của một xe cụ thể, nên ở cuối em có chạy thêm phép thử độ nhạy theo hai đại lượng này."
+**Lời nói:** "Đây là chỗ hệ số bám đi lên tay lái, qua hai đường. Thứ nhất, lực ngang của lốp có đỉnh bằng μ nhân tải, nên đường trơn thì lốp chỉ tạo được ít lực ngang hơn. Thứ hai, lực ngang không đặt đúng tâm bánh mà lệch về phía sau một đoạn gọi là vệt lốp. Khi lốp trượt nhiều, vệt lốp co ngắn lại, và μ nằm ở mẫu số nên đường càng trơn thì vệt lốp co càng nhanh. Mô-men phản lực bằng lực ngang nhân cánh tay đòn, gồm phần cơ khí e_c và vệt lốp, chia cho tỉ số truyền lái. Ví dụ ở 60 km/h, 0.3 g, khi hệ số bám giảm từ 0.8 xuống 0.35 thì mô-men phản lực giảm từ 7.64 xuống 6.59 N·m, tức 13.7 %. Hai kích thước t₀ và e_c do em chọn vì không có số đo của một xe cụ thể, nên ở cuối em có chạy thêm phép thử độ nhạy theo hai đại lượng này."
 
-#### Slide 9. Thân xe, động cơ, cảm biến (40 giây)
-**Trên slide:** ba cột chữ thường, không thẻ màu:
-- Thân xe: mô hình xe đạp, lực lốp phi tuyến; xe 1573 kg [17]; hợp lệ đến 0.4 g.
-- Động cơ: khâu quán tính bậc nhất, τ_m = 1.592 ms [2].
-- Cảm biến: nhiễu, lượng tử, chu kỳ cập nhật. Bảng 3.1 thu nhỏ (T_s 0.01 N·m, 1 ms; v 1 km/h, 10 ms; a_y 0.01 g, 10 ms).
-
-**Lời nói:** "Thân xe dùng mô hình xe đạp hai bánh quen thuộc, nhưng lực lốp lấy từ Magic Formula để có giới hạn bám. Động cơ trợ lực là khâu quán tính bậc nhất. Em mô hình hóa cảm biến khá kỹ, có nhiễu, lượng tử hóa và chu kỳ cập nhật, vì nhiễu đo mô-men đi thẳng vào bộ điều khiển. Bộ nào có độ lợi cao thì mô-men trợ lực rung nhiều hơn, và đó là lý do em đo thêm chỉ tiêu độ ồn ở phần sau. Bộ thông số này tổng hợp từ nhiều nguồn, không thuộc một xe cụ thể, nên kết quả định lượng chỉ gắn với mô hình này."
-
-#### Slide 10. Mô-men lái mục tiêu và giới hạn trợ lực (50 giây)
+#### Slide 7. Mô-men lái mục tiêu và giới hạn trợ lực (50 giây)
 **Trên slide:**
-- Trái: Bảng 2.1 dạng bảng màu nhạt (mô-men vô-lăng ưa thích theo v và a_y, 1.0–3.4 N·m, Li và Xia [13]).
-- Phải: `T_ref = sgn(a_y) T̂(v, |a_y|)` (3.11), `e_T = T_s − T_ref` (3.13); dòng "T_a,max(v) = nhu cầu lớn nhất trên đường khô + T_f: 5.7–9.8 N·m" (3.17).
-- Một dòng dưới: "Dùng chung cho cả ba bộ: dựng bản đồ, giá trị đặt, chấm điểm."
+- Trái: Bảng 2.1 vẽ lại bằng bảng PowerPoint (mô-men vô-lăng ưa thích theo v và a_y, 1.0–3.4 N·m, Li và Xia [13]); tô đậm hai ô 60 km/h ở 0.1 g và 0.3 g.
+- Phải: (3.11) `T_ref = sgn(a_y) T̂(v, |a_y|)`; giới hạn trợ lực (3.17) = nhu cầu lớn nhất trên đường khô + ma sát khô, 5.7–9.8 N·m theo vận tốc.
+- Dưới: "60 km/h, 0.1 → 0.3 g: mục tiêu 2.1 → 2.8 N·m nhưng T_r 2.67 → 7.64 N·m. Phần chênh là trợ lực bộ điều khiển phải cấp." Dòng nhỏ: dùng chung cho cả ba bộ.
 
-**Lời nói:** "Mô-men lái mục tiêu lấy từ bảng mô-men vô-lăng mà người lái ưa thích theo vận tốc và gia tốc ngang, của Li và Xia. Em thêm điểm 0 ở gia tốc ngang bằng 0 và nội suy thành bảng mịn. Bảng này dùng cho ba việc: dựng bản đồ của Map, làm giá trị đặt cho PID, và chấm điểm cả ba bộ. Giới hạn trợ lực cũng dùng chung, tính bằng nhu cầu lớn nhất trên đường khô cộng thêm ma sát. Một ví dụ để thấy bài toán: ở 60 km/h, khi gia tốc ngang tăng từ 0.1 lên 0.3 g, mục tiêu chỉ tăng từ 2.1 lên 2.8 N·m, trong khi mô-men phản lực tăng từ 2.67 lên 7.64 N·m. Phần chênh này là trợ lực mà bộ điều khiển phải cấp."
+**Lời nói:** "Mô-men lái mục tiêu lấy từ bảng mô-men vô-lăng mà người lái ưa thích theo vận tốc và gia tốc ngang, của Li và Xia. Em thêm điểm 0 khi đi thẳng và nội suy thành bảng mịn. Bảng này dùng cho ba việc: dựng bản đồ của Map, làm giá trị đặt cho PID, và chấm điểm cả ba bộ. Giới hạn trợ lực cũng dùng chung, tính bằng nhu cầu lớn nhất trên đường khô cộng thêm ma sát. Ví dụ ở 60 km/h, khi gia tốc ngang tăng từ 0.1 lên 0.3 g, mục tiêu chỉ tăng từ 2.1 lên 2.8 N·m, trong khi mô-men phản lực tăng từ 2.67 lên 7.64 N·m. Phần chênh này là trợ lực mà bộ điều khiển phải cấp."
 
 ### PHẦN D. BA BỘ ĐIỀU KHIỂN
 
