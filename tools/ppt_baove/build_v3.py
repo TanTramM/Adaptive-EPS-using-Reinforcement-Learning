@@ -478,9 +478,118 @@ def slide07(prs):
     return s
 
 
+# ---------------------------------------------------------------- part 02: controllers
+def slide08(prs):
+    s = new_slide(prs)
+    header(s, "Map: dựng bản đồ từ đường khô", 3, 8)
+    fig = os.path.join(DRAFT, "ch3", "Hinh_3_3_Map_60.png")
+    s.shapes.add_picture(fig, Inches(0.7), Inches(1.45), height=Inches(4.95))
+    text(s, 0.7, 6.45, 6.0, 0.22, "Hình 3.3 của luận văn, tại 60 km/h", size=10, color=GREY)
+
+    x0 = 7.3
+    steps = [("Tính ngược trên đường khô (3.19)", "T_{a,cal} = T_{r}(μ = 0.8) − T_{ref}",
+              "muốn tay lái đúng mục tiêu thì động cơ cấp phần còn lại"),
+             ("Vùng chết và trần độ dốc (3.20)", "T_{s0} = 0.3 N·m,  K_{max} = 6.77",
+              "độ dốc tự nhiên 7.87 – 16.22 quá lớn: vòng kín dao động, khuếch đại nhiễu"),
+             ("Khâu bù sớm – trễ pha (3.22)", "τ_{out} dy/dt + y = τ_{in} dx/dt + x",
+              "độ lợi tĩnh bằng 1, không đổi bản đồ ở xác lập")]
+    for i, (head, formula, sub) in enumerate(steps):
+        y = 1.55 + i * 1.6
+        box(s, x0, y + 0.05, 0.07, 1.25, fill=GOLD)
+        text(s, x0 + 0.2, y, 5.2, 0.35, f"{i + 1}. {head}", size=16, color=NAVY, bold=True)
+        text(s, x0 + 0.2, y + 0.45, 5.2, 0.4, formula, size=18, color=INK)
+        text(s, x0 + 0.2, y + 0.9, 5.2, 0.55, sub, size=13, color=GREY)
+    return s
+
+
+def slide09(prs):
+    s = new_slide(prs)
+    header(s, "Vì sao Map không khử được trợ lực thừa", 3, 9)
+    x0 = 0.7
+    text(s, x0, 1.5, 5.8, 0.3, "Hiệu hai trạng thái cân bằng của Map (3.24)", size=15, color=GREY)
+    equation(s, x0, 1.9, 5.8, 0.8,
+             [msub("ΔT", "s"), mrun("=", True), mfrac([msub("ΔT", "r")], [mrun("(1 + s)", True)])],
+             "", size=28, color=NAVY, align="left")
+    text(s, x0, 2.85, 5.8, 0.7,
+         ["s: độ dốc trung bình của bản đồ giữa hai trạng thái, 0 ≤ s ≤ K_{max}.",
+          "Đường trơn thì ΔT_{r} < 0, nên T_{s} luôn giảm ít nhất |ΔT_{r}| / (1 + K_{max})."],
+         size=14, color=GREY, spacing=1.2)
+    line(s, x0, 3.85, 6.5, 3.85, color=PALE, width=1)
+    text(s, x0, 4.0, 5.8, 0.3, "Ví dụ 60 km/h, 0.3 g, μ 0.8 → 0.35", size=15, color=GREY)
+    rows = [("ΔT_{r}", "−1.047 N·m", "(−13.7 %)"),
+            ("Bản đồ bù", "85 %", ""),
+            ("ΔT_{s}", "−0.158 N·m", "(−5.6 % mục tiêu)")]
+    for i, (a, b, c) in enumerate(rows):
+        y = 4.45 + i * 0.5
+        text(s, x0, y, 1.9, 0.4, a, size=18, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x0 + 1.9, y, 1.9, 0.4, b, size=18, color=NAVY, bold=True,
+             anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x0 + 3.8, y, 2.2, 0.4, c, size=14, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x0, 6.1, 5.8, 0.5, "Nâng K_{max} để giảm thêm thì vướng ổn định và nhiễu.", size=15,
+         color=INK)
+
+    fig = os.path.join(DRAFT, "ch3", "Hinh_3_4_Ts_static_Map.png")
+    s.shapes.add_picture(fig, Inches(7.0), Inches(1.5), width=Inches(5.6))
+    text(s, 7.0, 6.2, 5.6, 0.22, "Hình 3.4 của luận văn: T_{s} xác lập của Map ở ba hệ số bám",
+         size=10, color=GREY, align=C)
+    return s
+
+
+def slide10(prs):
+    s = new_slide(prs)
+    header(s, "PID phản hồi mô-men lái", 3, 10)
+    fig = os.path.join(DRAFT, "ch3", "Hinh_3_5_PID.png")
+    s.shapes.add_picture(fig, Inches(1.9), Inches(1.4), width=Inches(9.6))
+    text(s, 1.9, 4.75, 9.6, 0.22, "Hình 3.5 của luận văn", size=10, color=GREY, align=R)
+    cols = [("Tỉ lệ (3.25)", "u_{P} = K_{p} e_{T}"),
+            ("Tích phân, chống bão hòa (3.26)", "u_{I} = ∫(K_{i} e_{T} + K_{aw} ΔT_{a}) dτ"),
+            ("Vi phân có lọc, chỉ trên T_{s} đo (3.27)", "u_{D} = K_{d} dT_{s,f}/dt")]
+    xs = (0.9, 3.6, 8.2)
+    ws = (2.5, 4.4, 4.2)
+    for (head, f), x, w in zip(cols, xs, ws):
+        text(s, x, 5.15, w, 0.3, head, size=13, color=GREY)
+        text(s, x, 5.5, w, 0.45, f, size=18, color=NAVY)
+    line(s, 0.9, 6.1, 12.65, 6.1, color=PALE, width=1)
+    text(s, 0.9, 6.2, 11.7, 0.4,
+         [[("Bốn tham số chỉnh: K_{p}, T_{i}, T_{d}, N.   ", INK, True),
+           ("Ở xác lập, khâu tích phân phải gánh toàn bộ trợ lực vì không còn bản đồ.", GREY, False)]],
+         size=15)
+    return s
+
+
+def slide11(prs):
+    s = new_slide(prs)
+    header(s, "MapPID và đặc tính xác lập", 3, 11)
+    fig = os.path.join(DRAFT, "ch3", "Hinh_3_6_MapPID.png")
+    s.shapes.add_picture(fig, Inches(1.9), Inches(1.4), width=Inches(9.6))
+    text(s, 1.9, 4.5, 9.6, 0.22, "Hình 3.6 của luận văn", size=10, color=GREY, align=R)
+    text(s, 0.9, 4.8, 3.6, 0.3, "Lệnh tổng (3.31)", size=13, color=GREY)
+    text(s, 0.9, 5.08, 3.6, 0.4, "T_{a,cmd} = u_{map} + u_{PID}", size=18, color=NAVY)
+    text(s, 4.9, 4.8, 7.8, 0.3, "Nhánh PID ở xác lập, vòng kín ổn định, động cơ chưa bão hòa (3.33)",
+         size=13, color=GREY)
+    text(s, 4.9, 5.08, 7.8, 0.4, "u_{PID,ss} = T_{r}(v, a_{y}, μ) − T_{ref} − M(v, T_{ref})", size=18,
+         color=NAVY)
+    rows = [("Đường khô, bản đồ khớp", "0", "bản đồ gánh hết"),
+            ("μ giảm", "T_{r}(μ) − T_{r}(0.8) < 0", "rút bớt đúng phần trợ lực thừa"),
+            ("Bản đồ bị cắt dốc", "> 0", "bù phần bản đồ thiếu")]
+    widths = (3.4, 4.2, 4.1)
+    y = 5.65
+    line(s, 0.9, y - 0.03, 12.6, y - 0.03, color=NAVY, width=1.25)
+    for i, row in enumerate(rows):
+        x = 0.9
+        for j, cell in enumerate(row):
+            text(s, x + 0.05, y, widths[j] - 0.1, 0.32, cell, size=15,
+                 color=INK if j < 2 else GREY, bold=(j == 1), anchor=MSO_ANCHOR.MIDDLE)
+            x += widths[j]
+        y += 0.34
+        line(s, 0.9, y, 12.6, y, color=PALE if i < 2 else NAVY, width=1 if i < 2 else 1.25)
+    return s
+
+
 PARTS = {
     "00": ("00_DatVanDe_DeXuat", (slide01, slide02, slide03), 1),
     "01": ("01_MoHinh", (slide04, slide05, slide06, slide07), 4),
+    "02": ("02_BoDieuKhien", (slide08, slide09, slide10, slide11), 8),
 }
 
 

@@ -35,7 +35,7 @@ Mạch nói một câu: *bản đồ trợ lực không biết mặt đường n
 | A | Vấn đề | 1–2 | 1.5 phút |
 | B | Giải pháp đề xuất và cách đánh giá | 3 | 1.5 phút |
 | C | Mô hình hệ thống | 4–7 | 4.0 phút |
-| D | Ba bộ điều khiển | 11–14 | 4.0 phút |
+| D | Ba bộ điều khiển | 8–11 | 4.0 phút |
 | E | Chọn tham số (hiệu chỉnh) | 15–19 | 4.5 phút |
 | F | Đánh giá và kết quả | 20–24 | 4.0 phút |
 | G | Các phần chạy thêm | 25–27 | 2.0 phút |
@@ -113,45 +113,47 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 **Lời nói:** "Mô-men lái mục tiêu lấy từ bảng mô-men vô-lăng mà người lái ưa thích theo vận tốc và gia tốc ngang, của Li và Xia. Em thêm điểm 0 khi đi thẳng và nội suy thành bảng mịn. Bảng này dùng cho ba việc: dựng bản đồ của Map, làm giá trị đặt cho PID, và chấm điểm cả ba bộ. Giới hạn trợ lực cũng dùng chung, tính bằng nhu cầu lớn nhất trên đường khô cộng thêm ma sát. Ví dụ ở 60 km/h, khi gia tốc ngang tăng từ 0.1 lên 0.3 g, mục tiêu chỉ tăng từ 2.1 lên 2.8 N·m, trong khi mô-men phản lực tăng từ 2.67 lên 7.64 N·m. Phần chênh này là trợ lực mà bộ điều khiển phải cấp."
 
-### PHẦN D. BA BỘ ĐIỀU KHIỂN
+### PHẦN D. BA BỘ ĐIỀU KHIỂN (file `02_BoDieuKhien/`, 4 slide, khoảng 4 phút)
 
-#### Slide 11. Map: dựng bản đồ từ đường khô (1 phút)
+*Sửa 18/12: đánh số lại slide 8-11 (trước là 11-14); các phần E-H sẽ đánh số lại khi dựng. Thứ tự: Map dựng bản đồ → vì sao Map không đủ → PID (thay hẳn bản đồ) → MapPID (ghép hai bộ). Ý tưởng MapPID đã nói ở slide 3 nên slide 11 chỉ đi vào đặc tính xác lập, không nhắc lại ý tưởng.*
+
+#### Slide 8. Map: dựng bản đồ từ đường khô (1 phút)
 **Trên slide:**
 - Trái: Hình 3.3 (bản đồ ở 60 km/h).
 - Phải, ba bước, mỗi bước một dòng:
-  1. Tính ngược trên đường khô: `T_s,cal = T_ref`, `T_a,cal = T_r(μ = 0.8) − T_ref` (3.18–3.19)
-  2. Vùng chết 0.3 N·m, trần độ dốc `K_max = 6.77` (3.20)
-  3. Khâu bù sớm – trễ pha `τ_out ẏ + y = τ_in ẋ + x` (3.22), độ lợi tĩnh bằng 1
+  1. Tính ngược trên đường khô: `T_a,cal = T_r(μ = 0.8) − T_ref` (3.19)
+  2. Vùng chết 0.3 N·m; trần độ dốc `K_max = 6.77`, độ dốc tự nhiên 7.87–16.22 (3.20)
+  3. Khâu bù sớm – trễ pha `τ_out dy/dt + y = τ_in dx/dt + x` (3.22), độ lợi tĩnh bằng 1
 
-**Lời nói:** "Bản đồ được dựng bằng cách tính ngược trên đường khô: ở mỗi vận tốc và gia tốc ngang, muốn tay lái đúng bằng mục tiêu thì động cơ phải cấp T_r trừ T_ref. Nối các điểm đó lại là ra bản đồ, chính là các chấm trên hình. Nhưng độ dốc của bản đồ cũng là độ lợi của vòng kín. Độ dốc tự nhiên cần tới 7.87 đến 16.22, quá lớn, vòng kín sẽ dao động và khuếch đại nhiễu. Vì vậy bản đồ bị chặn ở độ dốc tối đa K_max, chọn được là 6.77, nên ở tải lớn bản đồ cấp thiếu, là vùng tô màu trên hình. Sau bản đồ là khâu sớm pha để cột lái bớt dao động và khâu trễ pha để bớt nhiễu. Cả hai có độ lợi tĩnh bằng 1 nên không đổi bản đồ ở trạng thái xác lập."
+**Lời nói:** "Bản đồ được dựng bằng cách tính ngược trên đường khô: ở mỗi vận tốc và gia tốc ngang, muốn tay lái đúng bằng mục tiêu thì động cơ phải cấp T_r trừ T_ref. Nối các điểm đó lại là ra bản đồ, chính là các chấm trên hình. Nhưng độ dốc của bản đồ cũng là độ lợi của vòng kín. Độ dốc tự nhiên cần tới 7.87 đến 16.22, quá lớn, vòng kín sẽ dao động và khuếch đại nhiễu. Vì vậy bản đồ bị chặn ở độ dốc tối đa K_max, chọn được là 6.77, nên ở tải lớn bản đồ cấp thiếu, là vùng tô màu trên hình. Vùng chết 0.3 N·m giữ lệnh bằng 0 khi đi thẳng để nhiễu đo không làm giật. Sau bản đồ là khâu sớm pha để cột lái bớt dao động và khâu trễ pha để bớt nhiễu. Cả hai có độ lợi tĩnh bằng 1 nên không đổi bản đồ ở trạng thái xác lập."
 
-#### Slide 12. Vì sao Map không khử được trợ lực thừa (1 phút)
+#### Slide 9. Vì sao Map không khử được trợ lực thừa (1 phút)
 **Trên slide:**
-- Trái: công thức lớn (3.24) `ΔT_s = ΔT_r / (1 + s̄)`, `0 ≤ s̄ ≤ K_max`.
-- Dưới công thức: bảng hai cột nhỏ, ví dụ 60 km/h, 0.3 g, μ 0.8 → 0.35 (mục 3.3.4): ΔT_r = −1.047 N·m; bản đồ bù 85 %; ΔT_s = −0.158 N·m (−5.6 % mục tiêu).
+- Trái: công thức lớn (3.24) `ΔT_s = ΔT_r / (1 + s)`, kèm chú thích: s là độ dốc trung bình của bản đồ, `0 ≤ s ≤ K_max`.
+- Dưới công thức: ví dụ 60 km/h, 0.3 g, μ 0.8 → 0.35 (mục 3.3.4): ΔT_r = −1.047 N·m (−13.7 %); bản đồ bù 85 %; ΔT_s = −0.158 N·m (−5.6 % mục tiêu).
 - Phải: Hình 3.4 (T_s xác lập của Map ở ba μ).
 
 **Lời nói:** "Lấy hiệu hai trạng thái cân bằng của Map ở cùng vận tốc và gia tốc ngang, em được công thức này: mô-men tay lái thay đổi bằng thay đổi của T_r chia cho một cộng độ dốc bản đồ. Vì độ dốc bị chặn ở K_max nên khi đường trơn, tay lái luôn nhẹ đi ít nhất một lượng như vậy. Không bản đồ nào có độ dốc hữu hạn khử hết được. Với ví dụ lúc nãy, bản đồ bù được 85 % lượng giảm của T_r, còn lại 0.158 N·m trên tay lái, bằng 5.6 % mục tiêu. Muốn nhỏ hơn thì phải tăng K_max, nhưng lại vướng ổn định và nhiễu. Ngược lại, nếu phản hồi sai số qua một khâu tích phân thì sai lệch xác lập về 0, bất kể bản đồ dốc bao nhiêu. Đó là lý do có hai bộ tiếp theo."
 
-#### Slide 13. PID phản hồi mô-men lái (40 giây)
+#### Slide 10. PID phản hồi mô-men lái (40 giây)
 **Trên slide:**
 - Trên: Hình 3.5.
-- Dưới: (3.25)–(3.27) `u_P = K_p e_T`, `u_I = ∫(K_i e_T + K_aw ΔT_a)dτ`, `u_D = K_d Ṫ_s,f`.
-- Một dòng: "Bốn tham số chỉnh: K_p, T_i, T_d, N."
+- Dưới, ba thành phần (3.25)–(3.27): `u_P = K_p e_T`; `u_I = ∫(K_i e_T + K_aw ΔT_a) dτ`; `u_D = K_d dT_s,f/dt`.
+- Hai dòng: "Bốn tham số chỉnh: K_p, T_i, T_d, N." và "Ở xác lập, khâu tích phân phải gánh toàn bộ trợ lực, vì không còn bản đồ."
 
-**Lời nói:** "Bộ PID bám trực tiếp mô-men lái mục tiêu. Em dùng ba cải tiến quen thuộc trong sách của Åström: khâu vi phân chỉ lấy trên mô-men đo để không giật khi mục tiêu đổi, có lọc bậc nhất, và có chống bão hòa tích phân kiểu tính ngược. Chỉ còn bốn tham số phải chỉnh. Nhược điểm là ở trạng thái xác lập, khâu tích phân phải tự gánh toàn bộ trợ lực, vì không còn bản đồ."
+**Lời nói:** "Bộ PID bám trực tiếp mô-men lái mục tiêu, thay hẳn bản đồ. Em dùng ba cải tiến quen thuộc trong sách của Åström: khâu vi phân chỉ lấy trên mô-men đo để không giật khi mục tiêu đổi, có lọc bậc nhất, và có chống bão hòa tích phân kiểu tính ngược. Chỉ còn bốn tham số phải chỉnh. Nhược điểm là ở trạng thái xác lập, khâu tích phân phải tự gánh toàn bộ trợ lực, vì không còn bản đồ."
 
-#### Slide 14. MapPID và đặc tính xác lập (1 phút 10 giây). Slide quan trọng nhất phần D
+#### Slide 11. MapPID và đặc tính xác lập (1 phút 10 giây). Slide quan trọng nhất phần D
 **Trên slide:**
 - Trên: Hình 3.6.
-- Dưới, hai công thức: `T_a,cmd = u_map + u_PID` (3.31); `u_PID,ss = T_r(v, a_y, μ) − T_ref − M(v, T_ref)` (3.33).
-- Bảng ba dòng nhỏ:
+- Giữa, hai công thức: `T_a,cmd = u_map + u_PID` (3.31); `u_PID,ss = T_r(v, a_y, μ) − T_ref − M(v, T_ref)` (3.33).
+- Dưới, bảng ba dòng:
 
-| Trường hợp | u_PID ở xác lập |
-|---|---|
-| Đường khô, bản đồ khớp | 0 |
-| μ giảm | T_r(μ) − T_r(0.8) < 0: rút bớt đúng phần trợ lực thừa |
-| Bản đồ bị cắt dốc | > 0: bù phần bản đồ thiếu |
+| Trường hợp | u_PID ở xác lập | Ý nghĩa |
+|---|---|---|
+| Đường khô, bản đồ khớp | 0 | bản đồ gánh hết |
+| μ giảm | T_r(μ) − T_r(0.8) < 0 | rút bớt đúng phần trợ lực thừa |
+| Bản đồ bị cắt dốc | > 0 | bù phần bản đồ thiếu |
 
 **Lời nói:** "MapPID cộng đầu ra bản đồ với đầu ra nhánh PID. Nếu vòng kín ổn định và động cơ không bão hòa, khâu tích phân chỉ dừng khi sai số bằng 0, và lúc đó đầu ra nhánh PID bằng biểu thức này. Đọc biểu thức theo ba trường hợp. Trên đường khô, ở chỗ bản đồ khớp điểm hiệu chỉnh, nhánh PID bằng 0, bản đồ gánh hết. Khi μ giảm, nhánh PID âm, đúng bằng lượng T_r bị sụt, tức là nó rút bớt đúng phần trợ lực thừa. Ở vùng bản đồ bị cắt dốc, nhánh PID dương, bù phần bản đồ thiếu. Có một mặt trái em đã nêu trong luận văn: gần giới hạn bám, gia tốc ngang không tăng nữa nên mục tiêu đứng yên, nhánh PID giữ tay lái không đổi, và tín hiệu vô-lăng nhẹ báo sắp trượt có thể bị che. Luận văn chưa khảo sát vùng này. Ba bộ dùng chung giới hạn, động cơ và cảm biến, chỉ khác cách tính lệnh trợ lực. Để so công bằng thì phải chọn tham số cả ba theo cùng một cách, đó là phần tiếp theo."
 

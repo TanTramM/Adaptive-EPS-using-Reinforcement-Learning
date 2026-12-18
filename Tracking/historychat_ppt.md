@@ -58,3 +58,6 @@ Tân báo công thức vẫn hiện T_r có gạch dưới, muốn T với r là
 
 ### Lượt 18 (18/12/2026, cloud, CompanyMachine)
 Tân bảo tự kiểm tra lại trong PDF, bằng hình ảnh chứ không trích chữ. Xuất 7 trang (phần 00, 01) ra PNG 110 dpi và xem từng trang. Lỗi tìm thấy và sửa: PT (3.1) slide 5 viết chấm trên θ làm lệch (đổi thành d²θ₂/dt², dθ₂/dt, cỡ 18 để một dòng); công thức slide 6, 7 thiếu khoảng trắng (thêm ' · '), t_p xuống dòng (cỡ 16). Còn lại đạt: chỉ số dưới đúng ở mọi slide, không tràn chữ. PDF sinh bằng LibreOffice (Carlito thay Calibri, cùng độ rộng chữ) nên khớp pptx về bố cục; chưa so với PowerPoint thật. Thêm quy tắc soát bằng ảnh vào QuyTac_PPT.
+
+### Lượt 19 (18/12/2026, cloud, CompanyMachine)
+Tân bảo làm tiếp 02 và kiểm tra tương tự. Dựng `thuyet_trinh/02_BoDieuKhien/` (pptx, pdf, loinoi.md), 4 slide đánh số 8-11: Map dựng bản đồ (Hình 3.3, 3.19, 3.20, 3.22), vì sao Map không khử được (3.24, Hình 3.4, 85 %, −0.158 N·m), PID (Hình 3.5, 3.25-3.27), MapPID (Hình 3.6, 3.31, 3.33, bảng ba trường hợp). Số đã đối chiếu luanvan.txt (7.87-16.22, K_max 6.77, 0.3 N·m, 1.047, 13.7 %, 85 %, 0.158, 5.6 %). Soát PDF bằng ảnh, sửa: thiếu ngoặc (1 + s), chú thích hình đè hình, bảng sát thanh tiến trình. Slide 11 không nhắc lại ý tưởng đã nói ở slide 3.
