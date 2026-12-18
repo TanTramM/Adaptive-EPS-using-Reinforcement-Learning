@@ -160,26 +160,28 @@ def build_math(parent, items, size, color):
             run(etree.SubElement(node, "{%s}sub" % NS_M), it[2], it[3])
 
 
-def equation(s, x, y, w, h, items, plain, size=24, color=INK, align="centerGroup"):
-    """Native PowerPoint equation, stored the way PowerPoint itself stores it."""
-    shp = text(s, x, y, w, h, plain, size=size, color=color, anchor=MSO_ANCHOR.MIDDLE)
-    fallback = copy.deepcopy(shp._element)
-    p = shp.text_frame.paragraphs[0]._p
-    for r in p.findall(qn("a:r")):
-        p.remove(r)
-    holder = etree.SubElement(p, "{%s}m" % NS_A14, nsmap={"a14": NS_A14, "m": NS_M})
-    para = etree.SubElement(holder, "{%s}oMathPara" % NS_M)
-    ppr = etree.SubElement(para, "{%s}oMathParaPr" % NS_M)
-    etree.SubElement(ppr, "{%s}jc" % NS_M).set("{%s}val" % NS_M, align)
-    build_math(etree.SubElement(para, "{%s}oMath" % NS_M), items, size, color)
+def _math_text(items):
+    """Flatten math items to text where subscripts are written T_{r} (see text())."""
+    out = ""
+    for it in items:
+        if it[0] == "run":
+            out += f" {it[1]} " if it[1] in ("=", "+", "−", "≤") else it[1]
+        elif it[0] == "frac":
+            num, den = _math_text(it[1]), _math_text(it[2])
+            num = f"({num})" if len(it[1]) > 1 else num
+            den = f"({den})" if len(it[2]) > 1 else den
+            out += f"{num} / {den}"
+        else:
+            out += f"{it[1]}_{{{it[2]}}}"
+    return out
 
-    tree = shp._element.getparent()
-    alt = etree.Element("{%s}AlternateContent" % NS_MC, nsmap={"mc": NS_MC, "a14": NS_A14})
-    tree.replace(shp._element, alt)
-    choice = etree.SubElement(alt, "{%s}Choice" % NS_MC)
-    choice.set("Requires", "a14")
-    choice.append(shp._element)
-    etree.SubElement(alt, "{%s}Fallback" % NS_MC).append(fallback)
+
+def equation(s, x, y, w, h, items, plain, size=24, color=INK, align="centerGroup"):
+    """Formula as normal text with real subscript runs (Tan, 18/12: the native equation showed
+    up as T_r with underscores in his PowerPoint, so formulas are plain text with baseline
+    subscripts, identical everywhere). `plain` is kept for old callers and not used."""
+    return text(s, x, y, w, h, _math_text(items), size=size, color=color,
+                align=C if align == "centerGroup" else L, anchor=MSO_ANCHOR.MIDDLE)
 
 
 # ---------------------------------------------------------------- page parts
@@ -324,7 +326,7 @@ def slide03(prs):
     line(s, 8.95, 5.6, 12.65, 5.6, color=PALE, width=1)
     text(s, 8.95, 5.7, 1.6, 0.5, "Mục tiêu", size=16, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
     equation(s, 10.2, 5.65, 2.4, 0.6,
-             [mrun("|", True), msub("ε", "w"), mrun("|≤10 %", True)], "|ε_w| ≤ 10 %",
+             [mrun("|", True), msub("ε", "w"), mrun("| ≤ 10 %", True)], "|ε_w| ≤ 10 %",
              size=24, color=NAVY)
     text(s, 8.95, 6.2, 3.8, 0.3, "giữ cua trên đường trơn; so với Map và PID", size=13,
          color=GREY)
@@ -400,7 +402,7 @@ def slide06(prs):
     text(s, x0, 2.55, 5.0, 0.3, "2. Vệt lốp co ngắn khi trượt, μ ở mẫu số (3.2)", size=15,
          color=GREY)
     equation(s, x0, 2.85, 5.0, 0.95,
-             [msub("t", "p"), mrun("=", True), mrun("max", True), mrun("(0,", True),
+             [msub("t", "p"), mrun("=", True), mrun("max", True), mrun("(0, ", True),
               msub("t", "0"), mrun("−", True),
               mfrac([msub("t", "0"), msub("C", "αf"), mrun("|tan", True), msub("α", "f"),
                      mrun("|", True)],

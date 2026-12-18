@@ -42,9 +42,9 @@ Lập 18/12/2026 theo yêu cầu người dùng: gộp mọi quy tắc làm slid
 - Ba bộ điều khiển giữ đúng màu hình MATLAB trong luận văn: Map `0072BD`, PID `D95319`, MapPID `77AC30`. Không dùng màu khác.
 - Không dùng màu chọn theo phong thủy, không dùng màu chói (người dùng loại 18/12). 15 phương án để tra lại: `thuyet_trinh/tt/Theme_15_phuong_an.pptx`, mã `make_themes.py`.
 - **Font: Calibri cho mọi chữ** (đã đặt cả latin, ea, cs, sym và ngôn ngữ vi-VN). Không dùng Georgia, Trebuchet MS (thiếu 92/148 chữ có dấu tiếng Việt nên PowerPoint lấy font khác bù). Đổi font phải kiểm bảng ký tự (cmap, fontTools) đủ 148 chữ Việt có dấu TRƯỚC.
-- Chỉ số dưới trong chữ thường viết `T_{r}` trong mã (hàm `text` đổi thành chữ chỉ số dưới thật); KHÔNG dùng ký tự chỉ số Unicode (ᵣ, ₛ...) vì Calibri thiếu, PowerPoint lấy font khác bù.
+- Chỉ số dưới trong chữ thường cũng viết `T_{r}` trong mã (hàm `text` đổi thành chỉ số dưới thật); KHÔNG dùng ký tự chỉ số Unicode (ᵣ, ₛ...) vì Calibri thiếu, PowerPoint lấy font khác bù.
 - Thứ tự trong một phần đi theo đường của tín hiệu hoặc của lập luận; không nhắc lại công thức đã có ở slide trước (chỉ trỏ lại).
-- Công thức: Equation gốc của PowerPoint (OMML bọc `mc:AlternateContent`, Cambria Math), sửa được, cùng cỡ chữ. KHÔNG dùng ảnh công thức.
+- **Công thức viết bằng chữ thường có chỉ số dưới thật (Tân chốt 18/12), KHÔNG dùng Equation gốc/OMML** (trên máy Tân Equation hiện thành T_r có gạch dưới). Trong mã, `equation()` ghép chữ và đổi `T_{r}` thành chỉ số dưới thật (baseline). Phân số viết một dòng `a / b`. Không công thức dạng ảnh.
 
 ## 5. Dựng và kiểm
 
@@ -73,3 +73,4 @@ Trả lời tiếng Việt; mọi viết tắt giải thích lần đầu; chỉ
 - 18/12/2026: thêm quy tắc chỉ dùng hình của Tân, không đưa tổng quan nghiên cứu, không lặp giữa các phần.
 - 18/12/2026: cho dùng lại ảnh Hình 1.1; thêm quy tắc cô đọng, ít slide; phần 00 còn 3 slide.
 - 18/12/2026: thêm phần 01 (slide 4-7), mã dựng theo phần, quy tắc chỉ số dưới và không nhắc lại công thức.
+- 18/12/2026: bỏ Equation gốc, công thức là chữ có chỉ số dưới thật.

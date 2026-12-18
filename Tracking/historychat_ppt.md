@@ -52,3 +52,6 @@ Tân bảo ảnh cột lái vẫn ổn, thêm lại; hình quá to, quá nhiều
 
 ### Lượt 16 (18/12/2026, cloud, CompanyMachine)
 Tân bảo làm tiếp phần 01 chỉn chu, thứ tự hợp lý, không gây nhầm lẫn. Dựng `thuyet_trinh/01_MoHinh/` (pptx, pdf, loinoi.md), 4 slide thay 5 của kế hoạch: 4 mô hình đối tượng (Hình 3.1 + ba cột vào/đo/thân xe-động cơ, gộp slide 9 cũ), 5 cột lái (Hình 2.1, PT 3.1, 2.2, K, 0.174 s, 0.17), 6 lốp (Hình 2.3, D = μF_z, t_p 3.2, T_r 3.3-3.4, ví dụ 7.64 → 6.59), 7 mục tiêu (Bảng 2.1 vẽ lại, 3.11, 3.17 5.7-9.8, ví dụ 2.1 → 2.8 và 2.67 → 7.64). Mọi số đã đối chiếu luanvan.txt (Bảng 3.2, mục 3.1.4, 3.2, 3.3.4). Không dùng Hình 2.4 F_y/T_r theo góc trượt vì không có trong luận văn đã nộp. `build_v3.py` nay dựng theo phần (`PARTS`), thêm phân số OMML (`mfrac`) và chỉ số dưới thật `_{}` (thay ký tự Unicode ᵣ thiếu trong font). Sinh lại phần 00 (chỉ đổi chỉ số dưới).
+
+### Lượt 17 (18/12/2026, cloud, CompanyMachine)
+Tân báo công thức vẫn hiện T_r có gạch dưới, muốn T với r là chỉ số dưới thật. Nguyên nhân: Equation gốc (OMML) hiện bản dự phòng chữ thô trên máy Tân. Đổi `equation()` trong build_v3.py thành chữ thường có chỉ số dưới thật (baseline), thêm khoảng trắng quanh = + − ≤, phân số viết một dòng. Dựng lại phần 00 và 01 (pptx, pdf). Cập nhật QuyTac_PPT (bỏ Equation gốc).
