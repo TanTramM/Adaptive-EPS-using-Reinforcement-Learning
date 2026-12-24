@@ -1,15 +1,23 @@
-# 00 Đặt vấn đề và đề xuất giải pháp: lời nói (script thuyết trình)
+# 00 Đặt vấn đề và đề xuất: lời nói (script thuyết trình)
 
-File slide: `00_DatVanDe_DeXuat.pptx` (slide 1-3, khoảng 2.75 phút). Lời nói cũng nằm trong Notes của từng slide. Tập nói: giữ đúng con số, đổi câu chữ theo cách nói của mình.
+File slide: `00_DatVanDe_DeXuat.pptx` (slide 1-5, có trang bìa). Lời nói cũng nằm trong Notes của từng slide. Tập nói: giữ ý chính, đổi câu chữ theo cách nói của mình.
 
-## Slide 1. Trang bìa (15 giây)
+## Slide 1. Trang bìa
 
 "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày luận văn về bù trợ lực cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."
 
-## Slide 2. Trợ lực thừa khi mặt đường trơn (1 phút 15 giây)
+## Slide 2. Hệ thống trợ lực điện cột lái
 
-"Trên xe du lịch, động cơ điện của hệ trợ lực thường gắn ngay trên cột lái như ảnh này. Bộ điều khiển đo mô-men trên thanh xoắn, tức lực tay người lái, và vận tốc xe, rồi tra bản đồ trợ lực để ra mô-men động cơ cần cấp. Bản đồ này chỉnh sẵn cho đường khô và không biết mặt đường đang khô hay trơn. Khi xe vào cua, mặt đường đẩy ngược lên cột lái một mô-men phản lực T_r, và ở trạng thái ổn định người lái cảm nhận T_r trừ mô-men trợ lực. Khi đường trơn, T_r giảm. Bản đồ có giảm trợ lực theo nhưng chỉ bù được một phần, nên mô-men trên tay lái giảm, vô-lăng nhẹ đi bất thường. Hiện tượng này gọi là trợ lực thừa, người lái dễ đánh lái quá tay ở khúc cua."
+"Đây là cụm cột lái có trợ lực điện, động cơ gắn ngay trên cột lái. Khi xe vào cua, mặt đường đẩy ngược lên cột lái một mô-men, em gọi là mô-men phản lực. Động cơ gánh bớt một phần, phần còn lại là phần người lái cảm nhận trên tay. Động cơ gánh bao nhiêu thì bộ điều khiển tra từ một bản đồ trợ lực, dựa vào lực tay đo được trên cột lái và vận tốc xe. Bản đồ này được chỉnh sẵn cho đường khô."
 
-## Slide 3. Đề xuất MapPID và mục tiêu (1 phút 15 giây)
+## Slide 3. Trợ lực thừa khi mặt đường trơn
 
-"Luận văn đề xuất cấu trúc MapPID. Bản đồ và khâu bù của xe giữ nguyên, vẫn cấp phần trợ lực nền. Em mắc thêm một nhánh PID song song, so mô-men đo trên thanh xoắn với mô-men lái mục tiêu tính từ vận tốc và gia tốc ngang. Phần lệch nào bản đồ không tự khử được thì khâu tích phân của PID khử, và vì mục tiêu chỉ cần hai tín hiệu có sẵn trên xe nên không cần biết hệ số bám. Để biết giữ bản đồ được gì và mất gì, em so MapPID với Map như trên xe hiện nay và với PID thay hẳn bản đồ, cả ba trên cùng mô hình và cùng quy trình chọn tham số. Bộ nào giữ độ lệch mô-men tay lái so với mục tiêu không quá 10 % khi giữ cua trên đường trơn thì đạt; mốc 10 % là ngưỡng người lái bắt đầu nhận ra chênh lệch mô-men."
+"Vấn đề xuất hiện khi đường trơn. Hàng trên là lúc đường khô: động cơ và người lái chia nhau mô-men phản lực. Hàng dưới là lúc đường trơn: mô-men phản lực giảm đi. Bản đồ không có tín hiệu nào báo đường trơn, nó chỉ thấy lực tay nhỏ đi nên giảm trợ lực một phần, không đủ. Kết quả là vô-lăng nhẹ đi bất thường, và người lái dễ đánh lái quá tay trong khúc cua. Đó là hiện tượng trợ lực thừa. Vậy vô-lăng nặng bao nhiêu mới là đúng?"
+
+## Slide 4. Mô-men lái mục tiêu
+
+"Em lấy mốc từ một bảng đã công bố, cho biết người lái thích vô-lăng nặng bao nhiêu. Xe càng nhanh, cua càng gắt thì vô-lăng càng nên nặng. Giá trị này là mô-men lái mục tiêu, và chỉ cần hai đại lượng đo được sẵn trên xe là vận tốc và gia tốc ngang. Từ đó em đặt ra yêu cầu: khi giữ cua trên đường trơn, vô-lăng không được lệch khỏi mục tiêu quá 10 %. Mốc này thấp hơn mức chênh lệch nhỏ nhất mà người lái nhận ra được trong phép đo em tham khảo."
+
+## Slide 5. Cấu trúc đề xuất MapPID
+
+"Đề xuất của luận văn là giữ nguyên bản đồ và khâu bù đã chỉnh trên xe, rồi mắc thêm một nhánh PID song song. Nhánh này so mô-men đo trên tay lái với mục tiêu, còn lệch thì còn sửa, nên không cần biết mặt đường trơn cỡ nào. Em gọi cấu trúc này là MapPID. Để biết giữ bản đồ được gì và mất gì, em so nó với hai bộ khác: Map, tức chỉ có bản đồ như trên xe hiện nay, và PID thay hẳn bản đồ. Ba bộ chạy trên cùng mô hình xe và chọn tham số theo cùng một cách. Muốn so được thì trước hết cần một mô hình xe, đó là phần tiếp theo."
