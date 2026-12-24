@@ -91,9 +91,9 @@ def head(s, x, y, w, value):
     return text(s, x, y, w, 0.34, value, size=17, color=NAVY, bold=True)
 
 
-def bullets(s, x, y, w, h, items, size=16):
+def bullets(s, x, y, w, h, items, size=16, math=False):
     """Native PowerPoint bullets with a hanging indent."""
-    shp = text(s, x, y, w, h, items, size=size, spacing=1.0)
+    shp = text(s, x, y, w, h, items, size=size, spacing=1.0, math=math)
     for i, p in enumerate(shp.text_frame.paragraphs):
         ppr = p._p.get_or_add_pPr()
         ppr.set("marL", str(Inches(0.2)))

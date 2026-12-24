@@ -82,6 +82,8 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 ### PHẦN C. MÔ HÌNH HỆ THỐNG (file `01_MoHinh/`, 4 slide, khoảng 3.5 phút)
 
+*24/12: phần này đã thay bằng 2 slide 7-8 theo `FLOW_BaoVe.md`, lời nói ở `01_MoHinh/01_MoHinh_loinoi.md`. Mục dưới chỉ để tra lại.*
+
 *Sửa 18/12: cô đọng từ 5 xuống 4 slide (slide 4-7). Thứ tự đi theo đường của tín hiệu: toàn hệ → cột lái (nơi đo T_s) → lốp (nơi μ đi vào, sinh T_r) → mục tiêu (T_s nên bằng bao nhiêu). Thân xe, động cơ, cảm biến gộp vào slide tổng thể. Không nhắc lại T_s = T_r − T_a (đã ở slide 2) và e_T (đã ở slide 3).*
 
 #### Slide 4. Mô hình đối tượng (50 giây)

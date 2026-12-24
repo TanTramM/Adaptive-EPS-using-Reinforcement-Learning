@@ -67,3 +67,6 @@ Tân bảo cập nhật tất cả rule làm ppt vào quytac. Viết lại gọn
 
 ### Lượt 21 (24/12/2026, cloud, CompanyMachine)
 Tân duyệt hình 3D kiểu 2 (CAD) cho slide 2; yêu cầu đổi "luận văn" thành "đề án tốt nghiệp" trong toàn repo; thấy chữ slide hơi to, nội dung hơi ít, chỉ làm phần 00. Đã đổi khoảng 1090 chỗ trong khoảng 125 file chữ và mã, dựng lại slide các phần và bản ghép (35 slide, phần 01-06 còn bố cục và số trang cũ). Phần 00: tiêu đề 32 -> 28, chữ chính 18-20 -> 16, thêm nội dung từ Chương 1. Giữ nguyên: tên file, câu trích nguyên văn, luận văn của người khác, `GopYCuaThay.txt`, `Reading_note*`, `repo_history.md`. Chưa làm: docx và pdf của đề án (`luanvan.docx`, các chương) phải dựng lại bằng `python tools/build_thesis.py --lang viet --docs` trên máy có Word; hình PNG có chữ "luận văn" cần chạy lại mã vẽ.
+
+### Lượt 22 (24/12/2026, cloud, CompanyMachine)
+Tân bảo làm tiếp phần mô hình. Dựng lại `01_MoHinh/` thành slide 7-8 bằng `part_01.py`: sơ đồ ba khối vẽ lại với đường màu đỏ từ hệ số bám tới tay lái, phương trình từng khối; slide lốp dùng Hình 2.3b, c và ví dụ 7.64 -> 6.59 N·m. Ví dụ ở cùng 0.3 g nên lực ngang không đổi, phần giảm là do cánh tay đòn (ghi rõ trên slide). `mathtext.py`: g sau số và d của đạo hàm giữ đứng.

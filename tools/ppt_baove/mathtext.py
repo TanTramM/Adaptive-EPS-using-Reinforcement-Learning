@@ -4,8 +4,9 @@ import re
 
 SUB_SCALE = 1.15          # PowerPoint tự thu chỉ số còn ~2/3; nhân 1.15 để chỉ số ~0.77 cỡ chữ chính
 LETTER = "A-Za-zÀ-ỹα-ωΑ-Ω"
-_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])" % (LETTER, LETTER))
-_KEEP = ("N·m", "km/h")    # đơn vị: giữ đứng
+_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])|(?<=d)[α-ω](?=/)" % (LETTER, LETTER))
+_KEEP = ("N·m", "km/h", "d²")    # đơn vị và d của đạo hàm: giữ đứng
+_GEE = re.compile(r"\d g(?![%s])" % LETTER)    # "0.3 g": g là đơn vị
 
 
 def _italic_pieces(s, math):
@@ -14,12 +15,13 @@ def _italic_pieces(s, math):
         return [(s, False)] if s else []
     out, pos = [], 0
     protected = [(m.start(), m.end()) for k in _KEEP for m in re.finditer(re.escape(k), s)]
+    protected += [(m.start(), m.end()) for m in _GEE.finditer(s)]
     for m in _SINGLE.finditer(s):
         if any(a <= m.start() < b for a, b in protected):
             continue
         if m.start() > pos:
             out.append((s[pos:m.start()], False))
-        out.append((m.group(1), True))
+        out.append((m.group(0), True))
         pos = m.end()
     if pos < len(s):
         out.append((s[pos:], False))

@@ -217,23 +217,7 @@ def summing(s, cx, cy, r=0.2):
 
 # ---------------------------------------------------------------- slides
 # ---------------------------------------------------------------- part 01: model
-def slide04(prs):
-    s = new_slide(prs)
-    header(s, "Mô hình đối tượng", 2, 4)
-    fig = os.path.join(DRAFT, "ch3", "Hinh_2_1_Plant.png")
-    s.shapes.add_picture(fig, Inches(0.9), Inches(1.5), width=Inches(11.5))
-    text(s, 0.9, 5.5, 11.5, 0.25, "Hình 3.1 của đề án", size=10, color=GREY, align=R)
-    cols = [("Đầu vào", ["góc vô-lăng θ_{1}, vận tốc v,", "hệ số bám μ"]),
-            ("Bộ điều khiển đo", ["T_{s}, vận tốc, gia tốc ngang; cảm biến có", "nhiễu, lượng tử, chu kỳ cập nhật"]),
-            ("Thân xe, động cơ", ["xe đạp 2 bậc tự do, m = 1573 kg, đến 0.4 g;", "động cơ bậc nhất, τ = 1.592 ms"])]
-    for i, (head, body) in enumerate(cols):
-        x = 0.9 + i * 3.95
-        box(s, x, 5.85, 0.07, 0.8, fill=GOLD)
-        text(s, x + 0.2, 5.8, 3.65, 0.3, head, size=15, color=NAVY, bold=True)
-        text(s, x + 0.2, 6.12, 3.65, 0.6, body, size=13, color=GREY, spacing=1.0)
-    return s
-
-
+# Not built now: column diagram kept for the backup slides (FLOW_BaoVe.md).
 def slide05(prs):
     s = new_slide(prs)
     header(s, "Cột lái", 2, 5)
@@ -265,98 +249,6 @@ def slide05(prs):
         y = 4.5 + i * 0.72
         text(s, x0, y, 6.6, 0.35, head, size=17, color=INK)
         text(s, x0, y + 0.33, 6.6, 0.3, sub, size=13, color=GREY)
-    return s
-
-
-def slide06(prs):
-    s = new_slide(prs)
-    header(s, "Lốp: hệ số bám đi lên tay lái", 2, 6)
-    fig = os.path.join(DRAFT, "ch2", "Hinh_2_3_Vet_lop.png")
-    s.shapes.add_picture(fig, Inches(0.7), Inches(1.55), width=Inches(6.6))
-    text(s, 0.7, 5.15, 6.6, 0.22, "Hình 2.3 của đề án (vệt lốp, mô hình lông bàn chải)", size=10,
-         color=GREY, align=C)
-
-    x0 = 7.75
-    text(s, x0, 1.5, 5.0, 0.3, "1. Đỉnh lực ngang tỉ lệ với μ (2.9)", size=15, color=GREY)
-    equation(s, x0, 1.82, 5.0, 0.55,
-             [mrun("D"), mrun("=", True), mrun("μ · "), msub("F", "z")], "D = μ F_z", size=22,
-             color=NAVY, align="left")
-    text(s, x0, 2.55, 5.0, 0.3, "2. Vệt lốp co ngắn khi trượt, μ ở mẫu số (3.2)", size=15,
-         color=GREY)
-    equation(s, x0, 2.85, 5.0, 0.95,
-             [msub("t", "p"), mrun("=", True), mrun("max", True), mrun("(0, ", True),
-              msub("t", "0"), mrun("−", True),
-              mfrac([msub("t", "0"), mrun(" · "), msub("C", "αf"), mrun(" · |tan ", True), msub("α", "f"),
-                     mrun("|", True)],
-                    [mrun("3 · μ · ", True), msub("F", "zf")]),
-              mrun(")", True)],
-             "t_p = max(0, t_0 − t_0 C_αf |tan α_f| / (3 μ F_zf))", size=16, color=NAVY,
-             align="left")
-    text(s, x0, 3.95, 5.0, 0.3, "3. Mô-men phản lực về trục lái (3.3), (3.4)", size=15,
-         color=GREY)
-    equation(s, x0, 4.25, 5.0, 0.85,
-             [msub("T", "r"), mrun("=", True),
-              mfrac([msub("e", "c"), mrun("+", True), msub("t", "p")], [msub("n", "st", True)]),
-              mrun(" · "), msub("F", "yf")],
-             "T_r = (e_c + t_p) / n_st · F_yf", size=22, color=NAVY, align="left")
-
-    line(s, 0.7, 5.6, 12.65, 5.6, color=PALE, width=1)
-    text(s, 0.7, 5.75, 11.9, 0.4,
-         [[("Ví dụ 60 km/h, 0.3 g:  ", GREY, False), ("μ 0.8 → 0.35  ⇒  T_{r} 7.64 → 6.59 N·m (−13.7 %)", INK, True)]],
-         size=18)
-    text(s, 0.7, 6.2, 11.9, 0.3,
-         "Vệt lốp t_{0} = 0.025 m và phần cơ khí của cánh tay đòn 0.023 m do đề án chọn; độ nhạy theo hai đại lượng này ở phần Thử nghiệm.",
-         size=13, color=GREY)
-    return s
-
-
-def slide07(prs):
-    s = new_slide(prs)
-    header(s, "Mô-men lái mục tiêu và giới hạn trợ lực", 2, 7)
-    text(s, 0.7, 1.5, 5.6, 0.35, "Mô-men vô-lăng người lái ưa thích (N·m) [13]", size=15,
-         color=GREY)
-    data = [["", "20", "40", "60", "80", "100 km/h"],
-            ["0.1 g", "1.0", "1.7", "2.1", "2.3", "2.6"],
-            ["0.2 g", "1.5", "2.0", "2.4", "2.8", "3.0"],
-            ["0.3 g", "1.6", "2.3", "2.8", "3.1", "3.3"],
-            ["0.4 g", "1.8", "2.4", "2.9", "3.3", "3.4"]]
-    widths = (1.0, 0.8, 0.8, 0.8, 0.8, 1.3)
-    y = 1.95
-    line(s, 0.7, y, 6.2, y, color=NAVY, width=1.5)
-    for i, row in enumerate(data):
-        x = 0.7
-        for j, cell in enumerate(row):
-            hl = (i in (1, 3) and j == 3)
-            text(s, x, y, widths[j], 0.5, cell, size=15 if i == 0 else 17,
-                 color=GREY if i == 0 or j == 0 else (NAVY if hl else INK), bold=hl,
-                 align=L if j == 0 else C, anchor=MSO_ANCHOR.MIDDLE)
-            x += widths[j]
-        y += 0.5
-        line(s, 0.7, y, 6.2, y, color=PALE if i < 4 else NAVY, width=1 if i < 4 else 1.5)
-    text(s, 0.7, 4.65, 5.6, 0.6, ["Hàng: gia tốc ngang. Cột: vận tốc. Thêm điểm 0 khi đi thẳng,", "nội suy thành bảng mịn."],
-         size=13, color=GREY)
-
-    x0 = 7.0
-    text(s, x0, 1.5, 5.7, 0.3, "Mô-men lái mục tiêu (3.11)", size=15, color=GREY)
-    equation(s, x0, 1.82, 5.7, 0.6,
-             [msub("T", "ref", True), mrun("=", True), mrun("sgn", True), mrun("(", True),
-              msub("a", "y"), mrun(")", True), mrun(" · T\u0302"), mrun("(", True), mrun("v"),
-              mrun(", |", True), msub("a", "y"), mrun("|)", True)],
-             "T_ref = sgn(a_y) T̂(v, |a_y|)", size=22, color=NAVY, align="left")
-    text(s, x0, 2.65, 5.7, 0.3, "Giới hạn trợ lực (3.17)", size=15, color=GREY)
-    text(s, x0, 2.95, 5.7, 0.8,
-         [[("Nhu cầu lớn nhất trên đường khô + ma sát khô", INK, False)],
-          [("5.7 – 9.8 N·m theo vận tốc", GREY, False)]], size=17, spacing=1.2)
-
-    line(s, 0.7, 5.2, 12.65, 5.2, color=PALE, width=1)
-    text(s, 0.7, 5.35, 11.9, 0.45,
-         [[("60 km/h, gia tốc ngang 0.1 → 0.3 g:  ", GREY, False), ("mục tiêu 2.1 → 2.8 N·m", NAVY, True),
-           ("   nhưng   ", GREY, False), ("T_{r} 2.67 → 7.64 N·m", INK, True)]], size=18)
-    text(s, 0.7, 5.85, 11.9, 0.35, "Phần chênh là trợ lực bộ điều khiển phải cấp.", size=16,
-         color=INK)
-    text(s, 0.7, 6.25, 11.9, 0.3,
-         "Bảng mục tiêu và giới hạn trợ lực dùng chung cho cả ba bộ: dựng bản đồ, giá trị đặt, chấm điểm.",
-         size=13, color=GREY)
     return s
 
 
@@ -469,14 +361,13 @@ def slide11(prs):
 
 
 PARTS = {
-    "01": ("01_MoHinh", (slide04, slide05, slide06, slide07), 4),
     "02": ("02_BoDieuKhien", (slide08, slide09, slide10, slide11), 8),
 }
 
 
 def main():
-    """Usage: python build_v3.py <part> [out.pptx]; part = 01, 02 (see PARTS); part 00 is part_00.py."""
-    part = sys.argv[1] if len(sys.argv) > 1 else "01"
+    """Usage: python build_v3.py <part> [out.pptx]; part = 02 (see PARTS); parts 00, 01 are part_00.py, part_01.py."""
+    part = sys.argv[1] if len(sys.argv) > 1 else "02"
     name, makers, first = PARTS[part]
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(TALK, name, name + ".pptx")
     os.makedirs(os.path.dirname(out), exist_ok=True)
