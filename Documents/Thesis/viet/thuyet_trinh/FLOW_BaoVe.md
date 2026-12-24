@@ -1,97 +1,71 @@
-# Flow thuyết trình bảo vệ (bản rút gọn, 24/12/2026, chờ Tân duyệt)
+# Flow thuyết trình bảo vệ (chờ Tân duyệt)
 
-File này chỉ trả lời một việc: **nói gì trước, nói gì sau, và vì sao**. Người nghe được giả định là chưa biết đề tài. Duyệt xong flow mới sửa slide; hiện chưa slide nào bị đổi.
+Người nghe được giả định là chưa biết gì về đề tài. Mỗi slide ghi ngắn gọn sẽ nói gì; câu in nghiêng là câu nối sang slide hoặc phần sau. 22 slide chính, nằm trong 20 phút. Chỉ nói ý chính, số chi tiết để trên slide. Duyệt xong flow mới sửa slide.
 
-Quy ước: "cũ N" là số slide trong `99_BaoVe_Full.pptx` hiện tại.
+**Cả bài trong một câu:** bản đồ trợ lực trên xe không biết đường trơn nên vô-lăng bị nhẹ đi; luận văn giữ bản đồ, thêm một nhánh PID để kéo vô-lăng về đúng độ nặng mong muốn, rồi so với hai cách còn lại.
 
-## 1. Câu chuyện trong sáu câu
+## Vấn đề
 
-1. Động cơ điện giúp người lái đánh lái, mức giúp được tra từ một bản đồ chỉnh sẵn cho đường khô.
-2. Gặp đường trơn, bản đồ vẫn giúp nhiều hơn mức cần, nên vô-lăng nhẹ đi bất thường.
-3. Luận văn muốn giữ vô-lăng nặng đúng mức người lái mong đợi mà không cần biết đường trơn cỡ nào.
-4. Cách làm: giữ nguyên bản đồ, mắc thêm một nhánh PID để sửa phần lệch còn lại (MapPID).
-5. Để biết cách này có tốt thật không, so nó với bản đồ đứng một mình (Map) và PID đứng một mình, cùng mô hình xe, cùng cách chọn tham số.
-6. Kết quả: MapPID giữ đúng mục tiêu trên đường trơn, Map thì không; so với PID thì MapPID êm hơn nhưng không phải lúc nào cũng bám tốt hơn.
-
-## 2. Thứ tự hiện tại vướng ở đâu
-
-| Chỗ vướng | Người nghe bị gì |
+| Slide | Nói gì |
 |---|---|
-| Cũ 2 vừa giới thiệu hệ trợ lực vừa nêu trợ lực thừa | Chưa biết bình thường hệ chạy thế nào đã phải hiểu lúc nó sai |
-| Cũ 3 dùng "mô-men lái mục tiêu" và mốc 10 %, nhưng cũ 7 mới nói mục tiêu lấy ở đâu | Nghe lời giải khi chưa rõ thế nào là "đúng" |
-| Cũ 7 (mục tiêu) nằm trong phần Mô hình | Mục tiêu là yêu cầu đặt ra, không phải một phần của xe |
-| Cũ 12 nói mặt Pareto, R, S và ba nhóm; cũ 13 mới định nghĩa | Gặp ký hiệu trước khi được giải thích |
-| Cũ 15 báo Map lệch 26.2 %, cũ 17 báo 9.53 % và 32.30 % | Tưởng số mâu thuẫn. Thật ra khác điều kiện: CALIB giữ cua 2 s; STEADY giữ 4 s, và 32.30 % ở mức 0.35 g |
-| Cũ 19 gộp WEAVE với bảng tổng hợp | Kết quả quan trọng nhất bị chen vào nửa slide |
-| Cũ 20, 21 mang nhãn "Thử nghiệm" | Trong luận văn đây là nội dung Chương 4 (Đánh giá); Chương 5 mới là Thử nghiệm |
+| 1. Bìa | Chào hội đồng, tên mình, tên đề tài, thầy hướng dẫn. |
+| 2. Hệ trợ lực lái điện | Khi xe vào cua, mặt đường đẩy ngược lên vô-lăng. Động cơ điện gánh bớt một phần, tay người lái chịu phần còn lại. Động cơ gánh bao nhiêu thì tra từ một bản đồ chỉnh sẵn cho đường khô. |
+| 3. Trợ lực thừa khi đường trơn | Đường trơn thì lực đẩy ngược giảm. Bản đồ không biết đường trơn, chỉ giảm trợ lực một phần, nên vẫn giúp quá mức cần. Vô-lăng nhẹ bất thường, người lái dễ đánh lái quá tay. *Vậy vô-lăng nặng bao nhiêu mới là đúng?* |
 
-## 3. Thứ tự đề xuất (bản rút gọn cho 20 phút)
+## Đề xuất
 
-22 slide chính, lời nói khoảng 17 phút, chừa khoảng 3 phút cho lúc nói chậm, chỉ hình và chuyển slide.
+| Slide | Nói gì |
+|---|---|
+| 4. Mô-men lái mục tiêu | Có một bảng cho biết người lái thích vô-lăng nặng bao nhiêu, theo vận tốc và độ gắt của cua. Luận văn lấy bảng này làm mục tiêu. Khi giữ cua trên đường trơn, lệch không quá 10 % là đạt, vì dưới mức đó người lái khó nhận ra. |
+| 5. Đề xuất MapPID | Giữ nguyên bản đồ. Thêm một nhánh PID so độ nặng thật với mục tiêu rồi sửa phần lệch. Không cần đo đường trơn cỡ nào. Để biết có đáng làm không, so ba bộ: chỉ bản đồ (Map), chỉ PID, và cả hai (MapPID). *Muốn so thì trước hết cần một chiếc xe mô phỏng.* |
 
-Nguyên tắc: chỉ nói ý chính; mỗi slide đọc **nhiều nhất hai con số**; số còn lại để trên slide cho hội đồng tự xem, hoặc đưa sang slide dự phòng.
+## Mô hình
 
-| Mới | Slide | Người nghe đang hỏi | Lấy từ | Thời gian | Số được đọc |
-|---|---|---|---|---|---|
-| **Vấn đề** | | | | | |
-| 1 | Bìa | | cũ 1 | 0:15 | |
-| 2 | Hệ trợ lực lái điện | Hệ này chạy thế nào? | cũ 2 | 0:45 | |
-| 3 | Trợ lực thừa | Có gì không ổn? | cũ 2 | 0:45 | |
-| **Đề xuất** | | | | | |
-| 4 | Mô-men lái mục tiêu | Nặng bao nhiêu là đúng? | cũ 7, cũ 3 | 0:50 | lệch không quá 10 % |
-| 5 | Đề xuất MapPID | Làm sao đạt được? | cũ 3 | 1:00 | |
-| **Mô hình** | | | | | |
-| 6 | Mô hình đối tượng | Thử trên cái gì? | cũ 4 | 0:45 | |
-| 7 | Lốp | Đường trơn tác động ra sao? | cũ 6 | 1:00 | phản lực giảm khoảng 14 % |
-| **Bộ điều khiển** | | | | | |
-| 8 | Map | Bản đồ lập thế nào? | cũ 8 | 0:50 | |
-| 9 | Vì sao Map còn lệch | Dốc hơn không được sao? | cũ 9 | 0:50 | bù được 85 % |
-| 10 | PID | Bỏ hẳn bản đồ thì sao? | cũ 10 | 0:30 | |
-| 11 | MapPID | Ghép lại thì mỗi bên làm gì? | cũ 11 | 1:00 | |
-| **Hiệu chỉnh** | | | | | |
-| 12 | Cách chấm tham số | Thử bài nào, chấm gì? | cũ 12, 13 | 0:55 | |
-| 13 | Cách chọn và kết quả | Chọn thế nào cho công bằng? | cũ 14, 15 | 0:55 | |
-| **Đánh giá** | | | | | |
-| 14 | Ba kịch bản | Thử bài mới chưa? | cũ 16 | 0:40 | |
-| 15 | STEADY: đường khô | Lúc bình thường ra sao? | cũ 17 | 0:35 | |
-| 16 | **SLIP: đường trơn** | Đường trơn thì sao? | cũ 18 | 1:15 | Map −14 %, MapPID gần 0 |
-| 17 | WEAVE: đánh lái nhanh | Đánh lái nhanh thì sao? | cũ 19 | 0:35 | |
-| 18 | Tổng hợp | Tóm lại hơn bao nhiêu? | cũ 19 | 0:55 | hơn Map 3.5 đến 6.5 lần; WEAVE kém PID 11 % |
-| 19 | Vì sao hơn, có bền không | Có phải ăn may? | cũ 20, 21 | 0:55 | |
-| **Thử nghiệm** | | | | | |
-| 20 | Xe thật và vi điều khiển | Ra khỏi mô phỏng thì sao? | cũ 22 | 0:45 | không lỡ nhịp nào |
-| **Kết luận** | | | | | |
-| 21 | Kết luận, hạn chế, hướng phát triển | Nhớ điều gì? | cũ 23 | 0:55 | |
-| 22 | Cảm ơn | | cũ 24 | 0:10 | |
+| Slide | Nói gì |
+|---|---|
+| 6. Mô hình đối tượng | Mô hình có ba khối nối vòng: cột lái, lốp, thân xe. Đầu vào là góc vô-lăng, vận tốc và độ bám mặt đường. Độ bám chỉ đi vào khối lốp, rồi từ lốp lên tay lái. |
+| 7. Lốp | Đường trơn làm lực đẩy ngược giảm theo hai đường: lốp bám kém hơn, và điểm đặt lực dịch lại gần tâm bánh nên cánh tay đòn ngắn đi. Trong ví dụ trên slide, lực đẩy ngược giảm khoảng 14 %. *Bản đồ xử lý lượng giảm này thế nào?* |
 
-Chuyển sang dự phòng (không nói, chỉ mở khi được hỏi): phương trình cột lái (cũ 5), kịch bản CALIB chi tiết (cũ 12), ràng buộc chi tiết (cũ 13), bảng tham số chọn được và độ lệch 26.2 % (cũ 15), bảng chỉ tiêu theo từng kịch bản và độ nhạy đầy đủ (cũ 20, 21).
+## Bộ điều khiển
 
-## 4. Dẫn dắt từng phần
+| Slide | Nói gì |
+|---|---|
+| 8. Map | Lập bản đồ bằng cách tính ngược trên đường khô: muốn vô-lăng đúng mục tiêu thì động cơ phải cấp bao nhiêu. Bản đồ quá dốc sẽ làm vô-lăng rung, nên phải chặn độ dốc. |
+| 9. Vì sao Map còn lệch | Vì độ dốc bị chặn nên bản đồ luôn chỉ bù được một phần, chỉnh kiểu nào cũng còn dư. Muốn hết lệch phải có khâu tích phân, tức là còn lệch thì còn sửa. |
+| 10. PID | Cách thứ nhất: bỏ bản đồ, để PID bám thẳng mục tiêu. Hết lệch, nhưng PID phải tự gánh toàn bộ trợ lực. |
+| 11. MapPID | Cách của luận văn: bản đồ gánh phần nền, PID chỉ sửa phần còn lệch. Đường khô thì PID gần như nghỉ; đường trơn thì PID tự rút bớt đúng phần trợ lực thừa. *Ba bộ đều có tham số phải chọn, chọn sao cho công bằng?* |
 
-| Phần | Người nghe cần nhớ một điều | Câu nối sang phần sau |
-|---|---|---|
-| Vấn đề | Đường trơn làm vô-lăng nhẹ bất thường | "Vậy nặng bao nhiêu mới là đúng?" |
-| Đề xuất | Giữ bản đồ, thêm PID, không cần biết đường trơn cỡ nào | "Muốn kiểm chứng thì cần một chiếc xe mô phỏng." |
-| Mô hình | Đường trơn làm lực đẩy ngược lên vô-lăng giảm | "Bản đồ trên xe xử lý lượng giảm này ra sao?" |
-| Bộ điều khiển | Bản đồ luôn còn lệch; khâu tích phân xóa được độ lệch đó | "So ba bộ thì phải chọn tham số công bằng." |
-| Hiệu chỉnh | Ba bộ chấm cùng cách, chọn cùng quy tắc | "Giờ đem sang bài chưa gặp lần nào." |
-| Đánh giá | Trên đường trơn Map không đạt, MapPID đạt | "Tới đây vẫn là mô phỏng." |
-| Thử nghiệm | Mã chạy được trên chip thật; chưa thử trên xe | "Em xin tóm lại." |
-| Kết luận | Trả lời lại đúng câu hỏi ở phần Vấn đề | |
+## Hiệu chỉnh
 
-## 5. Ví dụ cách nói ít số
+| Slide | Nói gì |
+|---|---|
+| 12. Cách chấm tham số | Cả ba bộ chạy chung một bài thử, có giữ cua, đánh lái liên tục và đổi mặt đường. Chấm hai điều: bám mục tiêu sát không, và trợ lực có êm không. Hai điều này ngược nhau, bám sát hơn thì thường ồn hơn. |
+| 13. Cách chọn và kết quả | Loại các bộ dễ mất ổn định, rồi chọn điểm cân bằng nhất giữa bám và êm, cùng một quy tắc cho cả ba. Riêng Map không có bộ tham số nào vừa bền vừa giữ cua đạt yêu cầu. *Tham số khóa xong, đem cả ba sang bài mới.* |
 
-**Slide 7 (lốp).** Trước: "ở 60 km/h, 0.3 g, khi hệ số bám giảm từ 0.8 xuống 0.35 thì mô-men phản lực giảm từ 7.64 xuống 6.59 N·m, tức 13.7 %". Sau: "Khi đường trơn đi, lực đẩy ngược lên vô-lăng giảm, trong ví dụ này khoảng 14 %."
+## Đánh giá
 
-**Slide 16 (SLIP).** Trước: đọc đủ −1.52, −6.42, −13.94, +0.13, +0.12 %. Sau: "Đường càng trơn thì Map càng nhẹ, tới mức trơn nhất nhẹ hơn mong muốn gần 14 %, không đạt. MapPID gần như không lệch."
+| Slide | Nói gì |
+|---|---|
+| 14. Ba kịch bản đánh giá | Ba bài mới, khác bài dùng để chọn tham số: giữ cua trên đường khô, đường trơn dần, và đánh lái liên tục. |
+| 15. STEADY: đường khô | PID và MapPID bám sát mục tiêu. Map bám được ở cua nhẹ, còn cua gắt thì vô-lăng nặng hơn mong muốn vì bản đồ đã bị chặn độ dốc. |
+| 16. SLIP: đường trơn (kết quả chính) | Đường càng trơn thì Map càng nhẹ, tới mức trơn nhất nhẹ hơn mong muốn gần 14 %, không đạt. PID và MapPID gần như không lệch, dù không biết đường đang trơn. Dừng một nhịp ở đây. |
+| 17. WEAVE: đánh lái liên tục | Map lệch nhiều nhất. PID và MapPID đều bám tốt, MapPID kém PID một chút khi đánh lái nhanh. |
+| 18. Tổng hợp | So với Map, MapPID giảm sai số từ 3.5 đến 6.5 lần, đổi lại trợ lực ồn hơn. So với PID, MapPID êm hơn ở cả ba bài, nhưng không phải bài nào cũng bám tốt hơn. Cái được là giữ lại bản đồ đã chỉnh sẵn trên xe. |
+| 19. Vì sao hơn, có bền không | Một phần lợi thế so với Map đến từ việc PID tự bù ma sát cột lái, nói thẳng điều này. Đổi kích thước lốp trong mô hình thì Map lệch rất mạnh, hai bộ kia vẫn giữ cua đúng mục tiêu. *Tới đây vẫn là mô phỏng.* |
 
-**Slide 18 (tổng hợp).** Trước: 4.24, 3.51, 6.54 lần và 8.9, 1.6, 15.1 %. Sau: "So với bản đồ, sai số giảm từ 3.5 đến 6.5 lần. So với PID thì êm hơn, nhưng khi đánh lái nhanh bám kém hơn khoảng 11 %."
+## Thử nghiệm
 
-## 6. Nếu duyệt thì phải sửa gì
+| Slide | Nói gì |
+|---|---|
+| 20. Dữ liệu xe thật và vi điều khiển | Phần lốp và thân xe được đối chiếu với số đo của một xe Golf VII: đúng xu hướng, nhưng thông số luận văn không phải của xe này. Ba bộ điều khiển chạy được trên vi điều khiển thật, kịp thời gian. Chưa thử trên hệ lái hay xe thật. |
 
-Tách cũ 2 thành hai slide; gộp và chuyển dự phòng theo bảng mục 3; dời bảng mục tiêu lên slide 4; viết lại toàn bộ lời nói theo nguyên tắc ít số; đánh lại số slide và số slide trong câu hỏi hội đồng; dựng lại các phần và bản ghép.
+## Kết luận
 
-## 7. Lịch sử
+| Slide | Nói gì |
+|---|---|
+| 21. Kết luận, hạn chế, hướng phát triển | Trả lời lại câu hỏi đầu bài: chỉ dùng bản đồ thì không giữ được độ nặng vô-lăng khi đường trơn, thêm nhánh PID thì giữ được mà không cần biết độ bám. Hạn chế: mới trên mô phỏng, một bộ thông số. Hướng tới: thử trên bàn thử phần cứng và một xe cụ thể. |
+| 22. Cảm ơn | Cảm ơn và mời hội đồng đặt câu hỏi. |
 
-- 24/12/2026: lập file theo yêu cầu của Tân (bản 26 slide, khoảng 21 phút).
-- 24/12/2026 (Tân): rút còn 22 slide chính, khoảng 17 phút, chỉ nói ý chính, ít số. Thời gian là ước lượng, chưa tập nói thử.
+## Slide dự phòng (chỉ mở khi được hỏi)
+
+Tám slide dự phòng hiện có, cộng thêm phần đưa ra khỏi bài nói: phương trình cột lái, chi tiết bài thử hiệu chỉnh, các ràng buộc, bảng tham số chọn được, biểu đồ độ nhạy đầy đủ.
