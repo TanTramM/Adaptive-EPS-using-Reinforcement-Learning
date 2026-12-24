@@ -1,17 +1,30 @@
 """Ghép các phần 00-06 thành một bộ: thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx (+ pdf).
-Usage: python merge_parts.py   (soffice sinh pdf sau đó). Chỉ copy hình, Notes, nền, hình khối."""
+Usage: python merge_parts.py   (soffice sinh pdf sau đó). Copy hình, biểu đồ, Notes, nền, hình khối."""
 import copy
 import glob
 import io
 import os
 
 from pptx import Presentation
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
+from pptx.parts.chart import ChartPart
+from pptx.parts.embeddedpackage import EmbeddedXlsxPart
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TALK = os.path.join(ROOT, "Documents", "Thesis", "viet", "thuyet_trinh")
 OUT = os.path.join(TALK, "99_BaoVe_Full", "99_BaoVe_Full.pptx")
 R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
+
+def copy_chart(part, package):
+    """Chép biểu đồ gốc (kèm bảng Excel nhúng) sang file ghép."""
+    new = ChartPart.load(package.next_partname(ChartPart.partname_template), part.content_type, package, part.blob)
+    xlsx = part.chart_workbook.xlsx_part
+    if xlsx is not None:
+        rid = new.relate_to(EmbeddedXlsxPart.new(xlsx.blob, package), RT.PACKAGE)
+        new._element.find(qn("c:externalData")).set(qn("r:id"), rid)
+    return new
 
 
 def main():
@@ -38,6 +51,9 @@ def main():
                         for k, v in list(node.attrib.items()):
                             if k == "{%s}embed" % R and v == rel.rId:
                                 node.set(k, "TMP" + new_id)
+            for node in d._element.iter(qn("c:chart")):
+                chart = copy_chart(s.part.related_part(node.get(qn("r:id"))), d.part.package)
+                node.set(qn("r:id"), d.part.relate_to(chart, RT.CHART))
             for node in d._element.iter():
                 v = node.attrib.get("{%s}embed" % R)
                 if v and v.startswith("TMP"):

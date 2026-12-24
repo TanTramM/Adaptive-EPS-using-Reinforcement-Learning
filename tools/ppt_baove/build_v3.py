@@ -217,41 +217,6 @@ def summing(s, cx, cy, r=0.2):
 
 # ---------------------------------------------------------------- slides
 # ---------------------------------------------------------------- part 01: model
-# Not built now: column diagram kept for the backup slides (FLOW_BaoVe.md).
-def slide05(prs):
-    s = new_slide(prs)
-    header(s, "Cột lái", 2, 5)
-    fig = os.path.join(DRAFT, "ch2", "Hinh_2_2_Column.png")
-    s.shapes.add_picture(fig, Inches(1.3), Inches(1.4), height=Inches(4.85))
-    text(s, 1.0, 6.3, 4.4, 0.22, "Hình 2.1 của đề án", size=10, color=GREY, align=C)
-
-    x0 = 6.0
-    text(s, x0, 1.55, 6.6, 0.35, "Cân bằng mô-men trên trục lái dưới (3.1)", size=16, color=GREY)
-    equation(s, x0, 1.95, 6.6, 0.7,
-             [msub("J", "col", True), mrun(" · d²θ"), msub("", "2"), mrun("/dt²"), mrun("=", True),
-              msub("T", "s"), mrun("+", True), msub("T", "a"), mrun("−", True), msub("T", "r"),
-              mrun("−", True), msub("C", "col", True), mrun(" · dθ"), msub("", "2"),
-              mrun("/dt"), mrun("−", True), msub("T", "f"), mrun(" · tanh(c · dθ", True),
-              msub("", "2"), mrun("/dt)", True)],
-             "J_col θ̈2 = T_s + T_a − T_r − C_col θ̇2 − T_f tanh(c θ̇2)", size=18, color=NAVY,
-             align="left")
-    text(s, x0, 2.95, 6.6, 0.35, "Mô-men thanh xoắn, đại lượng bộ điều khiển đo (2.2)", size=16,
-         color=GREY)
-    equation(s, x0, 3.35, 6.6, 0.6,
-             [msub("T", "s"), mrun("=", True), mrun("K"), mrun("(", True), msub("θ", "1"),
-              mrun("−", True), msub("θ", "2"), mrun(")", True)],
-             "T_s = K(θ1 − θ2)", size=18, color=NAVY, align="left")
-    line(s, x0, 4.3, 12.65, 4.3, color=PALE, width=1)
-    rows = [("K = 143.24 N·m/rad, ma sát khô 2 N·m", "thông số nhận dạng trên xe thật [2]"),
-            ("Chu kỳ riêng 0.174 s, tỉ số cản 0.17", "cột lái dễ dao động: bản đồ cần khâu bù"),
-            ("Ma sát khô viết bằng hàm tanh", "làm trơn để bộ giải số chạy ổn định")]
-    for i, (head, sub) in enumerate(rows):
-        y = 4.5 + i * 0.72
-        text(s, x0, y, 6.6, 0.35, head, size=17, color=INK)
-        text(s, x0, y + 0.33, 6.6, 0.3, sub, size=13, color=GREY)
-    return s
-
-
 # ---------------------------------------------------------------- part 02: controllers
 def slide08(prs):
     s = new_slide(prs)

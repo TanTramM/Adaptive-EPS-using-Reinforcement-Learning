@@ -70,3 +70,6 @@ Tân duyệt hình 3D kiểu 2 (CAD) cho slide 2; yêu cầu đổi "luận văn
 
 ### Lượt 22 (24/12/2026, cloud, CompanyMachine)
 Tân bảo làm tiếp phần mô hình. Dựng lại `01_MoHinh/` thành slide 7-8 bằng `part_01.py`: sơ đồ ba khối vẽ lại với đường màu đỏ từ hệ số bám tới tay lái, phương trình từng khối; slide lốp dùng Hình 2.3b, c và ví dụ 7.64 -> 6.59 N·m. Ví dụ ở cùng 0.3 g nên lực ngang không đổi, phần giảm là do cánh tay đòn (ghi rõ trên slide). `mathtext.py`: g sau số và d của đạo hàm giữ đứng.
+
+### Lượt 23 (24/12/2026, cloud, CompanyMachine)
+Tân thấy bản 2 slide chung chung quá, yêu cầu 4 slide: 7 tổng quan bỏ công thức, 8 cột lái, 9 lốp, 10 thân xe, thêm hình. Vẽ thêm hình 3D cột lái cắt vỏ, bánh xe, thân xe; đồ thị F_yf và T_r theo góc trượt vẽ trực tiếp từ PT (2.9), (2.10), (3.2)-(3.4) và Bảng 3.2 (tính lại đúng 7.64 và 6.59 N·m). Đồ thị này KHÔNG có trong đề án đã nộp, đã ghi nguồn phương trình trên slide.
