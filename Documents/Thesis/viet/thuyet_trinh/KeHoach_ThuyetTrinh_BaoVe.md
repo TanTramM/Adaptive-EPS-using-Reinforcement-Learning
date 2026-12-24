@@ -54,7 +54,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 ### PHẦN A. VẤN ĐỀ
 
-*24/12/2026: slide 1-3 dưới đây là bản cũ. Phần 00 nay có 5 slide, lời nói nằm trong `00_DatVanDe_DeXuat/00_DatVanDe_DeXuat_loinoi.md`, thứ tự theo `FLOW_BaoVe.md`.*
+*24/12/2026: slide 1-3 dưới đây là bản cũ. Phần 00 nay có 6 slide, lời nói nằm trong `00_DatVanDe_DeXuat/00_DatVanDe_DeXuat_loinoi.md`, thứ tự theo `FLOW_BaoVe.md`.*
 
 #### Slide 1. Trang bìa (15 giây)
 **Trên slide:** logo trường; tên đề tài "Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi"; học viên Trầm Minh Tân; GVHD TS. Phùng Thanh Huy; ngành Kỹ thuật Cơ điện tử; tháng 12/2026. Nền trắng, không ảnh.

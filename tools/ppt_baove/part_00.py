@@ -1,4 +1,4 @@
-# Build part 00 (cover, problem, proposal: slides 1-5) of the defence deck. Usage: python part_00.py [out.pptx]
+# Build part 00 (cover, problem, proposal: slides 1-6) of the defence deck. Usage: python part_00.py [out.pptx]
 # Notes and 00_DatVanDe_DeXuat_loinoi.md both come from NOTES below. Order follows FLOW_BaoVe.md.
 import os
 import sys
@@ -6,6 +6,7 @@ import sys
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_MARK
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR
 from pptx.util import Inches, Pt
 
@@ -22,24 +23,30 @@ NOTES = {
     1: ("Trang bìa",
         "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày luận văn về bù trợ lực "
         "cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."),
-    2: ("Hệ thống trợ lực điện cột lái",
-        "Đây là cụm cột lái có trợ lực điện, động cơ gắn ngay trên cột lái. Khi xe vào cua, mặt đường đẩy ngược "
-        "lên cột lái một mô-men, em gọi là mô-men phản lực. Động cơ gánh bớt một phần, phần còn lại là "
+    2: ("Hệ thống lái và trợ lực lái",
+        "Trước hết em xin giới thiệu ngắn về hệ thống lái. Khi người lái xoay vô-lăng, chuyển động đi qua cột lái "
+        "xuống cơ cấu bánh răng thanh răng rồi bẻ hai bánh trước. Ngược lại, mặt đường tác dụng lên bánh xe và "
+        "đẩy ngược lên vô-lăng, nhờ vậy người lái cảm nhận được mặt đường. Vô-lăng phải nhẹ khi đỗ xe hay chạy chậm, nhưng "
+        "phải đủ nặng khi chạy nhanh. Vì thế phần lớn xe du lịch hiện nay có một động cơ điện đánh lái cùng người lái, "
+        "gọi là trợ lực lái điện. Luận văn xét loại đặt động cơ ngay trên cột lái."),
+    3: ("Hệ thống trợ lực điện cột lái",
+        "Đây là một cụm cột lái thật, với động cơ trợ lực ở bên phải. Khi xe vào cua, mô-men mặt đường đẩy ngược "
+        "lên cột lái em gọi là mô-men phản lực. Động cơ gánh bớt một phần, phần còn lại là "
         "phần người lái cảm nhận trên tay. Động cơ gánh bao nhiêu thì bộ điều khiển tra từ một bản đồ trợ lực, "
         "dựa vào lực tay đo được trên cột lái và vận tốc xe. Bản đồ này được chỉnh sẵn cho đường khô."),
-    3: ("Trợ lực thừa khi mặt đường trơn",
+    4: ("Trợ lực thừa khi mặt đường trơn",
         "Vấn đề xuất hiện khi đường trơn. Hàng trên là lúc đường khô: động cơ và người lái chia nhau mô-men "
         "phản lực. Hàng dưới là lúc đường trơn: mô-men phản lực giảm đi. Bản đồ không có tín hiệu nào "
         "báo đường trơn, nó chỉ thấy lực tay nhỏ đi nên giảm trợ lực một phần, không đủ. Kết quả là vô-lăng nhẹ đi "
         "bất thường, và người lái dễ đánh lái quá tay trong khúc cua. Đó là hiện tượng trợ lực thừa. "
         "Vậy vô-lăng nặng bao nhiêu mới là đúng?"),
-    4: ("Mô-men lái mục tiêu",
+    5: ("Mô-men lái mục tiêu",
         "Em lấy mốc từ một bảng đã công bố, cho biết người lái thích vô-lăng nặng bao nhiêu. Xe càng nhanh, cua "
         "càng gắt thì vô-lăng càng nên nặng. Giá trị này là mô-men lái mục tiêu, và chỉ cần hai đại lượng đo được "
         "sẵn trên xe là vận tốc và gia tốc ngang. Từ đó em đặt ra yêu cầu: khi giữ cua trên đường trơn, vô-lăng "
         "không được lệch khỏi mục tiêu quá 10 %. Mốc này thấp hơn mức chênh lệch nhỏ nhất mà người lái nhận ra được "
         "trong phép đo em tham khảo."),
-    5: ("Cấu trúc đề xuất MapPID",
+    6: ("Cấu trúc đề xuất MapPID",
         "Đề xuất của luận văn là giữ nguyên bản đồ và khâu bù đã chỉnh trên xe, rồi mắc thêm một nhánh PID song song. "
         "Nhánh này so mô-men đo trên tay lái với mục tiêu, còn lệch thì còn sửa, nên không cần biết mặt đường trơn "
         "cỡ nào. Em gọi cấu trúc này là MapPID. Để biết giữ bản đồ được gì và mất gì, em so nó với hai bộ khác: Map, "
@@ -110,7 +117,43 @@ def slide1(prs):
 
 
 def slide2(prs):
-    s = page(prs, "Hệ thống trợ lực điện cột lái", 0, 2)
+    s = page(prs, "Hệ thống lái và trợ lực lái", 0, 2)
+    cx, rack = 3.75, 5.6
+    # steering wheel, column, rack and the two front wheels
+    line(s, cx, 2.15, cx, rack, color=INK, width=4.5)
+    box(s, cx - 1.05, 1.75, 2.1, 0.75, line=INK, lw=6, kind=MSO_SHAPE.OVAL)
+    line(s, cx - 1.0, 2.13, cx + 1.0, 2.13, color=INK, width=4.5)
+    line(s, 1.6, rack, 5.9, rack, color=INK, width=4.5)
+    box(s, cx - 0.75, rack - 0.17, 1.5, 0.34, fill="FFFFFF", line=INK, lw=2)
+    for x in (1.6, 5.9):
+        wheel = box(s, x - 0.22, rack - 0.62, 0.44, 1.24, fill=GREY, kind=MSO_SHAPE.ROUNDED_RECTANGLE)
+        wheel.rotation = 14
+    # assist motor on the column
+    box(s, cx - 0.28, 3.45, 0.56, 0.7, fill="FFFFFF", line=NAVY, lw=2)
+    box(s, cx + 0.28, 3.55, 1.1, 0.5, fill=NAVY)
+    label(s, cx + 1.5, 3.55, 2.0, 0.5, "động cơ điện", size=18, color=NAVY, bold=True, align=L)
+    label(s, cx + 1.25, 1.88, 1.5, 0.5, "vô-lăng", size=18, align=L)
+    label(s, cx + 0.2, 4.55, 1.5, 0.4, "cột lái", size=18, align=L)
+    label(s, cx - 1.5, rack + 0.25, 3.0, 0.4, "bánh răng, thanh răng", size=18)
+    label(s, 0.95, rack + 0.7, 1.4, 0.4, "bánh trước", size=18)
+    line(s, cx - 0.55, 5.2, cx - 0.55, 2.75, color=RED, width=2, arrow=True)
+    label(s, LEFT, 3.55, 2.3, 0.7, ["mặt đường", "đẩy ngược lên"], size=18, color=RED, align=R)
+
+    x = 7.9
+    text(s, x, 1.6, 4.68, 0.4, "Vô-lăng cần", size=20, color=NAVY, bold=True)
+    text(s, x, 2.05, 4.68, 1.6, ["nhẹ khi đỗ xe, chạy chậm", "đủ nặng khi chạy nhanh,",
+                                 "để cảm nhận được mặt đường"], size=20, spacing=1.2)
+    line(s, x, 3.6, RIGHT, 3.6, color=PALE, width=0.75)
+    text(s, x, 3.8, 4.68, 0.4, "Trợ lực lái điện (EPS)", size=20, color=NAVY, bold=True)
+    text(s, x, 4.25, 4.68, 0.8, ["động cơ điện đánh lái cùng", "người lái, điều khiển bằng phần mềm"], size=20,
+         spacing=1.2)
+    line(s, x, 5.4, RIGHT, 5.4, color=PALE, width=0.75)
+    text(s, x, 5.62, 4.68, 0.8, ["Luận văn xét loại đặt động cơ", "trên cột lái (C\u2011EPS)."], size=20, spacing=1.2)
+    return s
+
+
+def slide3(prs):
+    s = page(prs, "Hệ thống trợ lực điện cột lái", 0, 3)
     s.shapes.add_picture(os.path.join(DRAFT, "ch1", "Hinh_1_1_EPAS_column.jpg"),
                          Inches(LEFT), Inches(1.5), width=Inches(6.2))
     text(s, LEFT, 6.23, 6.2, 0.25, "Ảnh: Samf4u, Wikimedia Commons, CC BY-SA 4.0, có thêm chú thích.",
@@ -139,8 +182,8 @@ def slide2(prs):
     return s
 
 
-def slide3(prs):
-    s = page(prs, "Trợ lực thừa khi mặt đường trơn", 0, 3)
+def slide4(prs):
+    s = page(prs, "Trợ lực thừa khi mặt đường trơn", 0, 4)
     x0, h = 2.75, 0.95
     rows = [("Đường khô", 1.95, 3.3, 5.9), ("Đường trơn", 3.65, 2.15, 5.2)]
     for name, y, ts, ta in rows:
@@ -169,8 +212,8 @@ def slide3(prs):
     return s
 
 
-def slide4(prs):
-    s = page(prs, "Mô-men lái mục tiêu", 1, 4)
+def slide5(prs):
+    s = page(prs, "Mô-men lái mục tiêu", 1, 5)
     # Table 2.1 of the thesis, from [13]
     data = CategoryChartData()
     data.categories = ["20", "40", "60", "80", "100"]
@@ -223,8 +266,8 @@ def slide4(prs):
     return s
 
 
-def slide5(prs):
-    s = page(prs, "Cấu trúc đề xuất MapPID", 1, 5)
+def slide6(prs):
+    s = page(prs, "Cấu trúc đề xuất MapPID", 1, 6)
     y1, y2, xs = 1.95, 3.6, 9.6
     # the car's own controller, kept as it is
     label(s, LEFT, y1 - 0.25, 1.0, 0.5, "T_{s}, v", size=20, align=L, math=True)
@@ -271,12 +314,12 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TALK, NAME, NAME + ".pptx")
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
-    for number, make in enumerate((slide1, slide2, slide3, slide4, slide5), 1):
+    for number, make in enumerate((slide1, slide2, slide3, slide4, slide5, slide6), 1):
         make(prs).notes_slide.notes_text_frame.text = NOTES[number][1]
     prs.save(out)
     with open(os.path.join(os.path.dirname(os.path.abspath(out)), NAME + "_loinoi.md"), "w", encoding="utf-8") as f:
         f.write("# 00 Đặt vấn đề và đề xuất: lời nói (script thuyết trình)\n\n"
-                f"File slide: `{NAME}.pptx` (slide 1-5, có trang bìa). Lời nói cũng nằm trong Notes của từng slide. "
+                f"File slide: `{NAME}.pptx` (slide 1-6, có trang bìa). Lời nói cũng nằm trong Notes của từng slide. "
                 "Tập nói: giữ ý chính, đổi câu chữ theo cách nói của mình.\n")
         for number, (title, talk) in NOTES.items():
             f.write(f'\n## Slide {number}. {title}\n\n"{talk}"\n')
