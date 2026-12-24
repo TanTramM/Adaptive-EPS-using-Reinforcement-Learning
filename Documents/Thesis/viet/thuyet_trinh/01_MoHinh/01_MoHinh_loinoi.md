@@ -8,11 +8,11 @@ File slide: `01_MoHinh.pptx` (slide 7-10). Lời nói cũng nằm trong Notes c�
 
 ## Slide 8. Mô hình cột lái
 
-"Cụm thứ nhất là cột lái. Giữa vô-lăng và trục lái dưới có một thanh xoắn, là thanh màu đỏ. Tay người lái càng nặng thì thanh này xoắn càng nhiều, nên cảm biến đo độ xoắn là biết mô-men trên tay lái. Trục lái dưới chịu bốn thứ: mô-men từ tay lái và từ động cơ đẩy đi, mô-men phản lực mặt đường cùng ma sát cản lại. Thông số lấy từ một công trình đã nhận dạng trên xe thật. Điều cần nhớ ở đây là cột lái rất dễ dao động, vì vậy bản đồ trợ lực luôn phải đi kèm một khâu bù."
+"Cụm thứ nhất là cột lái. Giữa vô-lăng và trục lái dưới có một thanh xoắn, là lò xo K trên hình. Tay người lái càng nặng thì thanh này xoắn càng nhiều, nên cảm biến đo độ xoắn là biết mô-men trên tay lái. Trục lái dưới chịu bốn thứ: mô-men từ tay lái và từ động cơ đẩy đi, mô-men phản lực mặt đường cùng ma sát cản lại. Thông số lấy từ một công trình đã nhận dạng trên xe thật. Điều cần nhớ ở đây là cột lái rất dễ dao động, vì vậy bản đồ trợ lực luôn phải đi kèm một khâu bù."
 
 ## Slide 9. Mô hình lốp
 
-"Cụm thứ hai là lốp, nơi duy nhất hệ số bám đi vào mô hình. Hình bên trái: bánh xe trượt càng nhiều thì lực ngang càng tăng, nhưng tới một mức thì bão hòa, và đường trơn thì mức đó thấp hơn hẳn. Hình giữa: lực ngang không đặt đúng tâm vết tiếp xúc mà lệch về sau một đoạn gọi là vệt lốp, lốp trượt nhiều thì đoạn này ngắn lại. Lực ngang nhân với cánh tay đòn cho mô-men phản lực ở hình bên phải. Vì cả hai cùng giảm nên đường trơn làm mô-men phản lực giảm mạnh. Ví dụ xe giữ cùng một khúc cua ở 60 km/h, tức lực ngang không đổi, thì chỉ riêng cánh tay đòn ngắn lại đã làm mô-men phản lực giảm khoảng 14 %."
+"Cụm thứ hai là lốp, nơi duy nhất hệ số bám đi vào mô hình. Thứ nhất, bánh xe trượt càng nhiều thì lực ngang càng tăng, nhưng tới một mức thì bão hòa, và đường trơn thì mức đó thấp hơn hẳn. Thứ hai, lực ngang không đặt đúng tâm vết tiếp xúc mà lệch về sau một đoạn gọi là vệt lốp. So hình b với hình c, lốp trượt nhiều thì đoạn này ngắn lại. Lực ngang nhân với cánh tay đòn cho mô-men phản lực. Vì cả hai cùng giảm nên đường trơn làm mô-men phản lực giảm mạnh. Ví dụ xe giữ cùng một khúc cua ở 60 km/h, tức lực ngang không đổi, thì chỉ riêng cánh tay đòn ngắn lại đã làm mô-men phản lực giảm khoảng 14 %."
 
 ## Slide 10. Mô hình thân xe
 

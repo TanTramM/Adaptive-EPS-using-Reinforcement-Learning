@@ -270,4 +270,3 @@ print('PTS',json.dumps({k:[round(q,4) for q in world_to_camera_view(sc,cam,V(v))
 # assets/cot_lai_3D.png      : PART=column VIEW="(1,.55,.35)" MARG=1.05 ... cad out.png 1000 1000 12
 # assets/banh_xe_3D.png      : PART=tyre VIEW="(-1,-.6,.35)" MARG=1.15 ... cad out.png 560 560 12
 # assets/than_xe_3D.png      : PART=car VIEW="(.75,-1,.6)" MARG=1.12 ... cad out.png 960 600 12
-# assets/than_xe_tren.png    : PART=car VIEW="(0,.0001,1)" MARG=1.02 ALPHA=.4 ... cad out.png 1300 600 12

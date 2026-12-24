@@ -73,3 +73,6 @@ Tân bảo làm tiếp phần mô hình. Dựng lại `01_MoHinh/` thành slide 
 
 ### Lượt 23 (24/12/2026, cloud, CompanyMachine)
 Tân thấy bản 2 slide chung chung quá, yêu cầu 4 slide: 7 tổng quan bỏ công thức, 8 cột lái, 9 lốp, 10 thân xe, thêm hình. Vẽ thêm hình 3D cột lái cắt vỏ, bánh xe, thân xe; đồ thị F_yf và T_r theo góc trượt vẽ trực tiếp từ PT (2.9), (2.10), (3.2)-(3.4) và Bảng 3.2 (tính lại đúng 7.64 và 6.59 N·m). Đồ thị này KHÔNG có trong đề án đã nộp, đã ghi nguồn phương trình trên slide.
+
+### Lượt 24 (24/12/2026, cloud, CompanyMachine)
+Tân: hình 3D chỉ để phần giới thiệu, slide mô hình phải dùng hình trong quyển, chỉ giữ hình slide 7. Slide 8 dùng Hình 2.1; slide 9 dùng Hình 2.3 và bỏ hai đồ thị tự vẽ; slide 10 dùng trích Hình 3.1 (khối lốp, thân xe) và Hình 2.2 vì quyển không có hình mô hình xe đạp.
