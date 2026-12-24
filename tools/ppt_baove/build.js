@@ -44,7 +44,7 @@ pres.defineSlideMaster({
   objects: [
     { placeholder: { options: { name: "tag", type: "body", x: 0.5, y: 0.14, w: 9, h: 0.3, fontSize: 11, bold: true, color: C.accent5, charSpacing: 1, margin: 0, valign: "middle" }, text: "" } },
     { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.42, w: 12.33, h: 0.92, fontFace: "Cambria", fontSize: 24, bold: true, color: C.text2, margin: 0, valign: "middle", align: "left" }, text: "" } },
-    { text: { text: "Trầm Minh Tân · Bảo vệ luận văn thạc sĩ · HCMUT", options: { x: 0.5, y: 7.08, w: 7, h: 0.28, fontSize: 10, color: C.accent5, margin: 0 } } },
+    { text: { text: "Trầm Minh Tân · Bảo vệ đề án tốt nghiệp · HCMUT", options: { x: 0.5, y: 7.08, w: 7, h: 0.28, fontSize: 10, color: C.accent5, margin: 0 } } },
   ],
   slideNumber: { x: 12.33, y: 7.06, w: 0.5, h: 0.3, fontSize: 10, color: C.accent5, align: "right" },
 });
@@ -153,18 +153,18 @@ const chartBase = (extra) => Object.assign({
 pres.addSection({ title: "A. Đặt vấn đề" });
 {
   const s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "A. Đặt vấn đề" });
-  T(s, "LUẬN VĂN THẠC SĨ · NGÀNH KỸ THUẬT CƠ ĐIỆN TỬ", 0.7, 0.75, 7.0, 0.35, { fontSize: 13, bold: true, color: "B9CBD8" });
+  T(s, "ĐỀ ÁN TỐT NGHIỆP · NGÀNH KỸ THUẬT CƠ ĐIỆN TỬ", 0.7, 0.75, 7.0, 0.35, { fontSize: 13, bold: true, color: "B9CBD8" });
   T(s, "Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi", 0.7, 1.35, 6.9, 2.6, { fontSize: 34, bold: true, color: C.background1, fontFace: "Cambria", lsm: 1.05 });
   T(s, "Giữ bản đồ trợ lực sẵn có, mắc song song một nhánh PID bám mô-men lái mục tiêu", 0.7, 4.05, 6.6, 0.8, { fontSize: 17, italic: true, color: "D6E2EA" });
   T(s, ["Học viên: **Trầm Minh Tân**", "Giảng viên hướng dẫn: **TS. Phùng Thanh Huy**", "Trường Đại học Bách Khoa – ĐHQG-HCM · 12/2026"], 0.7, 5.25, 6.6, 1.3, { fontSize: 15, color: C.background1, paraSpaceAfter: 4 });
   s.addShape(pres.shapes.RECTANGLE, { x: 7.95, y: 0.95, w: 4.75, h: 3.56, fill: { color: HEX.white }, line: { type: "none" }, objectName: "photoFrame" });
   img(s, "H1_1.jpg", 8.0, 1.0, 4.65, 3.46);
   T(s, "Cụm cột lái trợ lực điện (Hình 1.1). Ảnh gốc: Samf4u, Wikimedia Commons, CC BY-SA 4.0", 7.95, 4.6, 4.75, 0.5, { fontSize: 10, color: "B9CBD8", italic: true });
-  s.addNotes("Kính chào Hội đồng. Em là Trầm Minh Tân, học viên ngành Kỹ thuật Cơ điện tử, xin trình bày luận văn: Bù trợ lực cho hệ thống trợ lực điện cột lái trong điều kiện mặt đường thay đổi, do TS. Phùng Thanh Huy hướng dẫn. Phần lớn thời gian em dành cho mô hình, thuật toán, cách chọn tham số và kết quả đánh giá.");
+  s.addNotes("Kính chào Hội đồng. Em là Trầm Minh Tân, học viên ngành Kỹ thuật Cơ điện tử, xin trình bày đề án: Bù trợ lực cho hệ thống trợ lực điện cột lái trong điều kiện mặt đường thay đổi, do TS. Phùng Thanh Huy hướng dẫn. Phần lớn thời gian em dành cho mô hình, thuật toán, cách chọn tham số và kết quả đánh giá.");
 }
 {
   const s = newSlide("A · ĐẶT VẤN ĐỀ VÀ MỤC TIÊU", "Trên đường trơn, bản đồ trợ lực vẫn cấp mức như đường khô nên vô-lăng nhẹ bất thường", "A. Đặt vấn đề",
-    "Hơn 77 % va chạm liên quan thời tiết xảy ra khi trời mưa hoặc mưa phùn (FHWA [9]). ECU tra bản đồ theo mô-men thanh xoắn và vận tốc, không biết mặt đường. Khi mu giảm, mô-men phản lực giảm, bản đồ chỉ bù một phần, nên vô-lăng nhẹ đi: đó là trợ lực thừa. Các hướng trước: hiệu chỉnh theo mặt đường thì cần ước lượng mu; phản hồi mô-men lái thì hoặc bám chính đầu ra bản đồ [3], hoặc thay hẳn bản đồ [7,8]. Luận văn giữ bản đồ và mắc song song nhánh PID (MapPID), so với Map và PID trên cùng mô hình, cùng quy trình chọn tham số. Chỉ tiêu đạt: |eps_w| ≤ 10 % ở các đoạn giữ cua khi mu giảm, không dùng mu. Mốc 10 % lấy từ JND của Deborne [21]: 14.8 % ở 1 N·m, 11.2 % ở 3 N·m, 10.2 % ở 5 N·m. Chuyển: để thấy vì sao mu làm vô-lăng nhẹ đi, em đi qua mô hình hệ thống.");
+    "Hơn 77 % va chạm liên quan thời tiết xảy ra khi trời mưa hoặc mưa phùn (FHWA [9]). ECU tra bản đồ theo mô-men thanh xoắn và vận tốc, không biết mặt đường. Khi mu giảm, mô-men phản lực giảm, bản đồ chỉ bù một phần, nên vô-lăng nhẹ đi: đó là trợ lực thừa. Các hướng trước: hiệu chỉnh theo mặt đường thì cần ước lượng mu; phản hồi mô-men lái thì hoặc bám chính đầu ra bản đồ [3], hoặc thay hẳn bản đồ [7,8]. Đề án giữ bản đồ và mắc song song nhánh PID (MapPID), so với Map và PID trên cùng mô hình, cùng quy trình chọn tham số. Chỉ tiêu đạt: |eps_w| ≤ 10 % ở các đoạn giữ cua khi mu giảm, không dùng mu. Mốc 10 % lấy từ JND của Deborne [21]: 14.8 % ở 1 N·m, 11.2 % ở 3 N·m, 10.2 % ở 5 N·m. Chuyển: để thấy vì sao mu làm vô-lăng nhẹ đi, em đi qua mô hình hệ thống.");
   const cols = [
     ["Vấn đề", ["ECU tra bản đồ trợ lực theo T_{s} và v, không có thông tin mặt đường", "μ giảm thì mô-men phản lực T_{r} giảm, bản đồ chỉ bù một phần", "Vô-lăng nhẹ bất thường: **trợ lực thừa**"]],
     ["Khoảng trống", ["Hiệu chỉnh theo mặt đường [1, 10, 11, 13]: cần ước lượng μ", "Phản hồi mô-men lái [3, 7, 8]: bám đầu ra bản đồ, hoặc bỏ hẳn bản đồ", "Chưa có so sánh đồng bộ ba cấu trúc trên lốp phi tuyến"]],
@@ -221,7 +221,7 @@ pres.addSection({ title: "B. Mô hình hóa" });
 }
 {
   const s = newSlide("B · MÔ HÌNH HÓA · LỐP", "Ở cùng gia tốc ngang, μ giảm làm vệt lốp co lại nên T_{r} giảm, dù lực ngang không đổi", "B. Mô hình hóa",
-    "Đây là chỗ μ đi lên tay lái. Lực ngang theo Magic Formula có đỉnh D = μF_z. Vệt lốp t_p (3.2) có μ ở mẫu số, nên μ càng nhỏ thì t_p co càng nhanh khi góc trượt tăng. T_r = (e_c + t_p)F_yf / n_st. Ví dụ 60 km/h, 0.3 g: cân bằng quay vòng cố định F_yf = 2729 N cho mọi μ. Ở μ = 0.35, lốp đã dùng tới 86 % khả năng bám (2729/3184), góc trượt tăng từ 1.00 lên 1.28 độ, vệt lốp co từ 21.8 xuống 15.7 mm, cánh tay đòn ngắn lại nên T_r giảm 13.7 %, từ 7.64 xuống 6.59 N·m. So sánh: ở 0.1 g, T_r gần như không đổi (2.67, 2.63, 2.59) vì lốp còn xa giới hạn bám, nên trợ lực thừa rõ khi cua mạnh. Cơ chế thứ hai: khi giữ nguyên góc lái (kịch bản SLIP), đỉnh μF_z giảm nên lực ngang, a_y và T_ref cùng giảm. Rút gọn: bỏ chuyển tải, camber, trượt dọc; C = 1.3, E = −1 là bộ minh họa của Pacejka [18]; t_0, e_c tự chọn nên có phân tích độ nhạy ở mục 4.8. Lưu ý: các số góc trượt, vệt lốp và hàng μ = 0.5 là tính thêm từ phương trình luận văn; 7.64, 6.59, 2.67 có trong luận văn.");
+    "Đây là chỗ μ đi lên tay lái. Lực ngang theo Magic Formula có đỉnh D = μF_z. Vệt lốp t_p (3.2) có μ ở mẫu số, nên μ càng nhỏ thì t_p co càng nhanh khi góc trượt tăng. T_r = (e_c + t_p)F_yf / n_st. Ví dụ 60 km/h, 0.3 g: cân bằng quay vòng cố định F_yf = 2729 N cho mọi μ. Ở μ = 0.35, lốp đã dùng tới 86 % khả năng bám (2729/3184), góc trượt tăng từ 1.00 lên 1.28 độ, vệt lốp co từ 21.8 xuống 15.7 mm, cánh tay đòn ngắn lại nên T_r giảm 13.7 %, từ 7.64 xuống 6.59 N·m. So sánh: ở 0.1 g, T_r gần như không đổi (2.67, 2.63, 2.59) vì lốp còn xa giới hạn bám, nên trợ lực thừa rõ khi cua mạnh. Cơ chế thứ hai: khi giữ nguyên góc lái (kịch bản SLIP), đỉnh μF_z giảm nên lực ngang, a_y và T_ref cùng giảm. Rút gọn: bỏ chuyển tải, camber, trượt dọc; C = 1.3, E = −1 là bộ minh họa của Pacejka [18]; t_0, e_c tự chọn nên có phân tích độ nhạy ở mục 4.8. Lưu ý: các số góc trượt, vệt lốp và hàng μ = 0.5 là tính thêm từ phương trình đề án; 7.64, 6.59, 2.67 có trong đề án.");
   img(s, "H2_3.png", 0.5, 1.45, 5.9, 3.17, "left");
   caption(s, "Hình 2.3: vệt lốp co lại khi góc trượt lớn", 0.5, 4.62, 5.9);
   eq(s, "tp", 0.5, 5.0, 0.78);
@@ -261,7 +261,7 @@ pres.addSection({ title: "B. Mô hình hóa" });
 }
 {
   const s = newSlide("B · MÔ HÌNH HÓA · MỤC TIÊU VÀ GIỚI HẠN", "Cả ba bộ dùng chung mô-men lái mục tiêu T_{ref}(v, a_{y}) và giới hạn trợ lực T_{a,max}(v)", "B. Mô hình hóa",
-    "T_ref lấy từ bảng mô-men vô-lăng ưa thích của Li và Xia [13], chỉ cần v và a_y có sẵn trên xe. Luận văn bổ sung: điểm 0 tại a_y = 0, nội suy PCHIP thành bảng 17×17, đối xứng lẻ, kẹp ngoài dải. T_ref dùng cho ba việc: dựng bản đồ, làm giá trị đặt cho phản hồi và chấm điểm. Giới hạn trợ lực bằng nhu cầu lớn nhất trên đường khô cộng T_f: lớn nhất 9.8 N·m ở 30 km/h, 8.5 N·m ở 100 km/h, 5.7 N·m ở 20 km/h; mức này suy từ mô hình, không phải động cơ thật. Ví dụ: ở 60 km/h, a_y từ 0.1 lên 0.3 g thì mục tiêu chỉ tăng 2.1 lên 2.8 N·m, trong khi T_r tăng 2.67 lên 7.64 N·m. Phần chênh là trợ lực bộ điều khiển phải cấp, và dẫn sang slide bản đồ.");
+    "T_ref lấy từ bảng mô-men vô-lăng ưa thích của Li và Xia [13], chỉ cần v và a_y có sẵn trên xe. Đề án bổ sung: điểm 0 tại a_y = 0, nội suy PCHIP thành bảng 17×17, đối xứng lẻ, kẹp ngoài dải. T_ref dùng cho ba việc: dựng bản đồ, làm giá trị đặt cho phản hồi và chấm điểm. Giới hạn trợ lực bằng nhu cầu lớn nhất trên đường khô cộng T_f: lớn nhất 9.8 N·m ở 30 km/h, 8.5 N·m ở 100 km/h, 5.7 N·m ở 20 km/h; mức này suy từ mô hình, không phải động cơ thật. Ví dụ: ở 60 km/h, a_y từ 0.1 lên 0.3 g thì mục tiêu chỉ tăng 2.1 lên 2.8 N·m, trong khi T_r tăng 2.67 lên 7.64 N·m. Phần chênh là trợ lực bộ điều khiển phải cấp, và dẫn sang slide bản đồ.");
   T(s, "Mô-men vô-lăng ưa thích (N·m), Li và Xia [13], Bảng 2.1", 0.5, 1.45, 5.9, 0.4, { fontSize: 15, bold: true, color: C.text2 });
   const vals = [[1.0, 1.7, 2.1, 2.3, 2.6], [1.5, 2.0, 2.4, 2.8, 3.0], [1.6, 2.3, 2.8, 3.1, 3.3], [1.8, 2.4, 2.9, 3.3, 3.4]];
   const shade = (v) => { const t = (v - 1.0) / 2.4; const a = [0xE6, 0xEE, 0xF3], b = [0x23, 0x41, 0x5A]; return a.map((c, i) => Math.round(c + (b[i] - c) * t).toString(16).padStart(2, "0")).join("").toUpperCase(); };
@@ -320,7 +320,7 @@ pres.addSection({ title: "C. Thuật toán" });
 }
 {
   const s = newSlide("C · THUẬT TOÁN · PID", "PID bám trực tiếp T_{ref}: khâu tích phân khử sai lệch xác lập nhưng phải tự tạo toàn bộ trợ lực", "C. Thuật toán",
-    "PID bám trực tiếp mô-men lái mục tiêu, sai số e_T = T_s,m − T_ref. Ba cải tiến thực tế: vi phân chỉ lấy trên mô-men đo, không đạo hàm T_ref; lọc vi phân bậc nhất tau_f = T_d/N; chống bão hòa tính ngược với K_aw = 1/căn(T_i T_d). Chỉ bốn tham số chỉnh: K_p, T_i, T_d, N. Lý do chọn PID: đã có tiền lệ trong vòng mô-men EPS [3,7], gọn, ghép song song được. Nói thẳng: PID không phải bộ phản hồi tối ưu nhất, [7] cho thấy lead-lag tốt hơn PID; trọng tâm luận văn là cấu trúc ghép song song. Nhược điểm: ở xác lập khâu tích phân phải gánh toàn bộ trợ lực T_r − T_ref.");
+    "PID bám trực tiếp mô-men lái mục tiêu, sai số e_T = T_s,m − T_ref. Ba cải tiến thực tế: vi phân chỉ lấy trên mô-men đo, không đạo hàm T_ref; lọc vi phân bậc nhất tau_f = T_d/N; chống bão hòa tính ngược với K_aw = 1/căn(T_i T_d). Chỉ bốn tham số chỉnh: K_p, T_i, T_d, N. Lý do chọn PID: đã có tiền lệ trong vòng mô-men EPS [3,7], gọn, ghép song song được. Nói thẳng: PID không phải bộ phản hồi tối ưu nhất, [7] cho thấy lead-lag tốt hơn PID; trọng tâm đề án là cấu trúc ghép song song. Nhược điểm: ở xác lập khâu tích phân phải gánh toàn bộ trợ lực T_r − T_ref.");
   img(s, "H3_5.png", 0.5, 1.45, 8.3, 2.95, "left");
   card(s, 9.1, 1.45, 3.73, 2.9, C.background2);
   T(s, "4 tham số chỉnh", 9.3, 1.55, 3.4, 0.4, { fontSize: 16, bold: true, color: C.text2 });
@@ -338,7 +338,7 @@ pres.addSection({ title: "C. Thuật toán" });
 }
 {
   const s = newSlide("C · THUẬT TOÁN · MAPPID ĐỀ XUẤT", "MapPID giữ nguyên bản đồ và khâu bù; nhánh PID song song chỉ gánh phần bản đồ không làm được", "C. Thuật toán",
-    "MapPID: lệnh trợ lực là tổng đầu ra bản đồ (giữ nguyên) và nhánh PID. Ở xác lập, khi vòng ổn định và động cơ không bão hòa, khâu tích phân chỉ dừng khi e_T = 0, và u_PID,ss = T_r(μ) − T_ref − M(v, T_ref). Ba trường hợp: trên đường khô, ở chỗ bản đồ khớp điểm hiệu chỉnh, u_PID,ss = 0, bản đồ gánh trợ lực nền. Khi μ giảm, u_PID,ss = T_r(μ) − T_r(0.8) < 0: nhánh PID rút bớt đúng lượng trợ lực thừa. Ở vùng bản đồ bị cắt dốc, u_PID,ss > 0: bù phần trợ lực bản đồ thiếu. So với PID độc lập (M = 0), khâu tích phân không phải gánh toàn bộ trợ lực. Mặt trái (mục 3.5.2): gần giới hạn bám, a_y bão hòa nên T_ref đứng yên, nhánh PID giữ T_s, có thể che tín hiệu vô-lăng nhẹ báo sắp trượt; luận văn chưa khảo sát vùng này. Lắp lên xe có sẵn cần hai bước: lập bảng mục tiêu khớp bản đồ đường khô của xe, và chỉnh bốn tham số nhánh PID.");
+    "MapPID: lệnh trợ lực là tổng đầu ra bản đồ (giữ nguyên) và nhánh PID. Ở xác lập, khi vòng ổn định và động cơ không bão hòa, khâu tích phân chỉ dừng khi e_T = 0, và u_PID,ss = T_r(μ) − T_ref − M(v, T_ref). Ba trường hợp: trên đường khô, ở chỗ bản đồ khớp điểm hiệu chỉnh, u_PID,ss = 0, bản đồ gánh trợ lực nền. Khi μ giảm, u_PID,ss = T_r(μ) − T_r(0.8) < 0: nhánh PID rút bớt đúng lượng trợ lực thừa. Ở vùng bản đồ bị cắt dốc, u_PID,ss > 0: bù phần trợ lực bản đồ thiếu. So với PID độc lập (M = 0), khâu tích phân không phải gánh toàn bộ trợ lực. Mặt trái (mục 3.5.2): gần giới hạn bám, a_y bão hòa nên T_ref đứng yên, nhánh PID giữ T_s, có thể che tín hiệu vô-lăng nhẹ báo sắp trượt; đề án chưa khảo sát vùng này. Lắp lên xe có sẵn cần hai bước: lập bảng mục tiêu khớp bản đồ đường khô của xe, và chỉnh bốn tham số nhánh PID.");
   img(s, "H3_6.png", 0.5, 1.45, 12.33, 3.25);
   card(s, 0.5, 4.8, 12.33, 0.6, C.background2);
   eq(s, "mappid", 0.8, 4.89, 0.72);
@@ -394,7 +394,7 @@ pres.addSection({ title: "D. Hiệu chỉnh" });
 }
 {
   const s = newSlide("D · PHƯƠNG PHÁP HIỆU CHỈNH · KỊCH BẢN CALIB", "Kịch bản hiệu chỉnh CALIB 140 s phủ ba chế độ: giữ cua, lái liên tục và đổi μ", "D. Hiệu chỉnh",
-    "CALIB do luận văn tự thiết kế để chọn tham số, tách riêng khỏi các kịch bản đánh giá. Chín khối vận tốc 20 đến 100 km/h. Nhóm static: giây cuối mỗi đoạn giữ cua 0.10, 0.20, 0.30 g (26 cửa sổ). Nhóm dyn: 2 s vào mỗi mức, cộng sin chu kỳ 2 s (0.3 g) và 1 s (0.15 g) từ 40 km/h (40 cửa sổ). Nhóm mu: ở 60 km/h, 0.3 g, μ 0.8 xuống 0.35 rồi về 0.8 (2 cửa sổ). Sin 2 s và 1 s tức 0.5 và 1 Hz, nằm trong dải lái thường 0.2 đến 2 Hz [15].");
+    "CALIB do đề án tự thiết kế để chọn tham số, tách riêng khỏi các kịch bản đánh giá. Chín khối vận tốc 20 đến 100 km/h. Nhóm static: giây cuối mỗi đoạn giữ cua 0.10, 0.20, 0.30 g (26 cửa sổ). Nhóm dyn: 2 s vào mỗi mức, cộng sin chu kỳ 2 s (0.3 g) và 1 s (0.15 g) từ 40 km/h (40 cửa sổ). Nhóm mu: ở 60 km/h, 0.3 g, μ 0.8 xuống 0.35 rồi về 0.8 (2 cửa sổ). Sin 2 s và 1 s tức 0.5 và 1 Hz, nằm trong dải lái thường 0.2 đến 2 Hz [15].");
   const xs = [], ys = [];
   [[20, 2, 8], [30, 11, 20], [40, 23, 38], [50, 38, 53], [60, 53, 78], [70, 78, 93], [80, 93, 108], [90, 108, 123], [100, 123, 138]].forEach(b => { xs.push(b[1], b[2]); ys.push(b[0], b[0]); });
   s.addChart(pres.charts.SCATTER, [{ name: "t", values: xs }, { name: "Vận tốc (km/h)", values: ys }], chartBase({
@@ -566,7 +566,7 @@ pres.addSection({ title: "E. Đánh giá" });
 }
 {
   const s = newSlide("E · ĐÁNH GIÁ · ĐỘ NHẠY", "Khi cánh tay đòn lốp khác giá trị dựng bản đồ, Map lệch tới 102 %; PID và MapPID vẫn dưới 0.7 %", "E. Đánh giá",
-    "Mục 4.8. t_0 và e_c do luận văn tự chọn, nên nhân lần lượt với 0.5, 0.75, 1.25, 1.5 rồi chạy lại ba kịch bản; tham số bộ điều khiển, bảng T_ref và T_a,max giữ nguyên. Độ lệch giữ cua đọc ở tám cửa sổ STEADY đến 0.25 g. Map: chỉ cần t_0 hoặc e_c tăng 25 % là lệch hơn 54 %, ở +50 % khoảng 100 %; giảm 50 % thì vô-lăng nhẹ hơn 13.7 %. PID và MapPID không đổi: 0.70 % và 0.64 % vì khâu tích phân tự bù. E_RMS của PID, MapPID vẫn tăng khi cánh tay đòn dài ra vì chạm T_a,max nhiều hơn, nhưng thứ hạng ba bộ không đổi. Các mức ±25, ±50 % chỉ để xem độ nhạy, không phải dải đo trên xe.");
+    "Mục 4.8. t_0 và e_c do đề án tự chọn, nên nhân lần lượt với 0.5, 0.75, 1.25, 1.5 rồi chạy lại ba kịch bản; tham số bộ điều khiển, bảng T_ref và T_a,max giữ nguyên. Độ lệch giữ cua đọc ở tám cửa sổ STEADY đến 0.25 g. Map: chỉ cần t_0 hoặc e_c tăng 25 % là lệch hơn 54 %, ở +50 % khoảng 100 %; giảm 50 % thì vô-lăng nhẹ hơn 13.7 %. PID và MapPID không đổi: 0.70 % và 0.64 % vì khâu tích phân tự bù. E_RMS của PID, MapPID vẫn tăng khi cánh tay đòn dài ra vì chạm T_a,max nhiều hơn, nhưng thứ hạng ba bộ không đổi. Các mức ±25, ±50 % chỉ để xem độ nhạy, không phải dải đo trên xe.");
   const labels = ["Danh định", "t0 −50%", "t0 −25%", "t0 +25%", "t0 +50%", "ec −50%", "ec −25%", "ec +25%", "ec +50%"];
   s.addChart([
     { type: pres.charts.BAR, data: [
@@ -588,12 +588,12 @@ pres.addSection({ title: "E. Đánh giá" });
 pres.addSection({ title: "F. Xe thật và vi điều khiển" });
 {
   const s = newSlide("F · THỬ NGHIỆM VỚI DỮ LIỆU ĐO", "Dữ liệu Golf VII ủng hộ cấu trúc mô hình lốp và thân xe, nhưng bộ thông số mô phỏng không phải của xe này", "F. Xe thật và vi điều khiển",
-    "Dữ liệu công khai của JKK, Đại học Széchenyi István [20], xe Volkswagen Golf VII lái tự nhiên, đường khô. Mô hình nhận đúng góc bánh và vận tốc đo, so a_y và gamma với số đo. Ba tệp để nhận dạng độ cứng lốp, hai tệp để chấm. Dải gộp 0.1 đến 0.4 g: NRMSE của a_y là 20.6 % với thông số nhận dạng, 35.2 % với thông số luận văn, 67.5 % với mô hình động học bỏ lốp; vậy thành phần lốp là cần thiết. Sai số a_y 0.025 đến 0.029 g qua bốn cách chia tệp. Độ cứng lốp nhận dạng chỉ bằng 40 % và 47 % bộ thông số luận văn. Giới hạn: không đối chiếu được phương trình cột lái và T_r vì dữ liệu không có mô-men trợ lực; chỉ có đường khô. Dùng chữ đối chiếu, không nói kiểm chứng.");
+    "Dữ liệu công khai của JKK, Đại học Széchenyi István [20], xe Volkswagen Golf VII lái tự nhiên, đường khô. Mô hình nhận đúng góc bánh và vận tốc đo, so a_y và gamma với số đo. Ba tệp để nhận dạng độ cứng lốp, hai tệp để chấm. Dải gộp 0.1 đến 0.4 g: NRMSE của a_y là 20.6 % với thông số nhận dạng, 35.2 % với thông số đề án, 67.5 % với mô hình động học bỏ lốp; vậy thành phần lốp là cần thiết. Sai số a_y 0.025 đến 0.029 g qua bốn cách chia tệp. Độ cứng lốp nhận dạng chỉ bằng 40 % và 47 % bộ thông số đề án. Giới hạn: không đối chiếu được phương trình cột lái và T_r vì dữ liệu không có mô-men trợ lực; chỉ có đường khô. Dùng chữ đối chiếu, không nói kiểm chứng.");
   img(s, "H5_1.png", 0.5, 1.45, 6.2, 4.9, "left");
   caption(s, "Hình 5.1: đoạn 30 s của tệp kiểm tra; a_{y} đo (xám) và mô hình (đỏ)", 0.5, 6.4, 6.2);
-  s.addChart(pres.charts.BAR, [{ name: "a_y", labels: ["Thông số nhận dạng", "Thông số luận văn", "Động học, bỏ lốp"], values: [20.6, 35.2, 67.5] }, { name: "γ", labels: ["Thông số nhận dạng", "Thông số luận văn", "Động học, bỏ lốp"], values: [11.9, 8.3, 22.5] }],
+  s.addChart(pres.charts.BAR, [{ name: "a_y", labels: ["Thông số nhận dạng", "Thông số đề án", "Động học, bỏ lốp"], values: [20.6, 35.2, 67.5] }, { name: "γ", labels: ["Thông số nhận dạng", "Thông số đề án", "Động học, bỏ lốp"], values: [11.9, 8.3, 22.5] }],
     chartBase({ x: 7.0, y: 1.45, w: 5.83, h: 3.0, barDir: "col", barGrouping: "clustered", chartColors: [HEX.petrol, "9AAFBF"], showLegend: true, legendPos: "t", showTitle: true, title: "NRMSE (%), dải 0.1–0.4 g, hai tệp kiểm tra", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMinVal: 0, valAxisMaxVal: 80, barGapWidthPct: 60, objectName: "golfChart" }));
-  T(s, ["Sai số a_{y} 0.025–0.029 g qua 4 cách chia tệp", "Độ cứng lốp nhận dạng chỉ bằng **40 % và 47 %** bộ thông số luận văn", "Chưa đối chiếu được cột lái và T_{r}; chỉ có đường khô"], 7.0, 4.65, 5.83, 2.2, { fontSize: 15, bullet: true, paraSpaceAfter: 8 });
+  T(s, ["Sai số a_{y} 0.025–0.029 g qua 4 cách chia tệp", "Độ cứng lốp nhận dạng chỉ bằng **40 % và 47 %** bộ thông số đề án", "Chưa đối chiếu được cột lái và T_{r}; chỉ có đường khô"], 7.0, 4.65, 5.83, 2.2, { fontSize: 15, bullet: true, paraSpaceAfter: 8 });
 }
 {
   const s = newSlide("F · CÀI ĐẶT TRÊN VI ĐIỀU KHIỂN", "Mã C của ba bộ chạy kịp chu kỳ 1 ms trên STM32F411, tính đúng lệnh và giữ nguyên thứ hạng", "F. Xe thật và vi điều khiển",
@@ -644,7 +644,7 @@ pres.addSection({ title: "G. Kết luận" });
 // =====================================================================
 pres.addSection({ title: "Dự phòng" });
 {
-  const s = newSlide("DỰ PHÒNG · THÔNG SỐ MÔ HÌNH", "Thông số mô hình và nguồn (Bảng 3.2)", "Dự phòng", "Mở khi Hội đồng hỏi về nguồn thông số. Chọn là giá trị do luận văn chọn; tính là tính từ thông số khác.");
+  const s = newSlide("DỰ PHÒNG · THÔNG SỐ MÔ HÌNH", "Thông số mô hình và nguồn (Bảng 3.2)", "Dự phòng", "Mở khi Hội đồng hỏi về nguồn thông số. Chọn là giá trị do đề án chọn; tính là tính từ thông số khác.");
   const r1 = [["Ký hiệu", "Giá trị", "Nguồn"], ["K", "143.24 N·m/rad", "[2], PT (14)"], ["J_{col}", "0.11 kg·m²", "[2], PT (14)"], ["C_{col}", "1.35 N·m·s/rad", "[2], PT (14)"], ["T_{f}", "2 N·m", "[2], Bảng III"], ["c", "100 s/rad", "chọn"], ["n_{st}", "16", "chọn, đối chiếu [16]"], ["m", "1573 kg", "[17], tr. 48"], ["I_{z}", "2873 kg·m²", "[17], tr. 48"], ["l_{f} / l_{r}", "1.1 / 1.58 m", "[17], tr. 48"]];
   const r2 = [["Ký hiệu", "Giá trị", "Nguồn"], ["C_{αf} = C_{αr}", "160 000 N/rad", "[17] (2 × 80 000)"], ["C / E", "1.3 / −1", "[18], Bảng 4.2"], ["t_{0}", "0.025 m", "chọn"], ["e_{c} + t_{0}", "0.048 m", "chọn"], ["e_{c}", "0.023 m", "tính"], ["F_{zf} / F_{zr}", "9097 / 6334 N", "tính"], ["f_{m} / τ_{m}", "100 Hz / 1.592 ms", "[2], Bảng III"], ["Δ, σ, T_{u}", "Bảng 3.1", "[24]–[26], giả định"], ["g", "9.81 m/s²", "hằng số"]];
   table(s, r1, 0.5, 1.5, 6.0, [1.6, 2.2, 2.2], { rowH: 0.46 });
@@ -677,15 +677,15 @@ pres.addSection({ title: "Dự phòng" });
 }
 {
   const s = newSlide("DỰ PHÒNG · TRẦN TRỢ LỰC VÀ TRỄ", "Kết quả phụ: trần trợ lực phẳng 40 N·m và trễ lệnh", "Dự phòng", "Mở khi Hội đồng hỏi về T_a,max hay trễ. Trần phẳng 40 N·m: sai số PID, MapPID giảm khoảng một nửa và lợi thế SLIP của MapPID so với PID không còn; thứ hạng so với Map không đổi. Trễ: PIL đo 2.1 đến 2.8 ms; MIL một seed tới 10 ms cả ba vẫn ổn định.");
-  table(s, [["E_{RMS} (N·m)", "T_{a,max}(v) luận văn", "Trần phẳng 40 N·m"], ["STEADY · PID / MapPID", "0.250 / 0.250", "0.112 / 0.112"], ["SLIP · PID / MapPID", "0.206 / 0.196", "0.106 / 0.104"], ["Δ SLIP MapPID so PID", "−4.64 ± 0.55 %", "−2.0 ± 1.9 % (hòa)"]], 0.5, 1.5, 7.2, [2.8, 2.2, 2.2], { rowH: 0.55, leftFirst: true });
+  table(s, [["E_{RMS} (N·m)", "T_{a,max}(v) đề án", "Trần phẳng 40 N·m"], ["STEADY · PID / MapPID", "0.250 / 0.250", "0.112 / 0.112"], ["SLIP · PID / MapPID", "0.206 / 0.196", "0.106 / 0.104"], ["Δ SLIP MapPID so PID", "−4.64 ± 0.55 %", "−2.0 ± 1.9 % (hòa)"]], 0.5, 1.5, 7.2, [2.8, 2.2, 2.2], { rowH: 0.55, leftFirst: true });
   card(s, 8.1, 1.5, 4.73, 2.2);
   T(s, ["**Trễ lệnh (MIL, CALIB, 1 seed):** tới 10 ms cả ba vẫn ổn định, ρ_{delay} ≤ 1.45", "Khoảng độ ồn S giữa MapPID và PID giãn rõ từ 8 ms"], 8.3, 1.6, 4.35, 2.0, { fontSize: 14, bullet: true, paraSpaceAfter: 6 });
   table(s, [["PIL, RT so với MIL có trễ", "E_{RMS}", "S"], ["Lệch lớn nhất, 15 lần chạy", "≤ 1.7 %", "≤ 2.6 % (trừ Map STEADY 5.6 %)"]], 0.5, 4.2, 7.2, [2.8, 1.6, 2.8], { rowH: 0.6, leftFirst: true });
 }
 {
   const s = newSlide("DỰ PHÒNG · GOLF VII", "Đối chiếu với dữ liệu Golf VII theo dải gia tốc ngang (Bảng 5.2, 5.3)", "Dự phòng", "Mở khi Hội đồng hỏi chi tiết dữ liệu xe thật.");
-  table(s, [["Thông số", "Golf (nhận dạng)", "Luận văn"], ["m (kg)", "1380", "1573"], ["l_{f}; l_{r} (m)", "1.18; 1.45", "1.10; 1.58"], ["I_{z} (kg·m²)", "2362", "2873"], ["C_{αf} (N/rad)", "64 300", "160 000"], ["C_{αr} (N/rad)", "75 700", "160 000"]], 0.5, 1.5, 5.6, [1.9, 1.9, 1.8], { rowH: 0.46 });
-  table(s, [["Dải", "Thời lượng (s)", "Thông số xe", "Luận văn", "Động học"], ["< 0.1 g", "2 806", "64.3 (40.5)", "69.8 (48.7)", "94.6 (76.3)"], ["0.1–0.2 g", "181", "26.7 (12.5)", "44.7 (8.8)", "83.9 (23.9)"], ["0.2–0.3 g", "35", "14.6 (10.9)", "25.0 (7.1)", "50.1 (19.1)"], ["0.3–0.4 g", "9", "9.1 (12.1)", "22.1 (9.4)", "45.8 (25.7)"], ["gộp 0.1–0.4 g", "225", "20.6 (11.9)", "35.2 (8.3)", "67.5 (22.5)"]], 6.4, 1.5, 6.43, [1.45, 1.1, 1.3, 1.28, 1.3], { rowH: 0.46 });
+  table(s, [["Thông số", "Golf (nhận dạng)", "Đề án"], ["m (kg)", "1380", "1573"], ["l_{f}; l_{r} (m)", "1.18; 1.45", "1.10; 1.58"], ["I_{z} (kg·m²)", "2362", "2873"], ["C_{αf} (N/rad)", "64 300", "160 000"], ["C_{αr} (N/rad)", "75 700", "160 000"]], 0.5, 1.5, 5.6, [1.9, 1.9, 1.8], { rowH: 0.46 });
+  table(s, [["Dải", "Thời lượng (s)", "Thông số xe", "Đề án", "Động học"], ["< 0.1 g", "2 806", "64.3 (40.5)", "69.8 (48.7)", "94.6 (76.3)"], ["0.1–0.2 g", "181", "26.7 (12.5)", "44.7 (8.8)", "83.9 (23.9)"], ["0.2–0.3 g", "35", "14.6 (10.9)", "25.0 (7.1)", "50.1 (19.1)"], ["0.3–0.4 g", "9", "9.1 (12.1)", "22.1 (9.4)", "45.8 (25.7)"], ["gộp 0.1–0.4 g", "225", "20.6 (11.9)", "35.2 (8.3)", "67.5 (22.5)"]], 6.4, 1.5, 6.43, [1.45, 1.1, 1.3, 1.28, 1.3], { rowH: 0.46 });
   T(s, "NRMSE (%) của a_{y}, trong ngoặc là của γ. Hai kênh đo của xe tự lệch thang nhau 8–15 %.", 6.4, 4.45, 6.43, 0.8, { fontSize: 14, italic: true, color: C.accent5 });
 }
 

@@ -342,7 +342,7 @@ def slide14(prs):
     wf = 6.5
     s.shapes.add_picture(fig, Inches(0.7), Inches(1.45), width=Inches(wf))
     text(s, 0.7, 1.45 + wf * 1019 / 1343 + 0.06, wf, 0.22,
-         "Hình 4.1 của luận văn: R, S là trung bình năm seed; vòng tròn đen là điểm chọn",
+         "Hình 4.1 của đề án: R, S là trung bình năm seed; vòng tròn đen là điểm chọn",
          size=10, color=GREY)
 
     x0 = 7.6

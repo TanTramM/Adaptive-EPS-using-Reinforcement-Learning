@@ -337,7 +337,7 @@ def slide26(prs):
     text(s, 10.2, 2.55, 2.5, 2.2,
          ["cùng bậc với đoạn giữ 2 s: 26.2 % là độ lệch quá độ, chưa phải sai lệch xác lập.",
           "PID, MapPID không quá 3.6 % ở mọi c."], size=14, color=INK, spacing=1.2)
-    text(s, 0.7, 6.25, 9.0, 0.3, "Mục 4.2.5 của luận văn.", size=12, color=GREY)
+    text(s, 0.7, 6.25, 9.0, 0.3, "Mục 4.2.5 của đề án.", size=12, color=GREY)
     return s
 
 
@@ -370,7 +370,7 @@ def slide27(prs):
     table(s, 0.7, 1.5, (2.6, 1.6, 1.4), a, size=14, rowh=0.4)
     table(s, 6.9, 1.5, (2.9, 1.6, 1.5), b, size=14, rowh=0.4)
     text(s, 6.9, 5.75, 5.9, 0.7,
-         "“Chọn”: do luận văn chọn. “Tính”: tính từ các thông số khác. Các thông số cột lái lấy từ "
+         "“Chọn”: do đề án chọn. “Tính”: tính từ các thông số khác. Các thông số cột lái lấy từ "
          "nhận dạng trên xe thật của [2].", size=12, color=GREY, spacing=1.15)
     return s
 
@@ -448,7 +448,7 @@ def slide30(prs):
     text(s, 0.7, 3.85, 5.9, 1.9,
          ["Thứ hạng so với Map không đổi; lợi thế của MapPID so với PID ở SLIP không còn "
           "(thấp hơn ở bốn trên năm seed).",
-          "Bảng T_{a,max} của luận văn: 5.7 – 9.8 N·m theo vận tốc; động cơ Nexteer 40 – 95 N·m [28]."],
+          "Bảng T_{a,max} của đề án: 5.7 – 9.8 N·m theo vận tốc; động cơ Nexteer 40 – 95 N·m [28]."],
          size=14, color=INK, spacing=1.25)
     text(s, 7.1, 1.45, 5.6, 0.3, "Trễ", size=15, color=NAVY, bold=True)
     b = [["Trên chip STM32F411", "Map", "PID", "MapPID"],
@@ -469,7 +469,7 @@ def slide31(prs):
     header(s, "Đối chiếu với số đo Golf VII", 7, 31)
     backup_tag(s)
     text(s, 0.7, 1.45, 5.4, 0.3, "Hai bộ thông số (Bảng 5.2)", size=14, color=GREY)
-    a = [["Thông số", "Của xe (Golf)", "Luận văn"],
+    a = [["Thông số", "Của xe (Golf)", "Đề án"],
          ["m (kg)", "1380", "1573"],
          ["l_{f}; l_{r} (m)", "1.18; 1.45", "1.10; 1.58"],
          ["I_{z} (kg·m²)", "2362", "2873"],
@@ -478,10 +478,10 @@ def slide31(prs):
          ["μ", "1", "1"]]
     table(s, 0.7, 1.85, (1.9, 1.7, 1.5), a, size=14, rowh=0.42)
     text(s, 0.7, 4.95, 5.2, 0.9,
-         "Của xe: m, l_{f}, I_{z} giả định; C_{α} nhận dạng. Độ cứng nhận dạng chỉ bằng 40 % và 47 % của luận văn.",
+         "Của xe: m, l_{f}, I_{z} giả định; C_{α} nhận dạng. Độ cứng nhận dạng chỉ bằng 40 % và 47 % của đề án.",
          size=12, color=GREY, spacing=1.15)
     text(s, 6.6, 1.45, 6.1, 0.3, "NRMSE (%) của a_{y}, trong ngoặc của γ (Bảng 5.3)", size=14, color=GREY)
-    b = [["Dải", "Thời lượng (s)", "Của xe", "Luận văn", "Động học"],
+    b = [["Dải", "Thời lượng (s)", "Của xe", "Đề án", "Động học"],
          ["< 0.1 g", "2 806", "64.3 (40.5)", "69.8 (48.7)", "94.6 (76.3)"],
          ["0.1 – 0.2 g", "181", "26.7 (12.5)", "44.7 (8.8)", "83.9 (23.9)"],
          ["0.2 – 0.3 g", "35", "14.6 (10.9)", "25.0 (7.1)", "50.1 (19.1)"],
@@ -502,7 +502,7 @@ def slide32(prs):
             [("Gần giới hạn bám, gia tốc ngang không tăng theo góc lái nữa, nên mô-men mục tiêu đứng yên.", 0.9),
              ("Nhánh PID giữ T_{s} không đổi: tín hiệu vô-lăng nhẹ đi báo sắp trượt có thể bị che (mục 3.2.1, 3.5.2).", 0.9),
              ("Khi μ giảm mà góc lái giữ nguyên thì a_{y} giảm theo, vô-lăng vẫn nhẹ đi.", 0.9),
-             ("Luận văn chưa khảo sát vùng này; hướng xử lý: giới hạn biên độ bù hoặc mục tiêu có xét độ bám.", 0.9)],
+             ("Đề án chưa khảo sát vùng này; hướng xử lý: giới hạn biên độ bù hoặc mục tiêu có xét độ bám.", 0.9)],
             size=20, gap=0.2)
     return s
 
@@ -518,22 +518,22 @@ NOTES = {
     26: ("Dự phòng: vì sao Map lệch 26.2 % (câu 1)",
          "Cả ba bộ dùng chung quy trình chọn tham số. Phần lớn 26.2 % là ma sát khô của cột lái: khi bỏ ma sát còn 6.0 %, sát mức 5.73 % của tính toán tĩnh. Hằng số thời gian tắt dần c nhân T_f chia K bằng 1.4 s, cùng bậc với đoạn giữ 2 s, nên đây là độ lệch quá độ: giữ 3 s còn 11.1 %, giữ 4 s còn 5.9 %. Hệ số làm trơn c đổi từ 30 lên 1000 thì độ lệch của Map đi từ 6.0 đến 75.7 %, còn PID và MapPID không quá 3.6 %. Em nói thẳng là Map làm mốc chưa có khối bù ma sát như ECU thương mại."),
     27: ("Dự phòng: thông số mô hình",
-         "Bảng 3.2 của luận văn, ghi rõ nguồn. Các thông số cột lái lấy từ nhận dạng trên xe thật của Lee và cộng sự. Hệ số Magic Formula C và E là bộ giả định minh họa; vệt lốp, cánh tay đòn và tỉ số truyền lái do luận văn chọn."),
+         "Bảng 3.2 của đề án, ghi rõ nguồn. Các thông số cột lái lấy từ nhận dạng trên xe thật của Lee và cộng sự. Hệ số Magic Formula C và E là bộ giả định minh họa; vệt lốp, cánh tay đòn và tỉ số truyền lái do đề án chọn."),
     28: ("Dự phòng: tham số ba bộ",
          "Bảng 4.2. Sáu hàng đầu của Map và MapPID trùng khít vì MapPID giữ nguyên bản đồ và khâu bù. Nhánh PID chỉ có bốn tham số chỉnh: K_p, T_i, T_d và N; các hệ số còn lại suy từ bốn tham số này."),
     29: ("Dự phòng: miền tìm kiếm và cửa sổ CALIB",
          "Bảng B.1 là cận tìm kiếm, bảng A.1 là các khối của CALIB với 68 cửa sổ chấm điểm. Em dùng lưới vì hàm mục tiêu có điểm gãy, và lưới cho kết quả tái lập được; tích R nhân S không phụ thuộc đơn vị."),
     30: ("Dự phòng: giới hạn trợ lực và trễ (câu 2, 10, 12)",
-         "Giới hạn trợ lực của luận văn suy từ nhu cầu giữ cua trên đường khô, 5.7 đến 9.8 N·m, thấp hơn động cơ thật. Với trần phẳng 40 N·m, sai số của PID và MapPID giảm khoảng một nửa, và lợi thế của MapPID so với PID ở SLIP không còn: chênh lệch −2.0 ± 1.9 %. Thứ hạng so với Map không đổi. Về trễ, hệ thử đo được 2.1 đến 2.8 ms; trong mô phỏng một seed, lệnh trễ tới 10 ms cả ba bộ vẫn ổn định, khoảng độ ồn giữa MapPID và PID giãn rõ từ 8 ms. Chip tính một bước lâu nhất 15.1 µs, không lỡ nhịp nào."),
+         "Giới hạn trợ lực của đề án suy từ nhu cầu giữ cua trên đường khô, 5.7 đến 9.8 N·m, thấp hơn động cơ thật. Với trần phẳng 40 N·m, sai số của PID và MapPID giảm khoảng một nửa, và lợi thế của MapPID so với PID ở SLIP không còn: chênh lệch −2.0 ± 1.9 %. Thứ hạng so với Map không đổi. Về trễ, hệ thử đo được 2.1 đến 2.8 ms; trong mô phỏng một seed, lệnh trễ tới 10 ms cả ba bộ vẫn ổn định, khoảng độ ồn giữa MapPID và PID giãn rõ từ 8 ms. Chip tính một bước lâu nhất 15.1 µs, không lỡ nhịp nào."),
     31: ("Dự phòng: đối chiếu số đo Golf VII (câu 11)",
-         "Em chỉ đối chiếu phần lốp và thân xe, với dữ liệu công khai của một xe Golf VII trên đường khô. Mô hình có lốp sai số 20.6 % ở gia tốc ngang, bộ thông số của luận văn 35.2 %, mô hình động học bỏ lốp 67.5 %. Dữ liệu không có mô-men trợ lực nên cột lái và T_r chưa đối chiếu được. Độ cứng lốp nhận dạng chỉ bằng 40 và 47 % bộ thông số luận văn, nên bộ thông số mô phỏng không phải của chiếc xe này."),
+         "Em chỉ đối chiếu phần lốp và thân xe, với dữ liệu công khai của một xe Golf VII trên đường khô. Mô hình có lốp sai số 20.6 % ở gia tốc ngang, bộ thông số của đề án 35.2 %, mô hình động học bỏ lốp 67.5 %. Dữ liệu không có mô-men trợ lực nên cột lái và T_r chưa đối chiếu được. Độ cứng lốp nhận dạng chỉ bằng 40 và 47 % bộ thông số đề án, nên bộ thông số mô phỏng không phải của chiếc xe này."),
     32: ("Dự phòng: mặt trái gần giới hạn bám (câu 9)",
-         "Có thể. Gần giới hạn bám, gia tốc ngang không tăng nữa nên mục tiêu đứng yên và nhánh PID giữ tay lái không đổi, tín hiệu vô-lăng nhẹ báo sắp trượt có thể bị che. Luận văn chưa khảo sát vùng này; hướng xử lý là giới hạn biên độ bù hoặc dùng mục tiêu có xét độ bám."),
+         "Có thể. Gần giới hạn bám, gia tốc ngang không tăng nữa nên mục tiêu đứng yên và nhánh PID giữ tay lái không đổi, tín hiệu vô-lăng nhẹ báo sắp trượt có thể bị che. Đề án chưa khảo sát vùng này; hướng xử lý là giới hạn biên độ bù hoặc dùng mục tiêu có xét độ bám."),
 }
 
 QA = [
     ("Map lệch 26 % có phải do em chọn Map yếu để MapPID trông tốt hơn?",
-     "Ba bộ dùng chung quy trình chọn tham số. Không có bộ Map nào trong miền tìm kiếm vừa bền vững vừa giữ cua dưới 10 %, nên mặt full rỗng và Map phải chọn trên mặt safe. Phần lớn 26.2 % là ma sát khô của cột lái: khi T_f = 0 còn 6.0 %, khi giữ 4 s còn 5.9 %. Bỏ ma sát ở cả ba bộ thì MapPID vẫn giảm sai số của Map 2.3 đến 3.5 lần. Map làm mốc chưa có khối bù ma sát như ECU thương mại; luận văn nêu điều này ở mục 6.2. (Slide 26.)"),
+     "Ba bộ dùng chung quy trình chọn tham số. Không có bộ Map nào trong miền tìm kiếm vừa bền vững vừa giữ cua dưới 10 %, nên mặt full rỗng và Map phải chọn trên mặt safe. Phần lớn 26.2 % là ma sát khô của cột lái: khi T_f = 0 còn 6.0 %, khi giữ 4 s còn 5.9 %. Bỏ ma sát ở cả ba bộ thì MapPID vẫn giảm sai số của Map 2.3 đến 3.5 lần. Map làm mốc chưa có khối bù ma sát như ECU thương mại; đề án nêu điều này ở mục 6.2. (Slide 26.)"),
     ("Vậy MapPID có tốt hơn PID không?",
      "Không vượt trội nhất quán. MapPID êm hơn PID ở cả ba kịch bản (−8.9, −1.6, −15.1 %). Sai số bám thì ngang ở STEADY, tốt hơn 4.6 % ở SLIP, kém 10.9 % ở WEAVE. Khoảng kém ở WEAVE do K_p nhánh PID nhỏ hơn (2.08 so với 2.90), khi tắt bản đồ vẫn cao hơn PID 13.0 %. Lợi thế ở SLIP gắn với các đoạn chạm giới hạn trợ lực, vì với trần phẳng 40 N·m hai bộ ngang nhau. Ưu điểm thực tế của MapPID là giữ bản đồ đã hiệu chỉnh trên xe và chỉ thêm bốn tham số. (Slide 30.)"),
     ("Sao không ước lượng hệ số bám như các nghiên cứu khác?",
@@ -541,15 +541,15 @@ QA = [
     ("Mô-men lái mục tiêu lấy từ đâu, có đáng tin không?",
      "Từ bảng mô-men vô-lăng người lái ưa thích của Li và Xia [13], có xu hướng khớp số đo trên xe [16]; chỉ cần vận tốc và gia tốc ngang sẵn có trên xe. Hạn chế: bảng tĩnh nhưng dùng làm giá trị đặt tức thời, và gia tốc ngang chịu ảnh hưởng của dốc ngang mặt đường (dốc 2 % tạo khoảng 0.02 g, ứng với T_ref từ 0.24 đến 0.72 N·m). (Slide 7.)"),
     ("Mốc 10 % ở đâu ra?",
-     "Từ ngưỡng phân biệt (JND) của Deborne [21]: 10.2 đến 18 % tùy mức mô-men và chiều quay. Luận văn lấy 10 %, thấp hơn mọi giá trị đo. Ngưỡng này đo khi xe đứng yên, nên đây là thước đo định lượng của luận văn, không phải kết luận về cảm giác lái."),
+     "Từ ngưỡng phân biệt (JND) của Deborne [21]: 10.2 đến 18 % tùy mức mô-men và chiều quay. Đề án lấy 10 %, thấp hơn mọi giá trị đo. Ngưỡng này đo khi xe đứng yên, nên đây là thước đo định lượng của đề án, không phải kết luận về cảm giác lái."),
     ("Tại sao dùng tìm kiếm trên lưới mà không dùng GA, PSO, gradient?",
      "Hàm mục tiêu có điểm gãy không khả vi (vùng chết, bão hòa, điều kiện loại cứng), và lưới cho kết quả tái lập được. Em tìm lưới thô rồi mịn, sau đó đánh giá lại trên năm seed chung. (Slide 29.)"),
     ("Tại sao chọn theo tích J = R · S?",
-     "Tích không phụ thuộc đơn vị và không cần trọng số tùy ý: giảm 10 % R tương đương giảm 10 % S. Ngưỡng hòa 3 % là lựa chọn của luận văn. (Slide 29.)"),
+     "Tích không phụ thuộc đơn vị và không cần trọng số tùy ý: giảm 10 % R tương đương giảm 10 % S. Ngưỡng hòa 3 % là lựa chọn của đề án. (Slide 29.)"),
     ("Năm seed có ý nghĩa gì?",
      "Chỉ thay chuỗi nhiễu cảm biến trên cùng một xe, nên cho biết thứ hạng có ổn định trước nhiễu hay không, không đại diện cho các xe khác. Độ nhạy theo thông số xe được xét riêng ở mục 4.8, với t_0 và e_c."),
     ("Giữ T_s bằng mục tiêu có làm người lái mất cảm giác sắp trượt không?",
-     "Có thể, gần giới hạn bám (mục 3.5.2). Khi μ giảm với góc lái giữ nguyên thì gia tốc ngang giảm nên vô-lăng vẫn nhẹ đi theo; nhưng khi lốp cận bão hòa mà đánh thêm lái thì tín hiệu này bị che. Luận văn chưa khảo sát; hướng xử lý là giới hạn biên độ bù hoặc mục tiêu có xét độ bám. (Slide 32.)"),
+     "Có thể, gần giới hạn bám (mục 3.5.2). Khi μ giảm với góc lái giữ nguyên thì gia tốc ngang giảm nên vô-lăng vẫn nhẹ đi theo; nhưng khi lốp cận bão hòa mà đánh thêm lái thì tín hiệu này bị che. Đề án chưa khảo sát; hướng xử lý là giới hạn biên độ bù hoặc mục tiêu có xét độ bám. (Slide 32.)"),
     ("T_a,max chỉ 9.8 N·m, trong khi động cơ thật 40 đến 95 N·m?",
      "Giới hạn này suy từ nhu cầu đường khô của mô hình, dùng chung cho cả ba bộ. Với trần phẳng 40 N·m, sai số của PID và MapPID giảm khoảng một nửa, và lợi thế của MapPID so với PID ở SLIP không còn. Thứ hạng so với Map không đổi. (Slide 30.)"),
     ("Mô hình đã kiểm tra trên xe thật chưa?",
@@ -569,7 +569,7 @@ def write_script(path, first, last):
         title, talk = NOTES[n]
         out += [f"## Slide {n}. {title}", "", f"\"{talk}\"", ""]
     out += ["## 13 câu hỏi hội đồng và ý trả lời", "",
-            "Số liệu đã đối chiếu với luận văn đã nộp. Số trong ngoặc là slide dự phòng chứa số liệu.", ""]
+            "Số liệu đã đối chiếu với đề án đã nộp. Số trong ngoặc là slide dự phòng chứa số liệu.", ""]
     for i, (q, a) in enumerate(QA, 1):
         out += [f"{i}. **\"{q}\"**", f"   {a}", ""]
     open(path, "w", encoding="utf-8").write("\n".join(out))

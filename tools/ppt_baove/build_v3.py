@@ -222,7 +222,7 @@ def slide04(prs):
     header(s, "Mô hình đối tượng", 2, 4)
     fig = os.path.join(DRAFT, "ch3", "Hinh_2_1_Plant.png")
     s.shapes.add_picture(fig, Inches(0.9), Inches(1.5), width=Inches(11.5))
-    text(s, 0.9, 5.5, 11.5, 0.25, "Hình 3.1 của luận văn", size=10, color=GREY, align=R)
+    text(s, 0.9, 5.5, 11.5, 0.25, "Hình 3.1 của đề án", size=10, color=GREY, align=R)
     cols = [("Đầu vào", ["góc vô-lăng θ_{1}, vận tốc v,", "hệ số bám μ"]),
             ("Bộ điều khiển đo", ["T_{s}, vận tốc, gia tốc ngang; cảm biến có", "nhiễu, lượng tử, chu kỳ cập nhật"]),
             ("Thân xe, động cơ", ["xe đạp 2 bậc tự do, m = 1573 kg, đến 0.4 g;", "động cơ bậc nhất, τ = 1.592 ms"])]
@@ -239,7 +239,7 @@ def slide05(prs):
     header(s, "Cột lái", 2, 5)
     fig = os.path.join(DRAFT, "ch2", "Hinh_2_2_Column.png")
     s.shapes.add_picture(fig, Inches(1.3), Inches(1.4), height=Inches(4.85))
-    text(s, 1.0, 6.3, 4.4, 0.22, "Hình 2.1 của luận văn", size=10, color=GREY, align=C)
+    text(s, 1.0, 6.3, 4.4, 0.22, "Hình 2.1 của đề án", size=10, color=GREY, align=C)
 
     x0 = 6.0
     text(s, x0, 1.55, 6.6, 0.35, "Cân bằng mô-men trên trục lái dưới (3.1)", size=16, color=GREY)
@@ -273,7 +273,7 @@ def slide06(prs):
     header(s, "Lốp: hệ số bám đi lên tay lái", 2, 6)
     fig = os.path.join(DRAFT, "ch2", "Hinh_2_3_Vet_lop.png")
     s.shapes.add_picture(fig, Inches(0.7), Inches(1.55), width=Inches(6.6))
-    text(s, 0.7, 5.15, 6.6, 0.22, "Hình 2.3 của luận văn (vệt lốp, mô hình lông bàn chải)", size=10,
+    text(s, 0.7, 5.15, 6.6, 0.22, "Hình 2.3 của đề án (vệt lốp, mô hình lông bàn chải)", size=10,
          color=GREY, align=C)
 
     x0 = 7.75
@@ -305,7 +305,7 @@ def slide06(prs):
          [[("Ví dụ 60 km/h, 0.3 g:  ", GREY, False), ("μ 0.8 → 0.35  ⇒  T_{r} 7.64 → 6.59 N·m (−13.7 %)", INK, True)]],
          size=18)
     text(s, 0.7, 6.2, 11.9, 0.3,
-         "Vệt lốp t_{0} = 0.025 m và phần cơ khí của cánh tay đòn 0.023 m do luận văn chọn; độ nhạy theo hai đại lượng này ở phần Thử nghiệm.",
+         "Vệt lốp t_{0} = 0.025 m và phần cơ khí của cánh tay đòn 0.023 m do đề án chọn; độ nhạy theo hai đại lượng này ở phần Thử nghiệm.",
          size=13, color=GREY)
     return s
 
@@ -366,7 +366,7 @@ def slide08(prs):
     header(s, "Map: dựng bản đồ từ đường khô", 3, 8)
     fig = os.path.join(DRAFT, "ch3", "Hinh_3_3_Map_60.png")
     s.shapes.add_picture(fig, Inches(0.7), Inches(1.45), height=Inches(4.95))
-    text(s, 0.7, 6.45, 6.0, 0.22, "Hình 3.3 của luận văn, tại 60 km/h", size=10, color=GREY)
+    text(s, 0.7, 6.45, 6.0, 0.22, "Hình 3.3 của đề án, tại 60 km/h", size=10, color=GREY)
 
     x0 = 7.3
     steps = [("Tính ngược trên đường khô (3.19)", "T_{a,cal} = T_{r}(μ = 0.8) − T_{ref}",
@@ -412,7 +412,7 @@ def slide09(prs):
 
     fig = os.path.join(DRAFT, "ch3", "Hinh_3_4_Ts_static_Map.png")
     s.shapes.add_picture(fig, Inches(7.0), Inches(1.5), width=Inches(5.6))
-    text(s, 7.0, 6.2, 5.6, 0.22, "Hình 3.4 của luận văn: T_{s} xác lập của Map ở ba hệ số bám",
+    text(s, 7.0, 6.2, 5.6, 0.22, "Hình 3.4 của đề án: T_{s} xác lập của Map ở ba hệ số bám",
          size=10, color=GREY, align=C)
     return s
 
@@ -422,7 +422,7 @@ def slide10(prs):
     header(s, "PID phản hồi mô-men lái", 3, 10)
     fig = os.path.join(DRAFT, "ch3", "Hinh_3_5_PID.png")
     s.shapes.add_picture(fig, Inches(1.9), Inches(1.4), width=Inches(9.6))
-    text(s, 1.9, 4.75, 9.6, 0.22, "Hình 3.5 của luận văn", size=10, color=GREY, align=R)
+    text(s, 1.9, 4.75, 9.6, 0.22, "Hình 3.5 của đề án", size=10, color=GREY, align=R)
     cols = [("Tỉ lệ (3.25)", "u_{P} = K_{p} e_{T}"),
             ("Tích phân, chống bão hòa (3.26)", "u_{I} = ∫(K_{i} e_{T} + K_{aw} ΔT_{a}) dτ"),
             ("Vi phân có lọc, chỉ trên T_{s} đo (3.27)", "u_{D} = K_{d} dT_{s,f}/dt")]
@@ -444,7 +444,7 @@ def slide11(prs):
     header(s, "MapPID và đặc tính xác lập", 3, 11)
     fig = os.path.join(DRAFT, "ch3", "Hinh_3_6_MapPID.png")
     s.shapes.add_picture(fig, Inches(1.9), Inches(1.4), width=Inches(9.6))
-    text(s, 1.9, 4.5, 9.6, 0.22, "Hình 3.6 của luận văn", size=10, color=GREY, align=R)
+    text(s, 1.9, 4.5, 9.6, 0.22, "Hình 3.6 của đề án", size=10, color=GREY, align=R)
     text(s, 0.9, 4.8, 3.6, 0.3, "Lệnh tổng (3.31)", size=13, color=GREY)
     text(s, 0.9, 5.08, 3.6, 0.4, "T_{a,cmd} = u_{map} + u_{PID}", size=18, color=NAVY)
     text(s, 4.9, 4.8, 7.8, 0.3, "Nhánh PID ở xác lập, vòng kín ổn định, động cơ chưa bão hòa (3.33)",

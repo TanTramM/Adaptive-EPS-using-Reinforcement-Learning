@@ -16,7 +16,7 @@ BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG Đ
 @@IN16 Chuyên ngành: Kỹ thuật Cơ điện tử
 @@IN16 Mã ngành: 8520114
 @@SP 3
-@@CB20 LUẬN VĂN THẠC SĨ
+@@CB20 ĐỀ ÁN TỐT NGHIỆP
 @@SP 7
 @@C13 Thành phố Hồ Chí Minh, tháng 12 năm 2026
 
@@ -33,14 +33,14 @@ BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG Đ
 @@IN16 Chuyên ngành: Kỹ thuật Cơ điện tử
 @@IN16 Mã ngành: 8520114
 @@SP 3
-@@CB20 LUẬN VĂN THẠC SĨ
+@@CB20 ĐỀ ÁN TỐT NGHIỆP
 @@SP 7
 @@C13 Thành phố Hồ Chí Minh, tháng 12 năm 2026
 
 @@PAGEBREAK
 @@TWOCOL10 ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH / TRƯỜNG ĐẠI HỌC BÁCH KHOA / <b>KHOA [điền tên khoa]</b> || <b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b> / <b>Độc lập - Tự do - Hạnh phúc</b>
 @@SP 1
-@@CB16 NHIỆM VỤ LUẬN VĂN THẠC SĨ
+@@CB16 NHIỆM VỤ ĐỀ ÁN TỐT NGHIỆP
 @@SP 1
 @@L12 Họ và tên học viên: TRẦM MINH TÂN          Mã số học viên: [điền]
 @@L12 Ngày, tháng, năm sinh: [điền]          Nơi sinh: [điền]
@@ -63,7 +63,7 @@ BÙ TRỢ LỰC CHO HỆ THỐNG TRỢ LỰC ĐIỆN CỘT LÁI (C-EPS) TRONG Đ
 
 @@SECTION front
 @@INCLUDE 0_phan_mo_dau/phan_mo_dau_mix | LỜI CẢM ƠN | ACKNOWLEDGEMENTS
-@@INCLUDE abstract/abstract_mix | TÓM TẮT LUẬN VĂN THẠC SĨ | ABSTRACT
+@@INCLUDE abstract/abstract_mix | TÓM TẮT ĐỀ ÁN TỐT NGHIỆP | ABSTRACT
 @@INCLUDE 0_phan_mo_dau/phan_mo_dau_mix | LỜI CAM ĐOAN | DECLARATION
 @@TOC MỤC LỤC
 
@@ -232,7 +232,7 @@ PHỤ LỤC B. TÁI LẬP KẾT QUẢ
 
 B.1. Cấu trúc mã nguồn
 
-Mã nguồn và kết quả của luận văn nằm trong cùng một kho mã với luận văn. Thư mục Model chứa mô hình MATLAB và Simulink. Model/shared có setup_paths.m, nơi duy nhất khai báo các thư mục mã, các hàm dùng chung, các file dữ liệu .json (tham số xe, bảng mô-men lái mục tiêu, cảm biến, động cơ và tham số của từng bộ điều khiển) và khung thử Sim, gồm các hàm dựng vòng kín, sinh kịch bản, chạy kịch bản và chấm điểm. Model/original chứa đối tượng, gồm các khối Plant (cột lái, lốp và thân xe), Ref (mô-men lái mục tiêu và giới hạn trợ lực), Sensors, AssistLimit và Actuator, cùng ba bộ điều khiển Map, PID và MapPID. Model/validation/RealData/script chứa các hàm và script của mục 5.1: viết lại phương trình lốp và thân xe thành một hàm MATLAB, đọc số đo, nhận dạng, đánh giá và vẽ hình. Thư mục PIL là dự án con của mục 5.2: PIL/c chứa mã C của ba bộ điều khiển và gói tin, dùng chung cho bản biên dịch trên máy tính và cho firmware; PIL/f411 là project STM32CubeIDE của vi điều khiển; PIL/matlab chứa các script xuất tham số, cầu nối UART, chạy và phân tích; PIL/models chứa các mô hình vòng kín; PIL/results chứa kết quả. Số đo của bộ dữ liệu ở mục 5.1 [29] được để trong thư mục References của kho mã riêng tư và không được phân phối lại cùng luận văn; người đọc cần tải từ nguồn gốc. Thư mục Result chứa kết quả các lần chạy, theo bố cục Result/Controllers/<bộ điều khiển>/ cho từng bộ, Result/Compare/ cho các so sánh và Result/Verification/ cho số đo xe thật. Thư mục tools chứa các script Python và MATLAB tạo số liệu và hình của luận văn, và Documents/Thesis chứa nguồn của luận văn (thư mục draft) cùng các hình.
+Mã nguồn và kết quả của đề án nằm trong cùng một kho mã với đề án. Thư mục Model chứa mô hình MATLAB và Simulink. Model/shared có setup_paths.m, nơi duy nhất khai báo các thư mục mã, các hàm dùng chung, các file dữ liệu .json (tham số xe, bảng mô-men lái mục tiêu, cảm biến, động cơ và tham số của từng bộ điều khiển) và khung thử Sim, gồm các hàm dựng vòng kín, sinh kịch bản, chạy kịch bản và chấm điểm. Model/original chứa đối tượng, gồm các khối Plant (cột lái, lốp và thân xe), Ref (mô-men lái mục tiêu và giới hạn trợ lực), Sensors, AssistLimit và Actuator, cùng ba bộ điều khiển Map, PID và MapPID. Model/validation/RealData/script chứa các hàm và script của mục 5.1: viết lại phương trình lốp và thân xe thành một hàm MATLAB, đọc số đo, nhận dạng, đánh giá và vẽ hình. Thư mục PIL là dự án con của mục 5.2: PIL/c chứa mã C của ba bộ điều khiển và gói tin, dùng chung cho bản biên dịch trên máy tính và cho firmware; PIL/f411 là project STM32CubeIDE của vi điều khiển; PIL/matlab chứa các script xuất tham số, cầu nối UART, chạy và phân tích; PIL/models chứa các mô hình vòng kín; PIL/results chứa kết quả. Số đo của bộ dữ liệu ở mục 5.1 [29] được để trong thư mục References của kho mã riêng tư và không được phân phối lại cùng đề án; người đọc cần tải từ nguồn gốc. Thư mục Result chứa kết quả các lần chạy, theo bố cục Result/Controllers/<bộ điều khiển>/ cho từng bộ, Result/Compare/ cho các so sánh và Result/Verification/ cho số đo xe thật. Thư mục tools chứa các script Python và MATLAB tạo số liệu và hình của đề án, và Documents/Thesis chứa nguồn của đề án (thư mục draft) cùng các hình.
 
 B.2. Cách chạy lại
 
@@ -253,7 +253,7 @@ PID và MapPID | $T_i$ (s) | 0.002 | 10
 PID và MapPID | $T_d$ (s) | 0.020 | 0.796
 PID và MapPID | $N$ | 8 | 20
 
-Khoảng của $N$ lấy từ [24, tr. 77] (8 đến 20), phù hợp với hằng số bộ lọc $\alpha=1/N$ thường từ 0.05 đến 0.2 của [25, tr. 129]. Cận dưới $T_d=20$ ms giữ $\tau_f=T_d/N$ không nhỏ hơn một chu kỳ điều khiển trong cả hộp (20 ms$/20=1$ ms), và các cận còn lại xác định miền hữu hạn được xét trong so sánh. Với Map, lưới thô của khâu sớm pha (3.22) cho $\tau_{1,in}$ từ 2 đến 200 ms và tỉ số $\tau_{1,in}/\tau_{1,out}$ từ 1.2 đến 300; với khâu trễ pha (3.22), $\tau_{2,in}$ từ 8.33 đến 125 ms và tỉ số $\tau_{2,in}/\tau_{2,out}$ từ 0.1 đến 0.9. Tinh chỉnh cục bộ được phép mở rộng các khoảng này trong giới hạn $\tau_{1,out}\ge0.318$ ms và $\tau_{2,out}\le333$ ms. Cận dưới của $\tau_{1,out}$ bằng $\Delta t/\pi$: cực của khâu sớm pha không được vượt tần số Nyquist (tần số lớn nhất mà chu kỳ lấy mẫu 1 ms biểu diễn được) vì trên mức đó khâu không thực hiện được ở chu kỳ này; cận trên của $\tau_{2,out}$ là giới hạn độ chậm của khâu trễ pha và là lựa chọn của luận văn.
+Khoảng của $N$ lấy từ [24, tr. 77] (8 đến 20), phù hợp với hằng số bộ lọc $\alpha=1/N$ thường từ 0.05 đến 0.2 của [25, tr. 129]. Cận dưới $T_d=20$ ms giữ $\tau_f=T_d/N$ không nhỏ hơn một chu kỳ điều khiển trong cả hộp (20 ms$/20=1$ ms), và các cận còn lại xác định miền hữu hạn được xét trong so sánh. Với Map, lưới thô của khâu sớm pha (3.22) cho $\tau_{1,in}$ từ 2 đến 200 ms và tỉ số $\tau_{1,in}/\tau_{1,out}$ từ 1.2 đến 300; với khâu trễ pha (3.22), $\tau_{2,in}$ từ 8.33 đến 125 ms và tỉ số $\tau_{2,in}/\tau_{2,out}$ từ 0.1 đến 0.9. Tinh chỉnh cục bộ được phép mở rộng các khoảng này trong giới hạn $\tau_{1,out}\ge0.318$ ms và $\tau_{2,out}\le333$ ms. Cận dưới của $\tau_{1,out}$ bằng $\Delta t/\pi$: cực của khâu sớm pha không được vượt tần số Nyquist (tần số lớn nhất mà chu kỳ lấy mẫu 1 ms biểu diễn được) vì trên mức đó khâu không thực hiện được ở chu kỳ này; cận trên của $\tau_{2,out}$ là giới hạn độ chậm của khâu trễ pha và là lựa chọn của đề án.
 
 Mỗi tọa độ của Bảng B.1 được quy về đoạn $[0,1]$ trước khi tìm từ thô đến mịn. Lưới thô có 13 mức trên mỗi trục của Map (169 cặp) và bốn mức trên mỗi biến của PID và MapPID (256 tổ hợp mỗi bộ). Với PID và MapPID, tinh chỉnh quanh thiết kế có tích $RS$ nhỏ nhất trong các thiết kế qua kiểm tra cấu trúc, kiểm tra tuyến tính và độ chính xác cục bộ. Lưới mịn đặt ba giá trị trên mỗi trục, với bước đầu 1/24 cho Map và 1/6 cho hai cấu trúc PID, di chuyển theo mỗi cải thiện và giảm nửa bước khi điểm tốt nhất không đổi; việc tìm dừng sau sáu lớp tinh chỉnh hoặc khi bước nhỏ hơn 0.02.
 

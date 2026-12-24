@@ -32,7 +32,7 @@ for line in io.open(os.path.join(T, 'draft', 'v2', 'refs_ieee.txt'), encoding='u
     if m:
         refs[int(m.group(1))] = m.group(2).strip()
 
-note = ('[Bản lẻ mục 5.1, ngày %s, chưa gộp vào luận văn. Số mục, phương trình và bảng ngoài mục 5.1 theo bản sáu chương; số tài liệu '
+note = ('[Bản lẻ mục 5.1, ngày %s, chưa gộp vào đề án. Số mục, phương trình và bảng ngoài mục 5.1 theo bản sáu chương; số tài liệu '
         'tham khảo là số dự kiến khi gộp sau Chương 4, và danh mục cuối file chỉ gồm các tài liệu mục này dẫn.]') % DATE
 doc = [out[0], '', note, ''] + out[1:] + ['', 'TÀI LIỆU THAM KHẢO', ''] + ['[%d] %s' % (MAP[n], refs[n]) for n in cited] + ['']
 io.open(os.path.join(V, 'muc_5_1_xacthuc.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(doc))

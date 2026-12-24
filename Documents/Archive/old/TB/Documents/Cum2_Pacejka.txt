@@ -3,7 +3,7 @@ CỤM 2: ĐỘNG LỰC HỌC TƯƠNG TÁC LỐP PHI TUYẾN (PACEJKA TIRE DYNAMI
 KHỐI ĐẠI SỐ - KHÔNG CÓ TRẠNG THÁI RIÊNG (không có phương trình vi phân)
 ================================================================================
 Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết - KHÔNG chép nguyên vào
-luận văn. Bản rút gọn để đưa vào luận văn nằm ở PHẦN CUỐI file này.
+đề án. Bản rút gọn để đưa vào đề án nằm ở PHẦN CUỐI file này.
 
 Quy ước: mỗi công thức có thêm 1 dòng dạng LaTeX trong ngoặc [ ]. Dán dòng đó
 vào ô công thức Word (Insert > Equation, hoặc Alt+=) với chế độ nhập LaTeX
@@ -125,7 +125,7 @@ LÝ GIẢI CHỌN e_p0 = 0.048 m VÀ CÔNG THỨC K_tr(alpha_f, mu) ĐỘNG
   K_tr quy đổi lực bên lốp trước F_yf thành mô-men phản hồi T_r cảm nhận ở
   tay lái - đây là KÊNH DUY NHẤT đưa cảm giác mặt đường từ Cụm 2/3 ngược về
   Cụm 1. Không xác định được K_tr thì T_r=0 mãi mãi, toàn bộ hiện tượng
-  over-assist (chủ đề chính luận văn) sẽ không tồn tại trong mô hình - nên
+  over-assist (chủ đề chính đề án) sẽ không tồn tại trong mô hình - nên
   bắt buộc phải chọn, không bỏ qua được.
 
   Bản trước tách K_tr = r_p*(t_p+t_m)/l_am, cần 5 tham số hình học phụ
@@ -157,7 +157,7 @@ LÝ GIẢI CHỌN e_p0 = 0.048 m VÀ CÔNG THỨC K_tr(alpha_f, mu) ĐỘNG
   coefficient, coi trail là hằng số gộp (giống bản K_tr cũ của ta), KHÔNG
   chứa PT(4). Vậy PT(4) là công thức [6] tự đưa ra (không có nguồn gốc xa
   hơn xác minh được) - CHẤP NHẬN DÙNG dựa trên quyết định của người thực
-  hiện luận văn, ghi rõ nguồn là chính [6], không phải Guan/Pugi.
+  hiện đề án, ghi rõ nguồn là chính [6], không phải Guan/Pugi.
 
   e_p0 (giá trị pneumatic trail ở alpha_f=0, vì khi đó sgn(0)*tan(0)=0 nên
   e_p=e_p0 - đây LÀ giá trị trail "danh nghĩa" ở góc trượt nhỏ) - Multi-Map
@@ -325,7 +325,7 @@ LÝ GIẢI CHỌN e_p0 = 0.048 m VÀ CÔNG THỨC K_tr(alpha_f, mu) ĐỘNG
     [ T_r = K_{tr} F_{yf} ]
 
 ================================================================================
-KẾT QUẢ ĐƯA VÀO LUẬN VĂN (bản rút gọn - chỉ nêu công thức + giải thích ngắn,
+KẾT QUẢ ĐƯA VÀO ĐỀ ÁN (bản rút gọn - chỉ nêu công thức + giải thích ngắn,
 không lặp lại suy diễn hình học/tĩnh học ở trên. Tất cả công thức dạng ký
 hiệu, không thế số - tra Bảng tham số ở trên hoặc params_plant.xlsx để lấy
 giá trị)

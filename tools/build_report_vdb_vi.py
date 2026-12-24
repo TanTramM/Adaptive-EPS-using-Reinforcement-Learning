@@ -452,7 +452,7 @@ bullet('Chọn bản Plant cho phần so sánh chính (cần thầy cho ý kiế
        'hoặc (B) dùng bản có M_z và giải thích rằng PT (17) đơn giản hóa trail.')
 bullet('Thay thân xe 2 bậc tự do bằng thân VDB 3 bậc tự do (đã dựng và kiểm, lệch dưới 0.03 % khi dùng lốp của Plant).')
 bullet('Nối tải đứng của thân VDB vào lốp VDB để có chuyển tải khi vào cua (lực và trail đổi theo tải).')
-bullet('Chạy ba bộ trên xe VDB đầy đủ với cùng ca và seed, rồi viết thành mục cuối chương 5 của luận văn (luận văn = bài báo + mục VDB).')
+bullet('Chạy ba bộ trên xe VDB đầy đủ với cùng ca và seed, rồi viết thành mục cuối chương 5 của đề án (đề án = bài báo + mục VDB).')
 para('Giới hạn: một xe, một seed, chỉ mô phỏng; tải đứng trên mỗi bánh hiện vẫn cố định.', italic=True, size=10)
 
 doc.save(DOC)

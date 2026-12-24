@@ -234,8 +234,8 @@ NOTES = {
          "Thứ hạng ba bộ giữ nguyên ở mọi biến thể. Một lưu ý: sai số toàn kịch bản của PID và MapPID vẫn tăng khi cánh tay đòn dài hơn, vì động cơ chạm giới hạn trợ lực thường hơn."),
     22: ("Dữ liệu xe thật và chạy trên vi điều khiển (1 phút)",
          "Em có hai phần kiểm thêm ngoài mô phỏng. Thứ nhất, em đối chiếu phần lốp và thân xe với bộ số đo công khai của một xe Volkswagen Golf VII trên đường khô. "
-         "Ở dải 0.1 đến 0.4 g, sai số chuẩn hóa của gia tốc ngang là 20.6 % với thông số nhận dạng trên xe, 35.2 % với thông số của luận văn, và 67.5 % nếu bỏ lốp. "
-         "Mô hình có lốp bám số đo tốt hơn hẳn, nhưng độ cứng lốp nhận dạng chỉ bằng 40 đến 47 % bộ thông số của luận văn, nên bộ thông số mô phỏng không đại diện cho xe này. "
+         "Ở dải 0.1 đến 0.4 g, sai số chuẩn hóa của gia tốc ngang là 20.6 % với thông số nhận dạng trên xe, 35.2 % với thông số của đề án, và 67.5 % nếu bỏ lốp. "
+         "Mô hình có lốp bám số đo tốt hơn hẳn, nhưng độ cứng lốp nhận dạng chỉ bằng 40 đến 47 % bộ thông số của đề án, nên bộ thông số mô phỏng không đại diện cho xe này. "
          "Dữ liệu không có mô-men trợ lực và không có mặt trơn nên chưa đối chiếu được cột lái. "
          "Thứ hai, em viết mã C cho ba bộ và chạy trên vi điều khiển STM32F411, nối với mô hình xe trên máy tính. "
          "Trong 15 lần chạy, 1 501 408 nhịp 1 ms, chip không lỡ nhịp nào, thời gian tính lớn nhất 15.1 micro giây. "
@@ -289,7 +289,7 @@ def slide20(prs):
         text(s, x0, y + 0.78, 5.4, 0.6, res, size=16, color=INK, spacing=1.05)
         line(s, x0, y + 1.5, 12.65, y + 1.5, color=PALE if i < 2 else NAVY,
              width=1 if i < 2 else 1.5)
-    text(s, 0.7, 6.5, 11.9, 0.26, "Mục 4.2.3, 4.6, 4.7 của luận văn. Các phép chạy này để kiểm nguyên nhân, không dùng chọn tham số.",
+    text(s, 0.7, 6.5, 11.9, 0.26, "Mục 4.2.3, 4.6, 4.7 của đề án. Các phép chạy này để kiểm nguyên nhân, không dùng chọn tham số.",
          size=11, color=GREY)
     return s
 
@@ -335,7 +335,7 @@ def slide21(prs):
     text(s, 0.7, 6.1, 11.95, 0.3,
          "PID 0.70 % và MapPID 0.64 % ở mọi biến thể (cột sát trục). Thứ hạng ba bộ giữ nguyên.",
          size=15, color=INK)
-    text(s, 0.7, 6.5, 11.9, 0.26, "Bảng 4.8 của luận văn, trung bình năm seed.", size=11, color=GREY)
+    text(s, 0.7, 6.5, 11.9, 0.26, "Bảng 4.8 của đề án, trung bình năm seed.", size=11, color=GREY)
     return s
 
 
@@ -346,9 +346,9 @@ def slide22(prs):
     text(s, 0.7, 1.4, 5.6, 0.32, "Đối chiếu với số đo xe Golf VII [20]", size=16, color=NAVY, bold=True)
     fig = os.path.join(DRAFT, "ch5", "Hinh_XacThuc_Golf.png")
     s.shapes.add_picture(fig, Inches(0.7), Inches(1.85), width=Inches(4.8))
-    text(s, 0.7, 5.15, 4.8, 0.22, "Hình 5.1 của luận văn", size=10, color=GREY)
+    text(s, 0.7, 5.15, 4.8, 0.22, "Hình 5.1 của đề án", size=10, color=GREY)
     text(s, 0.7, 5.42, 5.6, 0.26, "NRMSE gia tốc ngang, dải 0.1 – 0.4 g (%)", size=13, color=GREY)
-    bars = [("Thông số nhận dạng trên xe", 20.6, NAVY), ("Thông số của luận văn", 35.2, NAVY),
+    bars = [("Thông số nhận dạng trên xe", 20.6, NAVY), ("Thông số của đề án", 35.2, NAVY),
             ("Mô hình bỏ lốp (động học)", 67.5, GREY)]
     for i, (name, val, col) in enumerate(bars):
         y = 5.78 + i * 0.34
@@ -362,7 +362,7 @@ def slide22(prs):
     text(s, x0, 1.4, 5.6, 0.32, "Chạy trên vi điều khiển STM32F411", size=16, color=NAVY, bold=True)
     photo = os.path.join(DRAFT, "ch5", "STM32_PIL.jpg")
     s.shapes.add_picture(photo, Inches(x0), Inches(1.85), width=Inches(5.0))
-    text(s, x0, 5.2, 5.0, 0.22, "Hình 5.3 của luận văn", size=10, color=GREY)
+    text(s, x0, 5.2, 5.0, 0.22, "Hình 5.3 của đề án", size=10, color=GREY)
     facts = ["Chu kỳ 1 ms: 0 nhịp lỡ trên 1 501 408 nhịp",
              "Thời gian tính lớn nhất 15.1 µs, tải 4.1 % ở MapPID",
              "Thứ hạng E_{RMS} giữ nguyên ở 15 lần chạy, trễ đo 2.1 – 2.8 ms"]

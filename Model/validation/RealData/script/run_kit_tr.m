@@ -128,7 +128,7 @@ end
 xs = linspace(0, 1.4, 200); plot(xs, th(1) + th(2) * max(0, 1 - xs), 'b-', 'LineWidth', 1.3); plot([0 1.4], [kk kk], 'g--', 'LineWidth', 1.2);
 plot(xs, 0.023 + 0.025 * max(0, 1 - xs), ':', 'Color', [0.4 0.4 0.4], 'LineWidth', 1.5);     % thesis numbers e_c = 0.023, t_0 = 0.025 m
 grid on; xlabel('Độ trượt chuẩn hóa |tan\alpha_f| / tan\alpha_{sl}'); ylabel('Cánh tay đòn M_w / F_{yf} (m)'); ylim([0 0.3]);
-legend('Đo, nhựa (\mu = 1.1)', 'Đo, đá lát (\mu = 0.7)', 'Mô hình luận văn, khớp e_c, t_0', 'Cánh tay đòn hằng (khớp)', 'Số của luận văn (e_c = 23, t_0 = 25 mm)', 'Location', 'northeast');
+legend('Đo, nhựa (\mu = 1.1)', 'Đo, đá lát (\mu = 0.7)', 'Mô hình đề án, khớp e_c, t_0', 'Cánh tay đòn hằng (khớp)', 'Số của đề án (e_c = 23, t_0 = 25 mm)', 'Location', 'northeast');
 set(gca, 'FontName', 'Times New Roman', 'FontSize', 10);
 exportgraphics(f, fullfile(outDir, 'Hinh_KiemChung_Tr_canhtay.png'), 'Resolution', 200); close(f);
 
@@ -136,7 +136,7 @@ exportgraphics(f, fullfile(outDir, 'Hinh_KiemChung_Tr_canhtay.png'), 'Resolution
 st = unique(D(te, 1)); [~, ix] = max(arrayfun(@(u) nnz(D(:,1) == u), st)); k = D(:,1) == st(ix); tt = (0:nnz(k)-1)' / 20;
 f = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2 2 16 8]);
 plot(tt, Mw(k), 'k', tt, model('TH', D(k,7), D(k,8), mu(k)), 'r--', tt, model('TH', D(k,9), D(k,10), mu(k)), 'b-.', tt, model('K', D(k,7), D(k,8), mu(k)), 'g:', 'LineWidth', 1);
-grid on; xlabel('Thời gian (s)'); ylabel('M_w (N·m)'); legend('Đo', 'Mô hình luận văn, đầu vào đo (T0)', 'Mô hình luận văn, đầu vào mô phỏng (T1)', 'Cánh tay đòn hằng (T0)', 'Location', 'best');
+grid on; xlabel('Thời gian (s)'); ylabel('M_w (N·m)'); legend('Đo', 'Mô hình đề án, đầu vào đo (T0)', 'Mô hình đề án, đầu vào mô phỏng (T1)', 'Cánh tay đòn hằng (T0)', 'Location', 'best');
 set(gca, 'FontName', 'Times New Roman', 'FontSize', 10);
 exportgraphics(f, fullfile(outDir, 'Hinh_KiemChung_Tr_thoigian.png'), 'Resolution', 200); close(f);
 fprintf('done\n');

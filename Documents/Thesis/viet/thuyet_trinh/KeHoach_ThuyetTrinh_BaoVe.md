@@ -1,10 +1,10 @@
-# Kế hoạch slide bảo vệ luận văn (bản 3, 18/12/2026)
+# Kế hoạch slide bảo vệ đề án (bản 3, 18/12/2026)
 
 **Quy tắc làm slide (font, màu, phong cách, quy trình) nằm ở `Documents/Shared/quytac/QuyTac_PPT.md`; mục 1 dưới đây chỉ là lý do, nếu khác thì theo file đó (font nay là Calibri, theme 03).**
 
 Viết cho: Tân, để duyệt từng phần trước khi dựng slide, và để tập nói.
 
-Nguồn số liệu: `Documents/Thesis/viet/luanvan.txt` (bản đã nộp). Mỗi số trong file này có ghi mục, bảng hoặc hình của luận văn để tra lại. Bản này bỏ hết các số "tính thêm" của bản 2 (góc trượt, vệt lốp ở μ = 0.5, T_r ở 0.1 g), vì chúng chưa có trong luận văn và chưa chạy lại trên mô hình. Bản 1 và bản 2 vẫn còn trong lịch sử git.
+Nguồn số liệu: `Documents/Thesis/viet/luanvan.txt` (bản đã nộp). Mỗi số trong file này có ghi mục, bảng hoặc hình của đề án để tra lại. Bản này bỏ hết các số "tính thêm" của bản 2 (góc trượt, vệt lốp ở μ = 0.5, T_r ở 0.1 g), vì chúng chưa có trong đề án và chưa chạy lại trên mô hình. Bản 1 và bản 2 vẫn còn trong lịch sử git.
 
 ---
 
@@ -16,11 +16,11 @@ Nguồn số liệu: `Documents/Thesis/viet/luanvan.txt` (bản đã nộp). M�
 - Xem thử bằng chính PowerPoint (xuất PDF qua PowerPoint), không dùng LibreOffice.
 
 **Trông như AI làm.** Bản cũ có các dấu hiệu sau: tiêu đề là câu dài đầy số liệu, slide nào cũng có thẻ màu bo góc với vòng tròn đánh số 1, 2, 3, ô "số to" (4.24×, ≤ 10 %) lặp lại khắp nơi, chữ đậm làm nhãn đầu dòng, và chữ dày đặc. Bản mới:
-- **Tiêu đề là cụm danh từ ngắn**, như đề mục luận văn ("Mô hình lốp", "Kết quả kịch bản SLIP"). Ý chính của slide nằm trong lời nói, hoặc nhiều nhất một câu ngắn ở cuối slide.
+- **Tiêu đề là cụm danh từ ngắn**, như đề mục đề án ("Mô hình lốp", "Kết quả kịch bản SLIP"). Ý chính của slide nằm trong lời nói, hoặc nhiều nhất một câu ngắn ở cuối slide.
 - **Mỗi slide một hình hoặc một bảng là chính.** Chữ trên slide chỉ là từ khóa, tối đa 3–4 dòng. Phần giải thích nằm trong Notes (lời nói).
 - **Bỏ thẻ màu, vòng tròn đánh số, ô số to, chữ đậm làm nhãn.** Số quan trọng đặt trong bảng hoặc ghi ngay trên hình.
-- **Màu:** nền trắng, chữ đen xám, một màu xanh đậm cho tiêu đề và đường kẻ. Ba bộ điều khiển giữ đúng màu của hình MATLAB trong luận văn: Map xanh dương, PID cam, MapPID xanh lá. Không dùng màu nào khác.
-- **Hình lấy từ luận văn** (`Documents/Thesis/viet/draft/chN/`), đặt to. Hình nào chữ trục quá nhỏ khi chiếu thì vẽ lại bằng MATLAB với cỡ chữ lớn hơn (báo trước khi vẽ).
+- **Màu:** nền trắng, chữ đen xám, một màu xanh đậm cho tiêu đề và đường kẻ. Ba bộ điều khiển giữ đúng màu của hình MATLAB trong đề án: Map xanh dương, PID cam, MapPID xanh lá. Không dùng màu nào khác.
+- **Hình lấy từ đề án** (`Documents/Thesis/viet/draft/chN/`), đặt to. Hình nào chữ trục quá nhỏ khi chiếu thì vẽ lại bằng MATLAB với cỡ chữ lớn hơn (báo trước khi vẽ).
 
 **Cách làm:** dựng từng phần theo mục 3 dưới đây. Xong phần nào thì gửi Tân bản PDF xuất từ PowerPoint, Tân duyệt rồi mới làm phần sau. Mã dựng viết lại bằng Python (`python-pptx`, có sẵn trên PC), không dùng `build.js` của máy cloud nữa.
 
@@ -28,7 +28,7 @@ Nguồn số liệu: `Documents/Thesis/viet/luanvan.txt` (bản đã nộp). M�
 
 ## 2. Mạch trình bày và thời gian
 
-Mạch nói một câu: *bản đồ trợ lực không biết mặt đường nên khi đường trơn thì vô-lăng nhẹ đi; luận văn giữ bản đồ và mắc thêm một nhánh PID song song; để thấy nhánh này có tác dụng thật, em dựng mô hình xe, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, rồi so trên các kịch bản mới.*
+Mạch nói một câu: *bản đồ trợ lực không biết mặt đường nên khi đường trơn thì vô-lăng nhẹ đi; đề án giữ bản đồ và mắc thêm một nhánh PID song song; để thấy nhánh này có tác dụng thật, em dựng mô hình xe, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, rồi so trên các kịch bản mới.*
 
 | Phần | Nội dung | Slide | Thời gian |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Mạch nói một câu: *bản đồ trợ lực không biết mặt đường n
 
 *Sửa 18/12 (Tân): phần 00 (A + B) cô đọng từ 5 xuống 3 slide (slide 1-3), hình nhỏ lại, ít slide hơn. Các phần sau cũng sẽ cô đọng khi dựng, số slide và tổng thời gian đánh lại lúc đó; tạm giữ số cũ (6, 7, ...) cho các phần chưa dựng.*
 
-Thứ tự này khác bản 2 ở chỗ: giải pháp MapPID được nêu sớm (phần B), ngay sau vấn đề, để hội đồng biết từ đầu luận văn đề xuất gì. Phần thuật toán (D) quay lại giải thích kỹ MapPID sau khi đã có mô hình.
+Thứ tự này khác bản 2 ở chỗ: giải pháp MapPID được nêu sớm (phần B), ngay sau vấn đề, để hội đồng biết từ đầu đề án đề xuất gì. Phần thuật toán (D) quay lại giải thích kỹ MapPID sau khi đã có mô hình.
 
 ---
 
@@ -59,7 +59,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 #### Slide 1. Trang bìa (15 giây)
 **Trên slide:** logo trường; tên đề tài "Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi"; học viên Trầm Minh Tân; GVHD TS. Phùng Thanh Huy; ngành Kỹ thuật Cơ điện tử; tháng 12/2026. Nền trắng, không ảnh.
 
-**Lời nói:** "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày luận văn về bù trợ lực cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."
+**Lời nói:** "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày đề án về bù trợ lực cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."
 
 #### Slide 2. Trợ lực thừa khi mặt đường trơn (1 phút 15 giây)
 **Trên slide:**
@@ -78,7 +78,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 - Phải: ba ý ngắn (giữ bản đồ; PID bám mô-men mục tiêu; không cần μ) và một dòng mục tiêu: `|ε_w| ≤ 10 %` khi giữ cua trên đường trơn, so với Map và PID trên cùng mô hình, cùng cách chọn tham số.
 - Không đưa trục ngưỡng của nghiên cứu khác lên slide; nguồn mốc 10 % nói miệng. Chi tiết MapPID để slide phần Bộ điều khiển, định nghĩa ε_w để phần Đánh giá.
 
-**Lời nói:** "Luận văn đề xuất cấu trúc MapPID. Bản đồ và khâu bù của xe giữ nguyên, vẫn cấp phần trợ lực nền. Em mắc thêm một nhánh PID song song, so mô-men đo trên thanh xoắn với mô-men lái mục tiêu tính từ vận tốc và gia tốc ngang. Phần lệch nào bản đồ không tự khử được thì khâu tích phân của PID khử, và vì mục tiêu chỉ cần hai tín hiệu có sẵn trên xe nên không cần biết hệ số bám. Để biết giữ bản đồ được gì và mất gì, em so MapPID với Map như trên xe hiện nay và với PID thay hẳn bản đồ, cả ba trên cùng mô hình và cùng quy trình chọn tham số. Bộ nào giữ độ lệch mô-men tay lái so với mục tiêu không quá 10 % khi giữ cua trên đường trơn thì đạt; mốc 10 % là ngưỡng người lái bắt đầu nhận ra chênh lệch mô-men."
+**Lời nói:** "Đề án đề xuất cấu trúc MapPID. Bản đồ và khâu bù của xe giữ nguyên, vẫn cấp phần trợ lực nền. Em mắc thêm một nhánh PID song song, so mô-men đo trên thanh xoắn với mô-men lái mục tiêu tính từ vận tốc và gia tốc ngang. Phần lệch nào bản đồ không tự khử được thì khâu tích phân của PID khử, và vì mục tiêu chỉ cần hai tín hiệu có sẵn trên xe nên không cần biết hệ số bám. Để biết giữ bản đồ được gì và mất gì, em so MapPID với Map như trên xe hiện nay và với PID thay hẳn bản đồ, cả ba trên cùng mô hình và cùng quy trình chọn tham số. Bộ nào giữ độ lệch mô-men tay lái so với mục tiêu không quá 10 % khi giữ cua trên đường trơn thì đạt; mốc 10 % là ngưỡng người lái bắt đầu nhận ra chênh lệch mô-men."
 
 ### PHẦN C. MÔ HÌNH HỆ THỐNG (file `01_MoHinh/`, 4 slide, khoảng 3.5 phút)
 
@@ -103,7 +103,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 **Trên slide:**
 - Trái: Hình 2.3 (vệt lốp, mô hình lông bàn chải).
 - Phải, ba công thức đánh số 1-2-3 theo đường đi của μ: đỉnh lực ngang `D = μF_z` (2.9); vệt lốp (3.2) `t_p = max(0, t₀ − t₀C_αf|tan α_f| / (3μF_zf))`; mô-men phản lực (3.3)-(3.4) `T_r = (e_c + t_p)F_yf / n_st`.
-- Dưới: ví dụ "60 km/h, 0.3 g: μ 0.8 → 0.35 ⇒ T_r 7.64 → 6.59 N·m (−13.7 %)" (mục 3.3.4); một dòng nhỏ: t₀ = 0.025 m và phần cơ khí 0.023 m do luận văn chọn.
+- Dưới: ví dụ "60 km/h, 0.3 g: μ 0.8 → 0.35 ⇒ T_r 7.64 → 6.59 N·m (−13.7 %)" (mục 3.3.4); một dòng nhỏ: t₀ = 0.025 m và phần cơ khí 0.023 m do đề án chọn.
 
 **Lời nói:** "Đây là chỗ hệ số bám đi lên tay lái, qua hai đường. Thứ nhất, lực ngang của lốp có đỉnh bằng μ nhân tải, nên đường trơn thì lốp chỉ tạo được ít lực ngang hơn. Thứ hai, lực ngang không đặt đúng tâm bánh mà lệch về phía sau một đoạn gọi là vệt lốp. Khi lốp trượt nhiều, vệt lốp co ngắn lại, và μ nằm ở mẫu số nên đường càng trơn thì vệt lốp co càng nhanh. Mô-men phản lực bằng lực ngang nhân cánh tay đòn, gồm phần cơ khí e_c và vệt lốp, chia cho tỉ số truyền lái. Ví dụ ở 60 km/h, 0.3 g, khi hệ số bám giảm từ 0.8 xuống 0.35 thì mô-men phản lực giảm từ 7.64 xuống 6.59 N·m, tức 13.7 %. Hai kích thước t₀ và e_c do em chọn vì không có số đo của một xe cụ thể, nên ở phần Thử nghiệm em có phép thử độ nhạy theo hai đại lượng này."
 
@@ -157,7 +157,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 | μ giảm | T_r(μ) − T_r(0.8) < 0 | rút bớt đúng phần trợ lực thừa |
 | Bản đồ bị cắt dốc | > 0 | bù phần bản đồ thiếu |
 
-**Lời nói:** "MapPID cộng đầu ra bản đồ với đầu ra nhánh PID. Nếu vòng kín ổn định và động cơ không bão hòa, khâu tích phân chỉ dừng khi sai số bằng 0, và lúc đó đầu ra nhánh PID bằng biểu thức này. Đọc biểu thức theo ba trường hợp. Trên đường khô, ở chỗ bản đồ khớp điểm hiệu chỉnh, nhánh PID bằng 0, bản đồ gánh hết. Khi μ giảm, nhánh PID âm, đúng bằng lượng T_r bị sụt, tức là nó rút bớt đúng phần trợ lực thừa. Ở vùng bản đồ bị cắt dốc, nhánh PID dương, bù phần bản đồ thiếu. Có một mặt trái em đã nêu trong luận văn: gần giới hạn bám, gia tốc ngang không tăng nữa nên mục tiêu đứng yên, nhánh PID giữ tay lái không đổi, và tín hiệu vô-lăng nhẹ báo sắp trượt có thể bị che. Luận văn chưa khảo sát vùng này. Ba bộ dùng chung giới hạn, động cơ và cảm biến, chỉ khác cách tính lệnh trợ lực. Để so công bằng thì phải chọn tham số cả ba theo cùng một cách, đó là phần tiếp theo."
+**Lời nói:** "MapPID cộng đầu ra bản đồ với đầu ra nhánh PID. Nếu vòng kín ổn định và động cơ không bão hòa, khâu tích phân chỉ dừng khi sai số bằng 0, và lúc đó đầu ra nhánh PID bằng biểu thức này. Đọc biểu thức theo ba trường hợp. Trên đường khô, ở chỗ bản đồ khớp điểm hiệu chỉnh, nhánh PID bằng 0, bản đồ gánh hết. Khi μ giảm, nhánh PID âm, đúng bằng lượng T_r bị sụt, tức là nó rút bớt đúng phần trợ lực thừa. Ở vùng bản đồ bị cắt dốc, nhánh PID dương, bù phần bản đồ thiếu. Có một mặt trái em đã nêu trong đề án: gần giới hạn bám, gia tốc ngang không tăng nữa nên mục tiêu đứng yên, nhánh PID giữ tay lái không đổi, và tín hiệu vô-lăng nhẹ báo sắp trượt có thể bị che. Đề án chưa khảo sát vùng này. Ba bộ dùng chung giới hạn, động cơ và cảm biến, chỉ khác cách tính lệnh trợ lực. Để so công bằng thì phải chọn tham số cả ba theo cùng một cách, đó là phần tiếp theo."
 
 ### PHẦN E. CHỌN THAM SỐ (HIỆU CHỈNH)
 
@@ -170,7 +170,7 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 #### Slide 16. Kịch bản hiệu chỉnh CALIB (40 giây)
 **Trên slide:**
-- Trên: hình CALIB theo thời gian 140 s, ba hàng: góc vô-lăng, vận tốc, μ. **Hình này luận văn chưa có, cần vẽ mới bằng MATLAB từ `make_cases.m`** (chỉ đọc dữ liệu ca, không chạy mô phỏng). Tô nền ba nhóm cửa sổ static, dyn, mu.
+- Trên: hình CALIB theo thời gian 140 s, ba hàng: góc vô-lăng, vận tốc, μ. **Hình này đề án chưa có, cần vẽ mới bằng MATLAB từ `make_cases.m`** (chỉ đọc dữ liệu ca, không chạy mô phỏng). Tô nền ba nhóm cửa sổ static, dyn, mu.
 - Dưới: Bảng 4.1 rút gọn ba dòng (static 26 cửa sổ; dyn 26 + 14; mu 2).
 
 **Lời nói:** "CALIB dài 140 s, gồm chín khối vận tốc từ 20 đến 100 km/h. Trong mỗi khối có các bậc giữ cua từ 0.1 đến 0.3 g, từ 40 km/h có thêm đánh lái hình sin chu kỳ 2 s và 1 s, và ở 60 km/h có một bậc hệ số bám giảm từ 0.8 xuống 0.35 rồi trở lại. Như vậy kịch bản phủ đủ ba chế độ: giữ cua, lái liên tục và đổi mặt đường. Kịch bản này chỉ dùng để chọn tham số, không dùng để chấm kết quả cuối."
@@ -288,10 +288,10 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 #### Slide 27. Dữ liệu xe thật và chạy trên vi điều khiển (1 phút)
 **Trên slide:** hai nửa.
-- Trái, "Đối chiếu với số đo Golf VII [20]": Hình 5.1 nhỏ; một dòng: "NRMSE a_y (0.1–0.4 g): 20.6 % thông số nhận dạng, 35.2 % thông số luận văn, 67.5 % mô hình bỏ lốp."
+- Trái, "Đối chiếu với số đo Golf VII [20]": Hình 5.1 nhỏ; một dòng: "NRMSE a_y (0.1–0.4 g): 20.6 % thông số nhận dạng, 35.2 % thông số đề án, 67.5 % mô hình bỏ lốp."
 - Phải, "PIL trên STM32F411": ảnh Hình 5.3 nhỏ; ba dòng: "Chu kỳ 1 ms: 0 nhịp lỡ trên 1 501 408 nhịp"; "Thời gian tính lớn nhất 15.1 µs"; "Thứ hạng E_RMS giữ nguyên ở 15 lần chạy".
 
-**Lời nói:** "Em có hai phần kiểm thêm ngoài mô phỏng. Thứ nhất, em đối chiếu phần lốp và thân xe với bộ số đo công khai của một xe Volkswagen Golf VII trên đường khô. Mô hình có lốp bám số đo tốt hơn hẳn mô hình bỏ lốp, nhưng độ cứng lốp nhận dạng chỉ bằng 40 đến 47 % bộ thông số của luận văn, nên bộ thông số mô phỏng không phải của xe này. Dữ liệu không có mô-men trợ lực nên chưa đối chiếu được cột lái. Thứ hai, em viết mã C cho ba bộ và chạy trên vi điều khiển STM32F411, nối với mô hình xe trên máy tính. Chip chạy kịp chu kỳ 1 ms, không lỡ nhịp nào, và thứ hạng ba bộ giữ như mô phỏng. Đây là thử nghiệm bộ xử lý trong vòng mô phỏng, chưa phải bàn thử phần cứng hay xe thật."
+**Lời nói:** "Em có hai phần kiểm thêm ngoài mô phỏng. Thứ nhất, em đối chiếu phần lốp và thân xe với bộ số đo công khai của một xe Volkswagen Golf VII trên đường khô. Mô hình có lốp bám số đo tốt hơn hẳn mô hình bỏ lốp, nhưng độ cứng lốp nhận dạng chỉ bằng 40 đến 47 % bộ thông số của đề án, nên bộ thông số mô phỏng không phải của xe này. Dữ liệu không có mô-men trợ lực nên chưa đối chiếu được cột lái. Thứ hai, em viết mã C cho ba bộ và chạy trên vi điều khiển STM32F411, nối với mô hình xe trên máy tính. Chip chạy kịp chu kỳ 1 ms, không lỡ nhịp nào, và thứ hạng ba bộ giữ như mô phỏng. Đây là thử nghiệm bộ xử lý trong vòng mô phỏng, chưa phải bàn thử phần cứng hay xe thật."
 
 ### PHẦN H. KẾT LUẬN
 

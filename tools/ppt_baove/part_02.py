@@ -11,7 +11,7 @@ import build_v3 as b
 
 NAME, FIRST = "02_BoDieuKhien", 8
 EXTRA = {11: " Tóm lại ở trạng thái xác lập: khi μ giảm, Map lệch ΔT_s = ΔT_r chia (1 + độ dốc trung bình), "
-              "còn PID và MapPID cho độ lệch bằng 0 (Bảng 3.3 của luận văn)."}
+              "còn PID và MapPID cho độ lệch bằng 0 (Bảng 3.3 của đề án)."}
 
 
 def row3(s, y, head, formula, sub, last=False):
@@ -28,7 +28,7 @@ def slide08(prs):
     header(s, "Map: dựng bản đồ từ đường khô", 3, 8)
     fig = os.path.join(DRAFT, "ch3", "Hinh_3_3_Map_60.png")
     s.shapes.add_picture(fig, Inches(0.7), Inches(1.45), height=Inches(4.95))
-    text(s, 0.7, 6.45, 6.0, 0.22, "Hình 3.3 của luận văn, tại 60 km/h", size=10, color=GREY)
+    text(s, 0.7, 6.45, 6.0, 0.22, "Hình 3.3 của đề án, tại 60 km/h", size=10, color=GREY)
     row3(s, 1.5, "Tính ngược trên đường khô (3.19)", "T_{a,cal} = T_{r}(μ = 0.8) − T_{ref}",
          "tay lái đúng mục tiêu thì động cơ cấp phần còn lại")
     row3(s, 3.1, "Vùng chết và trần độ dốc (3.20)", "T_{s0} = 0.3 N·m,   K_{max} = 6.77",
@@ -64,7 +64,7 @@ def slide09(prs):
          color=INK)
     fig = os.path.join(DRAFT, "ch3", "Hinh_3_4_Ts_static_Map.png")
     s.shapes.add_picture(fig, Inches(7.0), Inches(1.5), width=Inches(5.6))  # 5.6 x 4.25 in
-    text(s, 7.0, 5.85, 5.6, 0.22, "Hình 3.4 của luận văn: T_{s} xác lập của Map ở ba hệ số bám",
+    text(s, 7.0, 5.85, 5.6, 0.22, "Hình 3.4 của đề án: T_{s} xác lập của Map ở ba hệ số bám",
          size=10, color=GREY, align=C)
     return s
 
@@ -74,7 +74,7 @@ def slide10(prs):
     header(s, "PID phản hồi mô-men lái", 3, 10)
     s.shapes.add_picture(os.path.join(DRAFT, "ch3", "Hinh_3_5_PID.png"), Inches(1.9), Inches(1.4),
                          width=Inches(9.6))  # 9.6 x 3.31 in -> bottom 4.71
-    text(s, 1.9, 4.75, 9.6, 0.22, "Hình 3.5 của luận văn", size=10, color=GREY, align=R)
+    text(s, 1.9, 4.75, 9.6, 0.22, "Hình 3.5 của đề án", size=10, color=GREY, align=R)
     cols = [("Tỉ lệ (3.25)", "u_{P} = K_{p} · e_{T}"),
             ("Tích phân, chống bão hòa (3.26)", "u_{I} = ∫ (K_{i} · e_{T} + K_{aw} · ΔT_{a}) dτ"),
             ("Vi phân có lọc, chỉ trên T_{s} đo (3.27)", "u_{D} = K_{d} · dT_{s,f}/dt")]
@@ -94,7 +94,7 @@ def slide11(prs):
     header(s, "MapPID và đặc tính xác lập", 3, 11)
     s.shapes.add_picture(os.path.join(DRAFT, "ch3", "Hinh_3_6_MapPID.png"), Inches(2.2),
                          Inches(1.35), width=Inches(9.0))  # 9.0 x 2.89 in -> bottom 4.24
-    text(s, 2.2, 4.27, 9.0, 0.22, "Hình 3.6 của luận văn", size=10, color=GREY, align=R)
+    text(s, 2.2, 4.27, 9.0, 0.22, "Hình 3.6 của đề án", size=10, color=GREY, align=R)
     text(s, 0.9, 4.65, 3.6, 0.3, "Lệnh tổng (3.31)", size=13, color=GREY)
     text(s, 0.9, 4.93, 3.6, 0.4, "T_{a,cmd} = u_{map} + u_{PID}", size=18, color=NAVY)
     text(s, 4.9, 4.65, 7.8, 0.3, "Nhánh PID ở xác lập, vòng kín ổn định, động cơ chưa bão hòa (3.33)",

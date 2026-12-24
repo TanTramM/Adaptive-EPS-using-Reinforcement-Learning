@@ -1,36 +1,36 @@
-# Kế hoạch và hiện trạng luận văn
+# Kế hoạch và hiện trạng đề án
 
 **Cập nhật lần cuối: 11/12/2026 15:42** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
-File duy nhất ghi kế hoạch chung của luận văn (gộp 29/11/2026 từ dàn ý, tiến độ và kế hoạch góp ý cũ). Việc của từng chương ghi ở `Documents/Thesis/draft/<thư mục>/<tên>.md`. Quy tắc viết ở `Tracking/CLAUDE.md`. Phản biện giả định: `Documents/Shared/phanbien/PhanBien_LuanVan.md`.
+File duy nhất ghi kế hoạch chung của đề án (gộp 29/11/2026 từ dàn ý, tiến độ và kế hoạch góp ý cũ). Việc của từng chương ghi ở `Documents/Thesis/draft/<thư mục>/<tên>.md`. Quy tắc viết ở `Tracking/CLAUDE.md`. Phản biện giả định: `Documents/Shared/phanbien/PhanBien_LuanVan.md`.
 
 ## 1. Cấu trúc thư mục
 
 ```
 Documents/Thesis/
-  luanvan.txt / .docx / .pdf   bản duy nhất của cả luận văn (sinh ra, không sửa tay)
-  figures/                     hình và csv của luận văn
+  luanvan.txt / .docx / .pdf   bản duy nhất của cả đề án (sinh ra, không sửa tay)
+  figures/                     hình và csv của đề án
   draft/
     others/                    bìa, tóm tắt, danh mục, công trình, tài liệu, phụ lục, lý lịch
     ch1/ ch2/ ch3/ ch4/ ch6/   mỗi thư mục đúng bốn file: <tên>.md .txt .docx .pdf
     ch5/                       ch5.* (mở đầu và 5.3) cùng hai thư mục con ch5_1/ và ch5_2/ cùng cấu trúc
 ```
 
-Dựng: `C:/Users/ADMIN/anaconda3/python.exe -I -X utf8 tools/build_thesis.py` (chỉ ghép `luanvan.txt`); thêm `--docs` để xuất Word, PDF từng thư mục và cả luận văn (cần Word, vài phút); `--only ch1,luanvan` để xuất một phần. Số tài liệu trong nguồn là số nháp (khối `refs` của `others.txt`), script đánh lại theo thứ tự trích.
+Dựng: `C:/Users/ADMIN/anaconda3/python.exe -I -X utf8 tools/build_thesis.py` (chỉ ghép `luanvan.txt`); thêm `--docs` để xuất Word, PDF từng thư mục và cả đề án (cần Word, vài phút); `--only ch1,luanvan` để xuất một phần. Số tài liệu trong nguồn là số nháp (khối `refs` của `others.txt`), script đánh lại theo thứ tự trích.
 
 ## 2. Hiện trạng (cập nhật 02/12/2026 00:12)
 
 - Bản sáu chương đầy đủ; bản cả quyển `luanvan.docx/.pdf` dựng 29/11 14:07, khoảng 96 trang, Word 0 vấn đề.
 - Đã làm theo góp ý: tên đề tài mới và họ Trầm; bỏ mục độ bền vững và hình rối; Chương 5 chỉ còn Golf và PIL chạy chờ từng bước; phản biện B1, B2, B3, B6, B9, B16 đã sửa chữ.
-- Chương 1 viết lại gọn tối 29/11 theo góp ý "ngôn ngữ dài dòng": 8 trang (cũ 10), đóng góp đứng trước cấu trúc luận văn. Mới có ở `draft/ch1/`, CHƯA ghép vào `luanvan.docx/.pdf`.
+- Chương 1 viết lại gọn tối 29/11 theo góp ý "ngôn ngữ dài dòng": 8 trang (cũ 10), đóng góp đứng trước cấu trúc đề án. Mới có ở `draft/ch1/`, CHƯA ghép vào `luanvan.docx/.pdf`.
 - Tóm tắt và Chương 2-6 chưa rút gọn theo góp ý trên.
 - Đã commit hiện trạng 02/12/2026 trên PC (chưa push), gồm Chương 1 mới, mục 5.2 bản chạy như ECU, mã và kết quả PIL, nhật ký các khung, bảng nháp K3.
 
 ## 3. Góp ý buổi báo cáo 28/11 và việc còn mở
 
-| Gói | Góp ý | Trạng thái | Nơi ghi chi tiết | Vào luận văn |
+| Gói | Góp ý | Trạng thái | Nơi ghi chi tiết | Vào đề án |
 |---|---|---|---|---|
 | 11/12/2026 11:11 | THESIS (laptop) | Lề theo BIỂU MẪU 4 (trái 3, phải 1.5, trên dưới 2 cm); đầu đoạn văn thụt 1 cm (thầy yêu cầu); dời Hình 3.3, 4.4, 4.5 cho bớt khoảng trống. `viet/luanvan` 116 trang, 0 vấn đề, 0 chú thích tách; dựng lại sáu bản mix lẻ. Chưa commit. |
 | 11/12/2026 10:58 | THESIS (laptop) | Phần lý lịch làm theo BIỂU MẪU 4 ("PHẦN LÝ LỊCH TRÍCH NGANG" lề trái, ngày sinh và nơi sinh một dòng, hai đề mục quá trình). `viet/luanvan` 117 trang, 0 vấn đề. Lề đo từ ảnh `luanvan_mau.pptx`: trên, dưới khoảng 3 cm, trái cộng phải khoảng 5.5 cm; CHƯA đổi, chờ người dùng. Chưa commit. |

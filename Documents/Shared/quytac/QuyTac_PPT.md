@@ -1,11 +1,11 @@
-# Quy tắc làm slide bảo vệ luận văn (PPT)
+# Quy tắc làm slide bảo vệ đề án (PPT)
 
 Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12 sau khi chốt thêm nhiều quy tắc trong lúc dựng phần 00-02. Đây là NƠI DUY NHẤT ghi quy tắc làm PPT; nếu kế hoạch hay nhật ký ghi khác thì file này thắng. Quy tắc chung của repo vẫn theo `Tracking/CLAUDE.md`. Quy tắc mới chốt thì sửa đúng mục liên quan và thêm một dòng vào mục 10.
 
 ## 1. Phạm vi và cấu trúc thư mục
 
-- Slide bảo vệ luận văn bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút (kế hoạch 29 slide, 23 phút; được phép ít slide hơn nếu gộp được, xem mục 3).
-- Mỗi phần nội dung một thư mục `Documents/Thesis/viet/thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần; giống `draft/` của luận văn nhưng chia theo nội dung, không theo chương), trong đó đúng ba file cùng tên:
+- Slide bảo vệ đề án bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút (kế hoạch 29 slide, 23 phút; được phép ít slide hơn nếu gộp được, xem mục 3).
+- Mỗi phần nội dung một thư mục `Documents/Thesis/viet/thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần; giống `draft/` của đề án nhưng chia theo nội dung, không theo chương), trong đó đúng ba file cùng tên:
   - `NN_<tên>.pptx` (slide; định dạng .pptx, không .ppt vì python-pptx không ghi được),
   - `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng),
   - `NN_<tên>_loinoi.md` (script tập nói, lời nói từng slide).
@@ -30,12 +30,13 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 3. Nội dung
 
-- **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong luận văn thuyết minh** (Tân, 18/12): chữ nào luận văn gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
-- Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; luận văn giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
+- **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
+- **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
+- Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; đề án giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
 - Tám phần, thanh tiến trình ở chân slide báo đang ở phần nào: Vấn đề, Đề xuất, Mô hình, Bộ điều khiển, Hiệu chỉnh, Đánh giá, Thử nghiệm, Kết luận.
-- **Mọi con số phải có trong luận văn đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong luận văn đã nộp (ví dụ hình F_y, T_r theo góc trượt).
+- **Mọi con số phải có trong đề án đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong đề án đã nộp (ví dụ hình F_y, T_r theo góc trượt).
 - Kết luận chính là MapPID so với Map; so với PID thì nói thẳng chỗ MapPID kém (WEAVE: E_RMS kém 10.9 %), không nói quá (xem `QuyTac_LuanVan.md`).
-- **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, hình sơ đồ của luận văn, sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh/hình của người khác, trừ MỘT ngoại lệ: ảnh cụm cột lái Hình 1.1 (Wikimedia CC BY-SA, Tân đồng ý dùng; ghi nguồn dưới ảnh). KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu.
+- **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, hình sơ đồ của đề án, sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh/hình của người khác, trừ MỘT ngoại lệ: ảnh cụm cột lái Hình 1.1 (Wikimedia CC BY-SA, Tân đồng ý dùng; ghi nguồn dưới ảnh). KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu.
 - **Không đưa tổng quan nghiên cứu của người khác lên slide** (bảng các hướng đã có, tên tác giả, trục ngưỡng của nghiên cứu khác): để trong quyển thuyết minh, hội đồng hỏi thì trả lời miệng. Nguồn mốc 10 % nói miệng.
 - **Cô đọng, ít slide:** hình vừa phải, không chiếm cả slide; gộp các ý cùng mạch vào một slide, ít slide hơn kế hoạch cũng được (phần 00 từ 5 xuống 3, phần 01 từ 5 xuống 4).
 - **Không lặp giữa các phần và trong một phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển (slide 11 chỉ nói đặc tính xác lập, không nhắc lại ý tưởng đã nói ở slide 3); định nghĩa chỉ tiêu ε_w ở phần Đánh giá; một hình đã dùng ở phần này thì phần khác không dùng lại; công thức đã có ở slide trước thì chỉ trỏ lại (ví dụ `T_s = T_r − T_a` chỉ viết ở slide 2).
@@ -46,10 +47,10 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 4. Phong cách (tự nhiên, không giống AI)
 
-- **Tiêu đề là cụm danh từ ngắn** như đề mục luận văn ("Cột lái", "Lốp: hệ số bám đi lên tay lái"). Ý chính nằm trong lời nói, hoặc nhiều nhất một câu ngắn cuối slide.
+- **Tiêu đề là cụm danh từ ngắn** như đề mục đề án ("Cột lái", "Lốp: hệ số bám đi lên tay lái"). Ý chính nằm trong lời nói, hoặc nhiều nhất một câu ngắn cuối slide.
 - **Mỗi slide một hình hoặc một bảng là chính.** Chữ trên slide chỉ là từ khóa; giải thích nằm trong Notes.
 - **Cấm:** thẻ màu bo góc, vòng tròn đánh số, huy hiệu số, ô "số to" lặp khắp nơi, chữ đậm làm nhãn đầu dòng, chữ dày đặc, tiêu đề là câu dài đầy số.
-- Số quan trọng đặt trong bảng hoặc ghi ngay trên hình. Sơ đồ vẽ bằng hình khối của PowerPoint. Hình đặt dưới tiêu đề, có chú thích nhỏ "Hình x.y của luận văn" bên dưới (chú thích KHÔNG được đè lên hình: tính chiều cao hình = rộng × cao/rộng ảnh gốc).
+- Số quan trọng đặt trong bảng hoặc ghi ngay trên hình. Sơ đồ vẽ bằng hình khối của PowerPoint. Hình đặt dưới tiêu đề, có chú thích nhỏ "Hình x.y của đề án" bên dưới (chú thích KHÔNG được đè lên hình: tính chiều cao hình = rộng × cao/rộng ảnh gốc).
 - Hình nào chữ trục quá nhỏ khi chiếu thì vẽ lại bằng MATLAB cỡ chữ lớn hơn (báo trước khi vẽ).
 
 ## 5. Theme, font, công thức
@@ -65,7 +66,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 ## 6. Bố cục
 
 - Chân slide dành cho thanh tiến trình (từ y ≈ 6.8 in trở xuống): nội dung kết thúc trước y ≈ 6.7 in, không sát thanh.
-- Khối chữ đặt đủ cao để không xuống dòng ngoài ý muốn; chữ chú thích cỡ 10-14, chữ chính 15-22.
+- Khối chữ đặt đủ cao để không xuống dòng ngoài ý muốn; chữ chú thích cỡ 10-14, chữ chính 15-22. Bố cục mới của phần 00 (24/12): tiêu đề slide 28, tiêu đề mục 17, chữ chính 16 dạng gạch đầu dòng, công thức chính 28, chú thích 12-14.
 - Khi hình rộng toàn slide (Hình 3.5, 3.6) đặt rộng khoảng 9.6 in và căn giữa để còn chỗ cho công thức và bảng bên dưới.
 
 ## 7. Soát
@@ -78,7 +79,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 Người dùng chỉ pull repo để xem (máy công ty không chạy local): mỗi lượt xong việc commit và push nhánh `release/company-machine` (xem `Tracking/CLAUDE.md`, mục CompanyMachine); không push `main`. Cuối câu trả lời nêu thư mục phần vừa làm và hash commit. Commit chỉ gồm file mình đã đổi; thông điệp commit có tag `[cloud]`.
 
-## 9. Số liệu đã kiểm khớp luận văn (18/12)
+## 9. Số liệu đã kiểm khớp đề án (18/12)
 
 K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s, tỉ số cản 0.17; Bảng 2.1 1.0-3.4 N·m; T_r 7.64 → 6.59 N·m (−13.7 %) khi μ 0.8 → 0.35 ở 60 km/h, 0.3 g; 60 km/h: mục tiêu 2.1 → 2.8, T_r 2.67 → 7.64 khi a_y 0.1 → 0.3 g; giới hạn trợ lực 5.7-9.8 N·m; độ dốc tự nhiên 7.87-16.22, K_max = 6.77, vùng chết 0.3 N·m; bản đồ bù 85 %, ΔT_s = −0.158 N·m (−5.6 % mục tiêu); cT_f/K = 1.4 s. Số kết quả chính lấy từ Bảng 4.5 của `luanvan.txt`.
 
@@ -87,7 +88,8 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 18/12/2026: lập file (gộp từ kế hoạch bản 3 mục 1, nhật ký PPT Lượt 6-10); font Arial → Calibri, theme 03.
 - 18/12/2026: thư mục theo phần `NN_<tên>/` (pptx + pdf + loinoi.md); chỉ dùng hình của Tân (ngoại lệ ảnh Hình 1.1); không đưa tổng quan nghiên cứu; cô đọng, không lặp; công thức là chữ có chỉ số dưới thật, bỏ Equation gốc; soát PDF bằng ảnh.
 - 18/12/2026: viết lại gọn file; thêm quy trình làm một phần, quy tắc bố cục, chế độ CompanyMachine, quy tắc ký hiệu (không chấm trên chữ, khoảng trắng quanh toán tử), thêm phần 02 (slide 8-11).
-- 18/12/2026 (Tân): mọi thử nghiệm đặt trong `thuyet_trinh/test/` (mục 1); tên phần/slide dùng đúng chữ trong luận văn thuyết minh. Thử chỉ số dưới: `test/test_chiso_duoi.pptx`.
+- 18/12/2026 (Tân): mọi thử nghiệm đặt trong `thuyet_trinh/test/` (mục 1); tên phần/slide dùng đúng chữ trong đề án thuyết minh. Thử chỉ số dưới: `test/test_chiso_duoi.pptx`.
 - 18/12/2026 (Tân): chốt kiểu công thức 4 (chữ nghiêng, chỉ số đứng to hơn); dựng lại cả 7 phần bằng `mathtext.py`.
 - 18/12/2026 (Tân): phần "Chạy thêm" đổi thành "Thử nghiệm" (thư mục `05_ThuNghiem/`, slide 20 "Nguyên nhân chênh lệch giữa các bộ"); thêm bản ghép `99_BaoVe_Full/`.
 - 24/12/2026 (Tân): thứ tự và nội dung nói theo `thuyet_trinh/FLOW_BaoVe.md` (23 slide chính, nói ý chính, ít số). Phần 00 dựng lại thành 6 slide (slide 2 giới thiệu hệ thống lái cho người chưa biết) với bố cục mới: tiêu đề không gạch chân vàng, không vạch vàng cạnh chữ, chân trang là hàng chữ tên phần thay cho thanh chấm tròn. Bố cục này chờ Tân duyệt rồi mới áp cho phần khác.
+- 24/12/2026 (Tân): đổi "luận văn" thành "đề án tốt nghiệp" / "đề án" trong toàn repo. Phần 00: slide 2 dùng hình 3D kiểu CAD (`tools/ppt_baove/assets/he_thong_lai_3D.png`, mã vẽ `render_steering_3d.py`, chạy bằng Blender `bpy`); chữ nhỏ lại và thêm nội dung vì Tân thấy chữ to, ít nội dung. Chờ duyệt rồi mới áp dụng cho phần 01-06.

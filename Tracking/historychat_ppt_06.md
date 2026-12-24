@@ -10,4 +10,4 @@
 ## Lượt 1
 - Đọc QuyTac_PPT, phần 00-02, chương 6 và các bảng liên quan. Dựng 10 slide, soát PDF bằng ảnh 80 dpi, sửa 4 lỗi bố cục (thanh vàng đè đường kẻ ở slide 23, dòng trích dẫn tràn ở slide 24, nhãn slide đè số ở slide 25, bảng sát chữ bên phải ở slide 26).
 - Số đã đối chiếu: 3.5-6.5 lần (3.51, 6.54), 26.2/6.0/5.73 %, 25.4/11.1/5.9 %, 6.0/56.0/75.7 %, 0.112/0.106/0.104 N·m, -2.0 ± 1.9 %, 15.1 µs, ρ_delay ≤ 1.45, các bảng 3.2, 4.2, B.1, A.1, 5.2, 5.3.
-- Số phương trình (3.24), (3.33) khớp luận văn.
+- Số phương trình (3.24), (3.33) khớp đề án.

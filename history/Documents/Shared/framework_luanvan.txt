@@ -1,9 +1,9 @@
 ==============================================================================================================================================================================================
-FRAMEWORK LUẬN VĂN - Adaptive C-EPS: Map, bộ tuyến tính và bộ đề xuất (BẢN NHÁP ĐỂ BÀN, 2026-10-09)
+FRAMEWORK ĐỀ ÁN - Adaptive C-EPS: Map, bộ tuyến tính và bộ đề xuất (BẢN NHÁP ĐỂ BÀN, 2026-10-09)
 ==============================================================================================================================================================================================
 GHI CHÚ 2026-10-10: tên ca trong file này (TK, TC1-TC6) là tên CŨ; từ 2026-10-10 dùng CALIB, DRY, SLIP, WEAVE (bảng đổi tên ở Tracking/CLAUDE.md, mục 5 phần Làm một bộ điều khiển). Số liệu giữ nguyên như lúc viết.
 File làm việc, KHÔNG phải mục lục chính thức. Mục đích: đặt khung từng chương (mục tiêu, nội dung, nguồn đã có, người làm, trạng thái) và các điểm cần bàn, trước khi viết. Quan hệ với bài
-báo (framework_baibao.txt): bài báo là tập con của chương 4, 5 và 7; luận văn phải có đóng góp riêng ngoài bài báo (chương 6 và độ sâu). Số trang là ƯỚC LƯỢNG chưa đối chiếu mẫu của trường.
+báo (framework_baibao.txt): bài báo là tập con của chương 4, 5 và 7; đề án phải có đóng góp riêng ngoài bài báo (chương 6 và độ sâu). Số trang là ƯỚC LƯỢNG chưa đối chiếu mẫu của trường.
 Mục [BÀN] là đề xuất chưa chốt; mục [CHƯA CHÍNH THỨC] là số chưa chạy theo quy chuẩn v1.
 ==============================================================================================================================================================================================
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -31,12 +31,12 @@ Chương | nội dung | nguồn đã có | người làm | trạng thái | trang
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 3. CHƯƠNG 6 - BỘ ĐỀ XUẤT: BA PHƯƠNG ÁN (CẦN CHỐT, quan trọng nhất)
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Đây là chỗ quyết định luận văn có đóng góp riêng so với bài báo không. Dữ kiện: SMC đã làm bản đầu (trước khi khung đó chuyển sang Linear): bám hơn Map nhưng nhiễu cao gấp khoảng 2 lần PID,
+Đây là chỗ quyết định đề án có đóng góp riêng so với bài báo không. Dữ kiện: SMC đã làm bản đầu (trước khi khung đó chuyển sang Linear): bám hơn Map nhưng nhiễu cao gấp khoảng 2 lần PID,
 chưa hơn PID (historychat_linear Lượt 11); RL đã thử nhiều bậc nhưng chưa học được phản hồi đúng (historychat_map Lượt 193-220), lợi thế so với PID về bám chưa chứng minh.
 - A. SMC (điều khiển trượt, khung SMC mới làm) làm bộ đề xuất: cần một lợi thế đo được so với PID (độ bền khi sai lệch J_col, C_col, K, ma sát; hoặc ít nhạy nhiễu sau chỉnh); phải chọn lại
   theo v1 (lớp biên, nới độ lợi nhiễu bằng Map; KI bù sai số tĩnh). Rủi ro: nếu không hơn PID thì là kết quả âm.
 - B. RL giữ làm bộ đề xuất: khớp tên đề tài; cần môi trường PRSM đã chốt và chỉ tiêu độ êm (phạt thay đổi T_a); rủi ro cao về thời gian, bài học bậc 1b là agent chưa học phản hồi.
-- C. Không có bộ thứ ba: luận văn gồm Map, PI, PID, SMC (hoặc không SMC) là các bộ so sánh, đóng góp là khung đánh giá và phân tích cộng hưởng; đổi tên đề tài. Nhẹ nhất, nhưng 'bộ đề xuất'
+- C. Không có bộ thứ ba: đề án gồm Map, PI, PID, SMC (hoặc không SMC) là các bộ so sánh, đóng góp là khung đánh giá và phân tích cộng hưởng; đổi tên đề tài. Nhẹ nhất, nhưng 'bộ đề xuất'
   yếu.
 - Tiêu chí chọn [BÀN]: thời gian còn lại đến bảo vệ; ý kiến GVHD; khả năng có một lợi thế đo được ở ca mu đổi.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ chưa hơn PID (historychat_linear Lượt 11); RL đã thử nhiều bậc như
 - L-2. Đổi tên đề tài: hỏi GVHD khi nào, đề xuất tên mới là gì?
 - L-3. Mức chi tiết PRSM trong Ch.2: giữ đầy đủ suy diễn (như Cum1-3) hay rút gọn, vì Ch.2 đã dài.
 - L-4. Chương PI và PID tách riêng hay gộp thành một chương 'bộ tuyến tính'? Đề xuất gộp, PI_2K phụ lục.
-- L-5. Có đưa độ bền (sai lệch tham số, trễ) vào luận văn không? QuyChuan mục 4.8 mới báo cáo, chưa là cổng.
+- L-5. Có đưa độ bền (sai lệch tham số, trễ) vào đề án không? QuyChuan mục 4.8 mới báo cáo, chưa là cổng.
 - L-6. Động học motor và bộ lọc đo chung: làm hay ghi hạn chế? Trước đó đã quyết để sau, làm một lần cho mọi bộ.
 - L-7. Mốc thời gian bảo vệ và nộp, để xếp lịch ngược; chưa biết, hỏi GVHD.
 - L-8. Phụ lục: những gì đưa vào (kết quả âm PI_2K và Map hai bậc, chi tiết quét lưới, bảng số ứng viên).

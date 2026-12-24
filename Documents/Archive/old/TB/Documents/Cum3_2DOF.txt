@@ -3,7 +3,7 @@ CỤM 3: ĐỘNG LỰC HỌC THÂN XE (2-DOF BICYCLE MODEL)
 CHUYỂN ĐỘNG PHẲNG - BỎ QUA ROLL/LOAD TRANSFER
 ================================================================================
 Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết - KHÔNG chép nguyên vào
-luận văn. Bản rút gọn để đưa vào luận văn nằm ở PHẦN CUỐI file này.
+đề án. Bản rút gọn để đưa vào đề án nằm ở PHẦN CUỐI file này.
 
 Quy ước: mỗi công thức có thêm 1 dòng dạng LaTeX trong ngoặc [ ]. Dán dòng đó
 vào ô công thức Word (Insert > Equation, hoặc Alt+=) với chế độ nhập LaTeX
@@ -109,7 +109,7 @@ sheet Cum3)
     [ \dot\gamma = \dfrac{l_f F_{yf}-l_r F_{yr}}{I_z} ]
 
 ================================================================================
-KẾT QUẢ ĐƯA VÀO LUẬN VĂN (bản rút gọn - chỉ nêu công thức + giải thích ngắn,
+KẾT QUẢ ĐƯA VÀO ĐỀ ÁN (bản rút gọn - chỉ nêu công thức + giải thích ngắn,
 không lặp lại suy diễn hệ quy chiếu quay/Newton ở trên)
 ================================================================================
 

@@ -276,7 +276,7 @@ bullet(f'Lệch từng nhóm tham số xe ±20 % ({n_var} biến thể): thứ h
 bullet(f'MapPID bám kém PID {whole.gap_RMS_pct_mean:.1f} % ± {whole.gap_RMS_pct_std:.1f} ở WEAVE (5 seed). Khoảng cách này không do nhánh Map gây ra: '
        f'tắt từng phần của nhánh Map chỉ thu hẹp tối đa {-min(closed.values()):.1f} %.')
 bullet(f"Đổi lại, MapPID êm hơn PID ở WEAVE: độ ồn mô men trợ lực thấp hơn {-gap(RSo[('PID', 'WEAVE')][1], RSo[('MapPID', 'WEAVE')][1]):.0f} %.")
-bullet('Đề xuất không thêm bộ điều khiển thứ tư, dùng thời gian còn lại để viết luận văn với chương mới "Kiểm tra độ vững của kết quả" (mục 6).')
+bullet('Đề xuất không thêm bộ điều khiển thứ tư, dùng thời gian còn lại để viết đề án với chương mới "Kiểm tra độ vững của kết quả" (mục 6).')
 
 doc.add_heading('2. Plant VDB đầy đủ: thân xe và lốp', level=2)
 para('Tuần trước đã báo phần lốp VDB. Tuần này thay tiếp khối thân xe 2 bậc tự do bằng thân VDB 3 bậc tự do, rồi ghép cả lốp lẫn thân. '
@@ -290,7 +290,7 @@ bullet('Thứ hạng giữ ở mọi ô. Riêng ca SLIP khi có độ trễ lố
 doc.add_heading('3. Bộ điều khiển thứ tư: đề xuất không làm', level=2)
 para('Đã cân nhắc 10 phương án theo công sức, hiệu quả, độ khác biệt và khả năng bảo vệ. Phương án điểm cao nhất là MapSTA (Map ghép với điều khiển trượt bậc hai '
      'super-twisting). Phương án này không sàng lọc tuyến tính được nên phải quét tham số hoàn toàn bằng mô phỏng, kết quả chưa chắc hơn MapPID, và lý thuyết khó giải thích '
-     'trước hội đồng. Vì vậy em đề xuất dùng thời gian còn lại để đào sâu MapPID (mục 4 và 5) và viết luận văn.')
+     'trước hội đồng. Vì vậy em đề xuất dùng thời gian còn lại để đào sâu MapPID (mục 4 và 5) và viết đề án.')
 
 doc.add_heading('4. Độ bền khi tham số xe sai lệch', level=2)
 doc.add_heading('4.1. Cách thử', level=3)
@@ -317,7 +317,7 @@ bullet(f'Hình 2 dùng giá trị tuyệt đối. Trường hợp xấu nhất c
        f'còn Map tốt nhất là {mm[1]:.3f} N·m.')
 bullet(f"PID và MapPID nhạy nhất với khối lượng xe (SLIP: {dE('Massp20', 'PID', 'SLIP'):+.0f} % và {dE('Massm20', 'PID', 'SLIP'):+.0f} % với PID), "
        f"vệt caster ({dE('Casterp20', 'PID', 'SLIP'):+.0f} %) và vệt khí nén ({dE('Trailp20', 'PID', 'SLIP'):+.0f} %). Quán tính cột lái và băng thông motor "
-       'gần như không ảnh hưởng. Hai tham số tự chọn nằm trong nhóm nhạy, nên luận văn cần giải thích rõ cách chọn giá trị của chúng.')
+       'gần như không ảnh hưởng. Hai tham số tự chọn nằm trong nhóm nhạy, nên đề án cần giải thích rõ cách chọn giá trị của chúng.')
 para('Lưu ý khi đọc phần trăm: phần trăm thay đổi của Map nhỏ hơn PID chỉ vì mức danh định của Map đã cao hơn khoảng 4 lần, không có nghĩa Map bền hơn.', italic=True, size=10)
 figure(os.path.join(FIG, 'W1411_robust_range.png'), 'RMS e_T tuyệt đối của ba bộ qua 16 biến thể tham số.', 14.5)
 figure(rp('Result', 'Compare', 'Robust', 'Robust_tornado_SLIP_s99999.png'), 'Thay đổi RMS e_T theo từng nhóm tham số, ca SLIP (đậm: +20 %, nhạt: −20 %).', 14.0)
@@ -361,7 +361,7 @@ doc.add_heading('6. Kết luận và đề xuất', level=2)
 bullet('Kết luận của bài báo vẫn đúng khi đổi mô hình xe (VDB) và khi tham số xe lệch ±20 %.')
 bullet('MapPID kém PID ở WEAVE không do nhánh Map; đổi lại, MapPID êm hơn PID.')
 bullet('Khi tham số xe lệch, PID và MapPID vẫn giữ được độ bám tĩnh, còn Map thì không.')
-bullet('Đề xuất cấu trúc luận văn: chương 5 là kết quả của bài báo cùng phần giải thích WEAVE; chương 6 mới, "Kiểm tra độ vững của kết quả", gồm Plant VDB và sai lệch tham số; '
+bullet('Đề xuất cấu trúc đề án: chương 5 là kết quả của bài báo cùng phần giải thích WEAVE; chương 6 mới, "Kiểm tra độ vững của kết quả", gồm Plant VDB và sai lệch tham số; '
        'chương 7 là kết luận.')
 doc.add_heading('7. Xin ý kiến thầy', level=2)
 bullet('Thầy có đồng ý không thêm bộ điều khiển thứ tư không?')

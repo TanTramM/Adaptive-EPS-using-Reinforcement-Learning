@@ -2,7 +2,7 @@
 CỤM 1: ĐỘNG LỰC HỌC CƠ CẤU LÁI (STEERING COLUMN)
 THANH XOẮN ĐÀN HỒI + KHỐI CỘT LÁI J_col, GÓC VÔ-LĂNG theta1 LÀ ĐẦU VÀO
 ==============================================================================================================================================================================================
-  Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết, KHÔNG chép nguyên vào luận văn. Bản rút gọn đưa vào luận văn nằm ở PHẦN CUỐI file này.
+  Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết, KHÔNG chép nguyên vào đề án. Bản rút gọn đưa vào đề án nằm ở PHẦN CUỐI file này.
   Quy ước: mỗi công thức có thêm 1 dòng LaTeX trong ngoặc [ ]. Dán dòng đó vào ô công thức Word (Insert > Equation, chế độ nhập LaTeX bật) - Word 2016+ tự dựng thành công thức chuẩn. Trích dẫn
   [n] khớp Documents/References.txt. Công thức chỉ viết dạng ký hiệu; giá trị số chỉ xuất hiện trong Bảng tham số.
 
@@ -126,7 +126,7 @@ BẢNG THAM SỐ CỤM 1 (nguồn [1] Lee, Kim, Kim (2018), PT(14) và Table III
   C_col/(2*sqrt(K*J_col)) ~ 0.17. Số liệu và công thức đầy đủ ở Mục 5 của KẾT QUẢ.
 
 ==============================================================================================================================================================================================
-KẾT QUẢ ĐƯA VÀO LUẬN VĂN
+KẾT QUẢ ĐƯA VÀO ĐỀ ÁN
 ==============================================================================================================================================================================================
   Bản rút gọn: chỉ nêu công thức và giải thích ngắn, không lặp lại suy diễn Lagrange. Giá trị số tra Bảng tham số ở trên hoặc params_plant.xlsx.
 

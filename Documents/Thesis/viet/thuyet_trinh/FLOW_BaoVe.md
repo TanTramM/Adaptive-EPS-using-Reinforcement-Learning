@@ -2,14 +2,14 @@
 
 Người nghe được giả định là chưa biết gì về đề tài. Mỗi slide ghi ngắn gọn sẽ nói gì; câu in nghiêng là câu nối sang slide hoặc phần sau. 23 slide chính, nằm trong 20 phút. Chỉ nói ý chính, số chi tiết để trên slide. Duyệt xong flow mới sửa slide.
 
-**Cả bài trong một câu:** bản đồ trợ lực trên xe không biết đường trơn nên vô-lăng bị nhẹ đi; luận văn giữ bản đồ, thêm một nhánh PID để kéo vô-lăng về đúng độ nặng mong muốn, rồi so với hai cách còn lại.
+**Cả bài trong một câu:** bản đồ trợ lực trên xe không biết đường trơn nên vô-lăng bị nhẹ đi; đề án giữ bản đồ, thêm một nhánh PID để kéo vô-lăng về đúng độ nặng mong muốn, rồi so với hai cách còn lại.
 
 ## Vấn đề
 
 | Slide | Nói gì |
 |---|---|
 | 1. Bìa | Chào hội đồng, tên mình, tên đề tài, thầy hướng dẫn. |
-| 2. Hệ thống lái và trợ lực lái | Giới thiệu cho người chưa biết: xoay vô-lăng thì qua cột lái, thanh răng rồi bẻ bánh trước; mặt đường đẩy ngược lên nên người lái cảm nhận được đường. Vô-lăng cần nhẹ khi đỗ, đủ nặng khi chạy nhanh, nên xe có động cơ điện đánh lái cùng. Luận văn xét loại đặt động cơ trên cột lái. |
+| 2. Hệ thống lái và trợ lực lái | Giới thiệu cho người chưa biết: xoay vô-lăng thì qua cột lái, thanh răng rồi bẻ bánh trước; mặt đường đẩy ngược lên nên người lái cảm nhận được đường. Vô-lăng cần nhẹ khi đỗ, đủ nặng khi chạy nhanh, nên xe có động cơ điện đánh lái cùng. Đề án xét loại đặt động cơ trên cột lái. |
 | 3. Hệ thống trợ lực điện cột lái | Khi xe vào cua, mặt đường đẩy ngược lên vô-lăng. Động cơ điện gánh bớt một phần, tay người lái chịu phần còn lại. Động cơ gánh bao nhiêu thì tra từ một bản đồ chỉnh sẵn cho đường khô. |
 | 4. Trợ lực thừa khi đường trơn | Đường trơn thì lực đẩy ngược giảm. Bản đồ không biết đường trơn, chỉ giảm trợ lực một phần, nên vẫn giúp quá mức cần. Vô-lăng nhẹ bất thường, người lái dễ đánh lái quá tay. *Vậy vô-lăng nặng bao nhiêu mới là đúng?* |
 
@@ -17,7 +17,7 @@ Người nghe được giả định là chưa biết gì về đề tài. Mỗi
 
 | Slide | Nói gì |
 |---|---|
-| 5. Mô-men lái mục tiêu | Có một bảng cho biết người lái thích vô-lăng nặng bao nhiêu, theo vận tốc và độ gắt của cua. Luận văn lấy bảng này làm mục tiêu. Khi giữ cua trên đường trơn, lệch không quá 10 % là đạt, vì dưới mức đó người lái khó nhận ra. |
+| 5. Mô-men lái mục tiêu | Có một bảng cho biết người lái thích vô-lăng nặng bao nhiêu, theo vận tốc và độ gắt của cua. Đề án lấy bảng này làm mục tiêu. Khi giữ cua trên đường trơn, lệch không quá 10 % là đạt, vì dưới mức đó người lái khó nhận ra. |
 | 6. Đề xuất MapPID | Giữ nguyên bản đồ. Thêm một nhánh PID so độ nặng thật với mục tiêu rồi sửa phần lệch. Không cần đo đường trơn cỡ nào. Để biết có đáng làm không, so ba bộ: chỉ bản đồ (Map), chỉ PID, và cả hai (MapPID). *Muốn so thì trước hết cần một chiếc xe mô phỏng.* |
 
 ## Mô hình
@@ -34,7 +34,7 @@ Người nghe được giả định là chưa biết gì về đề tài. Mỗi
 | 9. Map | Lập bản đồ bằng cách tính ngược trên đường khô: muốn vô-lăng đúng mục tiêu thì động cơ phải cấp bao nhiêu. Bản đồ quá dốc sẽ làm vô-lăng rung, nên phải chặn độ dốc. |
 | 10. Vì sao Map còn lệch | Vì độ dốc bị chặn nên bản đồ luôn chỉ bù được một phần, chỉnh kiểu nào cũng còn dư. Muốn hết lệch phải có khâu tích phân, tức là còn lệch thì còn sửa. |
 | 11. PID | Cách thứ nhất: bỏ bản đồ, để PID bám thẳng mục tiêu. Hết lệch, nhưng PID phải tự gánh toàn bộ trợ lực. |
-| 12. MapPID | Cách của luận văn: bản đồ gánh phần nền, PID chỉ sửa phần còn lệch. Đường khô thì PID gần như nghỉ; đường trơn thì PID tự rút bớt đúng phần trợ lực thừa. *Ba bộ đều có tham số phải chọn, chọn sao cho công bằng?* |
+| 12. MapPID | Cách của đề án: bản đồ gánh phần nền, PID chỉ sửa phần còn lệch. Đường khô thì PID gần như nghỉ; đường trơn thì PID tự rút bớt đúng phần trợ lực thừa. *Ba bộ đều có tham số phải chọn, chọn sao cho công bằng?* |
 
 ## Hiệu chỉnh
 
@@ -58,7 +58,7 @@ Người nghe được giả định là chưa biết gì về đề tài. Mỗi
 
 | Slide | Nói gì |
 |---|---|
-| 21. Dữ liệu xe thật và vi điều khiển | Phần lốp và thân xe được đối chiếu với số đo của một xe Golf VII: đúng xu hướng, nhưng thông số luận văn không phải của xe này. Ba bộ điều khiển chạy được trên vi điều khiển thật, kịp thời gian. Chưa thử trên hệ lái hay xe thật. |
+| 21. Dữ liệu xe thật và vi điều khiển | Phần lốp và thân xe được đối chiếu với số đo của một xe Golf VII: đúng xu hướng, nhưng thông số đề án không phải của xe này. Ba bộ điều khiển chạy được trên vi điều khiển thật, kịp thời gian. Chưa thử trên hệ lái hay xe thật. |
 
 ## Kết luận
 
