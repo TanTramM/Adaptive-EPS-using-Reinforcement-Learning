@@ -30,7 +30,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 3. Nội dung
 
-- **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, ghi số hình; không vẽ thêm hình hay đồ thị không có trong quyển.
+- **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, ghi số hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
 - **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
 - **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
 - Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; đề án giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
@@ -96,4 +96,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 24/12/2026 (Tân): đổi "luận văn" thành "đề án tốt nghiệp" / "đề án" trong toàn repo. Phần 00: slide 2 dùng hình 3D kiểu CAD (`tools/ppt_baove/assets/he_thong_lai_3D.png`, mã vẽ `render_steering_3d.py`, chạy bằng Blender `bpy`); chữ nhỏ lại và thêm nội dung vì Tân thấy chữ to, ít nội dung. Chờ duyệt rồi mới áp dụng cho phần 01-06.
 - 24/12/2026 (Tân): phần 01 dựng lại theo bố cục phần 00 và FLOW, còn 2 slide (7 Mô hình đối tượng, 8 Lốp và mô-men phản lực mặt đường), lời nói nằm trong `part_01.py`. Sơ đồ cột lái và giới hạn trợ lực đưa sang slide dự phòng khi làm phần 06.
 - 24/12/2026 (Tân): phần 01 tách thành 4 slide vì bản 2 slide quá chung chung: 7 tổng quan (không công thức), 8 cột lái, 9 lốp, 10 thân xe, mỗi slide có hình. Hình 3D vẽ bằng `render_steering_3d.py` (PART = column, tyre, car), lưu ở `tools/ppt_baove/assets/`. Slide phần chi tiết: mỗi cụm một slide có hình, không gộp. FLOW thành 25 slide chính.
-- 24/12/2026 (Tân): slide 8-10 đổi sang hình trong quyển (Hình 2.1, 2.3, 3.1, 2.2); chỉ slide 7 giữ hình 3D (thay cho dòng trên về hình của phần 01).
+- 24/12/2026 (Tân): slide 8-10 đổi sang hình trong quyển (slide 8: Hình 2.1, slide 9: Hình 2.3); slide 7 và 10 giữ hình tự vẽ (thay cho dòng trên về hình của phần 01).

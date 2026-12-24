@@ -1,12 +1,16 @@
 # Build part 01 (plant model: slides 7-10) of the defence deck. Usage: python part_01.py [out.pptx]
 # Same layout as part_00.py; order follows FLOW_BaoVe.md. Notes and 01_MoHinh_loinoi.md come from NOTES below.
+import math
 import os
 import sys
 
+from lxml import etree
 from pptx import Presentation
-from pptx.util import Inches
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.oxml.ns import qn
+from pptx.util import Inches, Pt
 
-from build_v3 import DRAFT, GREY, L, NAVY, PALE, R, TALK, box, line, text
+from build_v3 import DRAFT, GREY, INK, L, NAVY, PALE, R, TALK, box, line, rgb, text
 from part_00 import ASSETS, LEFT, RED, RIGHT, block, bullets, head, label, page
 
 NAME = "01_MoHinh"
@@ -45,11 +49,11 @@ def picture(s, name, x, y, w):
     return s.shapes.add_picture(os.path.join(ASSETS, name), Inches(x), Inches(y), width=Inches(w))
 
 
-def thesis_figure(s, folder, name, x, y, w, crop_left=0.0, crop_top=0.0):
-    """Figure of the thesis, optionally without its left or top part; returns the height in inches."""
+def thesis_figure(s, folder, name, x, y, w, crop_top=0.0):
+    """Figure of the thesis, optionally without its top part; returns the height in inches."""
     pic = s.shapes.add_picture(os.path.join(DRAFT, folder, name), Inches(x), Inches(y))
-    h = w * pic.height * (1 - crop_top) / (pic.width * (1 - crop_left))
-    pic.crop_left, pic.crop_top = crop_left, crop_top
+    h = w * pic.height * (1 - crop_top) / pic.width
+    pic.crop_top = crop_top
     pic.width, pic.height = Inches(w), Inches(h)
     return h
 
@@ -185,34 +189,79 @@ def slide9(prs):
     return s
 
 
+def turn_arrow(s, cx, cy, r, start, end, color):
+    """Circular arc from start to end degrees (counter-clockwise, 0 = right) with an arrow head."""
+    pts = [(cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a)))
+           for a in [start + (end - start) * i / 24 for i in range(25)]]
+    fb = s.shapes.build_freeform(Inches(pts[0][0]), Inches(pts[0][1]))
+    fb.add_line_segments([(Inches(a), Inches(b)) for a, b in pts[1:]], close=False)
+    shp = fb.convert_to_shape()
+    shp.fill.background()
+    shp.shadow.inherit = False
+    shp.line.color.rgb, shp.line.width = rgb(color), Pt(2)
+    etree.SubElement(shp.line._get_or_add_ln(), qn("a:tailEnd")).set("type", "triangle")
+
+
 def slide10(prs):
     s = page(prs, "Mô hình thân xe", 2, 10)
-    h = thesis_figure(s, "ch3", "Hinh_2_1_Plant.png", LEFT, 1.35, 5.8, crop_left=0.385)
-    text(s, LEFT, 1.35 + h + 0.02, 6.4, 0.25, "Trích Hình 3.1 của đề án: khối lốp và khối thân xe nối vòng kín.", size=12, color=GREY)
-    top = 1.35 + h + 0.38
-    thesis_figure(s, "ch2", "Fig_3_Tire_force.png", LEFT + 0.1, top, 3.0)
-    text(s, LEFT + 3.45, top + 0.15, 2.75, 1.5,
-         ["Hình 2.2 của đề án: bánh trước nhìn từ trên.", "δ_{f}: góc bẻ bánh", "α_{f}: góc trượt", "v_{f}: vận tốc của bánh"],
-         size=14, color=GREY, spacing=1.05)
+    px, py, pw = 0.62, 2.15, 6.6
+    ph = pw * 600 / 1300
+    picture(s, "than_xe_tren.png", px, py, pw).rotation = 180
+    cy = py + ph / 2
+    scale = pw * (1287 - 12) / 1300 / 4.6            # inches per metre, the drawn body is about 4.6 m long
+    mid = px + pw / 2
+    cg = mid + 0.25 * scale
+    front, rear = cg + 1.1 * scale, cg - 1.58 * scale
+    line(s, rear - 0.75, cy, front + 1.3, cy, color=GREY, width=1, dash=True)
+    line(s, rear, cy, front, cy, color=INK, width=3)
+    for x, tilt in ((rear, 0), (front, -18)):
+        wheel = box(s, x - 0.45, cy - 0.15, 0.9, 0.3, fill="3A414C", kind=MSO_SHAPE.ROUNDED_RECTANGLE)
+        wheel.rotation = tilt
+    t = math.radians(18)
+    # steering angle
+    line(s, front, cy, front + 1.35 * math.cos(t), cy - 1.35 * math.sin(t), color=GREY, width=1, dash=True)
+    label(s, front + 0.98, cy - 0.36, 0.4, 0.34, "δ_{f}", size=16)
+    # lateral forces
+    line(s, front, cy, front - 1.15 * math.sin(t), cy - 1.15 * math.cos(t), color=RED, width=2.5, arrow=True)
+    label(s, front - 0.3, cy - 1.36, 0.6, 0.36, "F_{yf}", size=18, color=RED, bold=True, align=L)
+    line(s, rear, cy, rear, cy - 1.15, color=RED, width=2.5, arrow=True)
+    label(s, rear + 0.08, cy - 1.32, 0.6, 0.36, "F_{yr}", size=18, color=RED, bold=True, align=L)
+    # speed, sideslip and yaw at the centre of gravity
+    b = math.radians(14)
+    line(s, cg, cy, cg + 1.15 * math.cos(b), cy - 1.15 * math.sin(b), color=NAVY, width=2.5, arrow=True)
+    label(s, cg + 0.98, cy - 0.66, 0.4, 0.34, "v", size=18, color=NAVY, bold=True, align=L, math=True)
+    label(s, cg + 0.62, cy - 0.01, 0.3, 0.3, "β", size=16, color=NAVY, math=True)
+    turn_arrow(s, cg, cy, 0.5, 45, 155, NAVY)
+    label(s, cg - 0.2, cy - 0.88, 0.4, 0.36, "γ", size=18, color=NAVY, bold=True, math=True)
+    box(s, cg - 0.08, cy - 0.08, 0.16, 0.16, fill="FFFFFF", line=INK, lw=2, kind=MSO_SHAPE.OVAL)
+    # distances to the axles
+    yd = py + ph + 0.22
+    for x in (rear, cg, front):
+        line(s, x, cy + 0.2, x, yd + 0.08, color=GREY, width=0.75)
+    for x1, x2, sym in ((cg, rear, "l_{r}"), (cg, front, "l_{f}")):
+        line(s, (x1 + x2) / 2, yd, x1, yd, color=GREY, width=1, arrow=True)
+        line(s, (x1 + x2) / 2, yd, x2, yd, color=GREY, width=1, arrow=True)
+        label(s, (x1 + x2) / 2 - 0.3, yd + 0.03, 0.6, 0.34, sym, size=16)
+    text(s, LEFT, 1.4, 6.3, 0.6, "Mô hình xe đạp: gộp hai bánh mỗi cầu thành một bánh ở giữa xe", size=16)
+    text(s, LEFT, 6.1, 6.4, 0.5, ["β: góc trượt hông;  γ: tốc độ quay quanh trục đứng;  δ_{f}: góc bẻ bánh trước.",
+                                  "Hình minh họa, các góc được phóng to, xe chạy sang phải."], size=12, color=GREY, spacing=1.0,
+         math=True)
 
-    x = 7.6
+    x = 7.75
     w = RIGHT - x
-    head(s, x, 1.4, w, "Mô hình xe đạp hai bậc tự do")
-    bullets(s, x, 1.78, w, 0.9, ["Gộp hai bánh mỗi cầu thành một bánh ở giữa xe",
-                                 "Hai chuyển động: dịch ngang (β) và quay (γ)"], math=True)
-    line(s, x, 2.62, RIGHT, 2.62, color=PALE, width=0.75)
-    head(s, x, 2.74, w, "Lực ngang làm xe dịch ngang và quay")
-    label(s, x, 3.08, w, 0.4, "m · a_{y} = F_{yf} + F_{yr}", size=18, color=NAVY, align=L, math=True)
-    label(s, x, 3.46, w, 0.4, "I_{z} · dγ/dt = l_{f} · F_{yf} − l_{r} · F_{yr}", size=18, color=NAVY, align=L, math=True)
-    text(s, x, 3.9, w, 0.3, "a_{y}: gia tốc ngang, dùng để tra mô-men lái mục tiêu", size=14, color=GREY)
-    line(s, x, 4.28, RIGHT, 4.28, color=PALE, width=0.75)
-    head(s, x, 4.38, w, "Chuyển động của xe quay lại lốp")
-    label(s, x, 4.72, w, 0.4, "α_{f} = δ_{f} − β − l_{f} · γ / v", size=18, color=NAVY, align=L, math=True)
-    text(s, x, 5.14, w, 0.3, "Góc trượt quyết định lực ngang, nên hai khối nối vòng kín", size=14, color=GREY)
-    line(s, x, 5.5, RIGHT, 5.5, color=PALE, width=0.75)
-    head(s, x, 5.6, w, "Phạm vi dùng được")
-    bullets(s, x, 5.96, w, 0.9, ["Vận tốc dọc không đổi, góc nhỏ (không quá 10°)",
-                                 "Bỏ qua thân xe nghiêng, chuyển tải và phanh gấp"])
+    head(s, x, 1.4, w, "Lực ngang làm xe dịch ngang và quay")
+    label(s, x, 1.76, w, 0.42, "m · a_{y} = F_{yf} + F_{yr}", size=18, color=NAVY, align=L, math=True)
+    label(s, x, 2.16, w, 0.42, "I_{z} · dγ/dt = l_{f} · F_{yf} − l_{r} · F_{yr}", size=18, color=NAVY, align=L, math=True)
+    bullets(s, x, 2.66, w, 0.6, ["a_{y}: gia tốc ngang, dùng để tra mô-men lái mục tiêu"])
+    line(s, x, 3.3, RIGHT, 3.3, color=PALE, width=0.75)
+    head(s, x, 3.42, w, "Chuyển động của xe quay lại lốp")
+    label(s, x, 3.78, w, 0.42, "α_{f} = δ_{f} − β − l_{f} · γ / v", size=18, color=NAVY, align=L, math=True)
+    bullets(s, x, 4.26, w, 0.6, ["α_{f}: góc trượt bánh trước, quyết định lực ngang, nên ba cụm nối thành vòng kín"])
+    line(s, x, 5.0, RIGHT, 5.0, color=PALE, width=0.75)
+    head(s, x, 5.12, w, "Phạm vi dùng được")
+    bullets(s, x, 5.5, w, 1.3, ["Vận tốc dọc không đổi, góc nhỏ (không quá 10°)",
+                                "Bỏ qua thân xe nghiêng và chuyển tải",
+                                "Không xét phanh gấp hay xe sắp mất ổn định"])
     return s
 
 
