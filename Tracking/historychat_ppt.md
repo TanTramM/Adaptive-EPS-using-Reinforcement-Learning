@@ -85,3 +85,6 @@ Tân: các slide thành phần râu ria quá, chỉ nên có phương trình và
 
 ### Lượt 27 (25/12/2026, cloud, CompanyMachine)
 Tân: làm tiếp phần bộ điều khiển, chỉ đưa hình và bảng thực sự quan trọng. Dựng lại `02_BoDieuKhien/` thành slide 11-14 bằng `part_02.py`, cùng kiểu slide 8-10: Map (Hình 3.3), sai lệch tĩnh của Map (Hình 3.4), PID (Hình 3.5), MapPID (Hình 3.6). Bỏ Hình 3.2 (vòng kín của Map đã nằm trong Hình 3.6) và Bảng 3.3 (lặp lại nội dung bốn slide). `build_v3.py` chỉ còn hàm dùng chung. Phần 03-06 còn bố cục và số trang cũ.
+
+### Lượt 28 (25/12/2026, cloud, CompanyMachine)
+Tân: xem từng file mệt, ghép file tổng những phần đã làm. `99_BaoVe_Full/` nay chỉ gồm phần 00-02 (slide 1-14); phần 03-06 bố cục cũ vẫn ở thư mục riêng, sẽ thêm dần.

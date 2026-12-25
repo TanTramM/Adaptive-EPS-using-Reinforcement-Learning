@@ -1,9 +1,10 @@
-"""Ghép các phần 00-06 thành một bộ: thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx (+ pdf).
-Usage: python merge_parts.py   (soffice sinh pdf sau đó). Copy hình, biểu đồ, Notes, nền, hình khối."""
+"""Ghép các phần đã dựng theo kiểu mới thành một bộ: thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx (+ pdf).
+Usage: python merge_parts.py [00 01 ...]   (mặc định là DONE; soffice sinh pdf sau đó). Copy hình, biểu đồ, Notes, nền, hình khối."""
 import copy
 import glob
 import io
 import os
+import sys
 
 from pptx import Presentation
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -15,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TALK = os.path.join(ROOT, "Documents", "Thesis", "viet", "thuyet_trinh")
 OUT = os.path.join(TALK, "99_BaoVe_Full", "99_BaoVe_Full.pptx")
 R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+DONE = ["00", "01", "02"]    # phần đã dựng theo bố cục mới; dựng xong phần nào thì thêm vào
 
 
 def copy_chart(part, package):
@@ -28,7 +30,7 @@ def copy_chart(part, package):
 
 
 def main():
-    files = sorted(glob.glob(os.path.join(TALK, "0?_*", "0?_*.pptx")))
+    files = [glob.glob(os.path.join(TALK, p + "_*", p + "_*.pptx"))[0] for p in sys.argv[1:] or DONE]
     dest = Presentation(files[0])
     n = len(dest.slides)
     for f in files[1:]:

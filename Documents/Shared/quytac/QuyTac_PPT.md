@@ -10,7 +10,7 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng),
   - `NN_<tên>_loinoi.md` (script tập nói, lời nói từng slide).
 - Đã có: `00_DatVanDe_DeXuat/` (slide 1-6, dựng lại 24/12 bằng `part_00.py` theo `FLOW_BaoVe.md`; các phần 03-06 chưa đánh lại số), `01_MoHinh/` (slide 7-10, dựng lại 24/12 bằng `part_01.py`), `02_BoDieuKhien/` (slide 11-14, dựng lại 25/12 bằng `part_02.py`), `03_HieuChinh/` (12-15), `04_DanhGia/` (16-19), `05_ThuNghiem/` (20-22), `06_KetLuan/` (23-24, dự phòng 25-32). Số slide nối tiếp giữa các phần; kế hoạch `KeHoach_ThuyetTrinh_BaoVe.md` được đánh số lại cho phần nào vừa dựng. Phần chưa dựng giữ số cũ trong kế hoạch.
-- **Bản ghép đầy đủ:** `thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx` và `.pdf` (32 slide, 1-24 chính, 25-32 dự phòng), sinh bằng `python tools/ppt_baove/merge_parts.py` từ các file phần, rồi `soffice --headless --convert-to pdf`. Không sửa tay; sửa phần nào thì dựng lại phần đó rồi ghép lại. Phần 05 đổi tên thư mục thành `05_ThuNghiem/` (nhãn "Thử nghiệm").
+- **Bản ghép (Tân, 25/12):** `thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx` và `.pdf` chỉ gồm các phần đã dựng theo bố cục mới (hiện 00-02, slide 1-14), để xem một file thay vì từng file. Dựng xong phần nào thì thêm vào `DONE` trong `tools/ppt_baove/merge_parts.py`, chạy lại rồi `soffice --headless --convert-to pdf`. Không sửa tay.
 - **Thử nghiệm:** mọi thứ thử (slide thử, so sánh kiểu chữ, kiểu công thức, bố cục, phương án chưa chốt) đặt trong `Documents/Thesis/viet/thuyet_trinh/test/` (pptx và pdf xem thử; mã dựng ở `tools/ppt_baove/test_*.py`). KHÔNG đặt thử nghiệm vào thư mục các phần `NN_<tên>/`. Chốt phương án rồi mới sửa mã chính, dựng lại các phần, và ghi lý do vào mục 10.
 - `tt/` chỉ chứa 15 phương án theme (`Theme_15_phuong_an.pptx`). Mã dựng ở `tools/ppt_baove/` (`build_v3.py`, `make_themes.py`). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md` và hai thư mục này.
 - File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx` và pdf xem trước, `BaoVe_LuanVan_v3.pptx` (đợt 1 cũ), `build.js`, `eqs.py`.
@@ -100,3 +100,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 24/12/2026 (Tân): slide 8-10 đổi sang hình trong quyển (slide 8: Hình 2.1, slide 9: Hình 2.3); slide 7 và 10 giữ hình tự vẽ (thay cho dòng trên về hình của phần 01).
 - 25/12/2026 (Tân): slide 8-10 rút còn hình, phương trình, giải thích ký hiệu.
 - 25/12/2026 (Tân): phần 02 dựng lại thành slide 11-14 cùng kiểu slide 8-10; chỉ đưa hình, bảng quan trọng.
+- 25/12/2026 (Tân): mỗi lần xong một phần thì ghép lại bản tổng gồm các phần đã làm.
