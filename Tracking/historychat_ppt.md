@@ -2,15 +2,13 @@
 
 Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng file PowerPoint bảo vệ đề án (bản tiếng Việt đã nộp). Khung chạy trên Claude cloud (không có MATLAB, không có Word), chỉ ghi file nhật ký này và các file trong `Documents/Thesis/viet/thuyet_trinh/` và `tools/ppt_baove/`. Quy tắc chung theo `Tracking/CLAUDE.md`.
 
-## TRẠNG THÁI HIỆN TẠI (18/12/2026)
+## TRẠNG THÁI HIỆN TẠI (25/12/2026)
 
-- Quy tắc làm PPT gộp vào MỘT file: `Documents/Shared/quytac/QuyTac_PPT.md` (cloud, Lượt 11). Đọc file đó đầu phiên.
-- Bản Việt đã nộp (`96ecf39`). Việc còn lại: thuyết trình bảo vệ 20-25 phút.
-- Kế hoạch: `thuyet_trinh/KeHoach_ThuyetTrinh_BaoVe.md` bản 3 (29 slide, 23 phút, mỗi slide có "Trên slide" và "Lời nói"; 6 đợt dựng).
-- Theme đã chốt: phương án 03 (bìa navy 0B2545, vạch vàng F2A900, Calibri; nội dung nền trắng tiêu đề navy). Không dùng màu theo phong thủy. 15 phương án để tra lại: `thuyet_trinh/tt/Theme_15_phuong_an.pptx`, mã `tools/ppt_baove/make_themes.py`.
-- Đợt 1 (slide 1-5) đã dựng, CHỜ DUYỆT: `thuyet_trinh/BaoVe_LuanVan_v3.pptx`, mã `tools/ppt_baove/build_v3.py` (Notes đọc từ file kế hoạch). Đợt sau thêm hàm slideNN vào cùng file mã. Sửa tay trên pptx sẽ mất khi dựng lại.
-- File bản 2 cũ (`BaoVe_LuanVan_TramMinhTan.pptx`, pdf xem trước, `build.js`, `eqs.py`) không dùng nữa.
-- Treo: câu hỏi hội đồng chép lại sau khi xong slide; slide cảm ơn ghi JSTT là bản thảo chưa công bố; logo trường chưa có trong repo; lý lịch trích ngang trong đề án còn ô [điền] ngày sinh, nơi sinh (repo public nên đã xóa có chủ ý, không ghi lại vào repo). Chưa commit.
+- Quy tắc làm PPT: `Documents/Shared/quytac/QuyTac_PPT.md`. Đọc file đó đầu phiên.
+- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (48 slide: 36 slide nói, 12 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
+- Dựng: `python tools/ppt_baove/build_main.py`. Sửa tay trên pptx sẽ mất khi dựng lại.
+- CHỜ: Tân duyệt slide 11 và 18-48; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
+- Treo: câu hỏi hội đồng (13 câu cũ ở git `0dbe577`); logo trường chưa có trong repo; repo public nên không ghi thông tin cá nhân vào slide.
 
 ## BẢN NÉN
 
@@ -97,3 +95,6 @@ Tân: không thấy nói PID khác PID thường chỗ nào và khâu sớm – 
 
 ### Lượt 31 (25/12/2026, cloud, CompanyMachine)
 Tân: làm kế hoạch phần tiếp theo, đủ nội dung như thuyết minh, ghi rõ phần nào nói kỹ, phần nào lướt, phần nào yếu lý lẽ thì lướt; chưa làm PPT. `FLOW_BaoVe.md`: thêm slide 17-37 (chương 4-6) với ba mức KỸ, GỌN, LƯỚT, bảng 10 chỗ yếu kèm câu nên nói, bảng đối chiếu đủ mục thuyết minh, 8 slide dự phòng. Thêm slide 17 vì động cơ, cảm biến và giới hạn trợ lực chưa có ở slide 1-16. Chờ Tân duyệt.
+
+### Lượt 32 (25/12/2026, cloud, CompanyMachine)
+Tân bảo làm tiếp slide, ít bảng số chi tiết, chỉ nêu số quan trọng, bổ sung chỗ thiếu ở phần đã làm, chia thư mục theo phần như trước, thêm một thư mục phụ lục, xong ghép vào `PPT_main`. Phần cũ: thêm slide 11 "Động cơ, cảm biến và giới hạn trợ lực" (PT 3.9, 3.10, 3.14, 3.17), vùng chết ở slide 12, công thức K_i, K_d và bốn tham số phải chọn ở slide 16, sửa trích dẫn ngưỡng 10.2-18 % ở slide 5 từ [26] thành [21]. Phần mới: `part_03.py` (18-21 hiệu chỉnh), `part_04.py` (22-30 đánh giá), `part_05.py` (31-33 thử nghiệm), `part_06.py` (34-36 kết luận), `part_07.py` (37-48 phụ lục, slide 37 có liên kết). `build_main.py` sinh tám file theo phần rồi `PPT_main` (có section của PowerPoint). `mathtext.py`: đơn vị giữ đứng, số và đơn vị không bị tách dòng. Đã xem ảnh cả 48 trang (LibreOffice); tám file theo phần khớp chữ với `PPT_main`. Lời nói 36 slide chính khoảng 21-24 phút. Chưa mở bằng PowerPoint thật. Cập nhật `FLOW_BaoVe.md` theo số slide thật và `QuyTac_PPT.md`.

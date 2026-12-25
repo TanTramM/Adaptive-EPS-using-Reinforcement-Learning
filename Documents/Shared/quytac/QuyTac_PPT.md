@@ -5,13 +5,14 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
 ## 1. Phạm vi và cấu trúc thư mục
 
 - Slide bảo vệ đề án bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút.
-- **MỘT bản duy nhất (Tân, 25/12).** `Documents/Thesis/viet/thuyet_trinh/` chỉ có:
-  - `PPT_main.pptx` và `PPT_main.pdf`: bộ slide,
+- **MỘT bản tổng duy nhất `PPT_main`, kèm thư mục theo phần (Tân, 25/12).** `Documents/Thesis/viet/thuyet_trinh/` có:
+  - `PPT_main.pptx` và `PPT_main.pdf`: bộ slide đầy đủ,
   - `PPT_main_loinoi.md`: lời nói từng slide,
-  - `FLOW_BaoVe.md`: thứ tự và ý chính từng slide.
-- KHÔNG tạo file v1, v2, bản nháp, thư mục theo phần hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
-- `PPT_main` hiện có slide 1-16 (đặt vấn đề và đề xuất, mô hình, bộ điều khiển). Các phần còn lại (hiệu chỉnh trở đi) theo kế hoạch slide 17-37 trong `FLOW_BaoVe.md`, dựng thêm dần vào cùng file. Bản cũ của các phần này và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
-- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py`, `part_01.py`, `part_02.py` (nội dung và lời nói từng phần), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
+  - `FLOW_BaoVe.md`: thứ tự, ý chính và mức nói từng slide,
+  - tám thư mục `00_DatVanDe_DeXuat`, `01_MoHinh`, `02_BoDieuKhien`, `03_HieuChinh`, `04_DanhGia`, `05_ThuNghiem`, `06_KetLuan`, `07_PhuLuc`, mỗi thư mục một file pptx cùng tên. Các file này do cùng một lệnh dựng sinh ra nên luôn khớp `PPT_main`, số slide cũng là số trong `PPT_main`.
+- KHÔNG tạo file v1, v2, bản nháp hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
+- `PPT_main` có 48 slide: 1-36 là phần nói, 37-48 là phụ lục. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
+- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py` đến `part_07.py` (nội dung và lời nói từng phần), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
 
 ## 2. Quy trình làm một phần
 
@@ -43,6 +44,8 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 - Slide cảm ơn ghi bài JSTT là bản thảo chưa công bố. Chưa có logo trường trong repo: không tự vẽ logo.
 - Repo là PUBLIC: không đưa thông tin cá nhân (ngày sinh, nơi sinh, địa chỉ) vào slide hay file nào.
 - Câu hỏi hội đồng (13 câu) chép lại sau khi xong slide.
+
+- **Ít bảng số chi tiết, chỉ đưa các số quan trọng (Tân, 25/12).** Slide kết quả là một hình trong quyển kèm vài số cần nhớ; bảng đầy đủ để ở phụ lục.
 
 ## 4. Phong cách (tự nhiên, không giống AI)
 
@@ -101,3 +104,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): xóa hết bản cũ, bản nháp, thư mục theo phần; chỉ còn một bản `PPT_main` (thay các dòng trên về thư mục phần, bản ghép và thư mục thử nghiệm).
 - 25/12/2026 (Tân): phần thuật toán phải nói rõ khâu bù sớm – trễ pha và chỗ PID của đề án khác PID thường; đây là nội dung quan trọng, không được lược.
 - 25/12/2026 (Tân): phần còn lại phải đủ nội dung như thuyết minh; `FLOW_BaoVe.md` ghi rõ mức nói từng mục (KỸ, GỌN, LƯỚT). Chỗ lý lẽ còn yếu thì nói ngắn, vẫn giữ một câu đúng mức như trong đề án. Cập nhật kế hoạch, Tân duyệt rồi mới dựng PPT.
+- 25/12/2026 (Tân): ít bảng số chi tiết, chỉ nêu số quan trọng; chia lại thư mục theo phần, thêm `07_PhuLuc`, rồi ghép tất cả vào `PPT_main` (thay dòng trên về việc bỏ thư mục theo phần).

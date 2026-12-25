@@ -4,9 +4,11 @@ import re
 
 SUB_SCALE = 1.15          # PowerPoint tự thu chỉ số còn ~2/3; nhân 1.15 để chỉ số ~0.77 cỡ chữ chính
 LETTER = "A-Za-zÀ-ỹα-ωΑ-Ω"
-_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])|(?<=d)[xyα-ω](?=/)" % (LETTER, LETTER))
-_KEEP = ("N·m", "km/h", "d²")    # đơn vị và d của đạo hàm: giữ đứng
-_GEE = re.compile(r"\d g(?![%s])" % LETTER)    # "0.3 g": g là đơn vị
+_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])|(?<=d)[exyα-ω](?=/)" % (LETTER, LETTER))
+# đơn vị, d của đạo hàm và chữ cái trong tên riêng: giữ đứng
+_KEEP = ("N·m·s", "N·m", "kg·m", "N/rad", "1/s", " (s)", "km/h", "µs", "d²", "F411", "Mã C", "C\u2011EPS")
+_UNIT = re.compile(r"\d[ \u00a0][gsm](?![%s])" % LETTER)    # "0.3 g", "2 s", "1.1 m": g, s, m là đơn vị
+_GLUE = re.compile(r"(?<=\d) (?=(?:g|s|m|ms|km/h|N·m|%%|lần)(?![%s]))" % LETTER)    # không xuống dòng giữa số và đơn vị
 
 
 def _italic_pieces(s, math):
@@ -15,7 +17,7 @@ def _italic_pieces(s, math):
         return [(s, False)] if s else []
     out, pos = [], 0
     protected = [(m.start(), m.end()) for k in _KEEP for m in re.finditer(re.escape(k), s)]
-    protected += [(m.start(), m.end()) for m in _GEE.finditer(s)]
+    protected += [(m.start(), m.end()) for m in _UNIT.finditer(s)]
     for m in _SINGLE.finditer(s):
         if any(a <= m.start() < b for a, b in protected):
             continue
@@ -30,6 +32,7 @@ def _italic_pieces(s, math):
 
 def add_runs(p, s, size, color, bold, italic, style_run, math=False):
     """Thêm các run vào đoạn p. Chữ ngay trước _{..} / ^{..} (một chữ cái) được nghiêng."""
+    s = _GLUE.sub("\u00a0", s)
     parts = re.split(r"([_^])\{(.*?)\}", s)
     for k in range(0, len(parts), 3):
         pre = parts[k]

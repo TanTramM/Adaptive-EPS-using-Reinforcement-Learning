@@ -1,4 +1,4 @@
-# Slides 1-6 of the defence deck: cover, problem, proposal. Built by build_main.py.
+# Part 00 of the defence deck: cover, problem, proposal. Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 import os
 
@@ -11,8 +11,9 @@ from pptx.enum.text import MSO_ANCHOR
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
+import mathtext
 from common import (C, DRAFT, FONT, GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, R, SECTIONS, TALK,
-                      box, line, rgb, style_run, summing, text)
+                      box, first, line, rgb, style_run, summing, text)
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 RED = "A6192E"
@@ -20,45 +21,46 @@ SOFT = "DDE3EB"
 LEFT, RIGHT = 0.75, 12.58
 MID = MSO_ANCHOR.MIDDLE
 
-NOTES = {
-    1: ("Trang bìa",
-        "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày đề án về bù trợ lực "
-        "cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."),
-    2: ("Hệ thống lái và trợ lực lái",
-        "Trước hết em xin giới thiệu ngắn về hệ thống lái. Khi người lái xoay vô-lăng, chuyển động đi qua cột lái "
-        "xuống cơ cấu bánh răng thanh răng rồi bẻ hai bánh trước. Ngược lại, mặt đường tác dụng lên bánh xe và "
-        "đẩy ngược lên vô-lăng, nhờ vậy người lái cảm nhận được mặt đường. Vô-lăng phải nhẹ khi đỗ xe hay chạy chậm, nhưng "
-        "phải đủ nặng khi chạy nhanh. Vì thế phần lớn xe du lịch hiện nay có một động cơ điện đánh lái cùng người lái, "
-        "gọi là trợ lực lái điện. Đề án xét loại đặt động cơ ngay trên cột lái."),
-    3: ("Hệ thống trợ lực điện cột lái",
-        "Đây là một cụm cột lái thật, với động cơ trợ lực ở bên phải. Khi xe vào cua, mô-men mặt đường đẩy ngược "
-        "lên cột lái em gọi là mô-men phản lực. Động cơ gánh bớt một phần, phần còn lại là "
-        "phần người lái cảm nhận trên tay. Động cơ gánh bao nhiêu thì bộ điều khiển tra từ một bản đồ trợ lực, "
-        "dựa vào lực tay đo được trên cột lái và vận tốc xe. Bản đồ này được chỉnh sẵn cho đường khô."),
-    4: ("Trợ lực thừa khi mặt đường trơn",
-        "Vấn đề xuất hiện khi đường trơn. Hàng trên là lúc đường khô: động cơ và người lái chia nhau mô-men "
-        "phản lực. Hàng dưới là lúc đường trơn: mô-men phản lực giảm đi. Bản đồ không có tín hiệu nào "
-        "báo đường trơn, nó chỉ thấy lực tay nhỏ đi nên giảm trợ lực một phần, không đủ. Kết quả là vô-lăng nhẹ đi "
-        "bất thường, và người lái dễ đánh lái quá tay trong khúc cua. Đó là hiện tượng trợ lực thừa. "
-        "Vậy vô-lăng nặng bao nhiêu mới là đúng?"),
-    5: ("Mô-men lái mục tiêu",
-        "Em lấy mốc từ một bảng đã công bố, cho biết người lái thích vô-lăng nặng bao nhiêu. Xe càng nhanh, cua "
-        "càng gắt thì vô-lăng càng nên nặng. Giá trị này là mô-men lái mục tiêu, và chỉ cần hai đại lượng đo được "
-        "sẵn trên xe là vận tốc và gia tốc ngang. Từ đó em đặt ra yêu cầu: khi giữ cua trên đường trơn, vô-lăng "
-        "không được lệch khỏi mục tiêu quá 10 %. Mốc này thấp hơn mức chênh lệch nhỏ nhất mà người lái nhận ra được "
-        "trong phép đo em tham khảo."),
-    6: ("Cấu trúc đề xuất MapPID",
-        "Đề xuất của đề án là giữ nguyên bản đồ và khâu bù đã chỉnh trên xe, rồi mắc thêm một nhánh PID song song. "
-        "Nhánh này so mô-men đo trên tay lái với mục tiêu, còn lệch thì còn sửa, nên không cần biết mặt đường trơn "
-        "cỡ nào. Em gọi cấu trúc này là MapPID. Để biết giữ bản đồ được gì và mất gì, em so nó với hai bộ khác: Map, "
-        "tức chỉ có bản đồ như trên xe hiện nay, và PID thay hẳn bản đồ. Ba bộ chạy trên cùng mô hình xe và "
-        "chọn tham số theo cùng một cách. Muốn so được thì trước hết cần một mô hình xe, đó là phần tiếp theo."),
-}
+NOTES = [
+    ("Trang bìa",
+     "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày đề án về bù trợ lực "
+     "cho hệ thống trợ lực điện cột lái khi mặt đường thay đổi, dưới sự hướng dẫn của thầy Phùng Thanh Huy."),
+    ("Hệ thống lái và trợ lực lái",
+     "Trước hết em xin giới thiệu ngắn về hệ thống lái. Khi người lái xoay vô-lăng, chuyển động đi qua cột lái "
+     "xuống cơ cấu bánh răng thanh răng rồi bẻ hai bánh trước. Ngược lại, mặt đường tác dụng lên bánh xe và "
+     "đẩy ngược lên vô-lăng, nhờ vậy người lái cảm nhận được mặt đường. Vô-lăng phải nhẹ khi đỗ xe hay chạy chậm, nhưng "
+     "phải đủ nặng khi chạy nhanh. Vì thế phần lớn xe du lịch hiện nay có một động cơ điện đánh lái cùng người lái, "
+     "gọi là trợ lực lái điện. Đề án xét loại đặt động cơ ngay trên cột lái."),
+    ("Hệ thống trợ lực điện cột lái",
+     "Đây là một cụm cột lái thật, với động cơ trợ lực ở bên phải. Khi xe vào cua, mô-men mặt đường đẩy ngược "
+     "lên cột lái em gọi là mô-men phản lực. Động cơ gánh bớt một phần, phần còn lại là "
+     "phần người lái cảm nhận trên tay. Động cơ gánh bao nhiêu thì bộ điều khiển tra từ một bản đồ trợ lực, "
+     "dựa vào lực tay đo được trên cột lái và vận tốc xe. Bản đồ này được chỉnh sẵn cho đường khô."),
+    ("Trợ lực thừa khi mặt đường trơn",
+     "Vấn đề xuất hiện khi đường trơn. Hàng trên là lúc đường khô: động cơ và người lái chia nhau mô-men "
+     "phản lực. Hàng dưới là lúc đường trơn: mô-men phản lực giảm đi. Bản đồ không có tín hiệu nào "
+     "báo đường trơn, nó chỉ thấy lực tay nhỏ đi nên giảm trợ lực một phần, không đủ. Kết quả là vô-lăng nhẹ đi "
+     "bất thường, và người lái dễ đánh lái quá tay trong khúc cua. Đó là hiện tượng trợ lực thừa. "
+     "Vậy vô-lăng nặng bao nhiêu mới là đúng?"),
+    ("Mô-men lái mục tiêu",
+     "Em lấy mốc từ một bảng đã công bố, cho biết người lái thích vô-lăng nặng bao nhiêu. Xe càng nhanh, cua "
+     "càng gắt thì vô-lăng càng nên nặng. Giá trị này là mô-men lái mục tiêu, và chỉ cần hai đại lượng đo được "
+     "sẵn trên xe là vận tốc và gia tốc ngang. Từ đó em đặt ra yêu cầu: khi giữ cua trên đường trơn, vô-lăng "
+     "không được lệch khỏi mục tiêu quá 10 %. Mốc này thấp hơn mức chênh lệch nhỏ nhất mà người lái nhận ra được "
+     "trong phép đo em tham khảo."),
+    ("Cấu trúc đề xuất MapPID",
+     "Đề xuất của đề án là giữ nguyên bản đồ và khâu bù đã chỉnh trên xe, rồi mắc thêm một nhánh PID song song. "
+     "Nhánh này so mô-men đo trên tay lái với mục tiêu, còn lệch thì còn sửa, nên không cần biết mặt đường trơn "
+     "cỡ nào. Em gọi cấu trúc này là MapPID. Để biết giữ bản đồ được gì và mất gì, em so nó với hai bộ khác: Map, "
+     "tức chỉ có bản đồ và khâu bù, chưa có phần bù ma sát như bộ điều khiển bán trên thị trường, và PID thay hẳn bản đồ. Ba bộ chạy trên cùng mô hình xe và "
+     "chọn tham số theo cùng một cách. Muốn so được thì trước hết cần một mô hình xe, đó là phần tiếp theo."),
+]
 
 
 # ---------------------------------------------------------------- page parts
-def page(prs, title, section, number):
-    """White page: real title placeholder, plain list of parts at the bottom."""
+def page(prs, title, section):
+    """White page: real title placeholder, plain list of parts and the slide number at the bottom.
+    section: index in SECTIONS, or None for the appendix."""
     s = prs.slides.add_slide(prs.slide_layouts[5])
     t = s.shapes.title
     t.left, t.top, t.width, t.height = Inches(LEFT), Inches(0.45), Inches(RIGHT - LEFT), Inches(0.7)
@@ -66,17 +68,16 @@ def page(prs, title, section, number):
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = MID
     tf.paragraphs[0].alignment = L
-    run = tf.paragraphs[0].add_run()
-    run.text = title
-    style_run(run, 28, NAVY, True)
+    mathtext.add_runs(tf.paragraphs[0], title, 28, NAVY, True, False, style_run)
 
     line(s, LEFT, 6.95, RIGHT, 6.95, color=PALE, width=0.75)
     x = LEFT
-    for i, name in enumerate(SECTIONS):
+    for i, name in enumerate(SECTIONS + (["Phụ lục"] if section is None else [])):
+        active = i == (len(SECTIONS) if section is None else section)
         w = 0.082 * len(name) + 0.42
-        text(s, x, 7.03, w, 0.25, name, size=12, color=NAVY if i == section else GREY, bold=i == section)
+        text(s, x, 7.03, w, 0.25, name, size=12, color=NAVY if active else GREY, bold=active)
         x += w
-    text(s, RIGHT - 0.6, 7.03, 0.6, 0.25, str(number), size=12, color=GREY, align=R)
+    text(s, RIGHT - 0.6, 7.03, 0.6, 0.25, str(first["slide"] + len(prs.slides) - 1), size=12, color=GREY, align=R)
     return s
 
 
@@ -86,10 +87,10 @@ def label(s, x, y, w, h, value, size=18, color=INK, bold=False, align=C, spacing
 
 
 def head(s, x, y, w, value):
-    return text(s, x, y, w, 0.34, value, size=17, color=NAVY, bold=True)
+    return text(s, x, y, w, 0.34, value, size=17, color=NAVY, bold=True, math=True)
 
 
-def bullets(s, x, y, w, h, items, size=16, math=False):
+def bullets(s, x, y, w, h, items, size=16, math=True):
     """Native PowerPoint bullets with a hanging indent."""
     shp = text(s, x, y, w, h, items, size=size, spacing=1.0, math=math)
     for i, p in enumerate(shp.text_frame.paragraphs):
@@ -109,7 +110,7 @@ def block(s, x, y, w, h, value, color=INK, size=18, math=False):
 
 
 # ---------------------------------------------------------------- slides
-def slide1(prs):
+def cover(prs):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     s.background.fill.solid()
     s.background.fill.fore_color.rgb = rgb(NAVY)
@@ -135,8 +136,8 @@ def slide1(prs):
     return s
 
 
-def slide2(prs):
-    s = page(prs, "Hệ thống lái và trợ lực lái", 0, 2)
+def steering_system(prs):
+    s = page(prs, "Hệ thống lái và trợ lực lái", 0)
     # 3D model rendered by render_steering_3d.py; anchors are fractions of the picture, from its top left corner
     px, py, pw = 0.72, 1.4, 7.0
     ph = pw * 1140 / 1500
@@ -169,8 +170,8 @@ def slide2(prs):
     return s
 
 
-def slide3(prs):
-    s = page(prs, "Hệ thống trợ lực điện cột lái", 0, 3)
+def column_eps(prs):
+    s = page(prs, "Hệ thống trợ lực điện cột lái", 0)
     s.shapes.add_picture(os.path.join(DRAFT, "ch1", "Hinh_1_1_EPAS_column.jpg"),
                          Inches(LEFT), Inches(1.5), width=Inches(6.2))
     text(s, LEFT, 6.23, 6.2, 0.25, "Ảnh: Samf4u, Wikimedia Commons, CC BY-SA 4.0, có thêm chú thích.",
@@ -201,8 +202,8 @@ def slide3(prs):
     return s
 
 
-def slide4(prs):
-    s = page(prs, "Trợ lực thừa khi mặt đường trơn", 0, 4)
+def over_assist(prs):
+    s = page(prs, "Trợ lực thừa khi mặt đường trơn", 0)
     x0, h = 2.75, 0.68
     rows = [("Đường khô", 1.72, 3.3, 5.9), ("Đường trơn", 2.85, 2.15, 5.2)]
     for name, y, ts, ta in rows:
@@ -242,8 +243,8 @@ def slide4(prs):
     return s
 
 
-def slide5(prs):
-    s = page(prs, "Mô-men lái mục tiêu", 1, 5)
+def target_torque(prs):
+    s = page(prs, "Mô-men lái mục tiêu", 1)
     # Table 2.1 of the thesis, from [13]
     data = CategoryChartData()
     data.categories = ["20", "40", "60", "80", "100"]
@@ -295,13 +296,13 @@ def slide5(prs):
                              "Dấu âm là vô-lăng nhẹ hơn mục tiêu."], size=14, color=GREY, spacing=1.05)
     line(s, x, 5.22, RIGHT, 5.22, color=PALE, width=0.75)
     head(s, x, 5.34, w, "Vì sao chọn 10 %")
-    bullets(s, x, 5.72, w, 1.1, ["Chênh lệch nhỏ nhất người lái nhận ra được là 10.2 đến 18 % [26]",
+    bullets(s, x, 5.72, w, 1.1, ["Chênh lệch nhỏ nhất người lái nhận ra được là 10.2 đến 18 % [21]",
                                  "Phép đo ở trạng thái tĩnh, chưa phải khi lái"])
     return s
 
 
-def slide6(prs):
-    s = page(prs, "Cấu trúc đề xuất MapPID", 1, 6)
+def proposal(prs):
+    s = page(prs, "Cấu trúc đề xuất MapPID", 1)
     y1, y2, xs = 1.8, 3.25, 9.3
     # the car's own controller, kept as it is
     label(s, LEFT, y1 - 0.25, 1.0, 0.5, "T_{s}, v", size=16, align=L, math=True)
@@ -338,7 +339,7 @@ def slide6(prs):
     line(s, LEFT, y, RIGHT, y, color=NAVY, width=1.25)
     cols = [(LEFT, 1.6), (2.4, 3.6), (6.1, 2.6), (8.9, 3.68)]
     rows = [("Bộ điều khiển", "Gồm", "Bám theo T_{ref}", "Vai trò trong so sánh", None),
-            ("Map", "bản đồ và khâu bù", "không", "mốc: như trên xe hiện nay", MAP),
+            ("Map", "bản đồ và khâu bù", "không", "mốc so sánh, chưa có bù ma sát", MAP),
             ("PID", "PID, không có bản đồ", "có", "thay hẳn bản đồ", PID),
             ("MapPID", "bản đồ, khâu bù và nhánh PID", "có", "đề xuất của đề án", MAPPID)]
     for *cells, color in rows:
@@ -354,4 +355,4 @@ def slide6(prs):
     return s
 
 
-SLIDES = (slide1, slide2, slide3, slide4, slide5, slide6)
+SLIDES = (cover, steering_system, column_eps, over_assist, target_torque, proposal)

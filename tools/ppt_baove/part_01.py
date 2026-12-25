@@ -1,4 +1,4 @@
-# Slides 7-10 of the defence deck: plant model. Built by build_main.py.
+# Part 01 of the defence deck: plant model. Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 import math
 import os
@@ -13,34 +13,41 @@ from common import C, DRAFT, GREY, INK, L, NAVY, PALE, R, TALK, box, line, rgb, 
 from part_00 import ASSETS, LEFT, RED, RIGHT, block, bullets, head, label, page
 
 
-NOTES = {
-    7: ("Mô hình đối tượng",
-        "Để so các bộ điều khiển, em cần một chiếc xe mô phỏng. Mô hình gồm ba cụm nối thành vòng: cột lái, lốp và "
-        "thân xe. Người lái xoay vô-lăng thì cột lái quay, bánh trước bẻ góc, lốp sinh lực ngang và xe vào cua. "
-        "Đường màu đỏ là đường mà mặt đường tác động lên tay người lái: hệ số bám chỉ đi vào lốp, làm mô-men "
-        "phản lực thay đổi, rồi truyền ngược lên cột lái. Bộ điều khiển không đo được hệ số bám, nó chỉ biết mô-men "
-        "trên cột lái, vận tốc và gia tốc ngang. Sau đây em xin đi vào từng cụm."),
-    8: ("Mô hình cột lái",
-        "Cụm thứ nhất là cột lái. Giữa vô-lăng và trục lái dưới có một thanh xoắn, là lò xo K trên hình. Tay người lái càng "
-        "nặng thì thanh này xoắn càng nhiều, nên cảm biến đo độ xoắn là biết mô-men trên tay lái. Trục lái dưới chịu "
-        "bốn thứ: mô-men từ tay lái và từ động cơ đẩy đi, mô-men phản lực mặt đường cùng ma sát cản lại. Thông số lấy "
-        "từ một công trình đã nhận dạng trên xe thật. Điều cần nhớ ở đây là cột lái rất dễ dao động, vì "
-        "vậy bản đồ trợ lực luôn phải đi kèm một khâu bù."),
-    9: ("Mô hình lốp",
-        "Cụm thứ hai là lốp, nơi duy nhất hệ số bám đi vào mô hình. Thứ nhất, bánh xe trượt càng nhiều thì lực "
-        "ngang càng tăng, nhưng tới một mức thì bão hòa, và đường trơn thì mức đó thấp hơn hẳn. Thứ hai, lực ngang "
-        "không đặt đúng tâm vết tiếp xúc mà lệch về sau một đoạn gọi là vệt lốp. So hình b với hình c, lốp trượt nhiều thì "
-        "đoạn này ngắn lại. "
-        "Lực ngang nhân với cánh tay đòn cho mô-men phản lực. Vì cả hai cùng giảm "
-        "nên đường trơn làm mô-men phản lực giảm mạnh. Ví dụ xe giữ cùng một khúc cua ở 60 km/h, "
-        "tức lực ngang không đổi, thì chỉ riêng cánh tay đòn ngắn lại đã làm mô-men phản lực giảm khoảng 14 %."),
-    10: ("Mô hình thân xe",
-         "Cụm thứ ba là thân xe. Em dùng mô hình xe đạp, tức là gộp hai bánh mỗi cầu thành một bánh ở giữa. Lực ngang ở "
-         "hai cầu làm xe dịch ngang và quay quanh trục đứng. Khi xe dịch ngang và quay thì góc trượt ở mỗi bánh cũng đổi theo, "
-         "nên lực ngang của lốp phải tính lại liên tục. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. "
-         "Mô hình chỉ dùng cho chạy bình thường, không dùng khi xe gần mất ổn định hay phanh gấp. "
-         "Có mô hình rồi, em xin sang phần bộ điều khiển."),
-}
+NOTES = [
+    ("Mô hình đối tượng",
+     "Để so các bộ điều khiển, em cần một chiếc xe mô phỏng. Mô hình gồm ba cụm nối thành vòng: cột lái, lốp và "
+     "thân xe. Người lái xoay vô-lăng thì cột lái quay, bánh trước bẻ góc, lốp sinh lực ngang và xe vào cua. "
+     "Đường màu đỏ là đường mà mặt đường tác động lên tay người lái: hệ số bám chỉ đi vào lốp, làm mô-men "
+     "phản lực thay đổi, rồi truyền ngược lên cột lái. Bộ điều khiển không đo được hệ số bám, nó chỉ biết mô-men "
+     "trên cột lái, vận tốc và gia tốc ngang. Sau đây em xin đi vào từng cụm."),
+    ("Mô hình cột lái",
+     "Cụm thứ nhất là cột lái. Giữa vô-lăng và trục lái dưới có một thanh xoắn, là lò xo K trên hình. Tay người lái càng "
+     "nặng thì thanh này xoắn càng nhiều, nên cảm biến đo độ xoắn là biết mô-men trên tay lái. Trục lái dưới chịu "
+     "bốn thứ: mô-men từ tay lái và từ động cơ đẩy đi, mô-men phản lực mặt đường cùng ma sát cản lại. Thông số lấy "
+     "từ một công trình đã nhận dạng trên xe thật. Điều cần nhớ ở đây là cột lái rất dễ dao động, vì "
+     "vậy bản đồ trợ lực luôn phải đi kèm một khâu bù."),
+    ("Mô hình lốp",
+     "Cụm thứ hai là lốp, nơi duy nhất hệ số bám đi vào mô hình. Thứ nhất, bánh xe trượt càng nhiều thì lực "
+     "ngang càng tăng, nhưng tới một mức thì bão hòa, và đường trơn thì mức đó thấp hơn hẳn. Thứ hai, lực ngang "
+     "không đặt đúng tâm vết tiếp xúc mà lệch về sau một đoạn gọi là vệt lốp. So hình b với hình c, lốp trượt nhiều thì "
+     "đoạn này ngắn lại. "
+     "Lực ngang nhân với cánh tay đòn cho mô-men phản lực. Vì cả hai cùng giảm "
+     "nên đường trơn làm mô-men phản lực giảm mạnh. Ví dụ xe giữ cùng một khúc cua ở 60 km/h, "
+     "tức lực ngang không đổi, thì chỉ riêng cánh tay đòn ngắn lại đã làm mô-men phản lực giảm khoảng 14 %."),
+    ("Mô hình thân xe",
+     "Cụm thứ ba là thân xe. Em dùng mô hình xe đạp, tức là gộp hai bánh mỗi cầu thành một bánh ở giữa. Lực ngang ở "
+     "hai cầu làm xe dịch ngang và quay quanh trục đứng. Khi xe dịch ngang và quay thì góc trượt ở mỗi bánh cũng đổi theo, "
+     "nên lực ngang của lốp phải tính lại liên tục. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. "
+     "Mô hình chỉ dùng cho chạy bình thường, không dùng khi xe gần mất ổn định hay phanh gấp. "
+     "Mô hình thân xe là cụm cuối, em xin nói nhanh phần nằm giữa bộ điều khiển và chiếc xe."),
+    ("Động cơ, cảm biến và giới hạn trợ lực",
+     "Giữa bộ điều khiển và xe còn ba khâu, dùng chung cho cả ba bộ. Thứ nhất, lệnh trợ lực bị chặn ở một giới hạn theo vận tốc. "
+     "Giới hạn này tính từ nhu cầu giữ cua lớn nhất trên đường khô cộng phần ma sát, khoảng 5.7 đến 9.8 N·m, nên là giới hạn của "
+     "mô hình chứ không phải của một động cơ cụ thể. Thứ hai, động cơ đáp ứng trễ một chút, hằng số thời gian khoảng 1.6 ms. "
+     "Thứ ba, cảm biến có nhiễu, có bước nhảy và cập nhật theo chu kỳ: mô-men mỗi 1 ms, vận tốc và gia tốc ngang mỗi 10 ms. "
+     "Bộ điều khiển chỉ thấy tín hiệu đo này, còn khi chấm điểm thì em dùng tín hiệu thật. Giới hạn trợ lực sẽ gặp lại ở "
+     "phần đánh giá. Có đủ mô hình rồi, em xin sang phần bộ điều khiển."),
+]
 
 def picture(s, name, x, y, w):
     return s.shapes.add_picture(os.path.join(ASSETS, name), Inches(x), Inches(y), width=Inches(w))
@@ -56,8 +63,8 @@ def thesis_figure(s, folder, name, x, y, w, crop_top=0.0):
 
 
 # ---------------------------------------------------------------- slides
-def slide7(prs):
-    s = page(prs, "Mô hình đối tượng", 2, 7)
+def plant(prs):
+    s = page(prs, "Mô hình đối tượng", 2)
     top, mid, bottom, low = 1.8, 2.62, 3.44, 3.84
     for x, w, name, png, pw, ratio in [(2.35, 2.3, "Cột lái", "cot_lai_3D.png", 1.2, 1),
                                        (5.95, 2.5, "Lốp", "banh_xe_3D.png", 1.2, 1),
@@ -142,8 +149,8 @@ def symbols(s, x, y, rows, col=1.25, pitch=0.36, rule=True):
     assert y < 6.85, y
 
 
-def slide8(prs):
-    s = page(prs, "Mô hình cột lái", 2, 8)
+def column(prs):
+    s = page(prs, "Mô hình cột lái", 2)
     thesis_figure(s, "ch2", "Hinh_2_2_Column.png", 0.95, 1.35, 4.25, crop_top=0.095)
     text(s, LEFT, 6.55, 4.65, 0.25, "Hình 2.1 của đề án", size=12, color=GREY, align=C)
     x = 6.2
@@ -161,8 +168,8 @@ def slide8(prs):
     return s
 
 
-def slide9(prs):
-    s = page(prs, "Mô hình lốp", 2, 9)
+def tyre(prs):
+    s = page(prs, "Mô hình lốp", 2)
     h = thesis_figure(s, "ch2", "Hinh_2_3_Vet_lop.png", LEFT - 0.05, 1.95, 5.85)
     text(s, LEFT, 2.0 + h, 5.75, 0.25, "Hình 2.3 của đề án, không theo tỉ lệ", size=12, color=GREY, align=C)
     x = 6.9
@@ -193,8 +200,8 @@ def turn_arrow(s, cx, cy, r, start, end, color):
     etree.SubElement(shp.line._get_or_add_ln(), qn("a:tailEnd")).set("type", "triangle")
 
 
-def slide10(prs):
-    s = page(prs, "Mô hình thân xe", 2, 10)
+def body(prs):
+    s = page(prs, "Mô hình thân xe", 2)
     px, py, pw = 0.62, 1.95, 6.6
     ph = pw * 600 / 1300
     picture(s, "than_xe_tren.png", px, py, pw).rotation = 180
@@ -249,4 +256,34 @@ def slide10(prs):
     return s
 
 
-SLIDES = (slide7, slide8, slide9, slide10)
+def actuator_sensor(prs):
+    s = page(prs, "Động cơ, cảm biến và giới hạn trợ lực", 2)
+    y, h, mid = 1.45, 0.78, 1.84
+    # signal chain from the command back to the controller
+    label(s, LEFT, mid - 0.2, 0.85, 0.4, "T_{a,cmd}", size=16, align=L)
+    for x, w, name in ((2.2, 1.9, "Giới hạn trợ lực"), (5.1, 1.5, "Động cơ"), (7.45, 1.7, ["Cột lái, lốp,", "thân xe"]),
+                       (10.45, 1.2, "Cảm biến")):
+        block(s, x, y, w, h, name, size=16)
+    for x1, x2, sym in ((1.6, 2.2, ""), (4.1, 5.1, "T_{a,lim}"), (6.6, 7.45, "T_{a}"), (9.15, 10.45, "T_{s}, v, a_{y}"),
+                        (11.65, 12.1, "")):
+        line(s, x1, mid, x2, mid, arrow=True)
+        label(s, x1, mid - 0.42, x2 - x1 - 0.05, 0.38, sym, size=16, math=True)
+    label(s, 12.13, mid - 0.2, 0.45, 0.4, "y_{m}", size=16, align=L)
+    text(s, LEFT, 2.4, RIGHT - LEFT, 0.3, "T_{a,cmd}: lệnh của bộ điều khiển;  y_{m}: tín hiệu đo đưa về bộ điều khiển",
+         size=14, color=GREY)
+    line(s, LEFT, 2.85, RIGHT, 2.85, color=PALE, width=0.75)
+    formulas(s, LEFT, 3.0, [
+        ("Giới hạn trợ lực (3.14), (3.17)", ["|T_{a,lim}| ≤ T_{a,max}(v)",
+                                             "T_{a,max}(v) = max[T_{r}(v, a_{y}, μ = 0.8) − T_{ref}(v, a_{y})] + T_{f}"]),
+        ("Động cơ trợ lực (3.9)", ["τ_{m} · dT_{a}/dt + T_{a} = T_{a,lim}"]),
+        ("Cảm biến (3.10)", ["y_{m} = Δ · round[(x + n) / Δ],  giữ nguyên trong mỗi chu kỳ T_{u}"])], right=7.2)
+    symbols(s, 7.45, 3.0, [("T_{a,max}(v)", "trợ lực lớn nhất ở vận tốc v"),
+                           ("T_{r} − T_{ref}", "nhu cầu trợ lực khi giữ cua"),
+                           ("T_{f}", "phần dự phòng cho ma sát khô"),
+                           ("τ_{m}", "hằng số thời gian của động cơ"),
+                           ("x, n", "tín hiệu thật (T_{s}, v hoặc a_{y}), nhiễu"),
+                           ("Δ, T_{u}", "bước lượng tử, chu kỳ cập nhật")], col=1.45, rule=False)
+    return s
+
+
+SLIDES = (plant, column, tyre, body, actuator_sensor)

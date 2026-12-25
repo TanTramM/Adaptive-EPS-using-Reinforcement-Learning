@@ -22,6 +22,7 @@ FONT = "Calibri"
 L, C, R = PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.RIGHT
 SECTIONS = ["Vấn đề", "Đề xuất", "Mô hình", "Bộ điều khiển", "Hiệu chỉnh", "Đánh giá",
             "Thử nghiệm", "Kết luận"]
+first = {"slide": 1}    # deck number of the first slide in the file being built (set by build_main.py)
 
 NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
