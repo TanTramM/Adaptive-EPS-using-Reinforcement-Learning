@@ -17,7 +17,7 @@ Hai bản phản biện trùng nhau ở phần lõi, và phần lõi đó đúng
 
 1. Hệ số "MapPID giảm sai số của Map 3,5 đến 6,5 lần" chủ yếu đo phần MapPID bù **ma sát khô cột lái** và phần **map bị cắt độ dốc**. Phần khắc phục trợ lực thừa khi μ giảm chiếm ít trong con số đó. Dữ liệu có sẵn xác nhận điều này (mục 2.2).
 2. Câu "MapPID giữ nguyên cảm giác lái đường khô của map" trái với chính thiết kế. Bảng $T_{ref}$ không khớp với map đã cắt, nên nhánh PID thêm trợ lực ngay trên đường khô (mục 3.5.2 tự thừa nhận). Mục 3.5.3 lại nêu điều kiện ngược lại.
-3. Map trượt cổng $e_{rel}\le10\%$ chủ yếu vì hai lựa chọn của luận văn: hệ số làm trơn $c$ của hàm tanh và thời gian giữ 2 s của CALIB. Dữ liệu có sẵn cho thấy giữ từ 3 s trở lên thì thiết kế Map đã chọn đạt khoảng 6 %.
+3. Map trượt cổng $e_{rel}\le10\%$ chủ yếu vì hai lựa chọn của đề án: hệ số làm trơn $c$ của hàm tanh và thời gian giữ 2 s của CALIB. Dữ liệu có sẵn cho thấy giữ từ 3 s trở lên thì thiết kế Map đã chọn đạt khoảng 6 %.
 4. Abstract và mục 6.1 nói mạnh hơn dữ liệu ở ba chỗ: "quieter in every case", phần kiểm chứng Golf, và phần PIL.
 
 Không chỗ nào trong bốn điểm này buộc phải chọn lại tham số. Có thể sửa bằng văn bản, bằng số có sẵn và vài phép hậu xử lý. Phần chạy thêm là tùy chọn (mục 3, nhóm 3).
@@ -34,7 +34,7 @@ Không chỗ nào trong bốn điểm này buộc phải chọn lại tham số.
 | CL B19 | Ở SLIP, chênh 1,6 % là hòa theo quy ước (4.12) | Sai số học. Độ phân tán giữa các seed là 1,2 % và 1,5 %, đều nhỏ hơn 1,6 %. Theo cặp seed, MapPID thấp hơn ở cả 5 seed | Như trên |
 | GE B6.1 | "Biên độ nhảy tối đa $NK_p\Delta T_{s,m}$" mâu thuẫn với rời rạc Euler lùi | Không mâu thuẫn, vì đó là cận trên. Sau rời rạc, bước nhảy thật là $NK_p/(1+\Delta t/\tau_f)$, nhỏ hơn cận | Chỉ thêm phương trình sai phân vào phụ lục (T12) |
 | GE B7.2 | 882 009 bước host và 900 831 ngắt "không đồng nhất" | Hai số đếm hai thứ khác nhau: bước host được chấm từ 2 s, còn ngắt đếm cả 100 s, ở hai phía khác nhau | Thêm một mệnh đề giải thích (T11) |
-| CL B5 | Phần phạm vi chưa nói người lái là đầu vào góc hở | Mục 1.6.2 đã nói. Chỉ thiếu câu nêu hệ quả: luận văn không thể hiện được rủi ro người lái đánh quá tay | Thêm nửa câu (T14) |
+| CL B5 | Phần phạm vi chưa nói người lái là đầu vào góc hở | Mục 1.6.2 đã nói. Chỉ thiếu câu nêu hệ quả: đề án không thể hiện được rủi ro người lái đánh quá tay | Thêm nửa câu (T14) |
 | GE A6 | Độ cứng nhận dạng ($561$ N/deg mỗi lốp) "phi vật lý" | Nói quá. Mục 5.1.3 đã nói đây là giá trị hiệu dụng, gồm cả độ mềm của cơ cấu lái. Phần đúng là độ chệch do khớp hai kênh lệch thang đo (xem CL B24) | Xử lý trong T10 |
 | GE A3 | Lỗi an toàn "ASIL-D chí mạng" | Mức ASIL là lời khẳng định không có căn cứ. Phần đúng: mô hình góc vô-lăng cho trước không xét được trường hợp buông tay và nguy cơ tự đánh lái | Đưa vào giới hạn 6.2 và hướng phát triển (T14), không chạy thêm |
 | GE C4 (một ý) | Chỗ dây $T_{s,m}$ cắt dây $e_T$ ở Hình 3.6 không có cầu nhảy | Hình đã có cầu nhảy | Không sửa ý này. Các ý khác của C4 thì đúng (T16) |
@@ -50,7 +50,7 @@ Tất cả số dưới đây là trung bình 5 seed 99995-99999 trong `Result/C
 - **Khi $T_f=0$, PID và MapPID lại kém đi ở SLIP** (+26,9 % và +32,6 %). Hiện chưa có giải thích. Nếu đưa các số $T_f=0$ vào bài thì phải nêu điều này, có thể là vì ma sát giảm chấn các gai lúc μ trở lại 0,8.
 - **Thời gian giữ** (`Hold/Map_hold_summary.txt`; thiết kế Map đã chọn, 30 km/h, 0,3 g). Trong các cửa sổ 1 s sau khi hết dốc, sai lệch là 58,3, 25,4, 11,1, 5,9 rồi 5,7 %. Bản lý tưởng không có ma sát luôn là 5,73 %. Vậy CL A3 đúng: với thời gian giữ từ 3 s trở lên, thiết kế đã chọn đạt cổng 10 %. Kết quả này chỉ có cho thiết kế đã chọn, không cho các ứng viên khác.
 - **Hình 3.4 (60 km/h).** Dưới 0,1 g, Map nhẹ hơn $T_{ref}$ khoảng 0,25-0,3 N·m, tức trợ lực thừa ngay trên đường khô. Trên 0,33 g, Map nặng hơn tới khoảng 1,5 N·m. Trong 0,1-0,3 g, sai lệch đường khô rất nhỏ, còn sai lệch do μ = 0,35 lên tới khoảng 0,15 N·m ở 0,3 g. CL A1 đúng ở hai đầu của dải, nói quá ở giữa dải.
-- **Đoạn 0-0,1 g của $T_{ref}$.** Ở 60 km/h và 0,05 g, $T_{ref}\approx1{,}36$ N·m, lớn hơn $T_r\approx1{,}33$ N·m (suy từ nghiệm của Map trên Hình 3.4), nên muốn bám thì phải có trợ lực âm. GE B3 đúng. Đây là phần nội suy PCHIP do luận văn thêm, và WEAVE quanh tâm (0,05 g) rơi đúng vào đó.
+- **Đoạn 0-0,1 g của $T_{ref}$.** Ở 60 km/h và 0,05 g, $T_{ref}\approx1{,}36$ N·m, lớn hơn $T_r\approx1{,}33$ N·m (suy từ nghiệm của Map trên Hình 3.4), nên muốn bám thì phải có trợ lực âm. GE B3 đúng. Đây là phần nội suy PCHIP do đề án thêm, và WEAVE quanh tâm (0,05 g) rơi đúng vào đó.
 - **Hình 3.6.** Không có $H_v$, $v_m$ không nối từ plant, và khâu giới hạn không nhận $v_m$. GE C4 đúng ở các ý này.
 - **Hình 4.2.** Chú giải vẽ $T_s$ màu xanh dương, nhưng khung PID vẽ màu cam và khung MapPID màu xanh lá. GE C5 đúng.
 - **Phép tính tay đã kiểm lại.** Các phép sau đều khớp: $K_{us}$ tăng từ 0,00176 lên 0,00365 (GE A6); đỉnh lực của Magic Formula ở 6,3° và vệt khí nén về 0 ở 7,8° khi μ = 0,8 (CL B9); bộ lọc cao bậc 1 ở 5 Hz giữ 19,6 % biên độ ở 1 Hz, 28,7 % ở 1,5 Hz và 37 % ở 2 Hz (GE B5, CL B13); độ lợi tần số cao khoảng 59 với PID và 52 với Map (CL A5).
@@ -71,7 +71,7 @@ Tất cả số dưới đây là trung bình 5 seed 99995-99999 trong `Result/C
 | GE A3 | Không xét buông tay; khâu I có thể gây tự đánh lái; đường nghiêng ngang | Đ1P: là giới hạn, không phải lỗi | T14 |
 | GE A4, CL B7, CL B22 | Trần $T_{a,max}$ nhân tạo, ở 20-25 km/h thấp hơn ở 100 km/h; chi phối 81 % và 95 % bình phương sai số | Đ | T8, P2, R5 |
 | GE A5 | Giải thích sai hiện tượng bậc thang của Map trong WEAVE | Đ | T4 |
-| GE A6, CL B24 | Khớp đồng thời hai kênh lệch thang ($a_y\approx0{,}79\,v\gamma$) làm chệch độ cứng; với kênh $\gamma$, tham số của luận văn khớp tốt hơn | Đ1P. Đúng: hai kênh lệch thang, và câu "tham số luận văn đoán cao $a_y$ 18 %" gần như chỉ là độ lệch thang đó (độ dốc của $\gamma$ là 0,99, còn $a_y/v\gamma$ là 0,77-0,82). Chưa được dữ liệu ủng hộ: "kênh $a_y$ kéo độ cứng xuống", vì lần khớp chỉ kênh $\gamma$ trước đây (`GolfB_channels.txt`, 27/11) còn cho độ cứng thấp hơn (51 000 và 50 000 N/rad). "Phi vật lý" là nói quá | T10, R6 |
+| GE A6, CL B24 | Khớp đồng thời hai kênh lệch thang ($a_y\approx0{,}79\,v\gamma$) làm chệch độ cứng; với kênh $\gamma$, tham số của đề án khớp tốt hơn | Đ1P. Đúng: hai kênh lệch thang, và câu "tham số đề án đoán cao $a_y$ 18 %" gần như chỉ là độ lệch thang đó (độ dốc của $\gamma$ là 0,99, còn $a_y/v\gamma$ là 0,77-0,82). Chưa được dữ liệu ủng hộ: "kênh $a_y$ kéo độ cứng xuống", vì lần khớp chỉ kênh $\gamma$ trước đây (`GolfB_channels.txt`, 27/11) còn cho độ cứng thấp hơn (51 000 và 50 000 N/rad). "Phi vật lý" là nói quá | T10, R6 |
 | GE A6 ý 4 | Cảm biến $a_y$ lệch khoảng 20 % thì $T_{ref}$ của PID và MapPID cũng lệch theo | Đ | T14 |
 | CL B2 | Hai cơ chế trợ lực thừa (tải nặng nhất, bù một phần) đặt cạnh nhau | Đ | T15 |
 | CL B4 | "eliminates steady-state error" quá rộng | Đ | T15 |
@@ -108,8 +108,8 @@ Tất cả số dưới đây là trung bình 5 seed 99995-99999 trong `Result/C
   - PIL: kết quả chỉ đúng với bàn thử và khoảng trễ đã đo.
   - Abstract vẫn là một đoạn, không thêm số mới ngoài số đã chốt (Q7).
 - **T2. Định vị lại MapPID** (1.4, 1.5, 1.8, 3.5.1-3.5.3, 3.6, 6.1):
-  - Trong luận văn này, bảng $T_{ref}$ không khớp với map đã cắt, nên nhánh PID cũng thêm trợ lực trên đường khô. Do đó cảm giác tĩnh của MapPID giống PID.
-  - Các lợi ích còn lại của việc giữ Map: map gánh phần trợ lực nền, nên độ lợi PID nhỏ hơn ($K_p$ 2,08 so với 2,90); map có thể làm phương án dự phòng khi nhánh PID hay cảm biến $a_y$ hỏng, nhưng luận văn chưa thiết kế phần này.
+  - Trong đề án này, bảng $T_{ref}$ không khớp với map đã cắt, nên nhánh PID cũng thêm trợ lực trên đường khô. Do đó cảm giác tĩnh của MapPID giống PID.
+  - Các lợi ích còn lại của việc giữ Map: map gánh phần trợ lực nền, nên độ lợi PID nhỏ hơn ($K_p$ 2,08 so với 2,90); map có thể làm phương án dự phòng khi nhánh PID hay cảm biến $a_y$ hỏng, nhưng đề án chưa thiết kế phần này.
   - Nêu cái giá phải trả: vùng chết mất tác dụng khi đi thẳng (độ lệch $T_s$ 0,13 so với 0,003 N·m); thời gian tính trên chip 14,5 so với 6,8 µs.
   - Bỏ hoặc sửa mọi câu "preserving the dry-road map/feel" cho đúng: map được giữ nguyên về phần mềm, cảm giác tĩnh thì không.
 - **T3. Tách nguồn sai số của Map** (4.2.5, 4.7, có thể thêm một bảng nhỏ). Đưa vào các số $T_f=0$ của mục 2.2 (đã là lần chạy chính thức, mục 4.2.5 và 4.5 đã dùng một phần), kèm tỷ số 3,46, 2,32 và 3,38, và nêu việc PID, MapPID kém đi ở SLIP khi $T_f=0$. Phần do μ thì báo bằng các cửa sổ bậc thang (−1,5, −6,4, −13,9 %) và vũng nước.
@@ -121,7 +121,7 @@ Tất cả số dưới đây là trung bình 5 seed 99995-99999 trong `Result/C
   - Giải thích vì sao trần ở 20-25 km/h thấp hơn ở 100 km/h: giới hạn góc nhỏ 10° của mô hình chặn $a_{y,max}$ ở tốc độ thấp. Đây là hệ quả của cách đặt trần, không phải đặc tính của động cơ thật.
   - Báo $E_{RMS}$ khi bỏ đoạn bão hòa, và tách các mức trong dải và ngoài dải của STEADY (P2).
 - **T9. Chỉ tiêu ồn** (4.2.2, 4.3, 4.7). Nói rõ $S$ gồm cả phần lái hợp lệ (19,6 % ở 1 Hz, 28,7 % ở 1,5 Hz). Báo thêm RMS gợn của $T_s$ (P3), là thứ người lái cảm nhận. Nếu không tìm được nguồn cho ngưỡng cảm nhận rung vô-lăng thì ghi rõ là chưa có ngưỡng tuyệt đối. Nêu nguồn ồn từ bước lượng tử của $T_{ref}$ đi qua P và I (CL B10).
-- **T10. Phần Golf** (5.1.2, 5.1.4, 5.1.5, 5.3). Nêu rằng khớp đồng thời hai kênh lệch thang 0,77-0,82 có thể làm chệch độ cứng; tham số của luận văn khớp kênh $\gamma$ tốt hơn; kết luận "tham số luận văn không mô tả xe này" phụ thuộc vào việc tin kênh nào. Tách riêng hoặc ghi chú nhóm mẫu $\gamma=0$ ở dải dưới 0,1 g (CL B26). Nếu chạy R6 thì báo cả hai kết quả.
+- **T10. Phần Golf** (5.1.2, 5.1.4, 5.1.5, 5.3). Nêu rằng khớp đồng thời hai kênh lệch thang 0,77-0,82 có thể làm chệch độ cứng; tham số của đề án khớp kênh $\gamma$ tốt hơn; kết luận "tham số đề án không mô tả xe này" phụ thuộc vào việc tin kênh nào. Tách riêng hoặc ghi chú nhóm mẫu $\gamma=0$ ở dải dưới 0,1 g (CL B26). Nếu chạy R6 thì báo cả hai kết quả.
 - **T11. Phần PIL** (5.2.1, 5.2.2, 5.2.4, 5.3):
   - Gọi cấu hình là "real-time processor-in-the-loop with asynchronous serial link" và nói khác PIL khóa bước (lockstep).
   - Thêm baud, cỡ gói, trình biên dịch, mức tối ưu và FPU (lấy từ `PIL/docs/` và cấu hình CubeIDE).
@@ -197,7 +197,7 @@ Theo quy tắc của repo: viết kế hoạch chạy (code, seed, chỉ tiêu) 
 
 ## 4. Câu hỏi cần người dùng chốt
 
-- **Q1. Phạm vi.** Chỉ làm nhóm 1, 2 và 4 (kịp hạn nộp 11/12), hay làm thêm một phần nhóm 3 (R1-R6, dời về hạn 14/12)? Đề xuất: R1 và R2 (rẻ, trả lời hai câu hỏi mà luận văn tự để ngỏ), còn lại để vào giới hạn.
+- **Q1. Phạm vi.** Chỉ làm nhóm 1, 2 và 4 (kịp hạn nộp 11/12), hay làm thêm một phần nhóm 3 (R1-R6, dời về hạn 14/12)? Đề xuất: R1 và R2 (rẻ, trả lời hai câu hỏi mà đề án tự để ngỏ), còn lại để vào giới hạn.
 - **Q2. Bản Việt.** Có đưa các sửa nội dung sang `viet/` cùng lúc không, và khung nào làm?
 - **Q3. Phụ lục B.** Công bố đường dẫn mã, ghi "cung cấp khi có yêu cầu", hay viết lại ở mức thuật toán?
 - **Q4. Thông tin cá nhân.** Ngành, mã ngành, ngày ký cam đoan, lý lịch.

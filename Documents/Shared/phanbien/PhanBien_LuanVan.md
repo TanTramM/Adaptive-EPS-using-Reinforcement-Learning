@@ -1,4 +1,4 @@
-# PHẢN BIỆN GIẢ ĐỊNH LUẬN VĂN (bản đọc lại từ đầu, 2026-11-20)
+# PHẢN BIỆN GIẢ ĐỊNH ĐỀ ÁN (bản đọc lại từ đầu, 2026-11-20)
 
 Đóng vai thầy phản biện, đọc toàn bộ `Documents/Thesis/luanvan.txt` hiện tại. Bản này có bảy chương, 100 trang, gồm bìa, lời cam đoan, tóm tắt tiếng Việt và tiếng Anh, danh mục ký hiệu và viết tắt, Chương 1 đến 7, danh mục công trình, tài liệu [1]-[32], phụ lục A-C và lý lịch.
 
@@ -7,14 +7,14 @@
 Ba thông tin được kiểm lại tại nguồn gốc trong lúc đọc:
 - Trang FHWA [9]: con số 77 % đúng.
 - Trang JKK [28]: không nêu mã tuyến, giấy phép hay năm công bố.
-- Sách Pacejka [18], trang 341: phương trình (7.7) đúng như luận văn dẫn.
+- Sách Pacejka [18], trang 341: phương trình (7.7) đúng như đề án dẫn.
 
 **Mức độ:**
 - **A**: sai sự kiện, sai kiến thức, hoặc lỗi kỹ thuật của bản dựng. Phải sửa trước khi nộp.
 - **B**: lập luận yếu, nói quá dữ liệu, hoặc câu hỏi phản biện gần như chắc chắn gặp. Nên sửa câu chữ, thêm phân tích hoặc chuẩn bị câu trả lời.
 - **C**: hình thức, trích dẫn, số liệu nhỏ.
 
-Vị trí ghi theo số mục của luận văn hiện tại.
+Vị trí ghi theo số mục của đề án hiện tại.
 
 ---
 
@@ -25,7 +25,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 | 1 | Phụ lục C dẫn hai bộ dữ liệu bằng số [29], [30], nhưng hai số này hiện là auto-data và ADAC | A | A1 |
 | 2 | Gọi là "sai số xác lập do ma sát khô" trong khi mô hình ma sát tanh không có ma sát ở trạng thái cân bằng | A | A2 |
 | 3 | Mục tiêu tính từ a_y đo: mặt đường có độ dốc ngang hoặc thân xe lắc làm cảm biến báo a_y ≠ 0 khi đi thẳng, nên PID và MapPID tạo mô-men kéo lệch tay lái | B | B1 |
-| 4 | Bảng mô-men ưa thích ở trạng thái xác lập bị dùng làm mục tiêu tức thời, và vùng dưới 0.1 g là phần nội suy do luận văn tự thêm | B | B2 |
+| 4 | Bảng mô-men ưa thích ở trạng thái xác lập bị dùng làm mục tiêu tức thời, và vùng dưới 0.1 g là phần nội suy do đề án tự thêm | B | B2 |
 | 5 | Map làm mốc không có logic bù ma sát, trong khi Chương 1 nói EPS thật có | B | B3 |
 | 6 | Người lái là nguồn góc cứng vô hạn, có thể phóng đại các quá độ mô-men (vọt 6 N·m, trợ lực ngược 24 %, đỉnh khi bám trở lại) | B | B4 |
 | 7 | Trợ lực ngược tới 24 % thời gian và đỉnh mô-men khi hệ số bám trở lại: chưa phân tích, liên quan an toàn | B | B5 |
@@ -48,7 +48,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
   - (b) Sửa script để quét cả phụ lục.
 - **Kiểm thêm:** các phụ lục khác hiện không có dẫn nào khác.
 
-### A2. "Sai số xác lập do ma sát khô" không khớp với mô hình ma sát của chính luận văn
+### A2. "Sai số xác lập do ma sát khô" không khớp với mô hình ma sát của chính đề án
 - **ĐÃ XỬ LÝ (2026-11-20), phương án A và B:** đổi "sai số xác lập/tĩnh" của e_rel thành "sai lệch giữ cua" (mục 1.7, 4.2, 4.5, 7.1, ký hiệu, Phụ lục C); sửa câu "kết quả về cấu trúc" ở 4.5; thêm cơ chế (ma sát tanh làm cột lái về cân bằng chậm, c·T_f/K = 1.4 s ở chỗ bản đồ phẳng), bảng STEADY theo thời gian (`tools/make_friction_decay.py`, hằng số thời gian 0.7-1.3 s) và phép giữ dài (`Model/shared/Sim/script/run_hold_check.m`, kết quả `Result/Compare/Friction/Hold/`): cửa sổ 30 km/h, 0.30 g của Map 25.4 % (seed 99990: 26.05 %) ở h = 1 s rồi 11.1, 5.91, 5.73 % ở h = 2, 3, 4 s; T_f = 0 cho 5.73 % ngay từ đầu. Thêm giới hạn về hệ số c ở 7.2. Chưa chạy lại 25 cửa sổ còn lại và không chọn lại Map; chưa thử theo c (phương án C).
 - **Vị trí:** mục 4.5 (sai số tĩnh 26.2 % của Map, còn 6.0 % khi T_f = 0); 5.3 (độ lệch đổi dấu ở SLIP); 7.1 nội dung thứ ba; tóm tắt tiếng Việt ("sai số xác lập lớn của Map chủ yếu do ... ma sát khô") và Abstract.
 - **Vấn đề kiến thức:** ma sát được mô hình bằng T_f·tanh(c·θ̇₂) (PT 2.1). Ở trạng thái cân bằng thật (θ̇₂ = 0), số hạng này bằng không. Mục 2.5 cũng tự viết rằng ở cân bằng các số hạng cản và ma sát triệt tiêu (PT 2.16). Vậy ma sát tanh **không thể** gây sai số ở trạng thái xác lập. Điểm cân bằng có ma sát và không có ma sát là một.
@@ -62,7 +62,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
   - Nếu còn thời gian: chạy Map với đoạn giữ dài hơn (ví dụ 10 s) ở cửa sổ xấu nhất (30 km/h, 0.30 g) để xác nhận sai lệch giảm dần về mức của phân tích tĩnh.
 
 ### A3. Họ tên và tên đề tài
-- **CẬP NHẬT 2026-11-20 (Lượt 16):** thầy chốt tên tiếng Việt là phương án 1 ("Điều khiển trợ lực lái điện cột lái theo mô-men lái mục tiêu khi hệ số bám mặt đường thay đổi") và bảo chỉnh tên tiếng Anh. Luận văn đã dùng tên mới ở bìa và trang nhiệm vụ; tên tiếng Anh là bản dịch sát tên Việt do mình đề xuất, chờ thầy duyệt. Gạch đầu dòng dưới đây về tên đề tài cũ không còn đúng; vấn đề họ tên vẫn còn.
+- **CẬP NHẬT 2026-11-20 (Lượt 16):** thầy chốt tên tiếng Việt là phương án 1 ("Điều khiển trợ lực lái điện cột lái theo mô-men lái mục tiêu khi hệ số bám mặt đường thay đổi") và bảo chỉnh tên tiếng Anh. Đề án đã dùng tên mới ở bìa và trang nhiệm vụ; tên tiếng Anh là bản dịch sát tên Việt do mình đề xuất, chờ thầy duyệt. Gạch đầu dòng dưới đây về tên đề tài cũ không còn đúng; vấn đề họ tên vẫn còn.
 - ĐÃ SỬA 08/12/2026: họ của học viên là Trầm (tiếng Anh Tram), không phải Trần. Bìa, lời cam đoan, danh mục công trình và lý lịch đã đổi theo; người dùng xác nhận.
 - Tên trên bìa ("Trợ lực lái điện cột lái với nhánh phản hồi mô-men ghép song song bản đồ trợ lực") khác tên đăng ký, vốn có "học tăng cường". Nếu đơn điều chỉnh tên (hạn 27/11) chưa được duyệt, hội đồng sẽ hỏi.
 
@@ -72,7 +72,7 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 
 ### B1. Mục tiêu tính từ a_y đo bị ảnh hưởng bởi độ dốc ngang mặt đường và lắc thân xe (điểm mới, nặng)
 - **Vấn đề:** cảm biến gia tốc của hệ ổn định điện tử đo lực quán tính riêng, gồm cả thành phần trọng lực khi mặt đường có độ dốc ngang hoặc khi thân xe lắc. Mặt đường có độ dốc ngang để thoát nước (thường vài phần trăm). Khi đó cảm biến báo a_y khoảng 0.02 g dù xe đi thẳng; ngoài ra cảm biến còn có độ lệch không.
-- **Hệ quả bằng số của luận văn:**
+- **Hệ quả bằng số của đề án:**
   - Theo Bảng 2.1 và (2.18), T_ref đi từ 0 lên 1.0–2.6 N·m khi a_y đi từ 0 lên 0.1 g, tức độ dốc khoảng 10–26 N·m/g.
   - Vậy 0.02 g sai lệch cho T_ref khoảng 0.2–0.5 N·m. Con số này lớn hơn vùng chết T_s0 = 0.3 N·m của Map, và cùng bậc với ngưỡng 10 % của mục tiêu.
   - Khâu tích phân của PID và MapPID sẽ ép T_s về giá trị này khi đi thẳng, tức người lái cảm thấy tay lái bị kéo lệch.
@@ -85,22 +85,22 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 
 ### B2. Bảng mô-men xác lập dùng làm mục tiêu động; vùng dưới 0.1 g là dữ liệu tự thêm
 - **Vấn đề:**
-  - Bảng 2.1 [13] là mô-men vô-lăng ưa thích khi quay vòng ổn định. Luận văn dùng T_ref(v, a_y(t)) làm mục tiêu tức thời ở mọi chuỗi, cả lái liên tục.
+  - Bảng 2.1 [13] là mô-men vô-lăng ưa thích khi quay vòng ổn định. Đề án dùng T_ref(v, a_y(t)) làm mục tiêu tức thời ở mọi chuỗi, cả lái liên tục.
   - a_y trễ sau góc lái (qua động học quay quanh trục đứng và lốp). Vì vậy mục tiêu này đòi mô-men vô-lăng trễ theo a_y, trong khi cảm giác lái tốt trên xe thật thường cho mô-men đi cùng hoặc đi trước góc lái.
-  - Dưới 0.1 g, mục tiêu là đoạn nội suy từ điểm không do luận văn thêm (mục 2.6). Đoạn "quanh tâm" của WEAVE (0.05 g) và mọi lúc đi gần thẳng đều được chấm theo dữ liệu tự đặt này.
+  - Dưới 0.1 g, mục tiêu là đoạn nội suy từ điểm không do đề án thêm (mục 2.6). Đoạn "quanh tâm" của WEAVE (0.05 g) và mọi lúc đi gần thẳng đều được chấm theo dữ liệu tự đặt này.
 - **Hệ quả:** Map lệch −76.6 % ngay trên đường khô trong cửa sổ chuyển làn (mục 5.4), và tỉ số 6.54 lần ở WEAVE phản ánh một phần cách định nghĩa mục tiêu.
 - **Sửa:**
-  - Viết rõ ở 2.6 và 5.4 rằng dùng mục tiêu xác lập cho chuyển động động và cho vùng dưới 0.1 g là lựa chọn của luận văn, chưa có nguồn.
-  - Mọi câu về WEAVE nên ghi "theo mục tiêu của luận văn", không khái quát sang cảm giác lái.
+  - Viết rõ ở 2.6 và 5.4 rằng dùng mục tiêu xác lập cho chuyển động động và cho vùng dưới 0.1 g là lựa chọn của đề án, chưa có nguồn.
+  - Mọi câu về WEAVE nên ghi "theo mục tiêu của đề án", không khái quát sang cảm giác lái.
 
 ### B3. Map làm mốc không có bù ma sát; câu "kết quả về cấu trúc" nói quá
-- **Hai sự thật trong chính luận văn:**
+- **Hai sự thật trong chính đề án:**
   - Mục 1.2.1 viết bộ điều khiển EPS thông thường có thêm logic phụ cho giảm chấn, quán tính và ma sát [7].
-  - Map của luận văn chỉ có bản đồ và khâu lead-lag.
+  - Map của đề án chỉ có bản đồ và khâu lead-lag.
 - **Hệ quả:** phần lớn lợi thế ở cửa sổ giữ cua của MapPID so với Map đến từ khâu tích phân làm thay việc bù ma sát (mục 4.5: 26.2 % còn 6.0 % khi T_f = 0; mục 5.3: độ lệch đổi dấu biến mất khi T_f = 0).
 - **Câu nói quá:** mục 4.5 viết "không tồn tại bộ tham số nào vừa ổn định vững vừa có sai số tĩnh dưới 10 %: đó là kết quả về cấu trúc, không do cách chọn". Thực ra kết quả có điều kiện theo:
   - miền tìm kiếm (Bảng 4.2);
-  - phép thử chấp nhận ρ ≤ 2 do luận văn đặt;
+  - phép thử chấp nhận ρ ≤ 2 do đề án đặt;
   - T_s0 cố định;
   - việc không có bù ma sát;
   - và A2.
@@ -115,8 +115,8 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 - **Sửa:** thêm một câu ở 7.2 nói rõ các chỉ tiêu quá độ và S có thể bị phóng đại so với khi có tay người, chiều và mức chưa biết.
 
 ### B5. Trợ lực ngược và đỉnh mô-men khi hệ số bám trở lại: chưa phân tích, liên quan an toàn
-- **Trợ lực ngược:** motor cản tay người lái 4–24 % thời gian ở PID và MapPID (mục 5.5, Hình 5.7). Luận văn ghi "nguyên nhân chưa được phân tích". Đây là câu gần như chắc chắn bị hỏi.
-- **Đỉnh khi bám trở lại:** MapPID lên 6.69 N·m so với mục tiêu 3.30 N·m (mục 5.3). Khâu tích phân đã rút trợ lực cho mặt trơn, nên khi bám trở lại tay lái đột ngột nặng gấp đôi. Với người lái thật đây có thể là bất ngờ nguy hiểm. Luận văn chỉ nêu "cách đọc", chưa kiểm.
+- **Trợ lực ngược:** motor cản tay người lái 4–24 % thời gian ở PID và MapPID (mục 5.5, Hình 5.7). Đề án ghi "nguyên nhân chưa được phân tích". Đây là câu gần như chắc chắn bị hỏi.
+- **Đỉnh khi bám trở lại:** MapPID lên 6.69 N·m so với mục tiêu 3.30 N·m (mục 5.3). Khâu tích phân đã rút trợ lực cho mặt trơn, nên khi bám trở lại tay lái đột ngột nặng gấp đôi. Với người lái thật đây có thể là bất ngờ nguy hiểm. Đề án chỉ nêu "cách đọc", chưa kiểm.
 - **Sửa:**
   - Dùng bản ghi sẵn có xem trợ lực ngược xảy ra ở pha nào (sau đảo chiều lái, khi T_ref trễ sau T_s?).
   - Viết vài câu có số liệu cho cả hai hiện tượng.
@@ -126,13 +126,13 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 - **Vấn đề:** gần giới hạn bám, vô-lăng tự nhẹ đi là tín hiệu báo lốp sắp trượt (mục 1.2.2 dẫn [10]). MapPID đưa T_s về T_ref(a_y). Khi a_y bão hòa ở μg mà người lái vẫn đánh thêm, mục tiêu đứng yên và nhánh PID rút trợ lực để giữ mô-men, nên tín hiệu nhẹ đi biến mất.
 - **Mâu thuẫn trong Chương 1:** chương này chỉ nêu mặt hại của vô-lăng nhẹ (người lái bẻ quá tay), không nêu mặt lợi (cảnh báo).
 - **Sửa:**
-  - Thêm một đoạn quan điểm thiết kế ở 1.2 hoặc 3.4: luận văn giữ quan hệ mô-men theo gia tốc ngang thực.
+  - Thêm một đoạn quan điểm thiết kế ở 1.2 hoặc 3.4: đề án giữ quan hệ mô-men theo gia tốc ngang thực.
   - Nêu cách [10] giới hạn mức bù ở 25 % để không làm mất cảm giác.
   - Ghi giới hạn ở 7.2.
 
 ### B7. Hai câu nói quá về cảm giác lái và số tham số phải chỉnh
 - **Vị trí:** tóm tắt, 1.4, 1.6.1, 1.8.
-- **Câu thứ nhất, "giữ nguyên cảm giác lái do bản đồ và khâu bù tạo ra" (1.4).** Mâu thuẫn với chính luận văn:
+- **Câu thứ nhất, "giữ nguyên cảm giác lái do bản đồ và khâu bù tạo ra" (1.4).** Mâu thuẫn với chính đề án:
   - Mục 3.4.3: bản đồ không trung hòa với động học của nhánh PID.
   - Mục 5.2: khi đi thẳng, T_s của MapPID dao động với độ lệch chuẩn 0.13 N·m, so với 0.003 N·m của Map.
   - Độ ồn S tăng 2–3 lần (Bảng 5.2).
@@ -159,8 +159,8 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 - **Gợi ý câu trả lời:** giới hạn chung cho cả ba bộ nên không đổi thứ hạng; độ lớn thì có đổi.
 
 ### B10. Độ bền ±20 % so với mức khác biệt giữa các xe thật mà Chương 6 cho thấy
-- **CẬP NHẬT 2026-11-25 (áp dụng cho bản lẻ `Verification/chuong6_xacthuc.*`, chưa gộp vào luận văn):** phần T_r đã bỏ khỏi Chương 6, nên bản mới không còn con số "ba lần". Mục 6.1.5 và 7.2 nay ghi: mức ±20 % của e_c, t_0 ở mục 5.6 chỉ đo độ nhạy quanh số đã chọn, không bao trùm khác biệt cánh tay đòn giữa các xe. Biến thể "xe có T_r gấp ba" vẫn là việc có thể làm nếu muốn trả lời câu hỏi này bằng số.
-- **Số liệu Chương 6:** hệ số không đủ lái của Golf là 2.06 độ/g, so với 0.99 của xe luận văn. Cánh tay đòn mô-men phản hồi của IONIQ 5 gấp khoảng ba lần số của Chương 2.
+- **CẬP NHẬT 2026-11-25 (áp dụng cho bản lẻ `Verification/chuong6_xacthuc.*`, chưa gộp vào đề án):** phần T_r đã bỏ khỏi Chương 6, nên bản mới không còn con số "ba lần". Mục 6.1.5 và 7.2 nay ghi: mức ±20 % của e_c, t_0 ở mục 5.6 chỉ đo độ nhạy quanh số đã chọn, không bao trùm khác biệt cánh tay đòn giữa các xe. Biến thể "xe có T_r gấp ba" vẫn là việc có thể làm nếu muốn trả lời câu hỏi này bằng số.
+- **Số liệu Chương 6:** hệ số không đủ lái của Golf là 2.06 độ/g, so với 0.99 của xe đề án. Cánh tay đòn mô-men phản hồi của IONIQ 5 gấp khoảng ba lần số của Chương 2.
 - **Vấn đề:** mục 5.6 chỉ đổi ±20 %. Sai lệch ở cửa sổ giữ cua của Map tỉ lệ với ΔT_r (PT 3.8), và T_a,max cũng tính từ T_r, nên độ lớn các kết quả Chương 5 chắc chắn đổi khi đổi xe.
 - **Câu phản biện sẽ hỏi:** "các con số 4.24, 3.51, 6.54 lần có ý nghĩa gì với xe thật?"
 - **Sửa:**
@@ -169,18 +169,18 @@ Vị trí ghi theo số mục của luận văn hiện tại.
 
 ### B11. Sàng lọc tuyến tính: ma sát tanh được tuyến tính hóa thế nào?
 - **Vị trí:** mục 4.3 (68 đối tượng tuyến tính hóa, dự trữ pha 30°, dự trữ độ lợi 2).
-- **Vấn đề:** độ dốc của T_f·tanh(c·θ̇₂) là 200 N·m·s/rad tại vận tốc không, và gần không khi đang quay. Dự trữ ổn định phụ thuộc mạnh vào điểm tuyến tính hóa này, nhưng luận văn không nói đã chọn điểm nào.
+- **Vấn đề:** độ dốc của T_f·tanh(c·θ̇₂) là 200 N·m·s/rad tại vận tốc không, và gần không khi đang quay. Dự trữ ổn định phụ thuộc mạnh vào điểm tuyến tính hóa này, nhưng đề án không nói đã chọn điểm nào.
 - **Sửa:** ghi một câu về cách xử lý ma sát khi tuyến tính hóa.
 
 ### B12. Tính mới và phạm vi tổng quan
 - **Vấn đề:** MapPID là cấu trúc hai bậc tự do kinh điển: bản đồ làm phần truyền thẳng, PID làm phản hồi bám mục tiêu. Phản hồi bám mô-men mục tiêu bằng PI đã có từ Kim và Song (2002), như chính [7] dẫn. Bảng 1.1 chỉ có chín công trình.
-- **Phần thiếu:** nhóm ước lượng giới hạn bám từ mô-men lái hoặc mô-men tự lựa. Đây là hướng trực tiếp dùng chính hiện tượng mà luận văn khai thác. Ví dụ công trình của nhóm Gerdes về ước lượng góc trượt và giới hạn bám từ mô-men lái (Hsu và cộng sự, IEEE TCST, khoảng 2010); **cần kiểm tại nguồn trước khi trích**.
+- **Phần thiếu:** nhóm ước lượng giới hạn bám từ mô-men lái hoặc mô-men tự lựa. Đây là hướng trực tiếp dùng chính hiện tượng mà đề án khai thác. Ví dụ công trình của nhóm Gerdes về ước lượng góc trượt và giới hạn bám từ mô-men lái (Hsu và cộng sự, IEEE TCST, khoảng 2010); **cần kiểm tại nguồn trước khi trích**.
 - **Sửa:**
   - Câu khoảng trống ở 1.4 đã viết thận trọng ("trong các tài liệu đã khảo sát"); giữ cách viết đó.
-  - Thêm một đoạn về nhóm ước lượng bám, và nói vì sao luận văn không đi hướng đó: không cần ước lượng μ.
+  - Thêm một đoạn về nhóm ước lượng bám, và nói vì sao đề án không đi hướng đó: không cần ước lượng μ.
 
 ### B13. Thước đo diễn giải dùng không nhất quán
-- **Vấn đề:** luận văn dùng ngưỡng phân biệt 10.2–18 % [26] để đọc độ lệch của Map (mục 5.2, 5.3), nhưng không áp cùng thước cho PID và MapPID.
+- **Vấn đề:** đề án dùng ngưỡng phân biệt 10.2–18 % [26] để đọc độ lệch của Map (mục 5.2, 5.3), nhưng không áp cùng thước cho PID và MapPID.
 - **Hệ quả:** theo chính thước đó, chênh lệch E_RMS giữa MapPID và PID là 4.6 % ở SLIP và 10.9 % ở WEAVE, đều dưới hoặc sát ngưỡng dưới. Vậy hai bộ có thể không phân biệt được với người lái. Điều này hợp với kết luận "không bám tốt hơn một cách nhất quán".
 - **Sửa:** viết thẳng một câu như vậy ở 5.5.
 
@@ -196,20 +196,20 @@ Phần lớn đã được viết thật trong chương. Cần chuẩn bị tr�
 2. **Ý chính phải giữ đúng mức.**
    - IONIQ 5 không kiểm lốp, vì mô hình động học cũng cho kết quả ngang bằng.
    - Golf có khớp độ cứng lốp.
-   - Với T_r, trên một mặt đường công thức luận văn tương đương một đường thẳng hai tham số.
+   - Với T_r, trên một mặt đường công thức đề án tương đương một đường thẳng hai tham số.
    - Chương đã viết các điểm này; tóm tắt và Chương 7 không được nói mạnh hơn.
 3. **I_z của IONIQ 5 nhỏ bất thường** (điểm mới). Tác giả cho I_z = 2193 kg·m², trong khi m·l_f·l_r = 5063 kg·m². Chỉ số động I_z/(m·l_f·l_r) = 0.43, trong khi xe du lịch thường gần 1. Phép độ nhạy cho thấy a_y không nhạy với I_z (mục 6.3). Nhưng lực ngang cầu trước ở (6.5) dùng I_z·γ̇ và chưa được thử độ nhạy theo I_z.
 4. **Các điểm chưa kiểm độc lập:**
    - Đòn bẩy cảm biến 2.395 m (lấy từ tác giả, nhưng đã so với nhiều giá trị khác).
    - Tỉ số 0.175 m.
-   - Cách tác giả suy ra góc lái hiệu dụng `delta_stm`: luận văn đã ghi là không có thông tin.
+   - Cách tác giả suy ra góc lái hiệu dụng `delta_stm`: đề án đã ghi là không có thông tin.
 5. **Khoảng tin cậy** tính từ 12 đoạn (a_y) và 5 đoạn (T_r) có thể hẹp hơn thực tế. Ghi số đoạn cạnh mỗi khoảng.
-6. **Cảm biến gia tốc ở cả hai bộ đo cả trọng lực do lắc thân**, và luận văn không hiệu chỉnh. Ở IONIQ 5 tới 1.2 g, thành phần này có thể cùng bậc với sai số 0.095 g. Cùng cơ chế với B1.
+6. **Cảm biến gia tốc ở cả hai bộ đo cả trọng lực do lắc thân**, và đề án không hiệu chỉnh. Ở IONIQ 5 tới 1.2 g, thành phần này có thể cùng bậc với sai số 0.095 g. Cùng cơ chế với B1.
 7. **IONIQ 5 có thể dùng EPS kiểu thanh răng chứ không phải kiểu cột lái** (cần kiểm). Không ảnh hưởng phần lốp và thân xe, nhưng nên một câu nói rõ lực thanh giằng không phụ thuộc kiểu EPS.
 
 ### B16. Hai mô hình lốp không nhất quán
 - **Vấn đề:** lực ngang theo Magic Formula đạt đỉnh ở 6.3° (μ = 0.8). Vệt khí nén theo công thức rút từ mô hình brush (mô hình lốp dạng chổi) về không ở 7.8° (mục 2.3.3). Trong mô hình brush, hai điểm này trùng nhau.
-- **Sửa:** luận văn đã nêu hai con số; nên gọi thẳng đây là ghép hai mô hình, và nói hệ quả của việc ghép.
+- **Sửa:** đề án đã nêu hai con số; nên gọi thẳng đây là ghép hai mô hình, và nói hệ quả của việc ghép.
 
 ---
 
@@ -219,7 +219,7 @@ Phần lớn đã được viết thật trong chương. Cần chuẩn bị tr�
 2. **FHWA (1.2.2):** con số đúng. Trang ghi "over 77 percent ... during rain or mist conditions", nên dịch sát là "khi mưa hoặc mưa phùn".
 3. **Tốc độ của IONIQ 5 (6.2):** chữ viết "tốc độ đến 50 km/h", nhưng Bảng 6.1 ghi 4–16 m/s (tới khoảng 58 km/h). Sửa cho khớp, ví dụ "tác giả mô tả tới 50 km/h, số đo có đoạn tới 16 m/s".
 4. **Sutton và Barto [32]:** đang dẫn bản nháp 2015. Bản in chính thức là ấn bản thứ hai, MIT Press, 2018.
-5. **Danh mục ký hiệu thiếu** t_0, e_c, e_eff, t_p, α_sl, σ (chiều dài thả lỏng). Đây là các ký hiệu dùng nhiều ở Chương 2 và Chương 6; script dựng luận văn đã bỏ chúng để rút gọn.
+5. **Danh mục ký hiệu thiếu** t_0, e_c, e_eff, t_p, α_sl, σ (chiều dài thả lỏng). Đây là các ký hiệu dùng nhiều ở Chương 2 và Chương 6; script dựng đề án đã bỏ chúng để rút gọn.
 6. **Danh mục công trình** ghi một bản thảo "chưa công bố". Kiểm quy định của trường xem có được liệt kê không.
 7. **Các ô còn để trống:** chuyên ngành, mã số, bản nhiệm vụ, lý lịch.
 8. **Đơn vị độ dốc (6.5):** "độ dốc 0.577 m" thực chất có đơn vị m trên một đơn vị tan α. Có thể viết "0.577 m (theo |tan α_f|)".
@@ -235,7 +235,7 @@ Phần lớn đã được viết thật trong chương. Cần chuẩn bị tr�
 3. **"Map không có bù ma sát thì so có công bằng không?"**
    Map là mốc dưới. Lợi ích chắc chắn của MapPID là khử sai lệch do hệ số bám (B3).
 4. **"Tại sao dùng bảng xác lập làm mục tiêu khi lái liên tục?"**
-   Lựa chọn của luận văn, chưa có nguồn, nên kết luận về WEAVE chỉ theo mục tiêu đó (B2).
+   Lựa chọn của đề án, chưa có nguồn, nên kết luận về WEAVE chỉ theo mục tiêu đó (B2).
 5. **"Trợ lực ngược 24 % thời gian có nguy hiểm không? Đỉnh 6.7 N·m khi bám trở lại?"** Cần có số liệu phân tích trước buổi bảo vệ (B5).
 6. **"MapPID có che mất cảnh báo mất bám không?"** Nêu quan điểm thiết kế (B6).
 7. **"Mỗi xe chỉ bốn tham số, vậy bảng mục tiêu lấy ở đâu?"** Trả lời theo mục 3.4.3 (B7).
@@ -264,14 +264,14 @@ Phần lớn đã được viết thật trong chương. Cần chuẩn bị tr�
 
 ## Phụ lục: câu hỏi phản biện và cách trả lời (bản 10/2026, gộp 2026-11-29)
 
-Chép nguyên văn từ `Documents/Shared/PhanBien.txt`; tên ca và số liệu là của thời điểm viết, kiểm lại với luận văn hiện tại trước khi dùng.
+Chép nguyên văn từ `Documents/Shared/PhanBien.txt`; tên ca và số liệu là của thời điểm viết, kiểm lại với đề án hiện tại trước khi dùng.
 
 ```text
 ==============================================================================================================================================================================================
 CÂU HỎI PHẢN BIỆN VÀ CÁCH TRẢ LỜI
 ==============================================================================================================================================================================================
 GHI CHÚ 2026-10-10: tên ca trong file này (TK, TC1-TC6) là tên CŨ; từ 2026-10-10 dùng CALIB, DRY, SLIP, WEAVE (bảng đổi tên ở Tracking/CLAUDE.md, mục 5 phần Làm một bộ điều khiển). Số liệu giữ nguyên như lúc viết.
-File dùng chung cho toàn luận văn, chia section theo chương. Mỗi mục gồm: câu hỏi hội đồng có thể đặt, câu trả lời ngắn (nói miệng được trong 30 giây), cơ sở và số liệu kèm theo để trả lời khi
+File dùng chung cho toàn đề án, chia section theo chương. Mỗi mục gồm: câu hỏi hội đồng có thể đặt, câu trả lời ngắn (nói miệng được trong 30 giây), cơ sở và số liệu kèm theo để trả lời khi
 bị hỏi sâu, và điểm yếu thật cần thừa nhận. Nguyên tắc: không chối điểm yếu đã biết, nêu rõ nó ảnh hưởng tới kết luận nào và đã kiểm tra độ nhạy ra sao. Cập nhật dần sau mỗi lần phản biện với
 người hướng dẫn hoặc khi phát hiện thêm điểm yếu.
 
@@ -284,7 +284,7 @@ M. Bản đồ trợ lực truyền thống (Map)   - chương map.txt
 T. Ca thử và chỉ tiêu đánh giá         - chương TestCases.txt
 C. Bộ điều khiển PI, PID, SMC           - đang làm (C1 PID cũ đã xóa; C2-C5 PI/PID mới; SMC chưa)
 L. Học tăng cường (RL)                 - đang làm (chương rl.txt chưa viết)
-G. Câu hỏi chung toàn luận văn         - phạm vi, đóng góp, tính mới
+G. Câu hỏi chung toàn đề án         - phạm vi, đóng góp, tính mới
 
 ==============================================================================================================================================================================================
 P. MÔ HÌNH ĐỐI TƯỢNG (PLANT)
@@ -334,7 +334,7 @@ và xác lập 2.70 N.m, tức bản đồ đã giảm đỉnh đi một nửa; 
 đỉnh.
 
 Điểm yếu thật: không thể có bản đồ tĩnh nào bám tuyệt đối trong lúc đang đánh lái, vì bản đồ chỉ biết giá trị $T_s$ hiện tại, không biết ma sát hay gia tốc; xe thật bù bằng các khâu bù ma
-sát, bù quán tính và giảm chấn, các khâu mà [1], [4], [5] không mô tả nên không được đưa vào (map.txt mục 2.8). Vì vậy chỉ tiêu chính của luận văn lấy ở các cửa sổ xác lập chứ không phải
+sát, bù quán tính và giảm chấn, các khâu mà [1], [4], [5] không mô tả nên không được đưa vào (map.txt mục 2.8). Vì vậy chỉ tiêu chính của đề án lấy ở các cửa sổ xác lập chứ không phải
 RMS toàn ca, và sai số quá độ này chung cho mọi bộ điều khiển. Không được nói bản đồ bám tuyệt đối; chỉ được nói bám đúng ở trạng thái xác lập trong vùng lái thường ngày (từ 30 km/h, tới
 0.3 g).
 
@@ -438,7 +438,7 @@ chưa biết agent có tận dụng được dấu vết 1-8% của $a_y$ hay kh
 dải; phép đo bác bỏ cả hai, nên các lập luận cũ về cửa sổ nhìn lại của agent dựa trên hai điều đó cần được xét lại theo số liệu này.
 L2. PID chỉnh cùng tiêu chí với Map đã gần xóa hết trợ lực thừa, vậy RL còn mang lại gì?
 Câu hỏi có thể đặt: "Kết quả của chính em cho thấy PID thắng Map ở mọi chỉ tiêu bám và trợ lực thừa gần 0 ở mọi ca. Vậy tại sao cần RL?"
-Trả lời ngắn: Đây là câu hỏi quan trọng nhất của luận văn và hiện CHƯA có câu trả lời được kiểm chứng. Về bám, PID gần như không chừa chỗ cho RL (RMS e_T 0.001-0.04 N.m ở TC2-TC6). Chỗ còn
+Trả lời ngắn: Đây là câu hỏi quan trọng nhất của đề án và hiện CHƯA có câu trả lời được kiểm chứng. Về bám, PID gần như không chừa chỗ cho RL (RMS e_T 0.001-0.04 N.m ở TC2-TC6). Chỗ còn
 lại là độ êm của mô-men trợ lực: Map êm hơn PID 1.7-25 lần (TV(T_a)), PID có gợn và gai chạm giới hạn khi mu nhảy bậc. RL chỉ có đóng góp nếu đạt mức bám gần PID với độ êm gần Map, hoặc bền
 hơn PID khi có nhiễu cảm biến và sai lệch tham số. Nếu không, kết luận trung thực là RL không hơn PID trong bài toán này.
 Cơ sở: Result/Compare/Map_vs_PID/, cùng 6 ca, cùng chu kỳ 1 ms, chưa có nhiễu. RMS e_T Map so với PID: TC2 0.836 và 0.022; TC3 0.396 và 0.008; TC4 0.868 và 0.044; TC5 1.707 và 0.030. Trợ lực
@@ -448,7 +448,7 @@ tin sớm hơn PID; chưa đo ảnh hưởng của nhiễu, nơi PID với độ
 
 
 ==============================================================================================================================================================================================
-G. CÂU HỎI CHUNG TOÀN LUẬN VĂN
+G. CÂU HỎI CHUNG TOÀN ĐỀ ÁN
 ==============================================================================================================================================================================================
 (chưa có câu hỏi)
 ==============================================================================================================================================================================================

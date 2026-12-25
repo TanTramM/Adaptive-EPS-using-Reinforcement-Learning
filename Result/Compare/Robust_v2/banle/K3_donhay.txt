@@ -4,7 +4,7 @@ Các mục 4.4 đến 4.7 dùng một bộ thông số xe (Bảng 3.2). Mục n�
 
 4.8.1. Biến thể chở đầy tải
 
-Mỗi biến thể là một nguyên nhân xảy ra khi dùng xe. Mọi đại lượng mà nguyên nhân đó chạm tới đổi cùng lúc theo công thức vật lý; không đổi từng đại lượng riêng lẻ. Biến thể được chạy là xe chở năm người. Mỗi người tính 75 kg, đặt tại điểm chuẩn của ghế [MỚI: EU 1230/2012]. Hai người ngồi hàng trước, đặt cách cầu trước $x_1=1.10$ m, tức ngay tại trọng tâm của xe danh định. Ba người ngồi hàng sau, đặt cách cầu trước $x_2=2.00$ m. Hai vị trí này là giả định của luận văn, vì [16] không cho kích thước khoang xe. Hành lý không được tính.
+Mỗi biến thể là một nguyên nhân xảy ra khi dùng xe. Mọi đại lượng mà nguyên nhân đó chạm tới đổi cùng lúc theo công thức vật lý; không đổi từng đại lượng riêng lẻ. Biến thể được chạy là xe chở năm người. Mỗi người tính 75 kg, đặt tại điểm chuẩn của ghế [MỚI: EU 1230/2012]. Hai người ngồi hàng trước, đặt cách cầu trước $x_1=1.10$ m, tức ngay tại trọng tâm của xe danh định. Ba người ngồi hàng sau, đặt cách cầu trước $x_2=2.00$ m. Hai vị trí này là giả định của đề án, vì [16] không cho kích thước khoang xe. Hành lý không được tính.
 
 Chiều dài cơ sở $L=l_f+l_r$ không đổi. Khối lượng thêm $\Delta m_k$ đặt tại $x_k$ được xem là chất điểm trên trục dọc. Khối lượng, vị trí trọng tâm và mô-men quán tính mới là
 
@@ -14,7 +14,7 @@ Chiều dài cơ sở $L=l_f+l_r$ không đổi. Khối lượng thêm $\Delta m
 (4.14)  I_z' = I_z + m*(l_f' - l_f)^2 + sum_k dm_k*(x_k - l_f')^2
 [ I_z'=I_z+m\,(l_f'-l_f)^2+\sum_k\Delta m_k\,(x_k-l_f')^2 ]
 
-Tải đứng của mỗi cầu tăng theo (4.13), nên độ cứng góc trượt của lốp cũng tăng. Luận văn dùng quan hệ giữa độ cứng góc trượt và tải đứng của Magic Formula, phương trình (4.E25) của [17] khi góc camber bằng không:
+Tải đứng của mỗi cầu tăng theo (4.13), nên độ cứng góc trượt của lốp cũng tăng. Đề án dùng quan hệ giữa độ cứng góc trượt và tải đứng của Magic Formula, phương trình (4.E25) của [17] khi góc camber bằng không:
 
 (4.15)  K(F_z) = sin( p_Ky4 * atan( F_z/(p_Ky2*F_z0) ) )
 [ K(F_z)=\sin\!\left(p_{Ky4}\arctan\frac{F_z}{p_{Ky2}F_{z0}}\right) ]
@@ -33,7 +33,7 @@ $I_z$ (kg·m²) | 2873 | 3034 | (4.14)
 $C_{\alpha f}$ (N/rad) | 160000 | 172181 | (4.15), (4.16)
 $C_{\alpha r}$ (N/rad) | 160000 | 196863 | (4.15), (4.16)
 
-Hai nguyên nhân khác đã được xét nhưng không chạy. Áp suất lốp có mốc thiếu 25 % so với mức khuyến nghị, là ngưỡng bật đèn cảnh báo theo [MỚI: FMVSS 138]. Tuy vậy luận văn không tìm được hệ số đo của quan hệ giữa áp suất và độ cứng góc trượt. Ma sát của cột lái theo nhiệt độ và thời gian sử dụng cũng không có số đo công bố. Hai nguyên nhân này được ghi ở phần hạn chế (mục 6.2).
+Hai nguyên nhân khác đã được xét nhưng không chạy. Áp suất lốp có mốc thiếu 25 % so với mức khuyến nghị, là ngưỡng bật đèn cảnh báo theo [MỚI: FMVSS 138]. Tuy vậy đề án không tìm được hệ số đo của quan hệ giữa áp suất và độ cứng góc trượt. Ma sát của cột lái theo nhiệt độ và thời gian sử dụng cũng không có số đo công bố. Hai nguyên nhân này được ghi ở phần hạn chế (mục 6.2).
 
 4.8.2. Kết quả
 

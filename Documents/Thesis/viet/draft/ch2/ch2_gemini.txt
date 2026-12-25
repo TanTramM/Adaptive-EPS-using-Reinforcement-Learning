@@ -8,7 +8,7 @@ Xét theo quan điểm động lực học, Lee và cộng sự [2, mục II.A] 
 
 2.2. Động lực học cột lái
 
-Xuất phát từ mô hình bốn phần tử, Lee và cộng sự [2] thiết lập phương trình định luật Newton cho từng khối (PT (1) đến (4) của [2]). Vì chuyển động của động cơ và thanh răng liên hệ tỉ lệ với góc quay cột lái qua các tỉ số truyền cơ khí (PT (5) của [2]), ba khối cột lái, động cơ và thanh răng có thể quy đổi gộp thành một khối tương đương đặt trên trục lái dưới (PT (6) và (7) của [2]), liên kết với vô-lăng qua thanh xoắn như minh họa ở Hình 2.1. Chuyển sang hệ ký hiệu của luận văn, phương trình động lực học của trục lái dưới và biểu thức mô-men thanh xoắn đo được có dạng [2, PT (6) và (8)]:
+Xuất phát từ mô hình bốn phần tử, Lee và cộng sự [2] thiết lập phương trình định luật Newton cho từng khối (PT (1) đến (4) của [2]). Vì chuyển động của động cơ và thanh răng liên hệ tỉ lệ với góc quay cột lái qua các tỉ số truyền cơ khí (PT (5) của [2]), ba khối cột lái, động cơ và thanh răng có thể quy đổi gộp thành một khối tương đương đặt trên trục lái dưới (PT (6) và (7) của [2]), liên kết với vô-lăng qua thanh xoắn như minh họa ở Hình 2.1. Chuyển sang hệ ký hiệu của đề án, phương trình động lực học của trục lái dưới và biểu thức mô-men thanh xoắn đo được có dạng [2, PT (6) và (8)]:
 
 (2.1)  J_col*theta2_ddot + C_col*theta2_dot + K*(theta2 - theta1) = T_a - T_r
 [ J_{col}\ddot\theta_2+C_{col}\dot\theta_2+K\paren{\theta_2-\theta_1}=T_a-T_r ]
@@ -72,7 +72,7 @@ trong đó $\alpha$ là góc trượt, $\mu$ là hệ số bám, $C_\alpha$ là 
 
 2.3.3. Vệt khí nén và cánh tay đòn hiệu dụng
 
-Cánh tay đòn mà lực ngang bánh trước tác dụng lên trục quay đứng của bánh gồm hai thành phần: thành phần cơ khí $e_c$ sinh ra do góc đặt trụ đứng (góc caster, được coi là hằng số) và vệt khí nén (pneumatic trail) $t_p$. Vệt khí nén là khoảng cách từ tâm vùng tiếp xúc tới điểm đặt hợp lực ngang và co ngắn dần khi lốp bắt đầu trượt. Li và cộng sự [1, PT (3) và (4)] biểu diễn mô-men tự lựa bằng tích lực ngang với tổng hai thành phần cánh tay đòn, trong đó vệt khí nén giảm theo $\tan\alpha$. Viết theo ký hiệu của luận văn ($e_c$ ứng với $e_m$, vệt khí nén ban đầu $t_0$ tại góc trượt bằng $0$ ứng với $e_{p0}$, độ cứng góc trượt $C_\alpha$ ứng với $k_\alpha$ và tải $F_z$ ứng với $W$ trong [1]):
+Cánh tay đòn mà lực ngang bánh trước tác dụng lên trục quay đứng của bánh gồm hai thành phần: thành phần cơ khí $e_c$ sinh ra do góc đặt trụ đứng (góc caster, được coi là hằng số) và vệt khí nén (pneumatic trail) $t_p$. Vệt khí nén là khoảng cách từ tâm vùng tiếp xúc tới điểm đặt hợp lực ngang và co ngắn dần khi lốp bắt đầu trượt. Li và cộng sự [1, PT (3) và (4)] biểu diễn mô-men tự lựa bằng tích lực ngang với tổng hai thành phần cánh tay đòn, trong đó vệt khí nén giảm theo $\tan\alpha$. Viết theo ký hiệu của đề án ($e_c$ ứng với $e_m$, vệt khí nén ban đầu $t_0$ tại góc trượt bằng $0$ ứng với $e_{p0}$, độ cứng góc trượt $C_\alpha$ ứng với $k_\alpha$ và tải $F_z$ ứng với $W$ trong [1]):
 
 (2.11)  T_z = F_y*(e_c + t_p)
 [ T_z=F_y\paren{e_c+t_p} ]
@@ -150,7 +150,7 @@ trong đó $K_p$ là độ lợi tỉ lệ (ký hiệu $K$ trong [24]), $T_i$ l�
 
 2.7.2. Các cải tiến khi triển khai thực tế
 
-Trong kỹ thuật thực tế, luật điều khiển lý tưởng (2.19) ít khi được triển khai nguyên bản vì các phiên bản hiệu chỉnh mang lại chất lượng đáp ứng vượt trội hơn [24, tr. 70]. Luận văn áp dụng ba cải tiến tiêu chuẩn sau.
+Trong kỹ thuật thực tế, luật điều khiển lý tưởng (2.19) ít khi được triển khai nguyên bản vì các phiên bản hiệu chỉnh mang lại chất lượng đáp ứng vượt trội hơn [24, tr. 70]. Đề án áp dụng ba cải tiến tiêu chuẩn sau.
 
 <b>Trọng số giá trị đặt:</b> trong dạng chuẩn (2.19), đạo hàm sai lệch gồm hai phần $\dot{e}=\dot{y}_{sp}-\dot{y}$. Trong thực tế, giá trị đặt $y_{sp}$ thường thay đổi theo bậc hoặc theo từng nấc gián đoạn; khi đó đạo hàm $\dot{y}_{sp}$ trở nên rất lớn và tạo ra một xung giật mạnh ở tín hiệu điều khiển, gọi là xung vi phân (derivative kick) [24, tr. 74]. Để khắc phục, khâu tỉ lệ và khâu vi phân được áp dụng lên sai lệch có trọng số [24, PT (3.19) đến (3.21), tr. 73]:
 
@@ -175,4 +175,4 @@ trong đó $T_t$ là hằng số thời gian bám. Khi cơ cấu chấp hành ch
 
 2.8. Kết luận chương
 
-Chương 2 đã tổng hợp đầy đủ cơ sở lý thuyết làm nền tảng cho luận văn. Về phía đối tượng, các phương trình động lực học cột lái gộp và động cơ trợ lực bậc nhất liên kết với mô hình lốp Magic Formula, vệt khí nén phụ thuộc hệ số bám và mô hình động lực học ngang một vết tạo nên chuỗi truyền lực khép kín từ góc vô-lăng tới mô-men phản lực mặt đường. Về phía điều khiển, bảng mô-men vô-lăng ưa thích cung cấp tham chiếu cảm giác lái, trong khi lý thuyết bản đồ trợ lực kèm khâu bù sớm – trễ pha và bộ điều khiển PID có cải tiến thực tế đặt nền móng cho việc thiết kế các cấu trúc điều khiển. Trên cơ sở đó, Chương 3 sẽ liên kết các thành phần thành mô hình hệ thống hoàn chỉnh, xác định bộ thông số mô phỏng và xây dựng ba bộ điều khiển Map, PID cùng cấu trúc MapPID đề xuất.
+Chương 2 đã tổng hợp đầy đủ cơ sở lý thuyết làm nền tảng cho đề án. Về phía đối tượng, các phương trình động lực học cột lái gộp và động cơ trợ lực bậc nhất liên kết với mô hình lốp Magic Formula, vệt khí nén phụ thuộc hệ số bám và mô hình động lực học ngang một vết tạo nên chuỗi truyền lực khép kín từ góc vô-lăng tới mô-men phản lực mặt đường. Về phía điều khiển, bảng mô-men vô-lăng ưa thích cung cấp tham chiếu cảm giác lái, trong khi lý thuyết bản đồ trợ lực kèm khâu bù sớm – trễ pha và bộ điều khiển PID có cải tiến thực tế đặt nền móng cho việc thiết kế các cấu trúc điều khiển. Trên cơ sở đó, Chương 3 sẽ liên kết các thành phần thành mô hình hệ thống hoàn chỉnh, xác định bộ thông số mô phỏng và xây dựng ba bộ điều khiển Map, PID cùng cấu trúc MapPID đề xuất.

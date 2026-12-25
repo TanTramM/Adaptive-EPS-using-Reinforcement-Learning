@@ -1,6 +1,6 @@
 CHƯƠNG 5. THỰC NGHIỆM KIỂM CHỨNG
 
-Chương 4 đánh giá ba bộ điều khiển trên mô hình của luận văn. Chương này kiểm hai phần của kết quả đó bằng thực nghiệm. Mục 5.1 đối chiếu phương trình lốp và thân xe của đối tượng với số đo công khai của một xe thực. Mục 5.2 chạy mã C của ba bộ điều khiển trên một vi điều khiển trong khi đối tượng vẫn chạy trong Simulink, để kiểm việc cài đặt và thời gian tính.
+Chương 4 đánh giá ba bộ điều khiển trên mô hình của đề án. Chương này kiểm hai phần của kết quả đó bằng thực nghiệm. Mục 5.1 đối chiếu phương trình lốp và thân xe của đối tượng với số đo công khai của một xe thực. Mục 5.2 chạy mã C của ba bộ điều khiển trên một vi điều khiển trong khi đối tượng vẫn chạy trong Simulink, để kiểm việc cài đặt và thời gian tính.
 
 @@INCLUDE ch5_1
 
@@ -8,6 +8,6 @@ Chương 4 đánh giá ba bộ điều khiển trên mô hình của luận văn
 
 5.3. Kết luận chương
 
-Phép đối chiếu với số đo của xe Golf VII trên đường khô ủng hộ cấu trúc lốp và thân xe một vết của đối tượng trong dải 20 đến 100 km/h và 0.1 đến 0.4 g. Qua bốn cách chia tệp, sai số hiệu dụng của gia tốc ngang là 0.025 đến 0.029 g khi độ cứng lốp được nhận dạng trên dữ liệu khác, và 0.044 đến 0.051 g với bộ thông số của luận văn; mô hình động học không có lốp sai nhiều hơn hẳn (NRMSE của $a_y$ 67.5 % so với 20.6 %). Độ cứng lốp nhận dạng chỉ bằng 40 và 47 % bộ thông số luận văn, nên bộ thông số này không phải của chiếc xe được đo. Số đo không kiểm được cột lái, mô-men phản lực, phần cong của đặc tính lốp và mặt đường bám thấp.
+Phép đối chiếu với số đo của xe Golf VII trên đường khô ủng hộ cấu trúc lốp và thân xe một vết của đối tượng trong dải 20 đến 100 km/h và 0.1 đến 0.4 g. Qua bốn cách chia tệp, sai số hiệu dụng của gia tốc ngang là 0.025 đến 0.029 g khi độ cứng lốp được nhận dạng trên dữ liệu khác, và 0.044 đến 0.051 g với bộ thông số của đề án; mô hình động học không có lốp sai nhiều hơn hẳn (NRMSE của $a_y$ 67.5 % so với 20.6 %). Độ cứng lốp nhận dạng chỉ bằng 40 và 47 % bộ thông số đề án, nên bộ thông số này không phải của chiếc xe được đo. Số đo không kiểm được cột lái, mô-men phản lực, phần cong của đặc tính lốp và mặt đường bám thấp.
 
 Mã C viết tay của ba bộ điều khiển chạy đúng như mô hình Simulink trên vi điều khiển STM32F411. Khi nhận cùng đầu vào, lệnh của chip lệch MIL không quá $1.4\times10^{-3}$ N·m; một bước tính tốn tối đa 13.2 µs, tức 1.32 % chu kỳ 1 ms. Trong vòng kín, $E_{RMS}$ và $S$ của PIL lệch MIL không quá 0.083 % và 0.054 %, và thứ tự của ba bộ trong từng kịch bản không đổi. Phép thử này kiểm việc cài đặt thuật toán và thời gian tính, chưa phải thử nghiệm có phần cứng trong vòng hay trên hệ lái thật.

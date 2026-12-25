@@ -234,11 +234,11 @@ PHẦN 7 - BÁO CÁO VÀ QUY TRÌNH
 ==============================================================================================================================================================================================
 7.1. Mỗi bộ điều khiển có một file kế hoạch và nhật ký Documents/Notes/Controllers/DieuKhien_<Ctrl>.txt: ghi quy tắc đặt trước (trích từ quy chuẩn này kèm mọi lựa chọn để mở), lưới và cơ sở
 của lưới, kết quả quét, điểm chọn, ngoại lệ so với quy chuẩn (nếu có) kèm lý do trung thực.
-7.2. Bảng khác biệt cấu trúc trong luận văn: với mỗi bộ ghi tín hiệu đọc (T_s, v, a_y qua T_d,ref...), có khâu tích phân hay không, số tham số chỉnh, số ứng viên đã thử, ngoại lệ so với quy
+7.2. Bảng khác biệt cấu trúc trong đề án: với mỗi bộ ghi tín hiệu đọc (T_s, v, a_y qua T_d,ref...), có khâu tích phân hay không, số tham số chỉnh, số ứng viên đã thử, ngoại lệ so với quy
 chuẩn. Đây là thứ giúp người đọc hiểu một bộ hơn bộ khác vì cấu trúc hay vì chỉnh.
 7.3. Báo cáo kết quả theo ba nhóm ca chấm DRY, SLIP, WEAVE (mục 3.2) kèm bảng từng ca, và ca EDGE (chỉ báo cáo) tách riêng; với nhóm đổi mu dùng chỉ tiêu mục 4.5;
 không lấy trung bình giữa các nhóm. Báo cùng lúc R, S, TV, S_cmd, độ chính xác tĩnh, trợ lực ngược chiều, bang-bang cho mọi bộ.
-7.4. Kết quả so sánh nhiều bộ: Result/Compare/<A>_vs_<B>/ bằng seed chung 99999 (make_pair_comparisons) và hình mặt Pareto chồng nhau. Kết luận trong luận văn viết theo dạng đánh đổi và khác
+7.4. Kết quả so sánh nhiều bộ: Result/Compare/<A>_vs_<B>/ bằng seed chung 99999 (make_pair_comparisons) và hình mặt Pareto chồng nhau. Kết luận trong đề án viết theo dạng đánh đổi và khác
 biệt cấu trúc, không viết "bộ này chỉnh tốt hơn" khi khác biệt đến từ cấu trúc.
 7.5. Thay đổi quy chuẩn: chỉ người dùng được duyệt; mỗi thay đổi ghi vào phần "Nhật ký thay đổi" cuối file này kèm ngày, lý do, và danh sách bộ điều khiển phải chọn lại hoặc chạy lại; áp
 dụng đồng thời cho mọi bộ.
@@ -348,7 +348,7 @@ NHẬT KÝ THAY ĐỔI QUY CHUẨN
   Chống bão hòa tích phân tính trên lệnh SAU khâu lag. Đối chứng PID có lag (PIDLag) và PID tối ưu lại (PIDOpt) do khung Linear làm cùng phương pháp. Không bộ nào khác phải chạy lại. Đề xuất sau
   khi đã thấy khâu lead của MapPID nằm ở cận dưới (z 5, p/z 1.2). Kế hoạch ở DieuKhien_MapPIDLag.txt.
 - 2026-10-13 (MapPID, người dùng chốt): thêm bộ MapPID (Map cộng PID) vào quy chuẩn: lõi ở 2.4, dải seed 30000-39999 ở 3.3, phương pháp chọn bằng tối ưu đồng thời ở 6.1 (ngoại lệ có ghi). Cổng
-  "đáng giá" chỉ BÁO CÁO, không là cổng (người dùng chốt). MapPID chỉ vào bài báo, không vào luận văn. Ảnh hưởng: không bộ nào khác phải chạy lại (Map, PI, PID giữ điểm); MapPID có lợi thế phương
+  "đáng giá" chỉ BÁO CÁO, không là cổng (người dùng chốt). MapPID chỉ vào bài báo, không vào đề án. Ảnh hưởng: không bộ nào khác phải chạy lại (Map, PI, PID giữ điểm); MapPID có lợi thế phương
   pháp (tối ưu đồng thời), người dùng quyết định không nêu riêng; kế hoạch ở DieuKhien_MapPID.txt.
 - 2026-10-11 (cùng ngày, lần bốn): thêm ca RAMP (mục 3.2) vào make_cases() (năm ca: DRY, RAMP, SLIP, WEAVE, EDGE), CHỈ BÁO CÁO; CALIB giữ nguyên. Người dùng bác phương án thêm cửa sổ static ở
   40 km/h vào CALIB vì giống chỉnh riêng cho Map (nếu sửa thì phải quét mỗi bước 10 km/h). Ảnh hưởng: MỌI bộ chạy thêm RAMP khi chạy run_cases (308.6 s mô phỏng); không cổng, không điểm chọn

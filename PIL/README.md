@@ -1,6 +1,6 @@
 # PIL: chạy bộ điều khiển Map, PID, MapPID trên STM32F411
 
-Dự án con của Phần 2 kiểm chứng luận văn. Bộ điều khiển viết bằng C chạy trên chip; plant vẫn chạy trong Simulink; hai bên trao đổi qua UART (CP2102) mỗi bước 1 ms. Kế hoạch đầy đủ: [docs/KeHoach_PIL.md](docs/KeHoach_PIL.md).
+Dự án con của Phần 2 kiểm chứng đề án. Bộ điều khiển viết bằng C chạy trên chip; plant vẫn chạy trong Simulink; hai bên trao đổi qua UART (CP2102) mỗi bước 1 ms. Kế hoạch đầy đủ: [docs/KeHoach_PIL.md](docs/KeHoach_PIL.md).
 
 ## Mở dự án
 

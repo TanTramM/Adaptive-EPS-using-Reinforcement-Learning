@@ -32,7 +32,7 @@ Thời gian chạy                         | S1 so với Plant                  
      (K2, 2026-11-06): lệnh chọn lốp có tác dụng, năm bộ còn lại khác nhau, nên đó là dữ liệu hay ánh xạ của thư viện; nói "năm bộ lốp phân biệt".
   5. Mọi ngưỡng của mục 2 chưa đổi trong đêm; lần sửa tiêu chí đo (không phải ngưỡng) của N2, N3 ghi ở mục 10.9.
 
-PHÂN LOẠI KHẲNG ĐỊNH VỀ VDB (K4, kế hoạch mục 11, 2026-11-06): mỗi câu viết về VDB trong báo cáo, bài báo, luận văn phải thuộc đúng một loại và không nói mạnh hơn loại của nó.
+PHÂN LOẠI KHẲNG ĐỊNH VỀ VDB (K4, kế hoạch mục 11, 2026-11-06): mỗi câu viết về VDB trong báo cáo, bài báo, đề án phải thuộc đúng một loại và không nói mạnh hơn loại của nó.
 Loại A, XÁC NHẬN CẤU HÌNH: hai phía được đặt cùng công thức, khớp chỉ cho biết cấu hình đúng, không phải so độc lập. Gồm T1, T2 (F_y lệch 3e-5 N), S2 (dưới 0.3 %). Thêm: hệ số C và E của
 chính Plant được trích từ khối Tire (Magic Formula) của VDB (Documents/Data/params_cum2.csv), nên hai lốp không phải hai nguồn độc lập.
 Loại B, TƯƠNG ĐƯƠNG ĐỘNG HỌC: cùng lốp và cột lái của Plant, chỉ khác thân. Gồm S1 (dưới 0.11 % trên bảy ca, hai mức T_a), T5 (thân nhận lực của Plant, 8/8 ca đạt), phép thử thân tự do (K1).

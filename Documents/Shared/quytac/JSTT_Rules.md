@@ -15,7 +15,7 @@ Tài liệu này tóm tắt các yêu cầu đang công bố trên trang của *
 
 ### 2.1. Tính nguyên gốc và phê duyệt
 
-- Công trình chưa được một tạp chí khác xuất bản và không đồng thời được xem xét ở nơi khác. Các ngoại lệ được nêu trên trang gồm tóm tắt, bài giảng đã công bố, luận văn hoặc preprint điện tử.
+- Công trình chưa được một tạp chí khác xuất bản và không đồng thời được xem xét ở nơi khác. Các ngoại lệ được nêu trên trang gồm tóm tắt, bài giảng đã công bố, đề án hoặc preprint điện tử.
 - Tất cả tác giả và cơ quan chịu trách nhiệm nơi nghiên cứu được thực hiện phải chấp thuận việc công bố.
 - Nếu được chấp nhận, bài không được công bố lại cùng hình thức bằng bất kỳ ngôn ngữ nào nếu chưa có sự đồng ý bằng văn bản của chủ sở hữu bản quyền.
 - Mỗi tác giả phải có đóng góp thực chất cho nghiên cứu hoặc việc chuẩn bị bài. Bản khai phải mô tả vai trò của từng tác giả và xác nhận tất cả tác giả đã duyệt bản cuối.

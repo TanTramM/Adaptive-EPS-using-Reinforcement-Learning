@@ -1,6 +1,6 @@
 # Adaptive C-EPS bằng Học tăng cường - Ghi chú làm việc
 
-Luận văn Thạc sĩ (HCMUT, GVHD: TS. Phùng Thanh Huy, HV: Trầm Minh Tân).
+Đề án tốt nghiệp (HCMUT, GVHD: TS. Phùng Thanh Huy, HV: Trầm Minh Tân).
 Đề tài: điều khiển trợ lực lái điện thích ứng (Adaptive C-EPS) khắc phục hiện
 tượng trợ lực thừa (over-assist) khi hệ số bám mu thay đổi, dùng RL.
 
@@ -11,11 +11,12 @@ trừ tên biến/ký hiệu kỹ thuật giữ nguyên tiếng Anh/công thức
 
 ## CHẾ ĐỘ CompanyMachine (người dùng chốt 2026-12-18)
 
-Máy công ty của người dùng KHÔNG chạy được code local, chỉ `git pull` repo và xem file. Khi người dùng nói đang ở chế độ **CompanyMachine** (hoặc "máy cty", "CompanyMachine"), mọi khung/phiên làm như sau, và việc này thay cho quy tắc "chỉ commit/push khi được bảo" trong chế độ này:
+Máy công ty của người dùng KHÔNG chạy được code local, chỉ `git pull` nhánh `release/company-machine` và xem file. Khi người dùng nói đang ở chế độ **CompanyMachine** (hoặc "máy cty", "CompanyMachine"), mọi khung/phiên làm như sau, và việc này thay cho quy tắc "chỉ commit/push khi được bảo" trong chế độ này:
 
-- **Cuối MỖI lượt làm xong việc: commit và push thẳng lên `main`** để người dùng pull về xem; không hỏi lại. Chỉ commit các file mình đã đổi (không `git add -A`), kèm mục "Lượt N" trong nhật ký khung của mình (ghi nhật ký TRƯỚC khi commit).
+- **Cuối MỖI lượt làm xong việc: commit và push lên nhánh `release/company-machine`** (KHÔNG push `main`) để người dùng pull nhánh đó về xem; không hỏi lại. Chỉ commit các file mình đã đổi (không `git add -A`), kèm mục "Lượt N" trong nhật ký khung của mình (ghi nhật ký TRƯỚC khi commit).
 - Phiên chạy ở cloud (không có MATLAB/Word) thì dùng `git` trực tiếp, tag `[cloud]` đầu thông điệp commit; không chạy `tools/update_repo_history.py` trên bản clone nông (nó làm mất commit cũ). Trên PC/laptop vẫn dùng `bash tools/sync_repo.sh "..."`.
-- Trước khi push: `git pull --rebase` (hoặc merge) để không ghi đè; KHÔNG force-push, không viết lại lịch sử.
+- Nhánh `release/company-machine` và `main` được merge qua lại (người dùng yêu cầu 2026-12-18): đầu mỗi phiên ở chế độ này, `git fetch` rồi merge `origin/main` vào nhánh release nếu main có commit mới; chỉ merge release vào `main` khi người dùng bảo. Dùng merge (không rebase, không force-push) để hai nhánh đi chung lịch sử.
+- Trước khi push: `git pull` (merge) để không ghi đè; KHÔNG force-push, không viết lại lịch sử.
 - Kết quả để người dùng xem phải là file đọc được khi chỉ pull (md, txt, png, pdf, docx đã dựng sẵn); cuối câu trả lời nêu đường dẫn file và hash commit.
 - Thoát chế độ khi người dùng nói rõ (ví dụ "hết CompanyMachine", "quay lại máy nhà"); khi đó trở về quy tắc cũ: chỉ commit/push khi được bảo.
 
@@ -43,7 +44,7 @@ Nguyên tắc: MỘT tên cho mỗi thành phần, dùng y hệt ở `Model/`, `
                            run_cases.m(ctrl, seed), make_pair_comparisons.m, plot_compare_cases.m, calib_*.m (chạy và chấm ca CALIB)
     Controllers/<Ctrl>/    MỖI bộ điều khiển 1 thư mục cùng cấu trúc: load_<ctrl>.m, <Ctrl>.mdl, Model_<Ctrl>.mdl (vòng kín, KHÔNG hậu tố _s), script/
   Documents/
-    Thesis/                LUẬN VĂN (xem mục QUY TẮC LUẬN VĂN ở cuối file): luanvan.txt/.docx/.pdf (bản duy nhất),
+    Thesis/                ĐỀ ÁN (xem mục QUY TẮC ĐỀ ÁN ở cuối file): luanvan.txt/.docx/.pdf (bản duy nhất),
                            figures/, draft/<others|ch1..ch6|ch5/ch5_1|ch5/ch5_2>/ (mỗi thư mục đúng bốn file <tên>.md .txt .docx .pdf)
     Notes/PRSM/            ghi chép suy diễn của PRSM: Cum1_CEPS, Cum2_Pacejka, Cum3_2DOF, HeThongPlant_TongHop, ThucTeHoa
     Notes/Controllers/     kế hoạch, nhật ký thử của từng bộ điều khiển (DieuKhien_<Ctrl>.txt); LyThuyet_Map.txt = lý thuyết xây dựng Map từ đầu đến cuối kèm lý luận từng bước và hỏi đáp bảo vệ (viết 2026-10-09 theo yêu cầu người dùng; Map do khung Map làm; số liệu lấy từ map.txt và Result/Controllers/Map; viết lại 2026-10-12 cho Map lead-lag theo QuyChuan v5)
@@ -62,7 +63,7 @@ Nguyên tắc: MỘT tên cho mỗi thành phần, dùng y hệt ở `Model/`, `
 
 Thư mục gốc chỉ có các mục trên cùng `CLAUDE.md` (trỏ tới Tracking/), `README.md`, `.gitignore`; không để script lẻ ở gốc.
 
-- Chữ trong file `.txt` của luận văn (`Documents/Thesis/draft/`): mỗi đoạn văn MỘT dòng (không ngắt 180-200), công thức trong câu viết `$latex$`, phương trình viết hai dòng `(c.n)  ascii` và `[ latex ]`, hình `[Hình c.n: chú thích | đường dẫn từ gốc repo@rộng_cm]`, bảng `|`; đầu tệp `tools/txt2docx.py` mô tả đầy đủ cú pháp.
+- Chữ trong file `.txt` của đề án (`Documents/Thesis/draft/`): mỗi đoạn văn MỘT dòng (không ngắt 180-200), công thức trong câu viết `$latex$`, phương trình viết hai dòng `(c.n)  ascii` và `[ latex ]`, hình `[Hình c.n: chú thích | đường dẫn từ gốc repo@rộng_cm]`, bảng `|`; đầu tệp `tools/txt2docx.py` mô tả đầy đủ cú pháp.
 - Mọi bộ điều khiển đọc T_a,max từ `ref.json` qua `load_ref.m` (một nguồn duy nhất); giới hạn T_a,max (đã gồm dự phòng F = T_f) nằm ở khối `AssistLimit`, phép chặn và trễ motor ở khối `Actuator`; bộ điều khiển KHÔNG tự chặn và không giữ bản sao bảng T_a,max, bộ nào cần giá trị này khai báo cổng vào `T_a_max`.
 - Cảm biến chỉ có 2 chế độ, KHÔNG còn khái niệm mức `low`/`high`: không truyền seed = cảm biến lý tưởng; truyền một seed = có nhiễu + lượng tử + chu kỳ cập nhật (`sensor_noise_vars(seed)`, `run_test_cases(ctrl, seed)`, `tk_run(mdl, seed, vars)`).
 - Seed (5 chữ số, viết `seed_00000`; người dùng chốt 2026-10-07): chọn/chỉnh tham số (ca CALIB) mỗi bộ điều khiển dùng dải riêng, CHỈ 1 seed bắt đầu từ đầu dải: Map 00000-09999, PI 10000-19999, SMC 20000-29999, MapPID 30000-39999 (thêm 2026-10-13), MapPIDLag 50000-59999 (thêm 2026-10-16; 40000-49999 để dành cho khung MapSMC), RL chưa gán. Dải 99990-99994 (người dùng chốt 2026-10-22): năm seed CHUNG để so mặt Pareto của các bộ trên CALIB v2 (không phải ca chấm DREWS; xem Documents/Shared/KeHoach_SoMatPareto.txt). Ba ca chấm DRY, SLIP, WEAVE và ca báo cáo EDGE có nhiễu: CHỈ 1 seed chấm, giống nhau cho mọi bộ điều khiển, đếm lùi từ 99999 (99999, nếu cần thêm thì 99998...). Kết quả nằm chung một thư mục `Cases/`, phân biệt chế độ cảm biến bằng token cuối tên file (`s99999` có nhiễu seed 99999, `ideal` lý tưởng; xem mục 5). QUY TẮC THÊM (người dùng chốt 2026-10-08): khi chạy DRY, SLIP, WEAVE cho MỘT bộ điều khiển riêng lẻ thì dùng seed local của bộ đó (đầu dải: PI `s10000`, Map `s00000`, SMC `s20000`); seed chung 99999 CHỈ dùng khi so sánh nhiều bộ với nhau (`make_pair_comparisons`).
@@ -77,7 +78,7 @@ Thư mục gốc chỉ có các mục trên cùng `CLAUDE.md` (trỏ tới Track
 - Dữ liệu: `Model/data/<ctrl>.json` là nguồn duy nhất của bộ (trường `calibration`, `design`...); mô hình Simulink và script chỉ ĐỌC từ đó, không giữ bản sao. Kết quả: `Result/Controllers/<Ctrl>/<Design|Calib|Cases>/`.
 - Hàm dùng chung nhiều bộ: `Model/common/` (không chứa gì riêng một bộ) hoặc `Model/Sim/script/` (khung thử). Hàm chỉ của một bộ nằm trong `script/` của bộ đó (ví dụ `map_params.m`, `pi_margins.m`); chỉ đưa ra chung khi bộ thứ hai cần, và báo trong nhật ký.
 - Môi trường dùng chung, không bộ nào sửa: `Model/PRSM/<Plant|Ref|Sensors|AssistLimit|Actuator>/`.
-- Tài liệu: `Documents/Shared/kehoach/DieuKhien_<Ctrl>.md` (kế hoạch và nhật ký thử), `LyThuyet_<Ctrl>.txt` (lý thuyết, nếu có), chương luận văn ở `Documents/Thesis/draft/` (số liệu sinh từ csv, không gõ tay).
+- Tài liệu: `Documents/Shared/kehoach/DieuKhien_<Ctrl>.md` (kế hoạch và nhật ký thử), `LyThuyet_<Ctrl>.txt` (lý thuyết, nếu có), chương đề án ở `Documents/Thesis/draft/` (số liệu sinh từ csv, không gõ tay).
 - Tạm: `scratch/` hoặc thư mục scratchpad của phiên, không commit. `Model/Controllers/` và `Result/Controllers/` hiện CHƯA vào git, nên xóa là không khôi phục được: sao lưu ra `C:/Users/Admin/Desktop/Adaptive-EPS_backup_<ngày>_<mô tả>` trước khi xóa hay đổi tên hàng loạt.
 
 **2. Loại script (tên file = tên hàm, tiếng Anh, `snake_case`, dạng `<động từ>_<đối tượng>`):**
@@ -138,11 +139,11 @@ Mỗi file cụm có đúng 2 phần:
 
 1. **Phần suy diễn** (đầu file): suy đầy đủ từ nguyên lý vật lý gốc (động
    năng + Lagrange, hoặc Newton trực tiếp) - dùng để NGƯỜI VIẾT tự kiểm
-   chứng, KHÔNG chép nguyên vào luận văn.
-2. **"KẾT QUẢ ĐƯA VÀO LUẬN VĂN"** (cuối file): bản rút gọn, chia thành đúng
+   chứng, KHÔNG chép nguyên vào đề án.
+2. **"KẾT QUẢ ĐƯA VÀO ĐỀ ÁN"** (cuối file): bản rút gọn, chia thành đúng
    vài "Mục" nhỏ, mỗi Mục là 1 bước logic độc lập (vd Mục 1: PT tổng quát,
    Mục 2: khai triển 1 số hạng, Mục 3: ghép biến trạng thái). Đây là phần
-   thực sự dùng khi viết luận văn.
+   thực sự dùng khi viết đề án.
 
 Quy tắc bắt buộc trong phần "KẾT QUẢ":
 - Mọi công thức có toán tử/ký hiệu đều kèm 1 dòng LaTeX trong ngoặc vuông
@@ -384,13 +385,13 @@ Xem mục "TRẠNG THÁI HIỆN TẠI" trong nhật ký của khung mình (`Trac
     - (E5) Áp dụng: các rule không thay đổi nội dung kỹ thuật, ký hiệu hay số liệu; Abstract vẫn không số liệu, ≤250 từ.
     - (E6) Chỉnh theo câu (người dùng chốt 2026-10-30): khi người dùng đưa câu sửa, bỏ bớt hay thêm ý cho một câu, đó là Ý của họ, không phải câu chốt. Giữ ý, thứ tự ý và từ khóa họ chọn, nhưng được (và nên) viết lại cho hay, chuyên nghiệp hơn, không chép y nguyên; không biến lời nói của họ như "therefore" hay tên từ thành bắt buộc nếu một chữ khác nối ý tốt hơn. Ngoại lệ: khối "Bản chính" (người dùng tự viết, tôi chỉ sửa ngữ pháp, giữ cách ngắt câu). Chỗ nào đổi ý nối hay đổi từ so với bản người dùng thì nói ngắn trong câu trả lời.
 
-- **KHÔNG LẬP LUẬN DỰA TRÊN CÁC LẦN CHẠY TRƯỚC (người dùng chốt 2026-10-27):** kết quả các lần chạy trước (số liệu, lưới cũ, điểm đã chọn cũ, thứ bậc các bộ, tham số cũ như K_d hay tau_f đã chọn) chỉ để RÚT KINH NGHIỆM cho người làm (biết rủi ro, biết chỗ cần kiểm), KHÔNG được dùng làm căn cứ chọn thiết kế mới và KHÔNG được đưa vào bài báo hay luận văn như một lập luận. Mọi lựa chọn trong thiết kế mới phải có căn cứ ĐỘC LẬP: nguồn tài liệu (sách, bài báo), lý thuyết, hoặc kết quả của chính lần chạy mới theo kế hoạch viết TRƯỚC khi chạy. Bài chỉ báo cáo số của lần chạy chính thức (code và seed theo kế hoạch); không viết kiểu "lần trước điểm K_d = 0 không được chọn nên bỏ nó", "thiết kế cũ có T_d > 0 nên giữ", hay dùng số cũ để biện minh. Khi trả lời người dùng về phương án mới, được nêu rủi ro rút từ kinh nghiệm nhưng phải ghi rõ đó là kinh nghiệm, không phải lập luận, và không đưa vào văn bản bài. Hệ quả cho việc tìm tham số: lưới, cổng, quy tắc chọn, seed chốt trong kế hoạch trước khi chạy, không điều chỉnh theo kết quả đã thấy của lần chạy cũ.
+- **KHÔNG LẬP LUẬN DỰA TRÊN CÁC LẦN CHẠY TRƯỚC (người dùng chốt 2026-10-27):** kết quả các lần chạy trước (số liệu, lưới cũ, điểm đã chọn cũ, thứ bậc các bộ, tham số cũ như K_d hay tau_f đã chọn) chỉ để RÚT KINH NGHIỆM cho người làm (biết rủi ro, biết chỗ cần kiểm), KHÔNG được dùng làm căn cứ chọn thiết kế mới và KHÔNG được đưa vào bài báo hay đề án như một lập luận. Mọi lựa chọn trong thiết kế mới phải có căn cứ ĐỘC LẬP: nguồn tài liệu (sách, bài báo), lý thuyết, hoặc kết quả của chính lần chạy mới theo kế hoạch viết TRƯỚC khi chạy. Bài chỉ báo cáo số của lần chạy chính thức (code và seed theo kế hoạch); không viết kiểu "lần trước điểm K_d = 0 không được chọn nên bỏ nó", "thiết kế cũ có T_d > 0 nên giữ", hay dùng số cũ để biện minh. Khi trả lời người dùng về phương án mới, được nêu rủi ro rút từ kinh nghiệm nhưng phải ghi rõ đó là kinh nghiệm, không phải lập luận, và không đưa vào văn bản bài. Hệ quả cho việc tìm tham số: lưới, cổng, quy tắc chọn, seed chốt trong kế hoạch trước khi chạy, không điều chỉnh theo kết quả đã thấy của lần chạy cũ.
 Thêm `historychat_verify_p2.md` (khung điều phối Phần 2 kiểm chứng, PIL trên STM32F411, mở 2026-11-24) và `historychat_pil_c.md`, `historychat_pil_fw.md`, `historychat_pil_sim.md`, `historychat_pil_run.md` (bốn gói việc theo `PIL/docs/KeHoach_PIL.md`; mỗi gói chỉ ghi file mình sở hữu, đổi giao diện chung thì báo khung điều phối). `PIL/` là DỰ ÁN CON ở gốc repo (người dùng chốt 2026-11-24): `docs/`, `c/`, `matlab/`, `models/`, `f411/` (STM32CubeIDE, kèm cấu hình .ioc), `results/` (ngoại lệ của quy tắc kết quả ở `Result/`), `build/` (không commit); mở MATLAB bằng `cd PIL; setup_pil`, CubeIDE import `PIL/f411` (workspace riêng ngoài repo).
 Thêm `historychat_robust.md` và `historychat_weave.md` (khung ROBUST, WEAVE, người dùng mở 2026-11-12): hai khung chạy song song trên cùng PC theo Documents/Shared/KeHoach_DoBenThamSo.txt (việc A) và KeHoach_WEAVE_HaiNhanh.txt (việc B); mỗi khung chỉ ghi file nhật ký, thư mục kết quả và script của mình, tự commit đúng các file đó khi được bảo (không dùng sync_repo.sh).
 Thêm `historychat_mail.md` (khung MAIL, người dùng mở 2026-12-06): soạn mail trao đổi với biên tập viên tạp chí JSTT về bài báo; chỉ ghi file nhật ký đó, đọc `historychat_paper.md` khi cần; mail ra ngoài chỉ gửi khi người dùng duyệt.
-Thêm `historychat_thesis.md` (khung THESIS, người dùng chốt tạo 2026-11-27): chỉnh sửa nội dung luận văn theo góp ý của thầy; khung này chỉ ghi file nhật ký đó; nguồn luận văn ở `Documents/Thesis/draft/` (tái cấu trúc 2026-11-29, xem QUY TẮC LUẬN VĂN).
+Thêm `historychat_thesis.md` (khung THESIS, người dùng chốt tạo 2026-11-27): chỉnh sửa nội dung đề án theo góp ý của thầy; khung này chỉ ghi file nhật ký đó; nguồn đề án ở `Documents/Thesis/draft/` (tái cấu trúc 2026-11-29, xem QUY TẮC ĐỀ ÁN).
 Thêm `historychat_humanizer.md` (khung HUMANIZER, người dùng mở 2026-12-08): plugin humanizer và skill sửa văn tiếng Anh theo `Documents/Shared/kehoach/KeHoach_SkillVanPhong.md`; khung này chỉ ghi file nhật ký đó, file kế hoạch và skill của mình.
 
-- **QUY TẮC LUẬN VĂN (người dùng chốt gộp vào MỘT file 10/12/2026): đọc `Documents/Shared/quytac/QuyTac_LuanVan.md` trước khi làm bất kỳ việc nào với `Documents/Thesis/`.** File đó có Phần I chung cho `viet/` và `eng/` (hai bản ngôn ngữ và dựng, thứ tự, định dạng, tài liệu tham khảo IEEE, nội dung, văn phong, kiểm chéo) và Phần II riêng bản tiếng Anh (VIẾT LẠI, KHÔNG dịch từng câu; flow b1 `_claude` không chèn hình, b2 `_gemini`, b3 `_mix` chèn hình; quy trình một chương; từ cấm). Kế hoạch chung `Documents/Shared/kehoach/KeHoach_LuanVan.md`: mỗi lần cập nhật phải ghi ngày giờ (dd/mm/yyyy HH:MM, giờ máy), sửa dòng "Cập nhật lần cuối" và thêm một dòng ở mục 7 (khung, thay đổi); không sửa dòng cũ.
-Thêm `historychat_overall.md` (khung OVERALL, người dùng mở 09/12/2026, tách nhánh từ phiên viết bản tiếng Anh): viết bản tiếng Anh của luận văn ở `Documents/Thesis/eng/`; đọc mục BÀN GIAO của file đó trước khi làm.
-Thêm `historychat_ppt.md` (khung PPT, người dùng mở 16/12/2026, chạy trên Claude cloud): kế hoạch thuyết trình và file PowerPoint bảo vệ luận văn ở `Documents/Thesis/viet/thuyet_trinh/`, mã dựng slide ở `tools/ppt_baove/`; khung này chỉ ghi file nhật ký đó và hai thư mục trên.
+- **QUY TẮC ĐỀ ÁN (người dùng chốt gộp vào MỘT file 10/12/2026): đọc `Documents/Shared/quytac/QuyTac_LuanVan.md` trước khi làm bất kỳ việc nào với `Documents/Thesis/`.** File đó có Phần I chung cho `viet/` và `eng/` (hai bản ngôn ngữ và dựng, thứ tự, định dạng, tài liệu tham khảo IEEE, nội dung, văn phong, kiểm chéo) và Phần II riêng bản tiếng Anh (VIẾT LẠI, KHÔNG dịch từng câu; flow b1 `_claude` không chèn hình, b2 `_gemini`, b3 `_mix` chèn hình; quy trình một chương; từ cấm). Kế hoạch chung `Documents/Shared/kehoach/KeHoach_LuanVan.md`: mỗi lần cập nhật phải ghi ngày giờ (dd/mm/yyyy HH:MM, giờ máy), sửa dòng "Cập nhật lần cuối" và thêm một dòng ở mục 7 (khung, thay đổi); không sửa dòng cũ.
+Thêm `historychat_overall.md` (khung OVERALL, người dùng mở 09/12/2026, tách nhánh từ phiên viết bản tiếng Anh): viết bản tiếng Anh của đề án ở `Documents/Thesis/eng/`; đọc mục BÀN GIAO của file đó trước khi làm.
+Thêm `historychat_ppt.md` (khung PPT, người dùng mở 16/12/2026, chạy trên Claude cloud): kế hoạch thuyết trình và file PowerPoint bảo vệ đề án ở `Documents/Thesis/viet/thuyet_trinh/`, mã dựng slide ở `tools/ppt_baove/`; khung này chỉ ghi file nhật ký đó và hai thư mục trên. **Quy tắc làm slide bảo vệ nằm ở MỘT file: `Documents/Shared/quytac/QuyTac_PPT.md` (đọc trước khi làm slide; người dùng chốt 18/12/2026).**

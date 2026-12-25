@@ -1,6 +1,6 @@
 # Kế hoạch: Tóm tắt và Abstract
 
-Nguồn thật của luận văn (từ 10/12/2026, tách giống bản eng): hai khối `@@H TÓM TẮT LUẬN VĂN THẠC SĨ` và `@@H ABSTRACT` trong `abstract_mix.txt`; `others/others.txt` chỉ có dòng `@@INCLUDE abstract/abstract_mix | TÓM TẮT LUẬN VĂN THẠC SĨ | ABSTRACT`. Tóm tắt trong `abstract_mix.txt` đã sửa theo góp ý viết tay của thầy (bản in tuần này); các bản `_claude`, `_gemini`, `_humanizer` bên dưới là bản cũ, không dùng để dựng. Thư mục này theo cấu trúc các chương: `abstract_claude.*` (bản của Claude, viết lại từ others 06/12/2026, có số câu ‹n› tiếng Việt, ‹En› tiếng Anh để góp ý theo số), `abstract_gemini.*` (Gemini sẽ làm), `abstract_mix.*` (ghép sau). Khi chốt bản mix thì chép vào `others.txt`.
+Nguồn thật của đề án (từ 10/12/2026, tách giống bản eng): hai khối `@@H TÓM TẮT ĐỀ ÁN TỐT NGHIỆP` và `@@H ABSTRACT` trong `abstract_mix.txt`; `others/others.txt` chỉ có dòng `@@INCLUDE abstract/abstract_mix | TÓM TẮT ĐỀ ÁN TỐT NGHIỆP | ABSTRACT`. Tóm tắt trong `abstract_mix.txt` đã sửa theo góp ý viết tay của thầy (bản in tuần này); các bản `_claude`, `_gemini`, `_humanizer` bên dưới là bản cũ, không dùng để dựng. Thư mục này theo cấu trúc các chương: `abstract_claude.*` (bản của Claude, viết lại từ others 06/12/2026, có số câu ‹n› tiếng Việt, ‹En› tiếng Anh để góp ý theo số), `abstract_gemini.*` (Gemini sẽ làm), `abstract_mix.*` (ghép sau). Khi chốt bản mix thì chép vào `others.txt`.
 
 Quy tắc: mỗi bên MỘT đoạn khoảng 150-250 từ, không công thức, ký hiệu, trích dẫn, phần trăm (bội số và đơn vị đo được); không trộn từ Việt và Anh trong cùng câu ngoài tên riêng (C-EPS, Map, PID, MapPID, Pareto).
 
@@ -28,7 +28,7 @@ Khác bản trong others: bỏ ý "xếp hạng giữ nguyên khi đổi tải t
 ## Số dùng
 - 3.5 đến 6.5 lần: Chương 4, mục 4.7 (4.24 STEADY, 3.51 SLIP, 6.54 WEAVE).
 - 15.1 µs trong chu kỳ 1 ms: Chương 5, mục 5.2.2 (bước tính và chặn lâu nhất của MapPID, 15 lần chạy, không lỡ nhịp).
-- 0.025 đến 0.029 g: Chương 5, mục 5.1.4 (sai số hiệu dụng gia tốc ngang khi nhận dạng độ cứng lốp trên dữ liệu độc lập; 0.044 đến 0.051 g với thông số của luận văn).
+- 0.025 đến 0.029 g: Chương 5, mục 5.1.4 (sai số hiệu dụng gia tốc ngang khi nhận dạng độ cứng lốp trên dữ liệu độc lập; 0.044 đến 0.051 g với thông số của đề án).
 
 ## Việc còn lại
 - 07/12/2026: đã có `abstract_gemini.*` và `abstract_mix.*` (nền Gemini, sửa câu 1, 2, 3, 5, 6, 7, 8 và E1, E3, E4, E5, E6, E7, E8; số kiểm lại ở ch5 câu ‹53›, ‹117›, Bảng thời gian tính). Còn: người dùng duyệt mix, chép vào `others.txt`, dựng lại `luanvan`.

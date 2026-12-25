@@ -1,7 +1,7 @@
 ==============================================================================================================================================================================================
 THỰC TẾ HÓA MÔI TRƯỜNG MÔ PHỎNG: NHIỄU VÀ CÁC KHÂU CÒN THIẾU GÂY SAI SỐ (Map, PID, RL)
 ==============================================================================================================================================================================================
-  Tài liệu làm việc của người viết (chưa phải chương luận văn). Mục đích: liệt kê, theo thứ tự quan trọng, những khâu thực tế mà Plant hiện tại còn thiếu khiến kết quả của Map và PID đẹp hơn
+  Tài liệu làm việc của người viết (chưa phải chương đề án). Mục đích: liệt kê, theo thứ tự quan trọng, những khâu thực tế mà Plant hiện tại còn thiếu khiến kết quả của Map và PID đẹp hơn
     thực tế, với lý do, ảnh hưởng, cách thực hiện, kết quả dự đoán và trạng thái từng khâu. Phạm vi: chỉ Map, PID, RL (SMC và SMC_KI để sau, là phương án dự phòng). Cập nhật mục "Nhật ký
     thực hiện" ở cuối khi làm xong từng khâu. Chu kỳ điều khiển chung 1 ms (xem History_Chat.md Lượt 148-152).
 
