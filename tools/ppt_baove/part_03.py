@@ -11,14 +11,9 @@ NOTES = [
      "Bài này có đủ ba việc. Một là giữ cua, xem tay lái có về đúng mục tiêu không. Hai là đánh lái liên tục hình sin, xem có bám kịp "
      "không. Ba là đổi mặt đường: ở 60 km/h đang giữ cua thì hệ số bám rơi từ 0.8 xuống 0.35 rồi trở lại. "
      "Góc vô-lăng được đặt trước, giống nhau cho cả ba bộ. Bài này chỉ dùng để chọn tham số, không dùng để so kết quả cuối."),
-    ("Chỉ tiêu hiệu chỉnh",
-     "Em chấm mỗi bộ tham số bằng hai điểm. R là sai số bám: sai số mô-men chia cho mục tiêu, tính riêng cho ba nhóm giữ cua, đánh lái và "
-     "đổi mặt đường, rồi lấy trung bình nhân để ba nhóm có trọng số ngang nhau. R nhỏ là tay lái sát mục tiêu. S là độ ồn: phần dao động "
-     "nhanh trên 5 Hz của mô-men trợ lực, nhanh hơn thao tác của người lái nên chỉ gây rung. S nhỏ là trợ lực êm. Hai điểm này kéo ngược "
-     "nhau: phản hồi càng mạnh thì bám càng sát, nhưng nhiễu cảm biến cũng bị phóng to theo. Ngoài ra em xét riêng sai lệch lớn nhất khi "
-     "giữ cua. Mỗi bộ tham số chạy với năm chuỗi nhiễu rồi lấy trung bình."),
-    ("Ràng buộc và cách chọn tham số",
-     "Trước khi so điểm, mỗi bộ tham số phải qua các vòng loại. Vòng một xét cấu trúc: các khâu lọc không được làm chậm thao tác lái bình "
+    ("Cách chọn tham số",
+     "Em chấm mỗi bộ tham số bằng hai điểm. R là sai số bám, nhỏ là tay lái sát mục tiêu. S là độ ồn của trợ lực, nhỏ là êm. Hai điểm này "
+     "kéo ngược nhau: phản hồi càng mạnh thì bám càng sát nhưng nhiễu cũng bị phóng to. Trước khi so điểm, mỗi bộ tham số phải qua các vòng loại. Vòng một xét cấu trúc: các khâu lọc không được làm chậm thao tác lái bình "
      "thường. Vòng hai xét ổn định trên 68 điểm làm việc, dự trữ pha ít nhất 30 độ và dự trữ độ lợi ít nhất 2. Vòng ba chạy lại mô phỏng "
      "đầy đủ khi tăng gấp đôi độ lợi động cơ, rồi khi thêm 1 ms trễ, sai số không được tăng quá hai lần. Cuối cùng là giữ cua lệch không "
      "quá 10 %. Trong những bộ còn lại, em lấy bộ có tích R nhân S nhỏ nhất, tức là cân bằng giữa bám sát và êm. Các ngưỡng này là lựa "
@@ -61,7 +56,7 @@ def calib(prs):
 
 
 def tuning_metrics(prs):
-    s = page(prs, "Chỉ tiêu hiệu chỉnh", 4)
+    s = page(prs, "Chỉ tiêu hiệu chỉnh", None)
     formulas(s, LEFT, 1.45, [
         ("Sai số bám R (%) (4.1), (4.2)", ["R_{g} = 100 · RMS(e_{T}) / mean(|T_{ref}|)",
                                           "R = [max(R_{1}, 1) · max(R_{2}, 1) · max(R_{3}, 1)]^{1/3}"]),
@@ -82,7 +77,7 @@ def tuning_metrics(prs):
 
 
 def selection(prs):
-    s = page(prs, "Ràng buộc và cách chọn tham số", 4)
+    s = page(prs, "Cách chọn tham số", 4)
     w, gap, y, h = 2.6, 0.477, 1.45, 0.7
     steps = [("Cấu trúc", ["T_{d} < T_{i}", "Khâu lọc giữ được thao tác lái nhanh tới 2 lần mỗi giây"]),
              ("Ổn định tuyến tính", ["68 điểm làm việc", "Dự trữ pha ≥ 30°", "Dự trữ độ lợi ≥ 2"]),
@@ -95,10 +90,10 @@ def selection(prs):
             line(s, x - gap, y + h / 2, x, y + h / 2, arrow=True)
         bullets(s, x, y + h + 0.16, w, 1.4, items)
     line(s, LEFT, 3.95, RIGHT, 3.95, color=PALE, width=0.75)
-    head(s, LEFT, 4.1, 5.5, "Chọn trong các bộ còn lại (4.9)")
+    head(s, LEFT, 4.1, 5.5, "Chọn trong các bộ còn lại")
     label(s, LEFT, 4.5, 5.5, 0.6, "J = R · S  nhỏ nhất", size=26, color=NAVY, align=L, math=True)
-    text(s, LEFT, 5.15, 5.5, 0.6, ["R, S: trung bình trên năm chuỗi nhiễu.",
-                                   "Giảm R bao nhiêu phần trăm cũng đáng giá như giảm S bấy nhiêu."], size=14, color=GREY, math=True)
+    bullets(s, LEFT, 5.25, 5.5, 1.3, ["R: sai số bám, nhỏ là tay lái sát mục tiêu", "S: độ ồn trợ lực, nhỏ là êm",
+                                      "Bám sát hơn thì thường ồn hơn"])
     x = 6.9
     head(s, x, 4.1, RIGHT - x, "Cùng một quy tắc cho cả ba bộ")
     bullets(s, x, 4.5, RIGHT - x, 1.9, [
@@ -128,4 +123,4 @@ def pareto(prs):
     return s
 
 
-SLIDES = (calib, tuning_metrics, selection, pareto)
+SLIDES = (calib, selection, pareto)    # tuning_metrics is shown in the appendix

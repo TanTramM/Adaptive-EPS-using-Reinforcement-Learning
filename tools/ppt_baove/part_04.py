@@ -9,11 +9,8 @@ NOTES = [
     ("Ba kịch bản đánh giá",
      "Tham số đã khóa, em so ba bộ trên ba bài lái mới, mỗi bài 100 giây, không trùng đoạn nào với CALIB. STEADY là giữ cua trên đường khô. "
      "SLIP là bài chính, có đường trơn dần theo bậc và một vũng nước. WEAVE là đánh lái liên tục, càng về sau càng nhanh. Mỗi bài chạy với "
-     "năm chuỗi nhiễu mới. Năm lần chạy này vẫn là cùng một chiếc xe, nên chỉ cho biết kết quả có ổn định trước nhiễu cảm biến hay không."),
-    ("Chỉ tiêu đánh giá",
-     "Em dùng ba chỉ tiêu. E RMS là sai số bám của cả bài, đơn vị N·m. Epsilon w là độ lệch lúc giữ cua, tính theo phần trăm của mục tiêu và có "
-     "dấu. Xin quý Thầy Cô để ý dấu này: dương là tay lái nặng hơn mục tiêu, âm là nhẹ hơn, tức là trợ lực thừa. Yêu cầu là không quá 10 %, "
-     "đây là thước đo của đề án, chưa phải kết luận về cảm giác lái. Độ ồn S thì định nghĩa như phần hiệu chỉnh."),
+     "năm chuỗi nhiễu mới. Năm lần chạy này vẫn là cùng một chiếc xe, nên chỉ cho biết kết quả có ổn định trước nhiễu cảm biến hay không. "
+     "Em chấm bằng sai số bám cả bài, độ ồn của trợ lực và độ lệch lúc giữ cua. Độ lệch này có dấu: âm là tay lái nhẹ hơn mục tiêu, tức là trợ lực thừa."),
     ("STEADY: quay vòng ổn định trên đường khô",
      "Trên đường khô, đường nét đứt là mục tiêu, đường màu là tay lái thật. PID và MapPID gần như nằm trên mục tiêu. Map bám tốt ở các mức cua nhẹ, "
      "nhưng cua gắt thì nặng hơn mục tiêu, ví dụ ở 45 km/h và 0.35 g là nặng hơn 32 %. Phần lớn là do bản đồ bị chặn độ dốc nên cấp thiếu "
@@ -97,12 +94,13 @@ def scenarios(prs):
     bullets(s, LEFT, y + 0.3, RIGHT - LEFT, 1.2, [
         "Mỗi kịch bản dài 100 s, không trùng đoạn nào với CALIB; tham số ba bộ giữ nguyên",
         "Ba bộ nhận cùng góc vô-lăng, cùng xe, cùng giới hạn trợ lực",
-        "Năm chuỗi nhiễu mới: cho biết kết quả có ổn định trước nhiễu cảm biến, không phải giữa các xe"])
+        "Năm chuỗi nhiễu mới: cho biết kết quả có ổn định trước nhiễu cảm biến, không phải giữa các xe",
+        "Chấm bằng sai số bám E_{RMS}, độ ồn S và độ lệch khi giữ cua ε_{w} (âm: tay lái nhẹ hơn mục tiêu)"])
     return s
 
 
 def metrics(prs):
-    s = page(prs, "Chỉ tiêu đánh giá", 5)
+    s = page(prs, "Chỉ tiêu đánh giá", None)
     x = 7.1
     formulas(s, LEFT, 1.45, [
         ("Sai số bám của cả kịch bản (N·m) (4.10)", ["E_{RMS} = RMS(e_{T}),   từ 2 s đến 100 s"]),
@@ -228,4 +226,4 @@ def sensitivity(prs):
     return s
 
 
-SLIDES = (scenarios, metrics, steady, slip, friction_steps, weave, summary, against_pid, sensitivity)
+SLIDES = (scenarios, steady, slip, friction_steps, weave, summary, against_pid, sensitivity)    # metrics: appendix

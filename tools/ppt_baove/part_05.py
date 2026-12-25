@@ -17,8 +17,9 @@ NOTES = [
      "thực. Hai bên trao đổi qua đường nối tiếp. Ảnh bên phải là hệ thử của em."),
     ("Kết quả trên vi điều khiển",
      "Kết quả: qua 15 lần chạy, hơn 1.5 triệu nhịp, chip không lỡ nhịp nào. Một lần tính lâu nhất là 15.1 micro giây, chỉ khoảng 1.5 % của chu kỳ 1 ms. "
-     "Lệnh tính trên chip gần như trùng với bản tính trên máy tính. Hình bên trái so lệnh trợ lực giữa hệ thử và mô phỏng: hình trên là khi chưa kể tới "
-     "trễ đường truyền, hình dưới là khi đã đưa trễ đo được vào mô phỏng, sai khác gần như hết. Nghĩa là khác biệt chủ yếu do trễ truyền, không do mã. "
+     "Lệnh tính trên chip gần như trùng với bản tính trên máy tính. Hình bên trái là đường đi của một lệnh: máy tính gửi tín hiệu đo, chip chờ "
+     "tới nhịp của mình, tính rồi gửi lệnh về. Cả vòng mất trung bình 2 đến 3 ms, gần hết là truyền và chờ, thời gian tính rất ngắn. "
+     "Khi đưa trễ này vào mô phỏng thì kết quả hai bên gần như trùng nhau, tức là khác biệt do trễ truyền, không do mã. "
      "Thứ hạng sai số bám của ba bộ giữ nguyên. Bước này kiểm tra mã chạy đúng và kịp thời gian, chưa phải thử trên hệ lái thật."),
 ]
 
@@ -75,9 +76,9 @@ def pil_setup(prs):
 
 def pil_result(prs):
     s = page(prs, "Kết quả trên vi điều khiển", 6)
-    w = 6.75
-    h = thesis_figure(s, "ch5", "Hinh_PIL_SaiLechVongKin.png", LEFT - 0.05, 1.5, w)
-    caption(s, LEFT, 1.55 + h, w, "Hình 5.5 của đề án. Hiệu mô-men trợ lực giữa hệ thử và mô phỏng, MapPID, WEAVE.")
+    w = 6.8
+    h = thesis_figure(s, "ch5", "Hinh_PIL_HaiLuong.png", LEFT - 0.05, 1.65, w)
+    caption(s, LEFT, 1.75 + h, w, "Hình 5.4 của đề án (sơ đồ minh họa): đường đi của một lệnh")
     x = 7.85
     facts(s, x, 1.4, [("0 nhịp lỡ", "trong 1 501 408 nhịp, 15 lần chạy"),
                       ("15.1 µs", "thời gian tính lâu nhất, chu kỳ là 1 ms"),
@@ -86,7 +87,7 @@ def pil_result(prs):
     y = 5.4
     line(s, LEFT, y, RIGHT, y, color=PALE, width=0.75)
     bullets(s, LEFT, y + 0.15, RIGHT - LEFT, 1.2, [
-        "Đưa trễ đo được vào mô phỏng thì sai khác gần như hết: khác biệt chủ yếu do trễ truyền",
+        "Khác biệt với mô phỏng chủ yếu do trễ truyền, không do mã trên chip",
         "Thứ hạng sai số bám của ba bộ giữ như mô phỏng",
         "Xe vẫn là mô hình, một bo mạch, một chuỗi nhiễu: chưa phải thử trên hệ lái thật"])
     return s

@@ -5,9 +5,9 @@ Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng fil
 ## TRẠNG THÁI HIỆN TẠI (25/12/2026)
 
 - Quy tắc làm PPT: `Documents/Shared/quytac/QuyTac_PPT.md`. Đọc file đó đầu phiên.
-- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (49 slide: 37 slide nói, 12 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
+- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (49 slide: 33 slide nói, 16 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
 - Dựng: `python tools/ppt_baove/build_main.py`. Sửa tay trên pptx sẽ mất khi dựng lại.
-- CHỜ: Tân duyệt slide 11-13 và 19-49; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
+- CHỜ: Tân duyệt bản rút gọn (Lượt 34), xác nhận "hình window" là Hình 5.4; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
 - Treo: câu hỏi hội đồng (13 câu cũ ở git `0dbe577`); logo trường chưa có trong repo; repo public nên không ghi thông tin cá nhân vào slide.
 
 ## BẢN NÉN
@@ -101,3 +101,6 @@ Tân bảo làm tiếp slide, ít bảng số chi tiết, chỉ nêu số quan t
 
 ### Lượt 33 (25/12/2026, cloud, CompanyMachine)
 Tân hỏi sao chưa thấy phương pháp ra bảng ban đầu (chưa chặn độ dốc) của Map. Thêm slide 12 "Hiệu chỉnh bản đồ trên đường khô" (mục 3.3.1: lưới v, a_y; T_r từ cân bằng tĩnh; PT 3.16, 3.18, 3.19; sơ đồ cách ra một điểm), ví dụ số chỉ để trong lời nói. Slide 13 đổi tên thành "Bảng tra trợ lực và trần độ dốc" (mục 3.3.2), bỏ hai phương trình đã chuyển sang slide 12, thêm PT 3.21 viết dạng đối xứng lẻ. Các slide từ 13 cũ trở đi tăng một số; tổng 49. Đã xem ảnh slide 12, 13. Cập nhật `FLOW_BaoVe.md`, `QuyTac_PPT.md`.
+
+### Lượt 34 (25/12/2026, cloud, CompanyMachine)
+Tân thấy bài còn dài, bảo cân nhắc cắt lý thuyết rườm rà; phần vi điều khiển hỏi sao không dùng "hình window" mà dùng hình đen răng cưa. Chuyển bốn slide xuống phụ lục (36 động cơ, cảm biến, giới hạn; 37 sai lệch tĩnh của Map; 38 chỉ tiêu hiệu chỉnh; 39 chỉ tiêu đánh giá), ý cần thiết đưa vào lời nói hoặc slide 18, 20. Phần nói còn 33 slide, khoảng 20-23 phút. Slide 30: bỏ Hình 5.5, dùng Hình 5.4 (đoán đây là hình window, repo không có ảnh chụp cửa sổ phần mềm nào của phần này). Đã xem ảnh các slide thay đổi.

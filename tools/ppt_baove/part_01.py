@@ -39,14 +39,8 @@ NOTES = [
      "hai cầu làm xe dịch ngang và quay quanh trục đứng. Khi xe dịch ngang và quay thì góc trượt ở mỗi bánh cũng đổi theo, "
      "nên lực ngang của lốp phải tính lại liên tục. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. "
      "Mô hình chỉ dùng cho chạy bình thường, không dùng khi xe gần mất ổn định hay phanh gấp. "
-     "Mô hình thân xe là cụm cuối, em xin nói nhanh phần nằm giữa bộ điều khiển và chiếc xe."),
-    ("Động cơ, cảm biến và giới hạn trợ lực",
-     "Giữa bộ điều khiển và xe còn ba khâu, dùng chung cho cả ba bộ. Thứ nhất, lệnh trợ lực bị chặn ở một giới hạn theo vận tốc. "
-     "Giới hạn này tính từ nhu cầu giữ cua lớn nhất trên đường khô cộng phần ma sát, khoảng 5.7 đến 9.8 N·m, nên là giới hạn của "
-     "mô hình chứ không phải của một động cơ cụ thể. Thứ hai, động cơ đáp ứng trễ một chút, hằng số thời gian khoảng 1.6 ms. "
-     "Thứ ba, cảm biến có nhiễu, có bước nhảy và cập nhật theo chu kỳ: mô-men mỗi 1 ms, vận tốc và gia tốc ngang mỗi 10 ms. "
-     "Bộ điều khiển chỉ thấy tín hiệu đo này, còn khi chấm điểm thì em dùng tín hiệu thật. Giới hạn trợ lực sẽ gặp lại ở "
-     "phần đánh giá. Có đủ mô hình rồi, em xin sang phần bộ điều khiển."),
+     "Ngoài ba cụm này, lệnh trợ lực còn bị chặn ở một giới hạn theo vận tốc, giống nhau cho cả ba bộ. "
+     "Có đủ mô hình rồi, em xin sang phần bộ điều khiển."),
 ]
 
 def picture(s, name, x, y, w):
@@ -257,7 +251,7 @@ def body(prs):
 
 
 def actuator_sensor(prs):
-    s = page(prs, "Động cơ, cảm biến và giới hạn trợ lực", 2)
+    s = page(prs, "Động cơ, cảm biến và giới hạn trợ lực", None)
     y, h, mid = 1.45, 0.78, 1.84
     # signal chain from the command back to the controller
     label(s, LEFT, mid - 0.2, 0.85, 0.4, "T_{a,cmd}", size=16, align=L)
@@ -286,4 +280,4 @@ def actuator_sensor(prs):
     return s
 
 
-SLIDES = (plant, column, tyre, body, actuator_sensor)
+SLIDES = (plant, column, tyre, body)    # actuator_sensor is shown in the appendix

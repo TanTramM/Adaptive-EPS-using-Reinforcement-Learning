@@ -2,8 +2,10 @@
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 from common import C, GREY, INK, L, NAVY, PALE, first, line, text
 from part_00 import LEFT, RIGHT, bullets, head, label, page
-from part_01 import thesis_figure
-from part_02 import BUILD, caption, table
+from part_01 import actuator_sensor
+from part_02 import BUILD, map_static_error, table
+from part_03 import tuning_metrics
+from part_04 import metrics
 
 NOTES = [
     ("Danh mục phụ lục",
@@ -11,6 +13,29 @@ NOTES = [
     ("Thông số mô hình",
      "Các thông số cột lái lấy từ công trình đã nhận dạng trên xe thật [2]. Khối lượng, mô-men quán tính, kích thước xe và độ cứng lốp lấy từ [17]. Hai hệ số "
      "hình dạng lốp lấy từ ví dụ trong [18], chưa khớp cho một lốp cụ thể. Tỉ số truyền, vệt lốp và cánh tay đòn do đề án chọn."),
+    ("Động cơ, cảm biến và giới hạn trợ lực",
+     "Giữa bộ điều khiển và xe còn ba khâu, dùng chung cho cả ba bộ. Thứ nhất, lệnh trợ lực bị chặn ở một giới hạn theo vận tốc. "
+     "Giới hạn này tính từ nhu cầu giữ cua lớn nhất trên đường khô cộng phần ma sát, khoảng 5.7 đến 9.8 N·m, nên là giới hạn của "
+     "mô hình chứ không phải của một động cơ cụ thể. Thứ hai, động cơ đáp ứng trễ một chút, hằng số thời gian khoảng 1.6 ms. "
+     "Thứ ba, cảm biến có nhiễu, có bước nhảy và cập nhật theo chu kỳ: mô-men mỗi 1 ms, vận tốc và gia tốc ngang mỗi 10 ms. "
+     "Bộ điều khiển chỉ thấy tín hiệu đo này, còn khi chấm điểm thì em dùng tín hiệu thật."),
+    ("Sai lệch tĩnh của Map",
+     "Bản đồ chỉnh cho đường khô, vậy ra đường trơn thì sao? Khi giữ cua, mô-men tay lái cộng trợ lực của bản đồ phải bằng "
+     "mô-men phản lực. Cùng một khúc cua, đường trơn làm phản lực giảm, thì mô-men tay lái giảm theo một lượng bằng độ giảm "
+     "đó chia cho một cộng độ dốc bản đồ. Độ dốc đã bị chặn ở K max nên lượng giảm này không bao giờ về 0. Ví dụ ở 60 km/h "
+     "và 0.3 g, hệ số bám giảm từ 0.8 xuống 0.35 thì bản đồ bù được 85 %, tay lái vẫn nhẹ đi 5.6 % so với mục tiêu. "
+     "Trên hình, đường chấm nằm dưới đường mục tiêu màu đen là vì vậy. Còn đường liền vọt lên ở cua gắt là do bản đồ cấp "
+     "thiếu vì độ dốc bị chặn. Muốn hết lệch thì cần khâu tích phân: còn lệch là còn sửa."),
+    ("Chỉ tiêu hiệu chỉnh",
+     "Em chấm mỗi bộ tham số bằng hai điểm. R là sai số bám: sai số mô-men chia cho mục tiêu, tính riêng cho ba nhóm giữ cua, đánh lái và "
+     "đổi mặt đường, rồi lấy trung bình nhân để ba nhóm có trọng số ngang nhau. R nhỏ là tay lái sát mục tiêu. S là độ ồn: phần dao động "
+     "nhanh trên 5 Hz của mô-men trợ lực, nhanh hơn thao tác của người lái nên chỉ gây rung. S nhỏ là trợ lực êm. Hai điểm này kéo ngược "
+     "nhau: phản hồi càng mạnh thì bám càng sát, nhưng nhiễu cảm biến cũng bị phóng to theo. Ngoài ra em xét riêng sai lệch lớn nhất khi "
+     "giữ cua. Mỗi bộ tham số chạy với năm chuỗi nhiễu rồi lấy trung bình."),
+    ("Chỉ tiêu đánh giá",
+     "Em dùng ba chỉ tiêu. E RMS là sai số bám của cả bài, đơn vị N·m. Epsilon w là độ lệch lúc giữ cua, tính theo phần trăm của mục tiêu và có "
+     "dấu. Xin quý Thầy Cô để ý dấu này: dương là tay lái nặng hơn mục tiêu, âm là nhẹ hơn, tức là trợ lực thừa. Yêu cầu là không quá 10 %, "
+     "đây là thước đo của đề án, chưa phải kết luận về cảm giác lái. Độ ồn S thì định nghĩa như phần hiệu chỉnh."),
     ("So sánh cấu trúc ba bộ điều khiển",
      "Giới hạn trợ lực, động cơ và cảm biến dùng chung, nên khác biệt ở kết quả chỉ đến từ cách tính lệnh trợ lực."),
     ("Tham số của ba bộ điều khiển",
@@ -59,7 +84,7 @@ def index(prs):
     items = [title for title, _ in NOTES[1:]]
     half = (len(items) + 1) // 2
     for i, name in enumerate(items):
-        x, y = LEFT + (i // half) * 6.1, 1.6 + (i % half) * 0.62
+        x, y = LEFT + (i // half) * 6.1, 1.5 + (i % half) * 0.58
         label(s, x, y, 0.6, 0.45, str(base + 1 + i), size=18, color=NAVY, bold=True, align=L)
         label(s, x + 0.6, y, col - 0.6, 0.45, name, size=18, align=L)
     text(s, LEFT, 6.4, 11.8, 0.3, "Khi trình chiếu: bấm vào tên mục, hoặc gõ số slide rồi Enter.", size=14, color=GREY)
@@ -230,16 +255,14 @@ def golf_details(prs):
 
 def pil_delay(prs):
     s = page(prs, "Trễ của hệ thử vi điều khiển", None)
-    w = 6.9
-    h = thesis_figure(s, "ch5", "Hinh_PIL_HaiLuong.png", LEFT - 0.05, 1.5, w)
-    caption(s, LEFT, 1.55 + h, w, "Hình 5.4 của đề án (sơ đồ minh họa)")
-    x = 8.0
-    head(s, x, 1.45, RIGHT - x, "Trễ trung bình 2.47 ms gồm")
-    table(s, 1.88, (3.25, 1.33), [("Thành phần", "ms"), ("Chờ nhịp của chip", "0.50"), ("Tính trên chip", "0.01"),
-                                  ("Truyền hai chiều", "1.47"), ("Chờ bước mô phỏng", "0.49")], pitch=0.42, x0=x, center=(1,))
-    bullets(s, LEFT, 4.95, RIGHT - LEFT, 1.6, ["Trễ trung bình từng lần chạy 2.1 đến 2.8 ms, lớn nhất 6 ms",
-                                               "So với mô phỏng không trễ, sai số bám trên hệ thử tăng 0.09 đến 5.5 %",
-                                               "Mô phỏng với trễ cố định tới 10 ms: cả ba bộ vẫn ổn định và giữ thứ hạng R trên CALIB"])
+    head(s, LEFT, 1.45, 5.0, "Trễ trung bình 2.47 ms gồm")
+    table(s, 1.88, (3.67, 1.33), [("Thành phần", "ms"), ("Chờ nhịp của chip", "0.50"), ("Tính trên chip", "0.01"),
+                                  ("Truyền hai chiều", "1.47"), ("Chờ bước mô phỏng", "0.49")], pitch=0.46, center=(1,))
+    x = 6.6
+    head(s, x, 1.45, RIGHT - x, "Ảnh hưởng của trễ")
+    bullets(s, x, 1.88, RIGHT - x, 2.6, ["Trễ trung bình từng lần chạy 2.1 đến 2.8 ms, lớn nhất 6 ms",
+                                         "So với mô phỏng không trễ, sai số bám trên hệ thử tăng 0.09 đến 5.5 %",
+                                         "Mô phỏng với trễ cố định tới 10 ms: cả ba bộ vẫn ổn định và giữ thứ hạng R trên CALIB"])
     return s
 
 
@@ -278,5 +301,5 @@ def near_limit(prs):
     return s
 
 
-SLIDES = (index, parameters, structures, controller_parameters, dry_friction, assist_limit, full_results, full_sensitivity,
+SLIDES = (index, parameters, actuator_sensor, map_static_error, tuning_metrics, metrics, structures, controller_parameters, dry_friction, assist_limit, full_results, full_sensitivity,
           golf_details, pil_delay, pil_errors, near_limit)

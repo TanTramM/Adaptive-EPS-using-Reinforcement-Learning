@@ -11,7 +11,7 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `FLOW_BaoVe.md`: thứ tự, ý chính và mức nói từng slide,
   - tám thư mục `00_DatVanDe_DeXuat`, `01_MoHinh`, `02_BoDieuKhien`, `03_HieuChinh`, `04_DanhGia`, `05_ThuNghiem`, `06_KetLuan`, `07_PhuLuc`, mỗi thư mục một file pptx cùng tên. Các file này do cùng một lệnh dựng sinh ra nên luôn khớp `PPT_main`, số slide cũng là số trong `PPT_main`.
 - KHÔNG tạo file v1, v2, bản nháp hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
-- `PPT_main` có 49 slide: 1-37 là phần nói, 38-49 là phụ lục. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
+- `PPT_main` có 49 slide: 1-33 là phần nói, 34-49 là phụ lục. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
 - Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py` đến `part_07.py` (nội dung và lời nói từng phần), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
 
 ## 2. Quy trình làm một phần
@@ -105,3 +105,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): phần thuật toán phải nói rõ khâu bù sớm – trễ pha và chỗ PID của đề án khác PID thường; đây là nội dung quan trọng, không được lược.
 - 25/12/2026 (Tân): phần còn lại phải đủ nội dung như thuyết minh; `FLOW_BaoVe.md` ghi rõ mức nói từng mục (KỸ, GỌN, LƯỚT). Chỗ lý lẽ còn yếu thì nói ngắn, vẫn giữ một câu đúng mức như trong đề án. Cập nhật kế hoạch, Tân duyệt rồi mới dựng PPT.
 - 25/12/2026 (Tân): ít bảng số chi tiết, chỉ nêu số quan trọng; chia lại thư mục theo phần, thêm `07_PhuLuc`, rồi ghép tất cả vào `PPT_main` (thay dòng trên về việc bỏ thư mục theo phần).
+- 25/12/2026 (Tân): bài còn dài, bớt lý thuyết phụ ở phần nói (chuyển xuống phụ lục); không dùng hình nhiễu dày đặc khó đọc như Hình 5.5.

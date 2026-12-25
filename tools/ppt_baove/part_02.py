@@ -34,15 +34,9 @@ NOTES = [
      "bên dưới. Ví dụ đánh lái từ tốn thì lệnh còn khoảng 97 %, còn ở khoảng 10 lần mỗi giây, là vùng cột lái dao động, lệnh "
      "được đưa đi trước. Khi giữ yên vô-lăng thì khâu bù cho đúng giá trị của bản đồ. Bốn hằng số thời gian được chọn cùng K max "
      "ở bước hiệu chỉnh, và MapPID giữ nguyên chúng."),
-    ("Sai lệch tĩnh của Map",
-     "Bản đồ chỉnh cho đường khô, vậy ra đường trơn thì sao? Khi giữ cua, mô-men tay lái cộng trợ lực của bản đồ phải bằng "
-     "mô-men phản lực. Cùng một khúc cua, đường trơn làm phản lực giảm, thì mô-men tay lái giảm theo một lượng bằng độ giảm "
-     "đó chia cho một cộng độ dốc bản đồ. Độ dốc đã bị chặn ở K max nên lượng giảm này không bao giờ về 0. Ví dụ ở 60 km/h "
-     "và 0.3 g, hệ số bám giảm từ 0.8 xuống 0.35 thì bản đồ bù được 85 %, tay lái vẫn nhẹ đi 5.6 % so với mục tiêu. "
-     "Trên hình, đường chấm nằm dưới đường mục tiêu màu đen là vì vậy. Còn đường liền vọt lên ở cua gắt là do bản đồ cấp "
-     "thiếu như slide trước. Muốn hết lệch thì cần khâu tích phân: còn lệch là còn sửa."),
     ("Bộ điều khiển PID",
-     "Bộ thứ hai bỏ hẳn bản đồ, dùng PID bám thẳng mô-men mục tiêu. Sai số là mô-men tay lái đo được trừ mô-men mục tiêu. "
+     "Bản đồ bị chặn độ dốc nên khi đường trơn nó chỉ bù được một phần, tay lái vẫn nhẹ đi. Muốn hết lệch thì cần khâu tích phân: "
+     "còn lệch là còn sửa. Vì vậy bộ thứ hai bỏ hẳn bản đồ, dùng PID bám thẳng mô-men mục tiêu. Sai số là mô-men tay lái đo được trừ mô-men mục tiêu. "
      "Sai số dương nghĩa là tay lái đang nặng hơn mong muốn, nên bộ điều khiển tăng trợ lực. Khâu tích phân làm sai số về 0 "
      "khi giữ cua, và có thêm phần chống bão hòa để không cộng dồn khi lệnh đã chạm giới hạn. Khâu vi phân chỉ lấy trên mô-men đo "
      "và có lọc, để lệnh không giật khi mục tiêu thay đổi. Cách này hết lệch, nhưng khi giữ cua thì khâu tích phân phải tự "
@@ -173,7 +167,7 @@ def compensator(prs):
 
 
 def map_static_error(prs):
-    s = page(prs, "Sai lệch tĩnh của Map", 3)
+    s = page(prs, "Sai lệch tĩnh của Map", None)
     w = 5.75
     h = thesis_figure(s, "ch3", "Hinh_3_4_Ts_static_Map.png", LEFT - 0.05, 1.55, w, crop_top=0.0515)
     caption(s, LEFT, 1.65 + h, w, "Hình 3.4 của đề án, tại 60 km/h")
@@ -240,4 +234,4 @@ def mappid_controller(prs):
          ("M(v, T_{ref})", "trợ lực bản đồ đã cấp")], col=1.45)
 
 
-SLIDES = (map_points, map_controller, compensator, map_static_error, pid_controller, pid_changes, mappid_controller)
+SLIDES = (map_points, map_controller, compensator, pid_controller, pid_changes, mappid_controller)    # map_static_error: appendix
