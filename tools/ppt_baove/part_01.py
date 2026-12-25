@@ -146,7 +146,7 @@ def symbols(s, x, y, rows, col=1.25, pitch=0.36, rule=True):
 def column(prs):
     s = page(prs, "Mô hình cột lái", 2)
     thesis_figure(s, "ch2", "Hinh_2_2_Column.png", 0.95, 1.35, 4.25, crop_top=0.095)
-    text(s, LEFT, 6.55, 4.65, 0.25, "Hình 2.1 của đề án", size=12, color=GREY, align=C)
+    text(s, LEFT, 6.55, 4.65, 0.25, "Mô hình cột lái và cơ cấu lái", size=12, color=GREY, align=C)
     x = 6.2
     y = formulas(s, x, 1.45, [
         ("Mô-men thanh xoắn", ["T_{s} = K · (θ_{1} − θ_{2})"]),
@@ -165,7 +165,7 @@ def column(prs):
 def tyre(prs):
     s = page(prs, "Mô hình lốp", 2)
     h = thesis_figure(s, "ch2", "Hinh_2_3_Vet_lop.png", LEFT - 0.05, 1.95, 5.85)
-    text(s, LEFT, 2.0 + h, 5.75, 0.25, "Hình 2.3 của đề án, không theo tỉ lệ", size=12, color=GREY, align=C)
+    text(s, LEFT, 2.0 + h, 5.75, 0.25, "Vệt lốp và cánh tay đòn, không theo tỉ lệ", size=12, color=GREY, align=C)
     x = 6.9
     y = formulas(s, x, 1.35, [
         ("Lực ngang (Magic Formula)", ["F_{y} = D · sin{C · arctan[B · α − E · (B · α − arctan(B · α))]}",
@@ -267,10 +267,10 @@ def actuator_sensor(prs):
          size=14, color=GREY)
     line(s, LEFT, 2.85, RIGHT, 2.85, color=PALE, width=0.75)
     formulas(s, LEFT, 3.0, [
-        ("Giới hạn trợ lực (3.14), (3.17)", ["|T_{a,lim}| ≤ T_{a,max}(v)",
+        ("Giới hạn trợ lực", ["|T_{a,lim}| ≤ T_{a,max}(v)",
                                              "T_{a,max}(v) = max[T_{r}(v, a_{y}, μ = 0.8) − T_{ref}(v, a_{y})] + T_{f}"]),
-        ("Động cơ trợ lực (3.9)", ["τ_{m} · dT_{a}/dt + T_{a} = T_{a,lim}"]),
-        ("Cảm biến (3.10)", ["y_{m} = Δ · round[(x + n) / Δ],  giữ nguyên trong mỗi chu kỳ T_{u}"])], right=7.2)
+        ("Động cơ trợ lực", ["τ_{m} · dT_{a}/dt + T_{a} = T_{a,lim}"]),
+        ("Cảm biến", ["y_{m} = Δ · round[(x + n) / Δ],  giữ nguyên trong mỗi chu kỳ T_{u}"])], right=7.2)
     symbols(s, 7.45, 3.0, [("T_{a,max}(v)", "trợ lực lớn nhất ở vận tốc v"),
                            ("T_{r} − T_{ref}", "nhu cầu trợ lực khi giữ cua"),
                            ("T_{f}", "phần dự phòng cho ma sát khô"),

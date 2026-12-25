@@ -37,7 +37,7 @@ def golf(prs):
     s = page(prs, "Đối chiếu với dữ liệu đo trên xe thực", 6)
     w = 6.6
     h = thesis_figure(s, "ch5", "Hinh_XacThuc_Golf.png", LEFT - 0.05, 1.45, w)
-    caption(s, LEFT, 1.5 + h, w, "Hình 5.1 của đề án. Xe Volkswagen Golf VII, số đo công khai [20].")
+    caption(s, LEFT, 1.5 + h, w, "Góc bánh trước và gia tốc ngang. Số đo công khai xe Golf VII, JKK Research Center.")
     x = 7.75
     head(s, x, 1.4, RIGHT - x, "Sai số gia tốc ngang, dải 0.1 đến 0.4 g")
     y = facts(s, x, 1.8, [("20.6 %", "có lốp, độ cứng lốp nhận dạng từ xe"),
@@ -60,9 +60,9 @@ def pil_setup(prs):
     s = page(prs, "Cài đặt bộ điều khiển trên vi điều khiển", 6)
     w1, w2 = 6.5, 4.95
     h1 = thesis_figure(s, "ch5", "Hinh_PIL_CauTrucECU.png", LEFT - 0.05, 1.6, w1)
-    caption(s, LEFT, 1.68 + h1, w1, "Hình 5.2 của đề án")
+    caption(s, LEFT, 1.68 + h1, w1, "Cấu trúc hệ thử")
     h2 = thesis_figure(s, "ch5", "STM32_PIL.jpg", RIGHT - w2, 1.4, w2)
-    caption(s, RIGHT - w2, 1.46 + h2, w2, "Hình 5.3 của đề án: hệ thử thực tế")
+    caption(s, RIGHT - w2, 1.46 + h2, w2, "Hệ thử thực tế")
     y = 4.95
     line(s, LEFT, y, RIGHT, y, color=PALE, width=0.75)
     head(s, LEFT, y + 0.12, 5.6, "Vi điều khiển STM32F411: bộ điều khiển thật")
@@ -78,7 +78,7 @@ def pil_result(prs):
     s = page(prs, "Kết quả trên vi điều khiển", 6)
     w = 6.8
     h = thesis_figure(s, "ch5", "Hinh_PIL_HaiLuong.png", LEFT - 0.05, 1.65, w)
-    caption(s, LEFT, 1.75 + h, w, "Hình 5.4 của đề án (sơ đồ minh họa): đường đi của một lệnh")
+    caption(s, LEFT, 1.75 + h, w, "Đường đi của một lệnh (sơ đồ minh họa)")
     x = 7.85
     facts(s, x, 1.4, [("0 nhịp lỡ", "trong 1 501 408 nhịp, 15 lần chạy"),
                       ("15.1 µs", "thời gian tính lâu nhất, chu kỳ là 1 ms"),

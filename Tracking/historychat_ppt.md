@@ -104,3 +104,6 @@ Tân hỏi sao chưa thấy phương pháp ra bảng ban đầu (chưa chặn đ
 
 ### Lượt 34 (25/12/2026, cloud, CompanyMachine)
 Tân thấy bài còn dài, bảo cân nhắc cắt lý thuyết rườm rà; phần vi điều khiển hỏi sao không dùng "hình window" mà dùng hình đen răng cưa. Chuyển bốn slide xuống phụ lục (36 động cơ, cảm biến, giới hạn; 37 sai lệch tĩnh của Map; 38 chỉ tiêu hiệu chỉnh; 39 chỉ tiêu đánh giá), ý cần thiết đưa vào lời nói hoặc slide 18, 20. Phần nói còn 33 slide, khoảng 20-23 phút. Slide 30: bỏ Hình 5.5, dùng Hình 5.4 (đoán đây là hình window, repo không có ảnh chụp cửa sổ phần mềm nào của phần này). Đã xem ảnh các slide thay đổi.
+
+### Lượt 35 (25/12/2026, cloud, CompanyMachine)
+Tân bảo rà lại slide, bỏ hết "Hình ... của đề án", số bảng, số phương trình, chỉ để tên hình và tên phương trình. Đã bỏ trên cả 49 slide, đặt tên cho từng hình; số tài liệu [13], [20], [21] đổi thành tên nguồn. Số hình trong quyển vẫn tra được ở `FLOW_BaoVe.md`.

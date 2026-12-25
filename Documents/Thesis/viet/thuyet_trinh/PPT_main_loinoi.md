@@ -156,7 +156,7 @@ File slide: `PPT_main.pptx`. Lời nói cũng nằm trong Notes của từng sli
 
 ## Slide 35. Thông số mô hình
 
-"Các thông số cột lái lấy từ công trình đã nhận dạng trên xe thật [2]. Khối lượng, mô-men quán tính, kích thước xe và độ cứng lốp lấy từ [17]. Hai hệ số hình dạng lốp lấy từ ví dụ trong [18], chưa khớp cho một lốp cụ thể. Tỉ số truyền, vệt lốp và cánh tay đòn do đề án chọn."
+"Các thông số cột lái lấy từ công trình đã nhận dạng trên xe thật của Lee và cộng sự. Khối lượng, mô-men quán tính, kích thước xe và độ cứng lốp lấy từ sách của Rajamani. Hai hệ số hình dạng lốp lấy từ ví dụ trong sách của Pacejka, chưa khớp cho một lốp cụ thể. Tỉ số truyền, vệt lốp và cánh tay đòn do đề án chọn."
 
 ## Slide 36. Động cơ, cảm biến và giới hạn trợ lực
 

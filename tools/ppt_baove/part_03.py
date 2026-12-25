@@ -42,7 +42,7 @@ def calib(prs):
         x = LEFT + t * scale
         line(s, x, y + 0.72, x, y + 0.79, color=GREY, width=1)
         label(s, x - 0.5, y + 0.8, 1.0, 0.28, f"{t} s" if t in (0, 140) else str(t), size=14, color=GREY)
-    text(s, LEFT, y + 1.14, RIGHT - LEFT, 0.3, "Theo Bảng A.1 của đề án. Khối 60 km/h (màu đậm) có thêm đoạn đổi hệ số bám.",
+    text(s, LEFT, y + 1.14, RIGHT - LEFT, 0.3, "Khối 60 km/h (màu đậm) có thêm đoạn đổi hệ số bám.",
          size=14, color=GREY)
     table(s, 3.55, (2.6, 5.4, 3.83), [
         ("Việc phải làm", "Điều kiện", "Xem gì"),
@@ -58,10 +58,10 @@ def calib(prs):
 def tuning_metrics(prs):
     s = page(prs, "Chỉ tiêu hiệu chỉnh", None)
     formulas(s, LEFT, 1.45, [
-        ("Sai số bám R (%) (4.1), (4.2)", ["R_{g} = 100 · RMS(e_{T}) / mean(|T_{ref}|)",
+        ("Sai số bám R (%)", ["R_{g} = 100 · RMS(e_{T}) / mean(|T_{ref}|)",
                                           "R = [max(R_{1}, 1) · max(R_{2}, 1) · max(R_{3}, 1)]^{1/3}"]),
-        ("Độ ồn mô-men trợ lực S (N·m) (4.4)", ["S = RMS(T_{a} − T_{a,LP})"]),
-        ("Sai lệch giữ cua lớn nhất (%) (4.5)", ["e_{rel} = 100 · max[|mean(e_{T})| / mean(|T_{ref}|)]"])], right=6.9)
+        ("Độ ồn mô-men trợ lực S (N·m)", ["S = RMS(T_{a} − T_{a,LP})"]),
+        ("Sai lệch giữ cua lớn nhất (%)", ["e_{rel} = 100 · max[|mean(e_{T})| / mean(|T_{ref}|)]"])], right=6.9)
     symbols(s, 7.1, 1.45, [("e_{T}", "sai số mô-men, T_{s} − T_{ref}"),
                            ("R_{1}, R_{2}, R_{3}", "R_{g} của ba nhóm: giữ cua, đánh lái, đổi μ"),
                            ("T_{a,LP}", "phần chậm của T_{a}, qua bộ lọc 5 Hz"),
@@ -108,7 +108,7 @@ def pareto(prs):
     s = page(prs, "Mặt Pareto và thiết kế được chọn", 4)
     w = 6.3
     h = thesis_figure(s, "ch4", "Hinh_4_3_Pareto.png", LEFT - 0.05, 1.4, w)
-    caption(s, LEFT, 1.45 + h, w, "Hình 4.1 của đề án. Vòng tròn đen là thiết kế được chọn.")
+    caption(s, LEFT, 1.45 + h, w, "Mặt Pareto trên CALIB. Vòng tròn đen là thiết kế được chọn.")
     x = 7.45
     y = table(s, 1.5, (2.33, 0.9, 0.9, 1.0), [
         ("Trên CALIB", "Map", "PID", "MapPID"),

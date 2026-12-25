@@ -29,7 +29,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 ## 3. Nội dung
 
 - **Slide chi tiết từng cụm (Tân, 25/12): chỉ có hình, phương trình và giải thích ký hiệu.** Không thêm gạch đầu dòng diễn giải, bảng thông số, ví dụ số, phạm vi áp dụng; người đọc xem bản thuyết minh. Diễn giải để trong lời nói. Chỉ đưa hình, bảng thật sự có ý nghĩa, quan trọng; mỗi slide một hình (ví dụ phần 02 bỏ Hình 3.2 và Bảng 3.3). Tránh câu tối nghĩa kiểu "chuyển động của xe quay lại lốp".
-- **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, ghi số hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
+- **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, chú thích bằng tên hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
 - **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
 - **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
 - Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; đề án giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
@@ -52,7 +52,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 - **Tiêu đề là cụm danh từ ngắn** như đề mục đề án ("Cột lái", "Lốp: hệ số bám đi lên tay lái"). Ý chính nằm trong lời nói, hoặc nhiều nhất một câu ngắn cuối slide.
 - **Mỗi slide một hình hoặc một bảng là chính.** Chữ trên slide chỉ là từ khóa; giải thích nằm trong Notes.
 - **Cấm:** thẻ màu bo góc, vòng tròn đánh số, huy hiệu số, ô "số to" lặp khắp nơi, chữ đậm làm nhãn đầu dòng, chữ dày đặc, tiêu đề là câu dài đầy số.
-- Số quan trọng đặt trong bảng hoặc ghi ngay trên hình. Sơ đồ vẽ bằng hình khối của PowerPoint. Hình đặt dưới tiêu đề, có chú thích nhỏ "Hình x.y của đề án" bên dưới (chú thích KHÔNG được đè lên hình: tính chiều cao hình = rộng × cao/rộng ảnh gốc).
+- Số quan trọng đặt trong bảng hoặc ghi ngay trên hình. Sơ đồ vẽ bằng hình khối của PowerPoint. Hình đặt dưới tiêu đề, có chú thích nhỏ là tên hình (không ghi số hình) bên dưới (chú thích KHÔNG được đè lên hình: tính chiều cao hình = rộng × cao/rộng ảnh gốc).
 - Hình nào chữ trục quá nhỏ khi chiếu thì vẽ lại bằng MATLAB cỡ chữ lớn hơn (báo trước khi vẽ).
 
 ## 5. Theme, font, công thức
@@ -106,3 +106,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): phần còn lại phải đủ nội dung như thuyết minh; `FLOW_BaoVe.md` ghi rõ mức nói từng mục (KỸ, GỌN, LƯỚT). Chỗ lý lẽ còn yếu thì nói ngắn, vẫn giữ một câu đúng mức như trong đề án. Cập nhật kế hoạch, Tân duyệt rồi mới dựng PPT.
 - 25/12/2026 (Tân): ít bảng số chi tiết, chỉ nêu số quan trọng; chia lại thư mục theo phần, thêm `07_PhuLuc`, rồi ghép tất cả vào `PPT_main` (thay dòng trên về việc bỏ thư mục theo phần).
 - 25/12/2026 (Tân): bài còn dài, bớt lý thuyết phụ ở phần nói (chuyển xuống phụ lục); không dùng hình nhiễu dày đặc khó đọc như Hình 5.5.
+- 25/12/2026 (Tân): trên slide không ghi số hình, số bảng, số mục, số phương trình hay "của đề án" để đối chiếu với quyển; chỉ ghi tên hình, tên phương trình. Nguồn số liệu ngoài ghi bằng tên, không ghi [số].

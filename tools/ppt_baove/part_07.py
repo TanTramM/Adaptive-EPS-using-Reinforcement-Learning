@@ -11,8 +11,8 @@ NOTES = [
     ("Danh mục phụ lục",
      "Slide này để tra nhanh khi trả lời câu hỏi. Khi đang trình chiếu, bấm vào tên mục, hoặc gõ số slide rồi Enter để nhảy tới."),
     ("Thông số mô hình",
-     "Các thông số cột lái lấy từ công trình đã nhận dạng trên xe thật [2]. Khối lượng, mô-men quán tính, kích thước xe và độ cứng lốp lấy từ [17]. Hai hệ số "
-     "hình dạng lốp lấy từ ví dụ trong [18], chưa khớp cho một lốp cụ thể. Tỉ số truyền, vệt lốp và cánh tay đòn do đề án chọn."),
+     "Các thông số cột lái lấy từ công trình đã nhận dạng trên xe thật của Lee và cộng sự. Khối lượng, mô-men quán tính, kích thước xe và độ cứng lốp lấy từ sách của Rajamani. Hai hệ số "
+     "hình dạng lốp lấy từ ví dụ trong sách của Pacejka, chưa khớp cho một lốp cụ thể. Tỉ số truyền, vệt lốp và cánh tay đòn do đề án chọn."),
     ("Động cơ, cảm biến và giới hạn trợ lực",
      "Giữa bộ điều khiển và xe còn ba khâu, dùng chung cho cả ba bộ. Thứ nhất, lệnh trợ lực bị chặn ở một giới hạn theo vận tốc. "
      "Giới hạn này tính từ nhu cầu giữ cua lớn nhất trên đường khô cộng phần ma sát, khoảng 5.7 đến 9.8 N·m, nên là giới hạn của "
@@ -116,7 +116,6 @@ def parameters(prs):
     grid(s, x2, y + 0.58, 5.7, [("C_{αf}, C_{αr}", "độ cứng góc trượt mỗi cầu", "160 000 N/rad"), ("C, E", "hệ số hình dạng, độ cong", "1.3, −1"),
                                ("t_{0}", "vệt lốp khi chưa trượt (chọn)", "0.025 m"), ("e_{c}", "cánh tay đòn cơ khí", "0.023 m"),
                                ("μ", "đường khô; đường trơn", "0.8;  0.2–0.5")], cols)
-    text(s, LEFT, 6.5, 11.8, 0.3, "Theo Bảng 3.1 và 3.2 của đề án.", size=12, color=GREY)
     return s
 
 
@@ -130,7 +129,7 @@ def structures(prs):
         ("Tham số phải chọn", "K_{max}, mức làm chậm của khâu trễ pha", "K_{p}, T_{i}, T_{d}, N", "K_{p}, T_{i}, T_{d}, N"),
         ("T_{s} đổi khi μ giảm, cùng a_{y}", "ΔT_{r} / (1 + s)", "0", "0"),
         ("Trợ lực nền trên đường khô do", "bản đồ", "khâu tích phân", "bản đồ, PID bù phần dư")], pitch=0.62, head_pitch=0.45)
-    text(s, LEFT, y + 0.1, 11.8, 0.3, "Theo Bảng 3.3 của đề án. Hai hàng cuối tính khi giữ cua, động cơ chưa chạm giới hạn, bỏ qua ma sát khô.",
+    text(s, LEFT, y + 0.1, 11.8, 0.3, "Hai hàng cuối tính khi giữ cua, động cơ chưa chạm giới hạn, bỏ qua ma sát khô.",
          size=12, color=GREY)
     return s
 
@@ -150,7 +149,6 @@ def controller_parameters(prs):
         ("K_{i} (1/s)", "–", "84.9", "86.7"),
         ("K_{d} (s)", "–", "0.0677", "0.0485"),
         ("K_{aw} (1/s)", "–", "35.4", "42.3")], pitch=0.4, center=(1, 2, 3))
-    text(s, LEFT, 6.35, 6.2, 0.25, "Bảng 4.2 của đề án", size=12, color=GREY)
     x = 7.6
     head(s, x, 1.4, RIGHT - x, "Miền tìm kiếm")
     y = table(s, 1.8, (1.6, 1.6, 1.6), [
@@ -210,7 +208,7 @@ def full_results(prs):
         ("", "MapPID", "0.196 ± 0.002", "0.482 ± 0.007"),
         ("WEAVE", "Map", "1.4510 ± 0.0001", "0.2896 ± 0.0006"), ("", "PID", "0.200 ± 0.004", "0.890 ± 0.004"),
         ("", "MapPID", "0.222 ± 0.006", "0.756 ± 0.007")], pitch=0.45, center=(2, 3))
-    text(s, LEFT, y + 0.1, 11.8, 0.3, "Bảng 4.5 của đề án. Trung bình ± độ lệch chuẩn trên năm chuỗi nhiễu.", size=12, color=GREY)
+    text(s, LEFT, y + 0.1, 11.8, 0.3, "Trung bình ± độ lệch chuẩn trên năm chuỗi nhiễu.", size=12, color=GREY)
     return s
 
 
@@ -229,7 +227,7 @@ def full_sensitivity(prs):
         ("e_{c} −25 %", "6.30", "0.70", "0.64", "0.599", "0.118", "0.112"),
         ("e_{c} +25 %", "55.60", "0.70", "0.64", "0.967", "0.387", "0.381"),
         ("e_{c} +50 %", "102.15", "0.70", "0.64", "1.372", "0.620", "0.611")], pitch=0.44, center=range(1, 7))
-    text(s, LEFT, y + 0.1, 11.8, 0.3, "Bảng 4.8 của đề án. Độ lệch giữ cua lấy trên các mức đến 0.25 g.", size=12, color=GREY)
+    text(s, LEFT, y + 0.1, 11.8, 0.3, "Độ lệch giữ cua lấy trên các mức đến 0.25 g.", size=12, color=GREY)
     return s
 
 
@@ -249,7 +247,7 @@ def golf_details(prs):
         ("0.1–0.2 g", "26.7 (12.5)", "44.7 (8.8)", "83.9 (23.9)"), ("0.2–0.3 g", "14.6 (10.9)", "25.0 (7.1)", "50.1 (19.1)"),
         ("0.3–0.4 g", "9.1 (12.1)", "22.1 (9.4)", "45.8 (25.7)"), ("0.1–0.4 g", "20.6 (11.9)", "35.2 (8.3)", "67.5 (22.5)")],
         pitch=0.42, x0=x, center=(1, 2, 3))
-    text(s, x, 4.48, RIGHT - x, 0.6, ["Theo Bảng 5.2 và 5.3 của đề án. Dưới 0.1 g sai số cao vì tín hiệu đo rất nhỏ."], size=12, color=GREY)
+    text(s, x, 4.48, RIGHT - x, 0.6, ["Dưới 0.1 g sai số cao vì tín hiệu đo rất nhỏ."], size=12, color=GREY)
     return s
 
 
@@ -275,7 +273,7 @@ def pil_errors(prs):
         ("STEADY", "1.0579", "1.0589", "0.2493", "0.2520", "0.2497", "0.2538"),
         ("SLIP", "0.6895", "0.6922", "0.2053", "0.2140", "0.1976", "0.2050"),
         ("WEAVE", "1.4509", "1.4531", "0.2036", "0.2136", "0.2244", "0.2363")], pitch=0.5, center=range(1, 7))
-    text(s, LEFT, y + 0.1, 11.8, 0.3, "Theo Bảng 5.6 của đề án. Một chuỗi nhiễu, mô phỏng không trễ.", size=12, color=GREY)
+    text(s, LEFT, y + 0.1, 11.8, 0.3, "Một chuỗi nhiễu, mô phỏng không trễ.", size=12, color=GREY)
     bullets(s, LEFT, y + 0.65, RIGHT - LEFT, 1.8, [
         "Thứ hạng sai số bám giống mô phỏng ở cả 15 lần chạy",
         "Đưa trễ đo được vào mô phỏng thì sai số bám chỉ còn lệch không quá 1.7 %",
@@ -297,7 +295,6 @@ def near_limit(prs):
             line(s, LEFT, y - 0.14, RIGHT, y - 0.14, color=PALE, width=0.75)
         head(s, LEFT, y, 11.8, name)
         bullets(s, LEFT, y + 0.42, RIGHT - LEFT, 0.9, items, size=18)
-    text(s, LEFT, 6.4, 11.8, 0.3, "Mục 3.5.2 của đề án.", size=12, color=GREY)
     return s
 
 

@@ -67,7 +67,7 @@ def map_points(prs):
     s = page(prs, "Hiệu chỉnh bản đồ trên đường khô", 3)
     # how one point of the first table is obtained
     block(s, 0.75, 1.68, 1.95, 0.8, ["Chọn một điểm", "(v, a_{y})"], size=16, math=True)
-    block(s, 3.6, 1.35, 2.7, 0.62, "Bảng mục tiêu (Bảng 2.1)", size=16)
+    block(s, 3.6, 1.35, 2.7, 0.62, "Bảng mục tiêu", size=16)
     block(s, 3.6, 2.19, 2.7, 0.62, "Mô hình giữ cua, μ = 0.8", size=16, math=True)
     block(s, 7.45, 1.68, 1.6, 0.8, "Lấy hiệu", size=16)
     block(s, 10.25, 1.68, 2.33, 0.8, ["Một điểm của", "bảng ban đầu"], size=16, color=MAP)
@@ -84,14 +84,14 @@ def map_points(prs):
     label(s, 9.05, 1.68, 1.2, 0.36, "T_{s,cal}, T_{a,cal}", size=16, math=True)
     line(s, LEFT, 3.0, RIGHT, 3.0, color=PALE, width=0.75)
     formulas(s, LEFT, 3.14, [
-        ("Lưới hiệu chỉnh (3.16)", ["v = 20, 25, …, 100 km/h",
+        ("Lưới hiệu chỉnh", ["v = 20, 25, …, 100 km/h",
                                     "a_{y} = 0.1 g đến a_{y,lim}(v), bước 0.005 g",
                                     "a_{y,lim}(v) = min[a_{y,max}(v, 0.8), 0.4 g]"]),
         ("Mô-men phản lực khi giữ cua", ["F_{yf} = m · a_{y} · l_{r} / (l_{f} + l_{r})",
                                          "T_{r} = F_{yf} · (e_{c} + t_{p}) / n_{st}"])], right=6.6)
     x = 6.9
     y = formulas(s, x, 3.14, [
-        ("Điểm hiệu chỉnh (3.18), (3.19)", ["T_{s,cal} = T_{ref}(v, a_{y})",
+        ("Điểm hiệu chỉnh", ["T_{s,cal} = T_{ref}(v, a_{y})",
                                             "T_{a,cal} = T_{r}(v, a_{y}, μ = 0.8) − T_{ref}(v, a_{y})"])])
     symbols(s, x, y - 0.04, [("a_{y,max}", "gia tốc ngang lớn nhất trên đường khô"),
                              ("F_{yf}", "lực ngang cầu trước, từ đó ra góc trượt"),
@@ -105,12 +105,12 @@ def map_controller(prs):
     s = page(prs, "Bảng tra trợ lực và trần độ dốc", 3)
     w = 5.55
     h = thesis_figure(s, "ch3", "Hinh_3_3_Map_60.png", LEFT - 0.05, 1.5, w)
-    caption(s, LEFT, 1.6 + h, w, "Hình 3.3 của đề án, tại 60 km/h")
+    caption(s, LEFT, 1.6 + h, w, "Dựng bản đồ trợ lực tại 60 km/h")
     x = 6.7
     y = formulas(s, x, 1.35, [
         ("Vùng chết quanh tâm lái", ["M = 0  khi  |T_{s}| ≤ T_{s0}"]),
-        ("Chặn độ dốc bản đồ (3.20)", ["M_{k} = max{0, min[T_{a,k}, M_{k−1} + K_{max} · (T_{s,k} − T_{s,k−1})]}"]),
-        ("Hai chiều đánh lái (3.21)", ["M(v, −T_{s}) = −M(v, T_{s})"])])
+        ("Chặn độ dốc bản đồ", ["M_{k} = max{0, min[T_{a,k}, M_{k−1} + K_{max} · (T_{s,k} − T_{s,k−1})]}"]),
+        ("Hai chiều đánh lái", ["M(v, −T_{s}) = −M(v, T_{s})"])])
     symbols(s, x, y + 0.1, [("T_{s,k}, T_{a,k}", "điểm hiệu chỉnh thứ k"),
                             ("M_{k}", "trợ lực của bản đồ tại điểm k"),
                             ("T_{s0}", "nửa bề rộng vùng chết, 0.3 N·m"),
@@ -140,7 +140,7 @@ def table(s, y, widths, rows, pitch=0.36, size=16, x0=LEFT, head_pitch=None, cen
 
 def compensator(prs):
     s = page(prs, "Khâu bù sớm – trễ pha", 3)
-    text(s, LEFT, 1.3, 5.6, 0.3, "Hàm truyền mỗi khâu (2.18)", size=16, color=GREY)
+    text(s, LEFT, 1.3, 5.6, 0.3, "Hàm truyền mỗi khâu", size=16, color=GREY)
     label(s, LEFT, 1.62, 5.6, 0.42, "G_{i}(s) = (τ_{i,in} · s + 1) / (τ_{i,out} · s + 1)", size=18, color=NAVY,
           align=L, math=True)
     text(s, 6.9, 1.3, 5.6, 0.3, "Mắc nối tiếp sau bản đồ", size=16, color=GREY)
@@ -154,7 +154,7 @@ def compensator(prs):
         head(s, x, 2.32, 5.6, name)
         label(s, x, 2.68, 5.6, 0.42, value, size=18, color=NAVY, align=L, math=True)
         bullets(s, x, 3.14, 5.6, 0.7, items)
-    text(s, LEFT, 4.05, 11.8, 0.3, "Tác dụng chung của hai khâu, với giá trị của bộ Map (Bảng 2.2 của đề án)",
+    text(s, LEFT, 4.05, 11.8, 0.3, "Tác dụng chung của hai khâu, với giá trị của bộ Map",
          size=14, color=GREY)
     table(s, 4.42, (3.3, 3.2, 5.33), [
         ("Lệnh thay đổi", "Tình huống", "Khâu bù làm gì"),
@@ -170,7 +170,7 @@ def map_static_error(prs):
     s = page(prs, "Sai lệch tĩnh của Map", None)
     w = 5.75
     h = thesis_figure(s, "ch3", "Hinh_3_4_Ts_static_Map.png", LEFT - 0.05, 1.55, w, crop_top=0.0515)
-    caption(s, LEFT, 1.65 + h, w, "Hình 3.4 của đề án, tại 60 km/h")
+    caption(s, LEFT, 1.65 + h, w, "Mô-men thanh xoắn khi giữ cua ở ba hệ số bám, tại 60 km/h")
     x = 7.0
     y = formulas(s, x, 1.45, [
         ("Cân bằng khi giữ cua", ["T_{s} + M(v, T_{s}) = T_{r}(v, a_{y}, μ)"]),
@@ -197,7 +197,7 @@ def loop_slide(prs, title, png, fig, groups, rows, col, split=6.9, w=10.4):
 
 
 def pid_controller(prs):
-    return loop_slide(prs, "Bộ điều khiển PID", "Hinh_3_5_PID.png", "Hình 3.5 của đề án", [
+    return loop_slide(prs, "Bộ điều khiển PID", "Hinh_3_5_PID.png", "Sơ đồ vòng kín của bộ PID", [
         ("Ba thành phần của lệnh trợ lực", ["u_{P} = K_{p} · e_{T},   e_{T} = T_{s,m} − T_{ref}",
                                             "u_{I} = ∫(K_{i} · e_{T} + K_{aw} · ΔT_{a}) dt",
                                             "u_{D} = K_{d} · dT_{s,f}/dt"])],
@@ -210,7 +210,7 @@ def pid_controller(prs):
 def pid_changes(prs):
     s = page(prs, "Ba cải tiến của bộ PID", 3)
     table(s, 1.45, (2.25, 2.55, 4.05, 2.98), [
-        ("Khâu", "PID thường (2.19)", "PID của đề án", "Để làm gì"),
+        ("Khâu", "PID thường", "PID của đề án", "Để làm gì"),
         ("Sai số", "e = y_{sp} − y", "e_{T} = T_{s,m} − T_{ref}", "tăng trợ lực làm T_{s} giảm"),
         ("Vi phân", "K_{d} · de/dt", "K_{d} · dT_{s,f}/dt   (c = 0)", "T_{ref} nhảy nấc không tạo xung"),
         ("Lọc vi phân", "không có", "τ_{f} · dT_{s,f}/dt + T_{s,f} = T_{s,m}", "hạn chế khuếch đại nhiễu"),
@@ -225,7 +225,7 @@ def pid_changes(prs):
 
 
 def mappid_controller(prs):
-    return loop_slide(prs, "Bộ điều khiển MapPID", "Hinh_3_6_MapPID.png", "Hình 3.6 của đề án", [
+    return loop_slide(prs, "Bộ điều khiển MapPID", "Hinh_3_6_MapPID.png", "Sơ đồ vòng kín của bộ MapPID", [
         ("Lệnh trợ lực", ["T_{a,cmd} = u_{map} + u_{PID}"]),
         ("Nhánh PID khi giữ cua (e_{T} = 0)", ["u_{PID,ss} = T_{r}(v, a_{y}, μ) − T_{ref} − M(v, T_{ref})"])],
         [("u_{map}", "lệnh của bản đồ và khâu bù"),

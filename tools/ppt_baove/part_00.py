@@ -281,7 +281,7 @@ def target_torque(prs):
         run.font.size, run.font.name, run.font.bold = Pt(14), FONT, True
         run.font.color.rgb = rgb(color)
     text(s, LEFT, 6.2, 7.0, 0.3, "Vận tốc xe (km/h)", size=14, color=GREY, align=C)
-    text(s, LEFT, 6.52, 7.0, 0.3, "Mỗi đường là một mức gia tốc ngang (g). Số liệu: Bảng 2.1 của đề án, theo [13].",
+    text(s, LEFT, 6.52, 7.0, 0.3, "Mỗi đường là một mức gia tốc ngang (g). Số liệu theo Li và Xia (2012).",
          size=12, color=GREY)
 
     x, w = 8.1, RIGHT - 8.1
@@ -296,7 +296,7 @@ def target_torque(prs):
                              "Dấu âm là vô-lăng nhẹ hơn mục tiêu."], size=14, color=GREY, spacing=1.05)
     line(s, x, 5.22, RIGHT, 5.22, color=PALE, width=0.75)
     head(s, x, 5.34, w, "Vì sao chọn 10 %")
-    bullets(s, x, 5.72, w, 1.1, ["Chênh lệch nhỏ nhất người lái nhận ra được là 10.2 đến 18 % [21]",
+    bullets(s, x, 5.72, w, 1.1, ["Chênh lệch nhỏ nhất người lái nhận ra được là 10.2 đến 18 % (Deborne, 2014)",
                                  "Phép đo ở trạng thái tĩnh, chưa phải khi lái"])
     return s
 

@@ -103,9 +103,9 @@ def metrics(prs):
     s = page(prs, "Chỉ tiêu đánh giá", None)
     x = 7.1
     formulas(s, LEFT, 1.45, [
-        ("Sai số bám của cả kịch bản (N·m) (4.10)", ["E_{RMS} = RMS(e_{T}),   từ 2 s đến 100 s"]),
-        ("Độ lệch khi giữ cua (%) (4.11)", ["ε_{w} = 100 · sgn(T_{ref}) · mean(e_{T}) / mean(|T_{ref}|)"]),
-        ("Độ ồn mô-men trợ lực (N·m) (4.4)", ["S = RMS(T_{a} − T_{a,LP})"])], right=x - 0.2)
+        ("Sai số bám của cả kịch bản (N·m)", ["E_{RMS} = RMS(e_{T}),   từ 2 s đến 100 s"]),
+        ("Độ lệch khi giữ cua (%)", ["ε_{w} = 100 · sgn(T_{ref}) · mean(e_{T}) / mean(|T_{ref}|)"]),
+        ("Độ ồn mô-men trợ lực (N·m)", ["S = RMS(T_{a} − T_{a,LP})"])], right=x - 0.2)
     symbols(s, x, 1.45, [("e_{T}", "sai số mô-men, T_{s} − T_{ref}"),
                          ("sgn(T_{ref})", "dấu của mục tiêu (cua trái hay cua phải)"),
                          ("mean", "trung bình trong đoạn giữ cua đang xét"),
@@ -122,7 +122,7 @@ def metrics(prs):
 
 def steady(prs):
     return result(prs, "STEADY: quay vòng ổn định trên đường khô", "Hinh_4_4_STEADY.png",
-                  "Hình 4.2 của đề án. Nét đứt: T_{ref}. Hình (b): 45 km/h, 0.35 g.", [
+                  "Mô-men tay lái ở STEADY. Nét đứt: T_{ref}. Hình (b): 45 km/h, 0.35 g.", [
                       ("Sai số bám E_{RMS} (N·m)", [("Map", "1.059"), ("PID", "0.250"), ("MapPID", "0.250")]),
                       ("Lệch ở 45 km/h, 0.35 g", [("Map", "+32.3 %"), ("PID", "dưới 0.05 %"), ("MapPID", "dưới 0.05 %")]),
                       ("Nhận xét về Map", "Cua gắt: bản đồ bị chặn độ dốc nên\ntay lái nặng hơn mục tiêu\nĐi thẳng: êm nhất trong ba bộ")])
@@ -130,7 +130,7 @@ def steady(prs):
 
 def slip(prs):
     return result(prs, "SLIP: thay đổi vận tốc và hệ số bám", "Hinh_4_6_SLIP.png",
-                  "Hình 4.3 của đề án. Nét đứt: T_{ref}. Vùng xám: đường trơn. Hình (b): vũng nước.", [
+                  "Mô-men tay lái ở SLIP. Nét đứt: T_{ref}. Vùng xám: đường trơn. Hình (b): vũng nước.", [
                       ("Sai số bám E_{RMS} (N·m)", [("Map", "0.690"), ("PID", "0.206"), ("MapPID", "0.196")]),
                       ("Độ lệch trong vũng nước", [("Map", "−12.6 %"), ("PID", "−0.84 %"), ("MapPID", "−0.51 %")]),
                       ("Khi đường khô trở lại", "Cả ba bộ vọt một nhịp, Map nhiều nhất.\nPID, MapPID sau vũng nước: chủ yếu\ndo lệnh chạm giới hạn trợ lực")])
@@ -140,7 +140,7 @@ def friction_steps(prs):
     s = page(prs, "SLIP: thang hệ số bám", 5)
     w = 7.35
     h = thesis_figure(s, "ch4", "Hinh_5_4_SlipStair.png", LEFT - 0.1, 1.35, w)
-    caption(s, LEFT, 1.4 + h, w - 0.1, "Hình 4.4 của đề án. 60 km/h, góc vô-lăng không đổi.")
+    caption(s, LEFT, 1.4 + h, w - 0.1, "Đoạn giảm dần hệ số bám. 60 km/h, góc vô-lăng không đổi.")
     x = 8.35
     head(s, x, 1.35, RIGHT - x, "Độ lệch khi giữ cua ε_{w} (%)")
     y = table(s, 1.83, (1.08, 1.05, 1.0, 1.1), [
@@ -158,7 +158,7 @@ def friction_steps(prs):
 
 def weave(prs):
     return result(prs, "WEAVE: đánh lái liên tục", "Hinh_4_8_WEAVE.png",
-                  "Hình 4.5 của đề án. Nét đứt: T_{ref}. Vùng xám: đường trơn. Hình (b): chuyển làn.", [
+                  "Mô-men tay lái ở WEAVE. Nét đứt: T_{ref}. Vùng xám: đường trơn. Hình (b): chuyển làn.", [
                       ("Sai số bám E_{RMS} (N·m)", [("Map", "1.451"), ("PID", "0.200"), ("MapPID", "0.222")]),
                       ("Riêng đoạn nhanh nhất, chu kỳ 0.67 s", [("Map", "2.64"), ("PID", "0.462"), ("MapPID", "0.522")]),
                       ("MapPID kém PID 10.9 %", "Nhánh PID của MapPID có độ lợi nhỏ hơn:\nK_{p} = 2.08 so với 2.90")])
@@ -195,7 +195,7 @@ def against_pid(prs):
         ("SLIP", "−4.6 %", "−1.6 %", "Gắn với giới hạn trợ lực: nới giới hạn thì hai bộ ngang nhau"),
         ("WEAVE", "+10.9 %", "−15.1 %", "Nhánh PID của MapPID có độ lợi nhỏ hơn")],
         pitch=0.52, center=(1, 2))
-    text(s, LEFT, y + 0.08, 11.8, 0.3, "Dấu âm: MapPID nhỏ hơn PID. Tính theo từng cặp chuỗi nhiễu (Bảng 4.6 của đề án).", size=14, color=GREY)
+    text(s, LEFT, y + 0.08, 11.8, 0.3, "Dấu âm: MapPID nhỏ hơn PID. Tính theo từng cặp chuỗi nhiễu.", size=14, color=GREY)
     y += 0.65
     head(s, LEFT, y, 5.6, "Giữ bản đồ được gì")
     bullets(s, LEFT, y + 0.38, 5.6, 1.6, ["Trợ lực êm hơn PID ở cả ba kịch bản",
