@@ -110,3 +110,6 @@ Tân bảo rà lại slide, bỏ hết "Hình ... của đề án", số bảng,
 
 ### Lượt 36 (25/12/2026, cloud, CompanyMachine)
 Tân bảo bỏ khỏi slide mọi phần cần chạy lại, chỉ giữ số chắc chắn. SLIP chỉ còn các bậc μ = 0.5, 0.33 và vũng nước (slide 22, hình cắt tới 61.4 s); bỏ slide SLIP toàn kịch bản và các số gộp cả bài SLIP (slide 24, 25, phụ lục 41-44, 47); sửa kết luận và lời nói theo. Còn 48 slide (32 nói, 16 phụ lục), khoảng 20-22 phút. Đã xem ảnh các slide thay đổi.
+
+### Lượt 37 (25/12/2026, cloud, CompanyMachine)
+Thầy hướng dẫn góp ý: chỉ có 10 phút, làm 10-15 slide chính, còn lại đẩy xuống dưới; dùng template của trường; chưa thấy mạch chuyện (vấn đề, động lực, khảo sát, phương pháp, việc đã làm và kết quả, ý nghĩa, hạn chế, tương lai). Tân bảo lên lại kế hoạch, sửa md trước. Viết lại `FLOW_BaoVe.md`: 15 slide chính, 34 slide phụ lục (49 tổng), slide 4 (khảo sát) và 5 (khoảng trống, đầu bài) làm mới; sửa `QuyTac_PPT.md` theo. Chưa sửa PPT. Template của trường: có link, máy cloud chưa vào được trang trường. Chờ Tân duyệt.

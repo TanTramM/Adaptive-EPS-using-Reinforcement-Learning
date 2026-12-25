@@ -4,7 +4,7 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
 
 ## 1. Phạm vi và cấu trúc thư mục
 
-- Slide bảo vệ đề án bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút.
+- Slide bảo vệ đề án bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 10 phút, 10-15 slide chính, phần còn lại xuống phụ lục (góp ý của thầy hướng dẫn, 25/12).
 - **MỘT bản tổng duy nhất `PPT_main`, kèm thư mục theo phần (Tân, 25/12).** `Documents/Thesis/viet/thuyet_trinh/` có:
   - `PPT_main.pptx` và `PPT_main.pdf`: bộ slide đầy đủ,
   - `PPT_main_loinoi.md`: lời nói từng slide,
@@ -37,7 +37,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 - **Mọi con số phải có trong đề án đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong đề án đã nộp (ví dụ hình F_y, T_r theo góc trượt).
 - Kết luận chính là MapPID so với Map; so với PID thì nói thẳng chỗ MapPID kém (WEAVE: E_RMS kém 10.9 %), không nói quá (xem `QuyTac_LuanVan.md`).
 - **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, hình sơ đồ của đề án, sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh/hình của người khác, trừ MỘT ngoại lệ: ảnh cụm cột lái Hình 1.1 (Wikimedia CC BY-SA, Tân đồng ý dùng; ghi nguồn dưới ảnh). KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu.
-- **Không đưa tổng quan nghiên cứu của người khác lên slide** (bảng các hướng đã có, tên tác giả, trục ngưỡng của nghiên cứu khác): để trong quyển thuyết minh, hội đồng hỏi thì trả lời miệng. Nguồn mốc 10 % nói miệng.
+- **Mạch chuyện (thầy hướng dẫn, 25/12):** vấn đề, động lực, khảo sát và đặt đầu bài, phương pháp, các việc đã làm và kết quả tương ứng, kết quả tổng thể và ý nghĩa, hạn chế, tương lai. Có MỘT slide khảo sát (ba hướng, ghi tên tác giả và năm) và MỘT slide khoảng trống; bảng đầy đủ để trong quyển.
 - **Cô đọng, ít slide:** hình vừa phải, không chiếm cả slide; gộp các ý cùng mạch vào một slide, ít slide hơn kế hoạch cũng được (phần 00 từ 5 xuống 3, phần 01 từ 5 xuống 4).
 - **Không lặp giữa các phần và trong một phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển (slide 11 chỉ nói đặc tính xác lập, không nhắc lại ý tưởng đã nói ở slide 3); định nghĩa chỉ tiêu ε_w ở phần Đánh giá; một hình đã dùng ở phần này thì phần khác không dùng lại; công thức đã có ở slide trước thì chỉ trỏ lại (ví dụ `T_s = T_r − T_a` chỉ viết ở slide 2).
 - **Thứ tự trong một phần đi theo đường của tín hiệu hoặc của lập luận** để người nghe không bị lạc (ví dụ phần mô hình: toàn hệ → cột lái → lốp → mô-men mục tiêu).
@@ -108,3 +108,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): bài còn dài, bớt lý thuyết phụ ở phần nói (chuyển xuống phụ lục); không dùng hình nhiễu dày đặc khó đọc như Hình 5.5.
 - 25/12/2026 (Tân): trên slide không ghi số hình, số bảng, số mục, số phương trình hay "của đề án" để đối chiếu với quyển; chỉ ghi tên hình, tên phương trình. Nguồn số liệu ngoài ghi bằng tên, không ghi [số].
 - 25/12/2026 (Tân): số nào chưa chắc chắn thì bỏ hẳn khỏi slide, chỉ đưa số đã chắc.
+- 25/12/2026 (thầy hướng dẫn góp ý, Tân bảo lên lại kế hoạch): bài nói 10 phút, 10-15 slide chính, còn lại xuống phụ lục; phải thấy rõ mạch chuyện và ý nghĩa; có slide khảo sát và khoảng trống (thay quy tắc 18/12 không đưa tổng quan nghiên cứu); dùng template của trường (sẽ thay theme 03 khi dựng lại). Kế hoạch ở `FLOW_BaoVe.md`, `PPT_main` chưa sửa.
