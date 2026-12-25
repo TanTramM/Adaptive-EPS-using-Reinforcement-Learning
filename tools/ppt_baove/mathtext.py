@@ -1,5 +1,5 @@
 """Công thức dạng chữ (Tân chốt kiểu 4, 18/12): chữ cái chính nghiêng, chỉ số đứng và to hơn
-chỗ PowerPoint tự thu. Viết T_{a,cal}, x^{2}. Dùng chung cho build_v3.py và part_0N.py."""
+chỗ PowerPoint tự thu. Viết T_{a,cal}, x^{2}. Dùng chung cho common.py và part_0N.py."""
 import re
 
 SUB_SCALE = 1.15          # PowerPoint tự thu chỉ số còn ~2/3; nhân 1.15 để chỉ số ~0.77 cỡ chữ chính

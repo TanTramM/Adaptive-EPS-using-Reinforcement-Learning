@@ -88,3 +88,6 @@ Tân: làm tiếp phần bộ điều khiển, chỉ đưa hình và bảng th�
 
 ### Lượt 28 (25/12/2026, cloud, CompanyMachine)
 Tân: xem từng file mệt, ghép file tổng những phần đã làm. `99_BaoVe_Full/` nay chỉ gồm phần 00-02 (slide 1-14); phần 03-06 bố cục cũ vẫn ở thư mục riêng, sẽ thêm dần.
+
+### Lượt 29 (25/12/2026, cloud, CompanyMachine)
+Tân: xóa hết bản cũ, draft; làm một bản thôi, tên PPT_main. `thuyet_trinh/` còn PPT_main.pptx, .pdf, _loinoi.md (slide 1-14) và FLOW_BaoVe.md. Đã xóa các thư mục phần 00-06 và 99, deck cũ, kế hoạch cũ, test/, tt/, mã dựng cũ (part_03-06...). `build_v3.py` đổi thành `common.py`, `build_main.py` thay `merge_parts.py`. Bản cũ xem ở commit `0dbe577`.

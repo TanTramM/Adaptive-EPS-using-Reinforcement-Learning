@@ -4,29 +4,26 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
 
 ## 1. Phạm vi và cấu trúc thư mục
 
-- Slide bảo vệ đề án bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút (kế hoạch 29 slide, 23 phút; được phép ít slide hơn nếu gộp được, xem mục 3).
-- Mỗi phần nội dung một thư mục `Documents/Thesis/viet/thuyet_trinh/NN_<tên>/` (NN = 00, 01, 02... tăng dần; giống `draft/` của đề án nhưng chia theo nội dung, không theo chương), trong đó đúng ba file cùng tên:
-  - `NN_<tên>.pptx` (slide; định dạng .pptx, không .ppt vì python-pptx không ghi được),
-  - `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng),
-  - `NN_<tên>_loinoi.md` (script tập nói, lời nói từng slide).
-- Đã có: `00_DatVanDe_DeXuat/` (slide 1-6, dựng lại 24/12 bằng `part_00.py` theo `FLOW_BaoVe.md`; các phần 03-06 chưa đánh lại số), `01_MoHinh/` (slide 7-10, dựng lại 24/12 bằng `part_01.py`), `02_BoDieuKhien/` (slide 11-14, dựng lại 25/12 bằng `part_02.py`), `03_HieuChinh/` (12-15), `04_DanhGia/` (16-19), `05_ThuNghiem/` (20-22), `06_KetLuan/` (23-24, dự phòng 25-32). Số slide nối tiếp giữa các phần; kế hoạch `KeHoach_ThuyetTrinh_BaoVe.md` được đánh số lại cho phần nào vừa dựng. Phần chưa dựng giữ số cũ trong kế hoạch.
-- **Bản ghép (Tân, 25/12):** `thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx` và `.pdf` chỉ gồm các phần đã dựng theo bố cục mới (hiện 00-02, slide 1-14), để xem một file thay vì từng file. Dựng xong phần nào thì thêm vào `DONE` trong `tools/ppt_baove/merge_parts.py`, chạy lại rồi `soffice --headless --convert-to pdf`. Không sửa tay.
-- **Thử nghiệm:** mọi thứ thử (slide thử, so sánh kiểu chữ, kiểu công thức, bố cục, phương án chưa chốt) đặt trong `Documents/Thesis/viet/thuyet_trinh/test/` (pptx và pdf xem thử; mã dựng ở `tools/ppt_baove/test_*.py`). KHÔNG đặt thử nghiệm vào thư mục các phần `NN_<tên>/`. Chốt phương án rồi mới sửa mã chính, dựng lại các phần, và ghi lý do vào mục 10.
-- `tt/` chỉ chứa 15 phương án theme (`Theme_15_phuong_an.pptx`). Mã dựng ở `tools/ppt_baove/` (`build_v3.py`, `make_themes.py`). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md` và hai thư mục này.
-- File cũ không dùng nữa: `BaoVe_LuanVan_TramMinhTan.pptx` và pdf xem trước, `BaoVe_LuanVan_v3.pptx` (đợt 1 cũ), `build.js`, `eqs.py`.
+- Slide bảo vệ đề án bản tiếng Việt đã nộp (`96ecf39`), thuyết trình 20-25 phút.
+- **MỘT bản duy nhất (Tân, 25/12).** `Documents/Thesis/viet/thuyet_trinh/` chỉ có:
+  - `PPT_main.pptx` và `PPT_main.pdf`: bộ slide,
+  - `PPT_main_loinoi.md`: lời nói từng slide,
+  - `FLOW_BaoVe.md`: thứ tự và ý chính từng slide.
+- KHÔNG tạo file v1, v2, bản nháp, thư mục theo phần hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
+- `PPT_main` hiện có slide 1-14 (đặt vấn đề và đề xuất, mô hình, bộ điều khiển). Các phần còn lại (hiệu chỉnh trở đi) dựng thêm dần vào cùng file. Bản cũ của các phần này và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
+- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py`, `part_01.py`, `part_02.py` (nội dung và lời nói từng phần), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
 
 ## 2. Quy trình làm một phần
 
-1. **Kế hoạch trước, slide sau.** Sửa mục slide tương ứng trong `KeHoach_ThuyetTrinh_BaoVe.md`: mỗi slide có "Trên slide" và "Lời nói". Dòng "Lời nói" phải là MỘT đoạn nằm trong cặp nháy kép `"..."` (mã đọc Notes bằng cách này). Notes của slide đọc thẳng từ kế hoạch, KHÔNG gõ lại trong mã. (Từ 24/12, phần dựng lại 00, 01, 02 theo `FLOW_BaoVe.md`, lời nói nằm trong `NOTES` của `part_NN.py`.)
+1. Chốt ý từng slide trong `FLOW_BaoVe.md`.
 2. Đối chiếu MỌI số, số phương trình, số hình với `luanvan.txt` trước khi đưa lên slide.
-3. Mỗi phần một file mã `tools/ppt_baove/part_NN.py` (hàm dùng chung ở `build_v3.py`, `part_00.py`, `part_01.py`; lời nói nằm trong `NOTES` của file phần); dựng: `python tools/ppt_baove/part_NN.py` (mặc định ghi vào `thuyet_trinh/NN_<tên>/NN_<tên>.pptx`).
-4. Sinh PDF: `soffice --headless --convert-to pdf NN_<tên>.pptx` trong thư mục phần đó.
+3. Viết `part_NN.py` (các hàm slide, `SLIDES`, `NOTES`), thêm vào `PARTS` trong `build_main.py`.
+4. Dựng: `python tools/ppt_baove/build_main.py` (ghi pptx, lời nói và pdf).
 5. **Soát PDF bằng ẢNH, không bằng trích chữ** (xem mục 7), sửa, dựng lại, soát lại.
-6. Sinh `NN_<tên>_loinoi.md` từ "Lời nói" trong kế hoạch.
-7. Ghi mục "Lượt N" vào `historychat_ppt.md` (và TRẠNG THÁI HIỆN TẠI), cập nhật mục 1 của file này nếu thêm phần, rồi commit và push (mục 8).
-8. Báo người dùng: nêu nội dung từng slide, lỗi đã sửa, và việc chưa soát được (PowerPoint thật). Người dùng duyệt thì làm phần tiếp.
+6. Ghi mục "Lượt N" vào `historychat_ppt.md`, rồi commit và push (mục 8).
+7. Báo người dùng: nội dung từng slide, lỗi đã sửa, việc chưa soát được (PowerPoint thật). Người dùng duyệt thì làm phần tiếp.
 
-Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã hoặc trong kế hoạch.
+Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm trong mã.
 
 ## 3. Nội dung
 
@@ -101,3 +98,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): slide 8-10 rút còn hình, phương trình, giải thích ký hiệu.
 - 25/12/2026 (Tân): phần 02 dựng lại thành slide 11-14 cùng kiểu slide 8-10; chỉ đưa hình, bảng quan trọng.
 - 25/12/2026 (Tân): mỗi lần xong một phần thì ghép lại bản tổng gồm các phần đã làm.
+- 25/12/2026 (Tân): xóa hết bản cũ, bản nháp, thư mục theo phần; chỉ còn một bản `PPT_main` (thay các dòng trên về thư mục phần, bản ghép và thư mục thử nghiệm).

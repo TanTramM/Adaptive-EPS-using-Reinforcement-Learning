@@ -1,9 +1,8 @@
-# Shared helpers and colours of the defence deck. The slides are built by part_00.py ... part_06.py
+# Shared helpers and colours of the defence deck.
 import copy
 import os
 import re
 import mathtext
-import sys
 
 from lxml import etree
 from pptx import Presentation
@@ -16,7 +15,6 @@ from pptx.util import Inches, Pt
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DRAFT = os.path.join(ROOT, "Documents", "Thesis", "viet", "draft")
 TALK = os.path.join(ROOT, "Documents", "Thesis", "viet", "thuyet_trinh")
-PLAN = os.path.join(TALK, "KeHoach_ThuyetTrinh_BaoVe.md")
 
 NAVY, GOLD, INK, GREY, PALE = "0B2545", "F2A900", "222222", "6B7280", "C9CED6"
 MAP, PID, MAPPID = "0072BD", "D95319", "77AC30"
@@ -33,19 +31,6 @@ NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 rgb = RGBColor.from_string
 
 
-def read_notes():
-    """Speaker notes come from the plan file, so there is only one source."""
-    text = open(PLAN, encoding="utf-8").read()
-    notes = {}
-    for block in re.split(r"\n#### Slide ", text)[1:]:
-        number = int(re.match(r"\d+", block).group())
-        found = re.search(r'\*\*Lời nói:\*\* "(.*?)"\s*(?:\n|$)', block, re.S)
-        if found:
-            notes[number] = found.group(1)
-    return notes
-
-
-# ---------------------------------------------------------------- basic shapes
 def no_style(shape):
     style = shape._element.find(qn("p:style"))
     if style is not None:

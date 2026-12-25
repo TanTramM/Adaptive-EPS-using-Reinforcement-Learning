@@ -1,7 +1,6 @@
-# Build part 00 (cover, problem, proposal: slides 1-6) of the defence deck. Usage: python part_00.py [out.pptx]
-# Notes and 00_DatVanDe_DeXuat_loinoi.md both come from NOTES below. Order follows FLOW_BaoVe.md.
+# Slides 1-6 of the defence deck: cover, problem, proposal. Built by build_main.py.
+# Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 import os
-import sys
 
 from lxml import etree
 from pptx import Presentation
@@ -12,11 +11,10 @@ from pptx.enum.text import MSO_ANCHOR
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-from build_v3 import (C, DRAFT, FONT, GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, R, SECTIONS, TALK,
+from common import (C, DRAFT, FONT, GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, R, SECTIONS, TALK,
                       box, line, rgb, style_run, summing, text)
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
-NAME = "00_DatVanDe_DeXuat"
 RED = "A6192E"
 SOFT = "DDE3EB"
 LEFT, RIGHT = 0.75, 12.58
@@ -356,21 +354,4 @@ def slide6(prs):
     return s
 
 
-def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TALK, NAME, NAME + ".pptx")
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
-    for number, make in enumerate((slide1, slide2, slide3, slide4, slide5, slide6), 1):
-        make(prs).notes_slide.notes_text_frame.text = NOTES[number][1]
-    prs.save(out)
-    with open(os.path.join(os.path.dirname(os.path.abspath(out)), NAME + "_loinoi.md"), "w", encoding="utf-8") as f:
-        f.write("# 00 Đặt vấn đề và đề xuất: lời nói (script thuyết trình)\n\n"
-                f"File slide: `{NAME}.pptx` (slide 1-6, có trang bìa). Lời nói cũng nằm trong Notes của từng slide. "
-                "Tập nói: giữ ý chính, đổi câu chữ theo cách nói của mình.\n")
-        for number, (title, talk) in NOTES.items():
-            f.write(f'\n## Slide {number}. {title}\n\n"{talk}"\n')
-    print(out, len(prs.slides))
-
-
-if __name__ == "__main__":
-    main()
+SLIDES = (slide1, slide2, slide3, slide4, slide5, slide6)

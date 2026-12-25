@@ -1,8 +1,7 @@
-# Build part 01 (plant model: slides 7-10) of the defence deck. Usage: python part_01.py [out.pptx]
-# Same layout as part_00.py; order follows FLOW_BaoVe.md. Notes and 01_MoHinh_loinoi.md come from NOTES below.
+# Slides 7-10 of the defence deck: plant model. Built by build_main.py.
+# Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 import math
 import os
-import sys
 
 from lxml import etree
 from pptx import Presentation
@@ -10,11 +9,9 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-from build_v3 import C, DRAFT, GREY, INK, L, NAVY, PALE, R, TALK, box, line, rgb, text
+from common import C, DRAFT, GREY, INK, L, NAVY, PALE, R, TALK, box, line, rgb, text
 from part_00 import ASSETS, LEFT, RED, RIGHT, block, bullets, head, label, page
 
-NAME = "01_MoHinh"
-FIRST = 7
 
 NOTES = {
     7: ("Mô hình đối tượng",
@@ -252,21 +249,4 @@ def slide10(prs):
     return s
 
 
-def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TALK, NAME, NAME + ".pptx")
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
-    for number, make in enumerate((slide7, slide8, slide9, slide10), FIRST):
-        make(prs).notes_slide.notes_text_frame.text = NOTES[number][1]
-    prs.save(out)
-    with open(os.path.join(os.path.dirname(os.path.abspath(out)), NAME + "_loinoi.md"), "w", encoding="utf-8") as f:
-        f.write("# 01 Mô hình hệ thống: lời nói (script thuyết trình)\n\n"
-                f"File slide: `{NAME}.pptx` (slide 7-10). Lời nói cũng nằm trong Notes của từng slide. "
-                "Tập nói: giữ ý chính, đổi câu chữ theo cách nói của mình.\n")
-        for number, (title, talk) in NOTES.items():
-            f.write(f'\n## Slide {number}. {title}\n\n"{talk}"\n')
-    print(out, len(prs.slides))
-
-
-if __name__ == "__main__":
-    main()
+SLIDES = (slide7, slide8, slide9, slide10)
