@@ -44,16 +44,24 @@ File slide: `PPT_main.pptx`. Lời nói cũng nằm trong Notes của từng sli
 
 ## Slide 11. Bộ điều khiển Map
 
-"Bộ thứ nhất là Map, tức bản đồ trợ lực như trên xe hiện nay. Em dựng bản đồ bằng cách tính ngược trên đường khô: muốn tay lái nặng đúng bằng mục tiêu thì động cơ phải cấp phần còn lại, là mô-men phản lực trừ mô-men mục tiêu. Mỗi chấm đen trên hình là một điểm tính ngược như vậy. Nếu nối thẳng qua mọi chấm thì bản đồ rất dốc, mà bản đồ dốc quá thì vòng điều khiển dễ dao động và khuếch đại nhiễu. Vì vậy độ dốc bị chặn ở K max, là đường màu xanh. Phần tô màu cam là chỗ bản đồ cấp thiếu so với nhu cầu. Sau bản đồ có khâu bù sớm pha và trễ pha để cột lái bớt dao động; khi giữ cua thì khâu bù này không làm đổi giá trị của bản đồ."
+"Bộ thứ nhất là Map, tức bản đồ trợ lực như trên xe hiện nay. Em dựng bản đồ bằng cách tính ngược trên đường khô: muốn tay lái nặng đúng bằng mục tiêu thì động cơ phải cấp phần còn lại, là mô-men phản lực trừ mô-men mục tiêu. Mỗi chấm đen trên hình là một điểm tính ngược như vậy. Nếu nối thẳng qua mọi chấm thì bản đồ rất dốc, mà bản đồ dốc quá thì vòng điều khiển dễ dao động và khuếch đại nhiễu. Vì vậy độ dốc bị chặn ở K max, là đường màu xanh. Phần tô màu cam là chỗ bản đồ cấp thiếu so với nhu cầu. Sau bản đồ còn có khâu bù sớm pha và trễ pha, em xin nói ngay sau đây."
 
-## Slide 12. Sai lệch tĩnh của Map
+## Slide 12. Khâu bù sớm – trễ pha
+
+"Bản đồ chỉ cho biết cần trợ bao nhiêu, còn khâu bù quyết định lực đó tới sớm hay muộn. Có hai khâu mắc nối tiếp. Khâu sớm pha đưa lệnh đi trước một chút, bù phần chậm của động cơ để hãm dao động của cột lái, nhưng nó phóng to nhiễu cảm biến, riêng khâu này tới 20 lần. Khâu trễ pha làm ngược lại: lệnh đổi từ từ nên gợn nhiễu bị làm nhỏ, đổi lại lệnh tới chậm hơn. Hai khâu không triệt tiêu nhau vì mỗi khâu tác dụng mạnh nhất ở một tốc độ thay đổi khác nhau, như bảng bên dưới. Ví dụ đánh lái từ tốn thì lệnh còn khoảng 97 %, còn ở khoảng 10 lần mỗi giây, là vùng cột lái dao động, lệnh được đưa đi trước. Khi giữ yên vô-lăng thì khâu bù cho đúng giá trị của bản đồ. Bốn hằng số thời gian được chọn cùng K max ở bước hiệu chỉnh, và MapPID giữ nguyên chúng."
+
+## Slide 13. Sai lệch tĩnh của Map
 
 "Bản đồ chỉnh cho đường khô, vậy ra đường trơn thì sao? Khi giữ cua, mô-men tay lái cộng trợ lực của bản đồ phải bằng mô-men phản lực. Cùng một khúc cua, đường trơn làm phản lực giảm, thì mô-men tay lái giảm theo một lượng bằng độ giảm đó chia cho một cộng độ dốc bản đồ. Độ dốc đã bị chặn ở K max nên lượng giảm này không bao giờ về 0. Ví dụ ở 60 km/h và 0.3 g, hệ số bám giảm từ 0.8 xuống 0.35 thì bản đồ bù được 85 %, tay lái vẫn nhẹ đi 5.6 % so với mục tiêu. Trên hình, đường chấm nằm dưới đường mục tiêu màu đen là vì vậy. Còn đường liền vọt lên ở cua gắt là do bản đồ cấp thiếu như slide trước. Muốn hết lệch thì cần khâu tích phân: còn lệch là còn sửa."
 
-## Slide 13. Bộ điều khiển PID
+## Slide 14. Bộ điều khiển PID
 
 "Bộ thứ hai bỏ hẳn bản đồ, dùng PID bám thẳng mô-men mục tiêu. Sai số là mô-men tay lái đo được trừ mô-men mục tiêu. Sai số dương nghĩa là tay lái đang nặng hơn mong muốn, nên bộ điều khiển tăng trợ lực. Khâu tích phân làm sai số về 0 khi giữ cua, và có thêm phần chống bão hòa để không cộng dồn khi lệnh đã chạm giới hạn. Khâu vi phân chỉ lấy trên mô-men đo và có lọc, để lệnh không giật khi mục tiêu thay đổi. Cách này hết lệch, nhưng khi giữ cua thì khâu tích phân phải tự gánh toàn bộ trợ lực, vì không còn bản đồ."
 
-## Slide 14. Bộ điều khiển MapPID
+## Slide 15. Ba cải tiến của bộ PID
+
+"Bộ PID của đề án không phải công thức PID cơ bản trong sách, mà dùng ba cải tiến quen thuộc khi triển khai thực tế. Thứ nhất, khâu vi phân chỉ lấy đạo hàm của mô-men đo, không lấy đạo hàm của mục tiêu. Mục tiêu tính từ cảm biến nên nhảy từng nấc; nếu đạo hàm cả sai số thì một nấc 0.2 N·m sinh ra một xung lệnh khoảng 6 N·m. Thứ hai, khâu vi phân đi qua bộ lọc bậc nhất, để nhiễu không bị khuếch đại vô hạn. Thứ ba, chống bão hòa tích phân kiểu tính ngược: khi lệnh bị chặn ở giới hạn trợ lực, phần bị chặn được trả về khâu tích phân để nó không cộng dồn. Ngoài ra dấu sai số đảo so với sách, vì tăng trợ lực làm mô-men tay lái giảm. MapPID dùng đúng cấu trúc PID này, chỉ khác bộ tham số."
+
+## Slide 16. Bộ điều khiển MapPID
 
 "Đây là bộ đề xuất của đề án. Bản đồ và khâu bù giữ nguyên, mắc thêm một nhánh PID song song, rồi cộng hai lệnh lại. Khi giữ cua, sai số về 0 và nhánh PID cấp đúng phần còn thiếu: nhu cầu trợ lực trừ đi phần bản đồ đã cấp. Ở chỗ bản đồ khớp nhu cầu trên đường khô, phần này bằng 0, bản đồ gánh hết. Đường trơn thì phản lực giảm, phần này âm, tức là nhánh PID rút bớt đúng lượng trợ lực thừa mà không cần biết hệ số bám. Chỗ bản đồ bị chặn độ dốc thì nó dương, bù phần thiếu. Có một mặt trái là gần giới hạn bám, tay lái được giữ đúng mục tiêu nên cảm giác nhẹ đi báo sắp trượt có thể bị che, đề án chưa khảo sát vùng này. Cả ba bộ đều có tham số phải chọn, và phần tiếp theo là cách chọn sao cho công bằng."

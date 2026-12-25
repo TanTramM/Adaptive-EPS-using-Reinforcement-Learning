@@ -99,3 +99,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): phần 02 dựng lại thành slide 11-14 cùng kiểu slide 8-10; chỉ đưa hình, bảng quan trọng.
 - 25/12/2026 (Tân): mỗi lần xong một phần thì ghép lại bản tổng gồm các phần đã làm.
 - 25/12/2026 (Tân): xóa hết bản cũ, bản nháp, thư mục theo phần; chỉ còn một bản `PPT_main` (thay các dòng trên về thư mục phần, bản ghép và thư mục thử nghiệm).
+- 25/12/2026 (Tân): phần thuật toán phải nói rõ khâu bù sớm – trễ pha và chỗ PID của đề án khác PID thường; đây là nội dung quan trọng, không được lược.

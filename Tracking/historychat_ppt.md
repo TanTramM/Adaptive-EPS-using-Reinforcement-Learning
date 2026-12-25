@@ -91,3 +91,6 @@ Tân: xem từng file mệt, ghép file tổng những phần đã làm. `99_Bao
 
 ### Lượt 29 (25/12/2026, cloud, CompanyMachine)
 Tân: xóa hết bản cũ, draft; làm một bản thôi, tên PPT_main. `thuyet_trinh/` còn PPT_main.pptx, .pdf, _loinoi.md (slide 1-14) và FLOW_BaoVe.md. Đã xóa các thư mục phần 00-06 và 99, deck cũ, kế hoạch cũ, test/, tt/, mã dựng cũ (part_03-06...). `build_v3.py` đổi thành `common.py`, `build_main.py` thay `merge_parts.py`. Bản cũ xem ở commit `0dbe577`.
+
+### Lượt 30 (25/12/2026, cloud, CompanyMachine)
+Tân: không thấy nói PID khác PID thường chỗ nào và khâu sớm – trễ pha ra sao, đây là phần quan trọng. Thêm slide 12 (khâu bù: hàm truyền, hằng số thời gian, Bảng 2.2) và slide 15 (ba cải tiến của PID). Hình 2.5 LeadLag không có trong đề án đã nộp nên không dùng. PPT_main thành 16 slide.
