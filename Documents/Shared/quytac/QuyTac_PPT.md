@@ -9,7 +9,7 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `NN_<tên>.pptx` (slide; định dạng .pptx, không .ppt vì python-pptx không ghi được),
   - `NN_<tên>.pdf` (bản xem thử, sinh ngay sau khi dựng),
   - `NN_<tên>_loinoi.md` (script tập nói, lời nói từng slide).
-- Đã có: `00_DatVanDe_DeXuat/` (slide 1-6, dựng lại 24/12 bằng `part_00.py` theo `FLOW_BaoVe.md`; các phần sau chưa đánh lại số), `01_MoHinh/` (slide 7-10, dựng lại 24/12 bằng `part_01.py`), `02_BoDieuKhien/` (slide 8-11), `03_HieuChinh/` (12-15), `04_DanhGia/` (16-19), `05_ThuNghiem/` (20-22), `06_KetLuan/` (23-24, dự phòng 25-32). Số slide nối tiếp giữa các phần; kế hoạch `KeHoach_ThuyetTrinh_BaoVe.md` được đánh số lại cho phần nào vừa dựng. Phần chưa dựng giữ số cũ trong kế hoạch.
+- Đã có: `00_DatVanDe_DeXuat/` (slide 1-6, dựng lại 24/12 bằng `part_00.py` theo `FLOW_BaoVe.md`; các phần 03-06 chưa đánh lại số), `01_MoHinh/` (slide 7-10, dựng lại 24/12 bằng `part_01.py`), `02_BoDieuKhien/` (slide 11-14, dựng lại 25/12 bằng `part_02.py`), `03_HieuChinh/` (12-15), `04_DanhGia/` (16-19), `05_ThuNghiem/` (20-22), `06_KetLuan/` (23-24, dự phòng 25-32). Số slide nối tiếp giữa các phần; kế hoạch `KeHoach_ThuyetTrinh_BaoVe.md` được đánh số lại cho phần nào vừa dựng. Phần chưa dựng giữ số cũ trong kế hoạch.
 - **Bản ghép đầy đủ:** `thuyet_trinh/99_BaoVe_Full/99_BaoVe_Full.pptx` và `.pdf` (32 slide, 1-24 chính, 25-32 dự phòng), sinh bằng `python tools/ppt_baove/merge_parts.py` từ các file phần, rồi `soffice --headless --convert-to pdf`. Không sửa tay; sửa phần nào thì dựng lại phần đó rồi ghép lại. Phần 05 đổi tên thư mục thành `05_ThuNghiem/` (nhãn "Thử nghiệm").
 - **Thử nghiệm:** mọi thứ thử (slide thử, so sánh kiểu chữ, kiểu công thức, bố cục, phương án chưa chốt) đặt trong `Documents/Thesis/viet/thuyet_trinh/test/` (pptx và pdf xem thử; mã dựng ở `tools/ppt_baove/test_*.py`). KHÔNG đặt thử nghiệm vào thư mục các phần `NN_<tên>/`. Chốt phương án rồi mới sửa mã chính, dựng lại các phần, và ghi lý do vào mục 10.
 - `tt/` chỉ chứa 15 phương án theme (`Theme_15_phuong_an.pptx`). Mã dựng ở `tools/ppt_baove/` (`build_v3.py`, `make_themes.py`). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md` và hai thư mục này.
@@ -17,9 +17,9 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
 
 ## 2. Quy trình làm một phần
 
-1. **Kế hoạch trước, slide sau.** Sửa mục slide tương ứng trong `KeHoach_ThuyetTrinh_BaoVe.md`: mỗi slide có "Trên slide" và "Lời nói". Dòng "Lời nói" phải là MỘT đoạn nằm trong cặp nháy kép `"..."` (mã đọc Notes bằng cách này). Notes của slide đọc thẳng từ kế hoạch, KHÔNG gõ lại trong mã.
+1. **Kế hoạch trước, slide sau.** Sửa mục slide tương ứng trong `KeHoach_ThuyetTrinh_BaoVe.md`: mỗi slide có "Trên slide" và "Lời nói". Dòng "Lời nói" phải là MỘT đoạn nằm trong cặp nháy kép `"..."` (mã đọc Notes bằng cách này). Notes của slide đọc thẳng từ kế hoạch, KHÔNG gõ lại trong mã. (Từ 24/12, phần dựng lại 00, 01, 02 theo `FLOW_BaoVe.md`, lời nói nằm trong `NOTES` của `part_NN.py`.)
 2. Đối chiếu MỌI số, số phương trình, số hình với `luanvan.txt` trước khi đưa lên slide.
-3. Thêm hàm `slideNN` và dòng vào bảng `PARTS` trong `build_v3.py`; dựng: `python tools/ppt_baove/build_v3.py <phần>` (phần = 00, 01, 02...; mặc định ghi vào `thuyet_trinh/NN_<tên>/NN_<tên>.pptx`).
+3. Mỗi phần một file mã `tools/ppt_baove/part_NN.py` (hàm dùng chung ở `build_v3.py`, `part_00.py`, `part_01.py`; lời nói nằm trong `NOTES` của file phần); dựng: `python tools/ppt_baove/part_NN.py` (mặc định ghi vào `thuyet_trinh/NN_<tên>/NN_<tên>.pptx`).
 4. Sinh PDF: `soffice --headless --convert-to pdf NN_<tên>.pptx` trong thư mục phần đó.
 5. **Soát PDF bằng ẢNH, không bằng trích chữ** (xem mục 7), sửa, dựng lại, soát lại.
 6. Sinh `NN_<tên>_loinoi.md` từ "Lời nói" trong kế hoạch.
@@ -30,7 +30,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 3. Nội dung
 
-- **Slide chi tiết từng cụm (Tân, 25/12): chỉ có hình, phương trình và giải thích ký hiệu.** Không thêm gạch đầu dòng diễn giải, bảng thông số, ví dụ số, phạm vi áp dụng; người đọc xem bản thuyết minh. Diễn giải để trong lời nói. Tránh câu tối nghĩa kiểu "chuyển động của xe quay lại lốp".
+- **Slide chi tiết từng cụm (Tân, 25/12): chỉ có hình, phương trình và giải thích ký hiệu.** Không thêm gạch đầu dòng diễn giải, bảng thông số, ví dụ số, phạm vi áp dụng; người đọc xem bản thuyết minh. Diễn giải để trong lời nói. Chỉ đưa hình, bảng thật sự có ý nghĩa, quan trọng; mỗi slide một hình (ví dụ phần 02 bỏ Hình 3.2 và Bảng 3.3). Tránh câu tối nghĩa kiểu "chuyển động của xe quay lại lốp".
 - **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, ghi số hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
 - **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
 - **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
@@ -99,3 +99,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 24/12/2026 (Tân): phần 01 tách thành 4 slide vì bản 2 slide quá chung chung: 7 tổng quan (không công thức), 8 cột lái, 9 lốp, 10 thân xe, mỗi slide có hình. Hình 3D vẽ bằng `render_steering_3d.py` (PART = column, tyre, car), lưu ở `tools/ppt_baove/assets/`. Slide phần chi tiết: mỗi cụm một slide có hình, không gộp. FLOW thành 25 slide chính.
 - 24/12/2026 (Tân): slide 8-10 đổi sang hình trong quyển (slide 8: Hình 2.1, slide 9: Hình 2.3); slide 7 và 10 giữ hình tự vẽ (thay cho dòng trên về hình của phần 01).
 - 25/12/2026 (Tân): slide 8-10 rút còn hình, phương trình, giải thích ký hiệu.
+- 25/12/2026 (Tân): phần 02 dựng lại thành slide 11-14 cùng kiểu slide 8-10; chỉ đưa hình, bảng quan trọng.

@@ -119,6 +119,8 @@ Quy ước: **Trên slide** là những gì hiện trên màn hình. **Lời nó
 
 ### PHẦN D. BA BỘ ĐIỀU KHIỂN (file `02_BoDieuKhien/`, 4 slide, khoảng 4 phút)
 
+*Sửa 25/12: phần này đã dựng lại thành slide 11-14, nội dung và lời nói hiện hành xem `02_BoDieuKhien/02_BoDieuKhien_loinoi.md`; bản dưới đây là bản cũ.*
+
 *Sửa 18/12: đánh số lại slide 8-11 (trước là 11-14); các phần E-H sẽ đánh số lại khi dựng. Thứ tự: Map dựng bản đồ → vì sao Map không đủ → PID (thay hẳn bản đồ) → MapPID (ghép hai bộ). Ý tưởng MapPID đã nói ở slide 3 nên slide 11 chỉ đi vào đặc tính xác lập, không nhắc lại ý tưởng.*
 
 #### Slide 8. Map: dựng bản đồ từ đường khô (1 phút)

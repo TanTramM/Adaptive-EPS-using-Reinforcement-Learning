@@ -82,3 +82,6 @@ Tân: slide 10 giữ lại hình xe nhìn từ trên, vì quyển chưa có hìn
 
 ### Lượt 26 (25/12/2026, cloud, CompanyMachine)
 Tân: các slide thành phần râu ria quá, chỉ nên có phương trình và giải thích phần tử; cụm "chuyển động của xe quay lại lốp" tối nghĩa. Slide 8-10 bỏ bảng thông số, ví dụ số, phạm vi và các gạch đầu dòng; slide 7 bỏ câu "tác động trở lại lốp".
+
+### Lượt 27 (25/12/2026, cloud, CompanyMachine)
+Tân: làm tiếp phần bộ điều khiển, chỉ đưa hình và bảng thực sự quan trọng. Dựng lại `02_BoDieuKhien/` thành slide 11-14 bằng `part_02.py`, cùng kiểu slide 8-10: Map (Hình 3.3), sai lệch tĩnh của Map (Hình 3.4), PID (Hình 3.5), MapPID (Hình 3.6). Bỏ Hình 3.2 (vòng kín của Map đã nằm trong Hình 3.6) và Bảng 3.3 (lặp lại nội dung bốn slide). `build_v3.py` chỉ còn hàm dùng chung. Phần 03-06 còn bố cục và số trang cũ.

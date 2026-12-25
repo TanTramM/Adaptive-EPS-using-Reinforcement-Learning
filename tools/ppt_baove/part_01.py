@@ -121,25 +121,26 @@ def slide7(prs):
     return s
 
 
-def formulas(s, x, y, groups):
+def formulas(s, x, y, groups, right=RIGHT):
     """groups: (label, [equations]) with the equations at 18 pt; returns the y below the last one."""
     for name, eqs in groups:
-        text(s, x, y, RIGHT - x, 0.3, name, size=16, color=GREY)
+        text(s, x, y, right - x, 0.3, name, size=16, color=GREY, math=True)
         y += 0.32
         for eq in eqs:
-            label(s, x, y, RIGHT - x, 0.42, eq, size=18, color=NAVY, align=L, math=True)
+            label(s, x, y, right - x, 0.42, eq, size=18, color=NAVY, align=L, math=True)
             y += 0.42
         y += 0.14
     return y
 
 
-def symbols(s, x, y, rows, col=1.25, pitch=0.36):
-    """Thin rule, then one line per symbol: symbol, meaning."""
-    line(s, x, y, RIGHT, y, color=PALE, width=0.75)
-    y += 0.1
+def symbols(s, x, y, rows, col=1.25, pitch=0.36, rule=True):
+    """Thin rule (optional), then one line per symbol: symbol, meaning."""
+    if rule:
+        line(s, x, y, RIGHT, y, color=PALE, width=0.75)
+        y += 0.1
     for sym, meaning in rows:
         label(s, x, y, col, pitch, sym, size=16, color=NAVY, align=L, math=True)
-        label(s, x + col, y, RIGHT - x - col, pitch, meaning, size=16, align=L)
+        label(s, x + col, y, RIGHT - x - col, pitch, meaning, size=16, align=L, math=True)
         y += pitch
     assert y < 6.85, y
 

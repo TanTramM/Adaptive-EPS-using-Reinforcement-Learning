@@ -4,7 +4,7 @@ import re
 
 SUB_SCALE = 1.15          # PowerPoint tự thu chỉ số còn ~2/3; nhân 1.15 để chỉ số ~0.77 cỡ chữ chính
 LETTER = "A-Za-zÀ-ỹα-ωΑ-Ω"
-_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])|(?<=d)[α-ω](?=/)" % (LETTER, LETTER))
+_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])|(?<=d)[xyα-ω](?=/)" % (LETTER, LETTER))
 _KEEP = ("N·m", "km/h", "d²")    # đơn vị và d của đạo hàm: giữ đứng
 _GEE = re.compile(r"\d g(?![%s])" % LETTER)    # "0.3 g": g là đơn vị
 
@@ -44,8 +44,8 @@ def add_runs(p, s, size, color, bold, italic, style_run, math=False):
         if base:
             if len(base) == 1:
                 _run(p, base, size, color, bold, True, style_run)
-            elif len(base) == 2 and base[0] == "d":      # dθ, dt: d đứng, chữ sau nghiêng khi là biến
-                _run(p, "d", size, color, bold, italic, style_run)
+            elif len(base) == 2 and base[0] in "dΔ":     # dθ, dt, ΔT: d và Δ đứng, chữ sau nghiêng khi là biến
+                _run(p, base[0], size, color, bold, italic, style_run)
                 _run(p, base[1], size, color, bold, True if base[1] != "t" else italic, style_run)
             else:                                        # RMS, mean, max...: đứng
                 _run(p, base, size, color, bold, italic, style_run)

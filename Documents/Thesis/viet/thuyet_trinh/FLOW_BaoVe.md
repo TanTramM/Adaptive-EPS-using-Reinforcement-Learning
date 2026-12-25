@@ -33,10 +33,10 @@ Người nghe được giả định là chưa biết gì về đề tài. Mỗi
 
 | Slide | Nói gì |
 |---|---|
-| 11. Map | Lập bản đồ bằng cách tính ngược trên đường khô: muốn vô-lăng đúng mục tiêu thì động cơ phải cấp bao nhiêu. Bản đồ quá dốc sẽ làm vô-lăng rung, nên phải chặn độ dốc. |
-| 12. Vì sao Map còn lệch | Vì độ dốc bị chặn nên bản đồ luôn chỉ bù được một phần, chỉnh kiểu nào cũng còn dư. Muốn hết lệch phải có khâu tích phân, tức là còn lệch thì còn sửa. |
-| 13. PID | Cách thứ nhất: bỏ bản đồ, để PID bám thẳng mục tiêu. Hết lệch, nhưng PID phải tự gánh toàn bộ trợ lực. |
-| 14. MapPID | Cách của đề án: bản đồ gánh phần nền, PID chỉ sửa phần còn lệch. Đường khô thì PID gần như nghỉ; đường trơn thì PID tự rút bớt đúng phần trợ lực thừa. *Ba bộ đều có tham số phải chọn, chọn sao cho công bằng?* |
+| 11. Bộ điều khiển Map | Lập bản đồ bằng cách tính ngược trên đường khô: muốn vô-lăng đúng mục tiêu thì động cơ phải cấp bao nhiêu. Bản đồ quá dốc sẽ làm vô-lăng rung, nên phải chặn độ dốc. |
+| 12. Sai lệch tĩnh của Map | Vì độ dốc bị chặn nên bản đồ luôn chỉ bù được một phần, chỉnh kiểu nào cũng còn dư. Muốn hết lệch phải có khâu tích phân, tức là còn lệch thì còn sửa. |
+| 13. Bộ điều khiển PID | Cách thứ nhất: bỏ bản đồ, để PID bám thẳng mục tiêu. Hết lệch, nhưng PID phải tự gánh toàn bộ trợ lực. |
+| 14. Bộ điều khiển MapPID | Cách của đề án: bản đồ gánh phần nền, PID chỉ sửa phần còn lệch. Đường khô thì PID gần như nghỉ; đường trơn thì PID tự rút bớt đúng phần trợ lực thừa. *Ba bộ đều có tham số phải chọn, chọn sao cho công bằng?* |
 
 ## Hiệu chỉnh
 
