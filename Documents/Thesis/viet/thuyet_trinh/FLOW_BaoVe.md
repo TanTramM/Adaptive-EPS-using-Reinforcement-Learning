@@ -138,11 +138,18 @@ Khâu bù và ba cải tiến PID vẫn có mặt ở phần nói (slide 7), b�
 
 ## 6. Template của trường
 
-Trang của trường có file mẫu PowerPoint: [PP temple chuan 4-3 ĐHBK.pptx](https://hcmut.edu.vn/document/1753945360331_PP%20temple%20chuan%204-3%20%C4%90HBK.pptx), nằm cùng trang [Nhận diện thương hiệu](https://hcmut.edu.vn/gioi-thieu/nhan-dien-thuong-hieu). Tên file ghi khổ 4:3; bộ slide hiện tại là 16:9.
+Dùng bản 16:9 tải từ trang trường: [PP temple size 16-9 HCMUT.pptx](https://hcmut.edu.vn/document/1775632501998_PP%20temple%20size%2016-9%20HCMUT.pptx). Khổ 13.33 × 7.5 in, trùng khổ slide hiện tại nên không phải đổi tỉ lệ hình.
 
-- Cần xem trang trường có bản 16:9 không. Có thì dùng bản 16:9; không có thì theo khổ 4:3 và dàn lại bố cục.
-- Bìa, nền, logo, màu tiêu đề theo template. Màu của ba bộ điều khiển trên hình giữ nguyên.
-- Chưa mở được file mẫu nên chưa chốt bố cục.
+| Phần | Dùng gì trong template |
+|---|---|
+| Bìa và slide cảm ơn | Bìa nền sáng, có logo ĐHQG và logo Bách khoa (template còn một bìa nền đen) |
+| Slide nội dung và phụ lục | Nền trắng, hoa văn tam giác hai bên, một logo Bách khoa ở góc dưới phải, số trang ở giữa chân slide |
+| Hai cột (slide 7, 14) | Bố cục so sánh của template, tiêu đề cột nền xanh đậm |
+
+- Bỏ thanh tên phần ở chân slide cũ, vì vướng số trang và logo của template.
+- Hoa văn chiếm hai mép slide, nên hình và bảng đặt trên nền trắng, chữ không đè lên hoa văn.
+- Chữ trên template là tiếng Anh, đổi sang tên trường tiếng Việt.
+- Màu của ba bộ điều khiển trên hình giữ nguyên.
 
 ## 7. Chỗ lý lẽ còn yếu
 
@@ -162,6 +169,6 @@ Nói ngắn, không giấu: các điểm này đều có trong quyển. Nói tr�
 ## 8. Các bước tiếp theo
 
 1. Tân duyệt câu chuyện và 15 slide chính.
-2. Lấy template của trường, dàn lại bố cục.
+2. Dàn lại bố cục theo template của trường (đã tải).
 3. Dựng lại `PPT_main` và lời nói theo file này, soát bằng ảnh.
 4. Tân đọc thử có bấm giờ; quá 10 phút thì rút slide 9 và 12 trước.
