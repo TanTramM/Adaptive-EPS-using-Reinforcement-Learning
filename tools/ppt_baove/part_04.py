@@ -1,6 +1,10 @@
 # Part 04 of the defence deck: evaluation. Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
-from common import GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, line, text
+import os
+
+from pptx.util import Inches
+
+from common import DRAFT, GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, line, text
 from part_00 import LEFT, RIGHT, bullets, head, label, page
 from part_01 import formulas, symbols, thesis_figure
 from part_02 import caption, table
@@ -16,35 +20,29 @@ NOTES = [
      "nhưng cua gắt thì nặng hơn mục tiêu, ví dụ ở 45 km/h và 0.35 g là nặng hơn 32 %. Phần lớn là do bản đồ bị chặn độ dốc nên cấp thiếu "
      "trợ lực; mức 0.35 g này cũng nằm ngoài dải đã hiệu chỉnh. Bù lại, khi đi thẳng thì Map êm nhất. Như vậy ngay trên đường khô "
      "bản đồ cũng đã có giới hạn."),
-    ("SLIP: thay đổi vận tốc và hệ số bám",
-     "Đây là toàn bộ bài SLIP, vùng xám là lúc đường trơn. Bài có ba đoạn: giảm rồi tăng tốc trong cua, đường trơn dần theo bậc, và một vũng "
-     "nước dài 2 giây. Qua vũng nước, tay lái của Map nhẹ hơn mục tiêu 12.6 %, hai bộ kia dưới 1 %. Khi đường khô trở lại, cả ba bộ đều vọt một "
-     "nhịp, Map vọt nhiều nhất. Với PID và MapPID, nhịp vọt sau vũng nước chủ yếu do lệnh trợ lực chạm giới hạn. Còn nhịp vọt ở giây 66.5, sau đoạn trơn dần, "
-     "đề án chưa xác định được cơ chế. Phần quan trọng nhất là đoạn trơn dần, em xin phóng to ở slide sau."),
     ("SLIP: thang hệ số bám",
-     "Đây là kết quả chính của đề án. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, còn mặt đường trơn dần qua bốn bậc. Đường nét đứt là mục tiêu. "
-     "Đường màu xanh dương của Map tách dần khỏi mục tiêu: nhẹ hơn 1.5 %, rồi 6.4 %, rồi 13.9 %, vượt mốc 10 %. Đó chính là trợ lực thừa. PID và "
-     "MapPID nằm sát mục tiêu, lệch không quá 0.25 %. Hình ở giữa cho thấy vì sao: khi đường trơn, hai bộ có phản hồi tự rút bớt trợ lực nhiều "
-     "hơn Map. Không bộ nào biết hệ số bám là bao nhiêu."),
+     "Đây là kết quả chính về trợ lực thừa. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, còn mặt đường trơn dần. Đường nét đứt là mục tiêu. "
+     "Đường màu xanh dương của Map tách dần khỏi mục tiêu: nhẹ hơn 1.5 %, rồi 6.4 %. Đó chính là trợ lực thừa. PID và MapPID nằm sát mục tiêu, "
+     "lệch không quá 0.16 %. Hàng cuối của bảng là một vũng nước dài 2 giây ở 80 km/h: Map nhẹ hơn 12.6 %, hai bộ kia dưới 1 %; đây là trung bình "
+     "trong lúc quá độ. Hình ở giữa cho thấy hai bộ có phản hồi tự chỉnh lại trợ lực. Không bộ nào biết hệ số bám là bao nhiêu. "
+     "Em chỉ xét các bậc mà xe còn giữ được cua, vì khi xe đã trượt thì mô hình thân xe không còn đúng."),
     ("WEAVE: đánh lái liên tục",
      "Bài thứ ba là đánh lái liên tục. Map không theo được dạng sóng của mục tiêu, một phần vì ma sát đổi chiều mỗi lần đảo lái. PID và MapPID "
      "bám được cả bài, kể cả trên đường trơn. Ở bài này MapPID kém PID, và em xin nói thẳng: sai số cả bài cao hơn 10.9 %, đánh lái càng nhanh "
      "thì càng kém. Nguyên nhân là nhánh PID của MapPID có độ lợi nhỏ hơn, vì khi hiệu chỉnh đã có bản đồ gánh phần nền."),
     ("Tổng hợp kết quả",
-     "Gộp ba bài lại. So với Map, MapPID giảm sai số bám 4.24 lần ở STEADY, 3.51 lần ở SLIP và 6.54 lần ở WEAVE, mà không sửa bản đồ. Cái giá phải trả "
+     "Gộp hai bài chấm cả kịch bản. So với Map, MapPID giảm sai số bám 4.24 lần ở STEADY và 6.54 lần ở WEAVE, mà không sửa bản đồ. Cái giá phải trả "
      "là trợ lực ồn hơn, từ khoảng 0.2 đến 0.3 lên 0.5 đến 0.8 N·m. Em cũng xin nói rõ: khoảng một nửa sai số của Map ở STEADY và WEAVE là do "
-     "ma sát khô của cột lái, và bộ Map ở đây chưa có phần bù ma sát. Nếu bỏ ma sát ở cả ba bộ thì MapPID vẫn giảm sai số 3.46, 2.32 và 3.38 lần. "
-     "Riêng về trợ lực thừa trên đường trơn thì bằng chứng là thang hệ số bám em vừa trình bày, không phải con số cả bài này."),
+     "ma sát khô của cột lái, và bộ Map ở đây chưa có phần bù ma sát. Nếu bỏ ma sát ở cả ba bộ thì MapPID vẫn giảm sai số 3.46 và 3.38 lần. "
+     "Bài SLIP em chỉ chấm theo từng đoạn như slide thang hệ số bám, không gộp vào bảng này."),
     ("MapPID so với PID",
-     "Câu hỏi tự nhiên là: PID đã bám tốt, sao phải giữ bản đồ? Thứ nhất, trợ lực êm hơn ở cả ba bài, rõ nhất là 8.9 % và 15.1 %. Thứ hai, bản đồ "
-     "đã chỉnh trên xe được giữ lại, PID chỉ thêm vào. Về sai số bám thì không có bộ nào hơn hẳn: ngang nhau ở STEADY, kém 10.9 % ở WEAVE. Ở "
-     "SLIP, MapPID thấp hơn 4.6 %, nhưng khác biệt này gắn với giới hạn trợ lực, nới giới hạn ra thì hai bộ ngang nhau, nên em không xem là ưu "
-     "điểm. Em đã thử tắt nhánh bản đồ để tách nguyên nhân: khoảng kém ở WEAVE là do độ lợi nhánh PID, không do bản đồ."),
+     "Câu hỏi tự nhiên là: PID đã bám tốt, sao phải giữ bản đồ? Thứ nhất, trợ lực êm hơn, 8.9 % ở STEADY và 15.1 % ở WEAVE. Thứ hai, bản đồ "
+     "đã chỉnh trên xe được giữ lại, PID chỉ thêm vào. Về sai số bám thì không có bộ nào hơn hẳn: ngang nhau ở STEADY, kém 10.9 % ở WEAVE. "
+     "Em đã thử tắt nhánh bản đồ để tách nguyên nhân: khoảng kém ở WEAVE là do độ lợi nhánh PID, không do bản đồ."),
     ("Độ nhạy theo cánh tay đòn của lốp",
      "Cánh tay đòn của lốp gồm hai kích thước mà đề án phải tự chọn, vì không có số đo. Nên em thử đổi từng cái rồi chạy lại, tham số ba bộ giữ "
-     "nguyên. Chỉ cần dài thêm 25 %, Map lệch từ 9.5 % lên hơn 54 %, vì bản đồ không biết phản lực đã khác. PID và MapPID không đổi. Thứ hạng sai "
-     "số với Map giữ nguyên ở mọi lần thử. Có một điểm phải nói: sai số cả bài của PID và MapPID vẫn tăng khi cánh tay đòn dài ra, vì động cơ "
-     "chạm giới hạn nhiều hơn. Tới đây vẫn là mô phỏng, phần sau em đối chiếu với số đo thật và chạy trên vi điều khiển."),
+     "nguyên. Chỉ cần dài thêm 25 %, Map lệch từ 9.5 % lên hơn 54 %, vì bản đồ không biết phản lực đã khác. PID và MapPID không đổi. "
+     "Tới đây vẫn là mô phỏng, phần sau em đối chiếu với số đo thật và chạy trên vi điều khiển."),
 ]
 
 
@@ -87,7 +85,7 @@ def scenarios(prs):
         ("Kịch bản", "Nội dung", "Xem gì"),
         ("STEADY", "Quay vòng ổn định trên đường khô: 11 mức giữ cua từ 0.15 đến 0.38 g, vận tốc 25 đến 85 km/h",
          "Giữ cua có đúng mục tiêu"),
-        ("SLIP", "Giảm rồi tăng tốc trong cua; hệ số bám giảm theo bậc 0.8, 0.5, 0.33, 0.24; vũng nước dài 2 s, μ = 0.2",
+        ("SLIP", "Giảm rồi tăng tốc trong cua; hệ số bám giảm theo bậc 0.8, 0.5, 0.33; vũng nước dài 2 s, μ = 0.2",
          "Đường trơn có làm tay lái nhẹ đi"),
         ("WEAVE", "Đánh lái quanh tâm, chuyển làn đôi, hình sin nhanh dần tới chu kỳ 0.67 s, đánh lái trên đường trơn μ = 0.3",
          "Có theo kịp thao tác nhanh")], pitch=0.95, head_pitch=0.45)
@@ -128,31 +126,28 @@ def steady(prs):
                       ("Nhận xét về Map", "Cua gắt: bản đồ bị chặn độ dốc nên\ntay lái nặng hơn mục tiêu\nĐi thẳng: êm nhất trong ba bộ")])
 
 
-def slip(prs):
-    return result(prs, "SLIP: thay đổi vận tốc và hệ số bám", "Hinh_4_6_SLIP.png",
-                  "Mô-men tay lái ở SLIP. Nét đứt: T_{ref}. Vùng xám: đường trơn. Hình (b): vũng nước.", [
-                      ("Sai số bám E_{RMS} (N·m)", [("Map", "0.690"), ("PID", "0.206"), ("MapPID", "0.196")]),
-                      ("Độ lệch trong vũng nước", [("Map", "−12.6 %"), ("PID", "−0.84 %"), ("MapPID", "−0.51 %")]),
-                      ("Khi đường khô trở lại", "Cả ba bộ vọt một nhịp, Map nhiều nhất.\nPID, MapPID sau vũng nước: chủ yếu\ndo lệnh chạm giới hạn trợ lực")])
-
-
 def friction_steps(prs):
     s = page(prs, "SLIP: thang hệ số bám", 5)
-    w = 7.35
-    h = thesis_figure(s, "ch4", "Hinh_5_4_SlipStair.png", LEFT - 0.1, 1.35, w)
-    caption(s, LEFT, 1.4 + h, w - 0.1, "Đoạn giảm dần hệ số bám. 60 km/h, góc vô-lăng không đổi.")
-    x = 8.35
+    # cropped to the two friction steps listed in the table
+    keep, w = 0.68, 5.45
+    pic = s.shapes.add_picture(os.path.join(DRAFT, "ch4", "Hinh_5_4_SlipStair.png"), Inches(LEFT - 0.05), Inches(1.3))
+    h = w / keep * pic.height / pic.width
+    pic.crop_right = 1 - keep
+    pic.width, pic.height = Inches(w), Inches(h)
+    caption(s, LEFT, 1.32 + h, w, "Đoạn giảm dần hệ số bám. 60 km/h, góc vô-lăng không đổi.")
+    x = 6.75
     head(s, x, 1.35, RIGHT - x, "Độ lệch khi giữ cua ε_{w} (%)")
-    y = table(s, 1.83, (1.08, 1.05, 1.0, 1.1), [
-        ("μ", "Map", "PID", "MapPID"),
-        ("0.5", "−1.52", "−0.15", "−0.16"),
-        ("0.33", "−6.42", "−0.02", "−0.05"),
-        ("0.24", "−13.94", "+0.13", "+0.12"),
-        ("≤ 10 %", "Không đạt", "Đạt", "Đạt")], pitch=0.42, x0=x, center=(1, 2, 3))
-    bullets(s, x, y + 0.25, RIGHT - x, 2.4, [
+    y = table(s, 1.83, (2.53, 1.1, 1.1, 1.1), [
+        ("Mặt đường", "Map", "PID", "MapPID"),
+        ("μ = 0.5", "−1.52", "−0.15", "−0.16"),
+        ("μ = 0.33", "−6.42", "−0.02", "−0.05"),
+        ("Vũng nước, μ = 0.2", "−12.6", "−0.84", "−0.51")], pitch=0.46, x0=x, center=(1, 2, 3))
+    text(s, x, y + 0.08, RIGHT - x, 0.3, "Vũng nước dài 2 s ở 80 km/h: trung bình trong lúc quá độ.", size=14, color=GREY)
+    bullets(s, x, y + 0.6, RIGHT - x, 2.4, [
         "Đường càng trơn, tay lái của Map càng nhẹ: trợ lực thừa",
-        "PID và MapPID tự rút bớt trợ lực, tay lái giữ đúng mục tiêu",
-        "Không bộ nào biết hệ số bám"])
+        "PID và MapPID tự chỉnh lại trợ lực, tay lái giữ sát mục tiêu",
+        "Không bộ nào biết hệ số bám",
+        "Chỉ xét các bậc mà xe còn giữ được cua"])
     return s
 
 
@@ -172,18 +167,17 @@ def summary(prs):
     y = table(s, 1.8, widths, [
         ("Kịch bản", "Map", "PID", "MapPID", "MapPID giảm so với Map", "Map", "PID", "MapPID"),
         ("STEADY", "1.059", "0.250", "0.250", "4.24 lần", "0.198", "0.565", "0.515"),
-        ("SLIP", "0.690", "0.206", "0.196", "3.51 lần", "0.203", "0.490", "0.482"),
         ("WEAVE", "1.451", "0.200", "0.222", "6.54 lần", "0.290", "0.890", "0.756")],
         pitch=0.52, head_pitch=0.62, center=range(1, 8))
     y += 0.3
     w = 5.6
     head(s, LEFT, y, w, "MapPID so với Map")
-    bullets(s, LEFT, y + 0.38, w, 1.6, ["Sai số bám giảm 3.5 đến 6.5 lần, bản đồ giữ nguyên",
+    bullets(s, LEFT, y + 0.38, w, 1.6, ["Sai số bám giảm 4.2 và 6.5 lần, bản đồ giữ nguyên",
                                         "Đổi lại trợ lực ồn hơn"])
     x = 6.98
     head(s, x, y, w, "Vai trò của ma sát khô cột lái")
     bullets(s, x, y + 0.38, w, 1.9, ["Chiếm khoảng một nửa sai số của Map ở STEADY và WEAVE",
-                                     "Bỏ ma sát ở cả ba bộ, MapPID vẫn giảm sai số 3.46, 2.32 và 3.38 lần"])
+                                     "Bỏ ma sát ở cả ba bộ, MapPID vẫn giảm sai số 3.46 và 3.38 lần"])
     return s
 
 
@@ -192,13 +186,12 @@ def against_pid(prs):
     y = table(s, 1.45, (1.6, 2.3, 2.3, 5.63), [
         ("Kịch bản", "Sai số bám E_{RMS}", "Độ ồn S", "Giải thích về sai số bám"),
         ("STEADY", "ngang nhau", "−8.9 %", "Khâu tích phân của cả hai bộ đều đưa sai lệch về 0"),
-        ("SLIP", "−4.6 %", "−1.6 %", "Gắn với giới hạn trợ lực: nới giới hạn thì hai bộ ngang nhau"),
         ("WEAVE", "+10.9 %", "−15.1 %", "Nhánh PID của MapPID có độ lợi nhỏ hơn")],
         pitch=0.52, center=(1, 2))
     text(s, LEFT, y + 0.08, 11.8, 0.3, "Dấu âm: MapPID nhỏ hơn PID. Tính theo từng cặp chuỗi nhiễu.", size=14, color=GREY)
     y += 0.65
     head(s, LEFT, y, 5.6, "Giữ bản đồ được gì")
-    bullets(s, LEFT, y + 0.38, 5.6, 1.6, ["Trợ lực êm hơn PID ở cả ba kịch bản",
+    bullets(s, LEFT, y + 0.38, 5.6, 1.6, ["Trợ lực êm hơn PID ở cả hai kịch bản",
                                           "Bản đồ đã chỉnh trên xe vẫn dùng được, chỉ thêm bốn tham số PID và bảng mục tiêu",
                                           "Bản đồ gánh phần nền, PID sửa phần còn lệch"])
     head(s, 6.98, y, 5.6, "Không hơn ở điểm nào")
@@ -220,10 +213,8 @@ def sensitivity(prs):
         ("t_{0} tăng 25 %", "54.3", "0.70", "0.64"),
         ("e_{c} tăng 25 %", "55.6", "0.70", "0.64")], pitch=0.46, center=(1, 2, 3))
     bullets(s, LEFT, y + 0.3, RIGHT - LEFT, 1.5, [
-        "Bản đồ không biết phản lực đã đổi nên Map lệch rất mạnh; khâu tích phân của PID và MapPID tự bù",
-        "Map luôn có sai số bám lớn nhất ở mọi lần thử",
-        "Sai số cả kịch bản của PID và MapPID vẫn tăng khi cánh tay đòn dài ra, vì động cơ chạm giới hạn nhiều hơn"])
+        "Bản đồ không biết phản lực đã đổi nên Map lệch rất mạnh; khâu tích phân của PID và MapPID tự bù"])
     return s
 
 
-SLIDES = (scenarios, steady, slip, friction_steps, weave, summary, against_pid, sensitivity)    # metrics: appendix
+SLIDES = (scenarios, steady, friction_steps, weave, summary, against_pid, sensitivity)    # metrics: appendix

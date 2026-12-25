@@ -5,7 +5,7 @@ Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng fil
 ## TRẠNG THÁI HIỆN TẠI (25/12/2026)
 
 - Quy tắc làm PPT: `Documents/Shared/quytac/QuyTac_PPT.md`. Đọc file đó đầu phiên.
-- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (49 slide: 33 slide nói, 16 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
+- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (48 slide: 32 slide nói, 16 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
 - Dựng: `python tools/ppt_baove/build_main.py`. Sửa tay trên pptx sẽ mất khi dựng lại.
 - CHỜ: Tân duyệt bản rút gọn (Lượt 34), xác nhận "hình window" là Hình 5.4; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
 - Treo: câu hỏi hội đồng (13 câu cũ ở git `0dbe577`); logo trường chưa có trong repo; repo public nên không ghi thông tin cá nhân vào slide.
@@ -107,3 +107,6 @@ Tân thấy bài còn dài, bảo cân nhắc cắt lý thuyết rườm rà; ph
 
 ### Lượt 35 (25/12/2026, cloud, CompanyMachine)
 Tân bảo rà lại slide, bỏ hết "Hình ... của đề án", số bảng, số phương trình, chỉ để tên hình và tên phương trình. Đã bỏ trên cả 49 slide, đặt tên cho từng hình; số tài liệu [13], [20], [21] đổi thành tên nguồn. Số hình trong quyển vẫn tra được ở `FLOW_BaoVe.md`.
+
+### Lượt 36 (25/12/2026, cloud, CompanyMachine)
+Tân bảo bỏ khỏi slide mọi phần cần chạy lại, chỉ giữ số chắc chắn. SLIP chỉ còn các bậc μ = 0.5, 0.33 và vũng nước (slide 22, hình cắt tới 61.4 s); bỏ slide SLIP toàn kịch bản và các số gộp cả bài SLIP (slide 24, 25, phụ lục 41-44, 47); sửa kết luận và lời nói theo. Còn 48 slide (32 nói, 16 phụ lục), khoảng 20-22 phút. Đã xem ảnh các slide thay đổi.

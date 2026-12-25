@@ -8,9 +8,9 @@ from part_00 import LEFT, MID, RIGHT, bullets, head, page
 
 NOTES = [
     ("Kết luận",
-     "Em xin tóm lại. Bản đồ trợ lực cố định không giữ được độ nặng tay lái khi đường trơn: ở mức trơn nhất trong bài thử, tay lái nhẹ hơn mục tiêu 13.9 %, vượt "
-     "mốc 10 %. Thêm một nhánh PID song song thì tay lái giữ đúng mục tiêu, lệch không quá 0.25 %, mà không cần biết hệ số bám và không sửa bản đồ. "
-     "Đổi lại trợ lực ồn hơn so với chỉ dùng bản đồ. So với PID đứng riêng, MapPID êm hơn ở cả ba bài, còn sai số bám thì hơn hay kém tùy bài. "
+     "Em xin tóm lại. Bản đồ trợ lực cố định không giữ được độ nặng tay lái khi đường trơn: đường càng trơn thì tay lái càng nhẹ, 1.5 % rồi 6.4 %. "
+     "Thêm một nhánh PID song song thì tay lái giữ sát mục tiêu, lệch không quá 0.16 % ở các bậc đó, mà không cần biết hệ số bám và không sửa bản đồ. "
+     "Đổi lại trợ lực ồn hơn so với chỉ dùng bản đồ. So với PID đứng riêng, MapPID êm hơn, còn sai số bám thì ngang nhau khi giữ cua và kém hơn khi đánh lái nhanh. "
      "Cuối cùng, số đo trên xe thật ủng hộ cấu trúc mô hình lốp và thân xe, và mã điều khiển chạy đúng, kịp thời gian trên vi điều khiển."),
     ("Hạn chế và hướng phát triển",
      "Hạn chế lớn nhất là mọi so sánh ba bộ đều nằm trên một bộ thông số mô phỏng, chưa thử trên hệ lái hay xe thật. Bộ Map dùng làm mốc chưa có phần bù "
@@ -28,14 +28,14 @@ def conclusion(prs):
     for x, y, name, items in [
             (LEFT, 1.5, "Bản đồ cố định (Map)",
              ["Không tự khử được trợ lực thừa vì độ dốc bản đồ có giới hạn",
-              "Khi μ = 0.24, tay lái nhẹ hơn mục tiêu 13.9 %, vượt mốc 10 %"]),
+              "Đường càng trơn tay lái càng nhẹ: 1.5 % ở μ = 0.5, 6.4 % ở μ = 0.33"]),
             (x2, 1.5, "Bộ đề xuất MapPID",
-             ["Lệch không quá 0.25 % ở mọi bậc hệ số bám, không cần biết hệ số bám",
-              "Sai số bám giảm 3.5 đến 6.5 lần so với Map, bản đồ giữ nguyên",
+             ["Lệch không quá 0.16 % ở cùng các bậc này, không cần biết hệ số bám",
+              "Sai số bám giảm 4.2 lần (STEADY) và 6.5 lần (WEAVE) so với Map, bản đồ giữ nguyên",
               "Đổi lại trợ lực ồn hơn Map"]),
             (LEFT, 4.15, "MapPID so với PID",
-             ["Trợ lực êm hơn ở cả ba kịch bản",
-              "Sai số bám ngang nhau, hơn hoặc kém tùy kịch bản"]),
+             ["Trợ lực êm hơn 8.9 % (STEADY) và 15.1 % (WEAVE)",
+              "Sai số bám ngang nhau ở STEADY, kém 10.9 % ở WEAVE"]),
             (x2, 4.15, "Thử nghiệm",
              ["Số đo xe Golf VII ủng hộ cấu trúc mô hình lốp và thân xe",
               "Mã C chạy đúng và kịp chu kỳ 1 ms trên vi điều khiển"])]:

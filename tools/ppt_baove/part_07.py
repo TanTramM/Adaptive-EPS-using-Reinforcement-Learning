@@ -46,13 +46,13 @@ NOTES = [
      "phân tích tĩnh. Bảng phải cho thấy nếu bỏ ma sát ở cả ba bộ thì MapPID vẫn giảm sai số nhiều lần so với Map. Độ lệch của Map cũng phụ thuộc hệ số làm "
      "trơn c của mô hình ma sát: 6.0 % khi c bằng 30 và 75.7 % khi c bằng 1000."),
     ("Ảnh hưởng của giới hạn trợ lực",
-     "Khi thay bảng giới hạn bằng một trần phẳng 40 N·m, sai số cả kịch bản của PID và MapPID giảm khoảng một nửa hoặc hơn. Tức là phần lớn sai số của hai bộ này nằm ở "
-     "vài đoạn quá độ khi lệnh chạm giới hạn, ví dụ ở STEADY một giây duy nhất chiếm 81 % tổng bình phương sai số. Khi đó lợi thế của MapPID ở SLIP cũng không còn."),
-    ("Kết quả đầy đủ trên ba kịch bản",
+     "Khi thay bảng giới hạn bằng một trần phẳng 40 N·m, sai số của PID và MapPID ở STEADY giảm hơn một nửa. Tức là phần lớn sai số của hai bộ này nằm ở "
+     "vài đoạn quá độ khi lệnh chạm giới hạn, ví dụ ở STEADY một giây duy nhất chiếm 81 % tổng bình phương sai số."),
+    ("Kết quả đầy đủ ở STEADY và WEAVE",
      "Độ lệch chuẩn tính trên năm chuỗi nhiễu của cùng một xe, nên cho biết kết quả ổn định trước nhiễu, không phải biến thiên giữa các xe."),
     ("Độ nhạy đầy đủ theo cánh tay đòn",
-     "Độ lệch giữ cua của PID và MapPID không đổi, nhưng sai số cả kịch bản SLIP tăng khi cánh tay đòn dài ra, tới khoảng ba lần khi e c tăng 50 %, vì bảng giới hạn trợ "
-     "lực được tính cho giá trị danh định. Các mức này chỉ để xem độ nhạy, không phải dải đo trên xe."),
+     "Độ lệch giữ cua của PID và MapPID không đổi ở mọi biến thể. Map lệch mạnh khi cánh tay đòn khác giá trị lúc lập bản đồ. Các mức này chỉ để xem độ nhạy, "
+     "không phải dải đo trên xe."),
     ("Chi tiết đối chiếu với xe Golf VII",
      "Kênh gia tốc ngang và kênh tốc độ quay của xe tự lệch thang nhau khoảng 8 đến 15 %, nên bộ thông số đề án tốt hơn ở kênh này nhưng kém hơn ở kênh kia. "
      "Dải trên 0.2 g chỉ có 44 giây. Dữ liệu không ghi trạng thái mặt đường, đề án giả thiết là đường khô."),
@@ -174,7 +174,7 @@ def dry_friction(prs):
     x = 7.1
     head(s, x, 1.45, RIGHT - x, "MapPID giảm sai số E_{RMS} của Map")
     y = table(s, 1.88, (1.88, 1.8, 1.8), [
-        ("Kịch bản", "Có ma sát", "Bỏ ma sát"), ("STEADY", "4.24 lần", "3.46 lần"), ("SLIP", "3.51 lần", "2.32 lần"),
+        ("Kịch bản", "Có ma sát", "Bỏ ma sát"), ("STEADY", "4.24 lần", "3.46 lần"),
         ("WEAVE", "6.54 lần", "3.38 lần")], pitch=0.44, x0=x, center=(1, 2))
     bullets(s, x, y + 0.3, RIGHT - x, 2.4, ["Ma sát không đổi điểm cân bằng, chỉ làm cột lái về cân bằng chậm",
                                             "Khâu tích phân của PID và MapPID tự bù phần này",
@@ -187,25 +187,19 @@ def assist_limit(prs):
     head(s, LEFT, 1.45, 11.8, "Sai số bám E_{RMS} (N·m) với hai kiểu giới hạn")
     y = table(s, 1.88, (2.4, 2.35, 2.35, 2.35, 2.38), [
         ("Kịch bản", "PID, T_{a,max}(v)", "PID, 40 N·m", "MapPID, T_{a,max}(v)", "MapPID, 40 N·m"),
-        ("STEADY", "0.250", "0.112", "0.250", "0.112"),
-        ("SLIP", "0.206", "0.106", "0.196", "0.104")], pitch=0.5, center=(1, 2, 3, 4))
+        ("STEADY", "0.250", "0.112", "0.250", "0.112")], pitch=0.5, center=(1, 2, 3, 4))
     bullets(s, LEFT, y + 0.35, RIGHT - LEFT, 2.8, [
         "T_{a,max}(v) suy từ nhu cầu giữ cua trên đường khô, từ 5.7 đến 9.8 N·m, dùng chung cho ba bộ",
-        "Ở STEADY, riêng giây thứ 9 đến 10 chạm giới hạn, chiếm 81 % tổng bình phương sai số của PID và MapPID",
-        "Với trần 40 N·m, hai bộ ngang nhau ở SLIP: lợi thế 4.6 % của MapPID gắn với giới hạn trợ lực",
-        "Nhịp vọt sau vũng nước (giây 87) của PID và MapPID: lệnh nằm ở giới hạn trong khoảng 3/4 thời gian tới đỉnh",
-        "Nhịp vọt ở giây 66.5: đề án chưa xác định được cơ chế"])
+        "Ở STEADY, riêng giây thứ 9 đến 10 chạm giới hạn, chiếm 81 % tổng bình phương sai số của PID và MapPID"])
     return s
 
 
 def full_results(prs):
-    s = page(prs, "Kết quả đầy đủ trên ba kịch bản", None)
+    s = page(prs, "Kết quả đầy đủ ở STEADY và WEAVE", None)
     y = table(s, 1.45, (1.9, 1.9, 4.0, 4.03), [
         ("Kịch bản", "Bộ", "E_{RMS} (N·m)", "S (N·m)"),
         ("STEADY", "Map", "1.0585 ± 0.0007", "0.1982 ± 0.0009"), ("", "PID", "0.2496 ± 0.0039", "0.565 ± 0.004"),
         ("", "MapPID", "0.2498 ± 0.0049", "0.515 ± 0.006"),
-        ("SLIP", "Map", "0.6895 ± 0.0001", "0.2028 ± 0.0009"), ("", "PID", "0.206 ± 0.001", "0.490 ± 0.006"),
-        ("", "MapPID", "0.196 ± 0.002", "0.482 ± 0.007"),
         ("WEAVE", "Map", "1.4510 ± 0.0001", "0.2896 ± 0.0006"), ("", "PID", "0.200 ± 0.004", "0.890 ± 0.004"),
         ("", "MapPID", "0.222 ± 0.006", "0.756 ± 0.007")], pitch=0.45, center=(2, 3))
     text(s, LEFT, y + 0.1, 11.8, 0.3, "Trung bình ± độ lệch chuẩn trên năm chuỗi nhiễu.", size=12, color=GREY)
@@ -214,19 +208,18 @@ def full_results(prs):
 
 def full_sensitivity(prs):
     s = page(prs, "Độ nhạy đầy đủ theo cánh tay đòn", None)
-    label(s, LEFT + 2.2, 1.35, 4.8, 0.38, "Độ lệch giữ cua lớn nhất ở STEADY (%)", size=16, color=NAVY, bold=True)
-    label(s, LEFT + 7.0, 1.35, 4.83, 0.38, "Sai số bám E_{RMS} ở SLIP (N·m)", size=16, color=NAVY, bold=True)
-    y = table(s, 1.75, (2.2, 1.6, 1.6, 1.6, 1.6, 1.6, 1.63), [
-        ("Cánh tay đòn", "Map", "PID", "MapPID", "Map", "PID", "MapPID"),
-        ("Danh định", "9.53", "0.70", "0.64", "0.690", "0.206", "0.196"),
-        ("t_{0} −50 %", "13.69", "0.70", "0.64", "0.681", "0.105", "0.102"),
-        ("t_{0} −25 %", "6.42", "0.70", "0.64", "0.642", "0.133", "0.125"),
-        ("t_{0} +25 %", "54.27", "0.70", "0.64", "0.809", "0.306", "0.298"),
-        ("t_{0} +50 %", "99.53", "0.70", "0.64", "1.036", "0.414", "0.409"),
-        ("e_{c} −50 %", "13.41", "0.70", "0.64", "0.681", "0.093", "0.093"),
-        ("e_{c} −25 %", "6.30", "0.70", "0.64", "0.599", "0.118", "0.112"),
-        ("e_{c} +25 %", "55.60", "0.70", "0.64", "0.967", "0.387", "0.381"),
-        ("e_{c} +50 %", "102.15", "0.70", "0.64", "1.372", "0.620", "0.611")], pitch=0.44, center=range(1, 7))
+    label(s, LEFT + 2.8, 1.35, 9.03, 0.38, "Độ lệch giữ cua lớn nhất ở STEADY (%)", size=16, color=NAVY, bold=True)
+    y = table(s, 1.75, (2.8, 3.0, 3.0, 3.03), [
+        ("Cánh tay đòn", "Map", "PID", "MapPID"),
+        ("Danh định", "9.53", "0.70", "0.64"),
+        ("t_{0} −50 %", "13.69", "0.70", "0.64"),
+        ("t_{0} −25 %", "6.42", "0.70", "0.64"),
+        ("t_{0} +25 %", "54.27", "0.70", "0.64"),
+        ("t_{0} +50 %", "99.53", "0.70", "0.64"),
+        ("e_{c} −50 %", "13.41", "0.70", "0.64"),
+        ("e_{c} −25 %", "6.30", "0.70", "0.64"),
+        ("e_{c} +25 %", "55.60", "0.70", "0.64"),
+        ("e_{c} +50 %", "102.15", "0.70", "0.64")], pitch=0.44, center=range(1, 4))
     text(s, LEFT, y + 0.1, 11.8, 0.3, "Độ lệch giữ cua lấy trên các mức đến 0.25 g.", size=12, color=GREY)
     return s
 
@@ -271,7 +264,6 @@ def pil_errors(prs):
     y = table(s, 1.78, (2.23,) + (1.6,) * 6, [
         ("E_{RMS} (N·m)",) + ("Mô phỏng", "Chip") * 3,
         ("STEADY", "1.0579", "1.0589", "0.2493", "0.2520", "0.2497", "0.2538"),
-        ("SLIP", "0.6895", "0.6922", "0.2053", "0.2140", "0.1976", "0.2050"),
         ("WEAVE", "1.4509", "1.4531", "0.2036", "0.2136", "0.2244", "0.2363")], pitch=0.5, center=range(1, 7))
     text(s, LEFT, y + 0.1, 11.8, 0.3, "Một chuỗi nhiễu, mô phỏng không trễ.", size=12, color=GREY)
     bullets(s, LEFT, y + 0.65, RIGHT - LEFT, 1.8, [
