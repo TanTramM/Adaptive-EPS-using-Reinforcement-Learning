@@ -11,29 +11,25 @@ import uuid
 from lxml import etree
 from pptx import Presentation
 from pptx.oxml.ns import qn
-from pptx.util import Inches
 
 import part_00
 import part_01
 import part_02
 import part_03
 import part_04
-import part_05
-import part_06
-import part_07
-from common import TALK, first
+from common import TALK, TEMPLATE, first
 
-PARTS = (("00_DatVanDe_DeXuat", "Vấn đề và đề xuất", part_00), ("01_MoHinh", "Mô hình", part_01),
-         ("02_BoDieuKhien", "Bộ điều khiển", part_02), ("03_HieuChinh", "Hiệu chỉnh", part_03),
-         ("04_DanhGia", "Đánh giá", part_04), ("05_ThuNghiem", "Thử nghiệm", part_05),
-         ("06_KetLuan", "Kết luận", part_06), ("07_PhuLuc", "Phụ lục", part_07))
+PARTS = (("00_DatVanDe", "Vấn đề, khảo sát, bài toán", part_00), ("01_PhuongPhap", "Phương pháp", part_01),
+         ("02_ThucHien_KetQua", "Thực hiện và kết quả", part_02), ("03_KetLuan", "Kết quả tổng thể, hạn chế, tương lai", part_03),
+         ("04_DuPhong", "Dự phòng", part_04))
 NAME = "PPT_main"
 NS_P14 = "http://schemas.microsoft.com/office/powerpoint/2010/main"
 
 
 def new_deck():
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+    prs = Presentation(TEMPLATE)
+    prs.core_properties.title = "Bù trợ lực cho hệ thống trợ lực điện cột lái (C-EPS) trong điều kiện mặt đường thay đổi"
+    prs.core_properties.author = prs.core_properties.last_modified_by = "Trầm Minh Tân"
     return prs
 
 
@@ -44,13 +40,13 @@ def add_part(prs, part):
         slide = make(prs)
         slide.notes_slide.notes_text_frame.text = words
         slides.append(slide)
-    if hasattr(part, "link_index"):
-        part.link_index(slides)
     return slides
 
 
 def add_sections(prs, groups):
     """Name the parts as PowerPoint sections (groups: name, slides)."""
+    for old in prs.part._element.findall(qn("p:extLst")):
+        prs.part._element.remove(old)
     ext = etree.SubElement(etree.SubElement(prs.part._element, qn("p:extLst")), qn("p:ext"))
     ext.set("uri", "{521415D9-36F7-43E2-AB2F-B90AF26B5E84}")
     sections = etree.SubElement(ext, "{%s}sectionLst" % NS_P14, nsmap={"p14": NS_P14})

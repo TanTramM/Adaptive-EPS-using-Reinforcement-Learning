@@ -5,7 +5,7 @@ Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng fil
 ## TRẠNG THÁI HIỆN TẠI (25/12/2026)
 
 - Quy tắc làm PPT: `Documents/Shared/quytac/QuyTac_PPT.md`. Đọc file đó đầu phiên.
-- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (48 slide: 32 slide nói, 16 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
+- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (20 slide: 15 slide nói, 5 slide dự phòng, theo template của trường), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
 - Dựng: `python tools/ppt_baove/build_main.py`. Sửa tay trên pptx sẽ mất khi dựng lại.
 - CHỜ: Tân duyệt bản rút gọn (Lượt 34), xác nhận "hình window" là Hình 5.4; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
 - Treo: câu hỏi hội đồng (13 câu cũ ở git `0dbe577`); logo trường chưa có trong repo; repo public nên không ghi thông tin cá nhân vào slide.
@@ -113,3 +113,6 @@ Tân bảo bỏ khỏi slide mọi phần cần chạy lại, chỉ giữ số c
 
 ### Lượt 37 (25/12/2026, cloud, CompanyMachine)
 Thầy hướng dẫn góp ý: chỉ có 10 phút, làm 10-15 slide chính, còn lại đẩy xuống dưới; dùng template của trường; chưa thấy mạch chuyện (vấn đề, động lực, khảo sát, phương pháp, việc đã làm và kết quả, ý nghĩa, hạn chế, tương lai). Tân bảo lên lại kế hoạch, sửa md trước. Viết lại `FLOW_BaoVe.md`: 15 slide chính, 34 slide phụ lục (49 tổng), slide 4 (khảo sát) và 5 (khoảng trống, đầu bài) làm mới; sửa `QuyTac_PPT.md` theo. Chưa sửa PPT. Template của trường: đã tải bản 16:9, cách dùng ghi ở mục 6 của FLOW. Chờ Tân duyệt.
+
+### Lượt 38 (25/12/2026, cloud, CompanyMachine)
+Tân: làm lại tầm 20 slide thôi, theo template mới. Dựng lại `PPT_main` thành 20 slide theo mạch thầy hướng dẫn nêu: 1-15 nói (khoảng 1370 chữ), 16-20 dự phòng. Nền, bìa, logo lấy từ template 16:9 của trường (rút gọn bằng `make_template.py`, còn 130 KB). Slide 10 vẽ lại mô-men tay lái từ dữ liệu `Result/Controllers/*/Cases_ssw/*_SLIP_sig_s99999.csv` với thang trục hẹp hơn, vì ở hình trong quyển không thấy được Map tách khỏi mục tiêu. Thư mục phần đổi thành `00_DatVanDe` đến `04_DuPhong`. Đã xem ảnh cả 20 slide; chưa mở bằng PowerPoint thật.

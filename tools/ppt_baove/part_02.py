@@ -1,237 +1,177 @@
-# Part 02 of the defence deck: controllers. Built by build_main.py.
+# Part 02 of the defence deck: work done and its results. Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
-import os
+from common import (GREY, L, LEFT, MAP, MAPPID, NAVY, PALE, PID, R, RED, RIGHT, C, block, bullets, caption, head, label, line, page,
+                    picture, table, text, thesis_figure)
 
-from pptx import Presentation
-from pptx.util import Inches
-
-from common import C, GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, line, text
-from part_00 import LEFT, RIGHT, block, bullets, head, label, page
-from part_01 import formulas, symbols, thesis_figure
-
-BUILD = {"Map": MAP, "PID": PID, "MapPID": MAPPID}    # controller colours, as in the MATLAB figures
-
+STEP = "Thực hiện và kết quả"
 NOTES = [
-    ("Hiệu chỉnh bản đồ trên đường khô",
-     "Bộ thứ nhất là Map, tức bản đồ trợ lực như trên xe hiện nay. Bản đồ cần một bảng ban đầu: ở mỗi vận tốc, khi tay lái "
-     "chịu chừng này thì động cơ phải cấp chừng nào. Trên xe thật bảng này được chỉnh bằng thực nghiệm, còn em tính ngược từ "
-     "mô hình trên đường khô. Chọn một vận tốc và một gia tốc ngang. Tra bảng mục tiêu được mô-men tay lái mong muốn. Cũng từ "
-     "gia tốc ngang đó, suy ra lực ngang cầu trước, rồi góc trượt, vệt lốp và mô-men phản lực. Phần chênh giữa phản lực và mục "
-     "tiêu là trợ lực động cơ phải cấp. Ví dụ ở 60 km/h và 0.1 g: mục tiêu 2.1, phản lực 2.67, nên cần trợ 0.57 N·m. Ở 0.3 g: "
-     "mục tiêu 2.8, phản lực 7.64, nên cần trợ 4.84 N·m. Làm vậy cho 17 vận tốc và cả dải gia tốc ngang thì được bảng ban đầu."),
-    ("Bảng tra trợ lực và trần độ dốc",
-     "Mỗi chấm đen trên hình là một điểm vừa tính ở slide trước, tại 60 km/h. Nếu nối thẳng qua mọi chấm thì bản đồ rất dốc, "
-     "vì mục tiêu tăng rất chậm còn phản lực tăng nhanh. Bản đồ dốc quá thì vòng điều khiển dễ dao động và khuếch đại nhiễu, "
-     "vì vậy độ dốc bị chặn ở K max, là đường màu xanh. Phần tô màu cam là chỗ bản đồ cấp thiếu so với nhu cầu. Quanh tâm "
-     "lái có vùng chết 0.3 N·m, ở đó bản đồ không trợ lực, để nhiễu cảm biến không làm giật lệnh khi đi thẳng. Làm như vậy ở "
-     "17 vận tốc, ghép lại thành bảng tra hai chiều theo vận tốc và mô-men tay lái, lái trái thì đổi dấu. Sau bản đồ còn có "
-     "khâu bù sớm pha và trễ pha, em xin nói ngay sau đây."),
-    ("Khâu bù sớm – trễ pha",
-     "Bản đồ chỉ cho biết cần trợ bao nhiêu, còn khâu bù quyết định lực đó tới sớm hay muộn. Có hai khâu mắc nối tiếp. "
-     "Khâu sớm pha đưa lệnh đi trước một chút, bù phần chậm của động cơ để hãm dao động của cột lái, nhưng nó phóng to nhiễu "
-     "cảm biến, riêng khâu này tới 20 lần. Khâu trễ pha làm ngược lại: lệnh đổi từ từ nên gợn nhiễu bị làm nhỏ, đổi lại lệnh "
-     "tới chậm hơn. Hai khâu không triệt tiêu nhau vì mỗi khâu tác dụng mạnh nhất ở một tốc độ thay đổi khác nhau, như bảng "
-     "bên dưới. Ví dụ đánh lái từ tốn thì lệnh còn khoảng 97 %, còn ở khoảng 10 lần mỗi giây, là vùng cột lái dao động, lệnh "
-     "được đưa đi trước. Khi giữ yên vô-lăng thì khâu bù cho đúng giá trị của bản đồ. Bốn hằng số thời gian được chọn cùng K max "
-     "ở bước hiệu chỉnh, và MapPID giữ nguyên chúng."),
-    ("Bộ điều khiển PID",
-     "Bản đồ bị chặn độ dốc nên khi đường trơn nó chỉ bù được một phần, tay lái vẫn nhẹ đi. Muốn hết lệch thì cần khâu tích phân: "
-     "còn lệch là còn sửa. Vì vậy bộ thứ hai bỏ hẳn bản đồ, dùng PID bám thẳng mô-men mục tiêu. Sai số là mô-men tay lái đo được trừ mô-men mục tiêu. "
-     "Sai số dương nghĩa là tay lái đang nặng hơn mong muốn, nên bộ điều khiển tăng trợ lực. Khâu tích phân làm sai số về 0 "
-     "khi giữ cua, và có thêm phần chống bão hòa để không cộng dồn khi lệnh đã chạm giới hạn. Khâu vi phân chỉ lấy trên mô-men đo "
-     "và có lọc, để lệnh không giật khi mục tiêu thay đổi. Cách này hết lệch, nhưng khi giữ cua thì khâu tích phân phải tự "
-     "gánh toàn bộ trợ lực, vì không còn bản đồ."),
-    ("Ba cải tiến của bộ PID",
-     "Bộ PID của đề án không phải công thức PID cơ bản trong sách, mà dùng ba cải tiến quen thuộc khi triển khai thực tế. "
-     "Thứ nhất, khâu vi phân chỉ lấy đạo hàm của mô-men đo, không lấy đạo hàm của mục tiêu. Mục tiêu tính từ cảm biến nên nhảy "
-     "từng nấc; nếu đạo hàm cả sai số thì một nấc 0.2 N·m sinh ra một xung lệnh khoảng 6 N·m. Thứ hai, khâu vi phân đi qua bộ lọc "
-     "bậc nhất, để nhiễu không bị khuếch đại vô hạn. Thứ ba, chống bão hòa tích phân kiểu tính ngược: khi lệnh bị chặn ở giới hạn "
-     "trợ lực, phần bị chặn được trả về khâu tích phân để nó không cộng dồn. Ngoài ra dấu sai số đảo so với sách, vì tăng trợ lực "
-     "làm mô-men tay lái giảm. MapPID dùng đúng cấu trúc PID này, chỉ khác bộ tham số. Bốn tham số phải chọn là "
-     "K p, T i, T d và hệ số lọc N."),
-    ("Bộ điều khiển MapPID",
-     "Đây là bộ đề xuất của đề án. Bản đồ và khâu bù giữ nguyên, mắc thêm một nhánh PID song song, rồi cộng hai lệnh lại. "
-     "Khi giữ cua, sai số về 0 và nhánh PID cấp đúng phần còn thiếu: nhu cầu trợ lực trừ đi phần bản đồ đã cấp. Ở chỗ bản đồ "
-     "khớp nhu cầu trên đường khô, phần này bằng 0, bản đồ gánh hết. Đường trơn thì phản lực giảm, phần này âm, tức là "
-     "nhánh PID rút bớt đúng lượng trợ lực thừa mà không cần biết hệ số bám. Chỗ bản đồ bị chặn độ dốc thì nó dương, bù phần "
-     "thiếu. Có một mặt trái là gần giới hạn bám, tay lái được giữ đúng mục tiêu nên cảm giác nhẹ đi báo sắp trượt có thể bị "
-     "che, đề án chưa khảo sát vùng này. Cả ba bộ đều có tham số phải chọn, và phần tiếp theo là cách chọn sao cho công bằng."),
+    ("Mô hình và cách so sánh",
+     "Việc thứ nhất, em dựng mô hình xe phi tuyến gồm ba cụm nối vòng: cột lái, lốp và thân xe. Đường màu đỏ cho thấy hệ số bám đi vào lốp, làm phản lực "
+     "thay đổi, rồi truyền lên tay lái. Trên cùng chiếc xe này em so ba bộ: Map chỉ có bản đồ, PID thay hẳn bản đồ, và MapPID là đề xuất. "
+     "Có bộ PID đứng riêng để biết giữ lại bản đồ thì được gì và mất gì."),
+    ("Chọn tham số công bằng",
+     "Việc thứ hai là chọn tham số. Cả ba bộ dùng chung một bài lái 140 giây và một quy tắc: loại các bộ dễ mất ổn định, rồi lấy bộ cân bằng nhất giữa "
+     "bám sát và êm, tức tích J nhỏ nhất. MapPID có J là 2.01, so với 2.51 của PID và 5.31 của Map. Riêng Map không có điểm nào giữ cua lệch dưới 10 % "
+     "trên bài này, nên em chọn theo điều kiện ổn định. Sau bước này tham số được khóa lại và đem sang các bài lái mới."),
+    ("Kết quả trên đường trơn",
+     "Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần. Tay lái của Map nhẹ dần so với mục tiêu: "
+     "1.5 %, rồi 6.4 %. PID và MapPID lệch không quá 0.16 %. Khi đi qua một vũng nước dài 2 giây, tính trung bình lúc quá độ, Map nhẹ hơn 12.6 %, "
+     "hai bộ kia dưới 1 %. Em xin nói rõ: ở hai bậc giữ cua, Map vẫn nằm trong mốc 10 %, nhưng đường càng trơn thì càng lệch và bản đồ không tự hết được. "
+     "Em cũng chỉ xét các bậc mà xe còn giữ được cua."),
+    ("Kết quả khi giữ cua và đánh lái nhanh",
+     "Hai bài lái còn lại là giữ cua trên đường khô và đánh lái liên tục. So với Map, MapPID giảm sai số bám 4.2 lần và 6.5 lần. Khoảng một nửa sai số của Map "
+     "là do ma sát khô ở cột lái; khi bỏ ma sát ở cả ba bộ, MapPID vẫn giảm được khoảng 3.4 lần. Đổi lại trợ lực ồn hơn Map. "
+     "So với PID, MapPID êm hơn 8.9 % và 15.1 %. Sai số bám ngang nhau khi giữ cua, nhưng khi đánh lái nhanh thì MapPID kém 10.9 %, vì nhánh PID của nó "
+     "có độ lợi nhỏ hơn."),
+    ("Kiểm tra độ tin cậy",
+     "Việc cuối là kiểm lại. Một, em đổi thông số lốp mà đề án phải tự chọn: cánh tay đòn tăng 25 % thì Map lệch từ 9.5 % lên hơn 54 %, còn MapPID vẫn 0.64 %. "
+     "Hai, em đối chiếu với số đo công khai của một xe Golf VII: có lốp thì sai 20.6 %, bỏ lốp thì sai 67.5 %, nên phần lốp là cần thiết. "
+     "Ba, em chạy mã C trên vi điều khiển STM32: hơn một triệu rưỡi nhịp không lỡ nhịp nào, tính lâu nhất 15 micrô giây trong chu kỳ 1 mili giây."),
 ]
 
 
-def caption(s, x, y, w, value):
-    text(s, x, y, w, 0.25, value, size=12, color=GREY, align=C)
+def plant(prs):
+    s = page(prs, "Mô hình và cách so sánh", STEP)
+    top, mid, bottom, low = 1.8, 2.62, 3.44, 3.84
+    for x, w, name, png, pw, ratio in [(2.35, 2.3, "Cột lái", "cot_lai_3D.png", 1.2, 1),
+                                       (5.95, 2.5, "Lốp", "banh_xe_3D.png", 1.2, 1),
+                                       (9.75, 2.0, "Thân xe", "than_xe_3D.png", 1.85, 0.625)]:
+        block(s, x, top, w, bottom - top, "")
+        picture(s, png, x + (w - pw) / 2, top + 0.03 + (1.2 - pw * ratio) / 2, pw)
+        label(s, x, bottom - 0.4, w, 0.36, name, size=18, color=NAVY, bold=True)
+    # inputs of the column
+    label(s, LEFT, 2.1, 1.0, 0.36, "góc lái θ_{1}", size=16, align=L)
+    line(s, 1.8, 2.28, 2.35, 2.28, arrow=True)
+    label(s, LEFT, 2.78, 1.05, 0.36, "trợ lực T_{a}", size=16, align=L)
+    line(s, 1.8, 2.96, 2.35, 2.96, arrow=True)
+    # column -> tyre -> body
+    line(s, 4.65, mid, 5.95, mid, arrow=True)
+    label(s, 4.65, mid - 0.4, 1.25, 0.36, "góc bánh xe", size=16)
+    line(s, 8.45, mid, 9.75, mid, arrow=True)
+    label(s, 8.45, mid - 0.4, 1.25, 0.36, "lực ngang", size=16)
+    line(s, 11.75, mid, 12.2, mid, arrow=True)
+    label(s, 12.22, mid - 0.18, 0.36, 0.36, "a_{y}", size=16)
+    # speed to tyre and body
+    label(s, 8.0, 1.24, 1.6, 0.34, "vận tốc v", size=16, math=True, align=L)
+    line(s, 7.85, 1.3, 7.85, top, arrow=True)
+    line(s, 7.85, 1.6, 10.75, 1.6)
+    line(s, 10.75, 1.6, 10.75, top, arrow=True)
+    # body motion back to the tyre
+    line(s, 10.75, bottom, 10.75, low)
+    line(s, 10.75, low, 7.85, low)
+    line(s, 7.85, low, 7.85, bottom, arrow=True)
+    label(s, 8.0, low + 0.02, 2.6, 0.34, "chuyển động của xe", size=16)
+    # path of the friction coefficient up to the driver's hand
+    label(s, 4.45, 1.24, 1.93, 0.34, "hệ số bám μ", size=16, color=RED, bold=True, align=R, math=True)
+    line(s, 6.5, 1.3, 6.5, top, color=RED, width=2, arrow=True)
+    line(s, 6.5, bottom, 6.5, low, color=RED, width=2)
+    line(s, 6.5, low, 4.1, low, color=RED, width=2)
+    line(s, 4.1, low, 4.1, bottom, color=RED, width=2, arrow=True)
+    label(s, 4.1, low + 0.02, 2.4, 0.34, "phản lực T_{r}", size=16, color=RED, bold=True)
+    line(s, 2.85, bottom, 2.85, low + 0.3, color=RED, width=2, arrow=True)
+    label(s, LEFT, low - 0.06, 2.0, 0.36, "tay lái cảm nhận T_{s}", size=16, color=RED, bold=True, align=L)
 
-
-def map_points(prs):
-    s = page(prs, "Hiệu chỉnh bản đồ trên đường khô", 3)
-    # how one point of the first table is obtained
-    block(s, 0.75, 1.68, 1.95, 0.8, ["Chọn một điểm", "(v, a_{y})"], size=16, math=True)
-    block(s, 3.6, 1.35, 2.7, 0.62, "Bảng mục tiêu", size=16)
-    block(s, 3.6, 2.19, 2.7, 0.62, "Mô hình giữ cua, μ = 0.8", size=16, math=True)
-    block(s, 7.45, 1.68, 1.6, 0.8, "Lấy hiệu", size=16)
-    block(s, 10.25, 1.68, 2.33, 0.8, ["Một điểm của", "bảng ban đầu"], size=16, color=MAP)
-    line(s, 2.7, 2.08, 3.15, 2.08)
-    line(s, 3.15, 1.66, 3.15, 2.50)
-    line(s, 3.15, 1.66, 3.6, 1.66, arrow=True)
-    line(s, 3.15, 2.50, 3.6, 2.50, arrow=True)
-    for y, sym, to in ((1.66, "T_{ref}", 1.90), (2.50, "T_{r}", 2.26)):
-        line(s, 6.3, y, 6.9, y)
-        line(s, 6.9, y, 6.9, to)
-        line(s, 6.9, to, 7.45, to, arrow=True)
-        label(s, 6.3, y - 0.38, 0.6, 0.36, sym, size=16, math=True)
-    line(s, 9.05, 2.08, 10.25, 2.08, arrow=True)
-    label(s, 9.05, 1.68, 1.2, 0.36, "T_{s,cal}, T_{a,cal}", size=16, math=True)
-    line(s, LEFT, 3.0, RIGHT, 3.0, color=PALE, width=0.75)
-    formulas(s, LEFT, 3.14, [
-        ("Lưới hiệu chỉnh", ["v = 20, 25, …, 100 km/h",
-                                    "a_{y} = 0.1 g đến a_{y,lim}(v), bước 0.005 g",
-                                    "a_{y,lim}(v) = min[a_{y,max}(v, 0.8), 0.4 g]"]),
-        ("Mô-men phản lực khi giữ cua", ["F_{yf} = m · a_{y} · l_{r} / (l_{f} + l_{r})",
-                                         "T_{r} = F_{yf} · (e_{c} + t_{p}) / n_{st}"])], right=6.6)
-    x = 6.9
-    y = formulas(s, x, 3.14, [
-        ("Điểm hiệu chỉnh", ["T_{s,cal} = T_{ref}(v, a_{y})",
-                                            "T_{a,cal} = T_{r}(v, a_{y}, μ = 0.8) − T_{ref}(v, a_{y})"])])
-    symbols(s, x, y - 0.04, [("a_{y,max}", "gia tốc ngang lớn nhất trên đường khô"),
-                             ("F_{yf}", "lực ngang cầu trước, từ đó ra góc trượt"),
-                             ("t_{p}, e_{c}", "vệt lốp, cánh tay đòn cơ khí"),
-                             ("m, l_{f}, l_{r}", "khối lượng xe, vị trí trọng tâm"),
-                             ("n_{st}", "tỉ số truyền lái")], col=1.45, pitch=0.34)
+    y = table(s, 4.5, (1.9, 4.9, 5.03), [
+        ("Bộ điều khiển", "Gồm", "Để biết điều gì"),
+        ("Map", "bản đồ và khâu bù", "Mốc so sánh: chỉ có bản đồ thì lệch bao nhiêu"),
+        ("PID", "PID thay hẳn bản đồ", "Bỏ bản đồ thì được gì, mất gì"),
+        ("MapPID", "bản đồ, khâu bù và nhánh PID", "Đề xuất của đề án")], pitch=0.44, size=18)
+    text(s, LEFT, y + 0.08, RIGHT - LEFT, 0.3, "Ba bộ chạy trên cùng một xe mô phỏng, cùng góc vô-lăng, cùng nhiễu cảm biến. Bộ điều khiển không đo μ.",
+         size=14, color=GREY, math=True)
     return s
 
 
-def map_controller(prs):
-    s = page(prs, "Bảng tra trợ lực và trần độ dốc", 3)
-    w = 5.55
-    h = thesis_figure(s, "ch3", "Hinh_3_3_Map_60.png", LEFT - 0.05, 1.5, w)
-    caption(s, LEFT, 1.6 + h, w, "Dựng bản đồ trợ lực tại 60 km/h")
-    x = 6.7
-    y = formulas(s, x, 1.35, [
-        ("Vùng chết quanh tâm lái", ["M = 0  khi  |T_{s}| ≤ T_{s0}"]),
-        ("Chặn độ dốc bản đồ", ["M_{k} = max{0, min[T_{a,k}, M_{k−1} + K_{max} · (T_{s,k} − T_{s,k−1})]}"]),
-        ("Hai chiều đánh lái", ["M(v, −T_{s}) = −M(v, T_{s})"])])
-    symbols(s, x, y + 0.1, [("T_{s,k}, T_{a,k}", "điểm hiệu chỉnh thứ k"),
-                            ("M_{k}", "trợ lực của bản đồ tại điểm k"),
-                            ("T_{s0}", "nửa bề rộng vùng chết, 0.3 N·m"),
-                            ("K_{max}", "độ dốc lớn nhất cho phép")])
+def tuning(prs):
+    s = page(prs, "Chọn tham số công bằng", STEP)
+    w = 6.3
+    h = thesis_figure(s, "ch4", "Hinh_4_3_Pareto.png", LEFT - 0.05, 1.4, w)
+    caption(s, LEFT, 1.45 + h, w, "Mỗi điểm là một bộ tham số. Vòng tròn đen là thiết kế được chọn.")
+    x = 7.45
+    head(s, x, 1.4, RIGHT - x, "Một quy tắc cho cả ba bộ")
+    bullets(s, x, 1.8, RIGHT - x, 1.9, [
+        "Cùng một bài lái 140 s, chín vận tốc từ 20 đến 100 km/h, có đoạn đổi hệ số bám",
+        "Loại các bộ dễ mất ổn định",
+        "Lấy bộ có J = R · S nhỏ nhất: vừa bám sát vừa êm"], size=17)
+    y = table(s, 3.75, (2.33, 0.9, 0.9, 1.0), [
+        ("", "Map", "PID", "MapPID"),
+        ("Sai số bám R (%)", "12.1", "3.22", "2.53"),
+        ("Độ ồn S (N·m)", "0.440", "0.778", "0.795"),
+        ("J = R · S", "5.31", "2.51", "2.01")], pitch=0.42, x0=x, center=(1, 2, 3), size=17)
+    bullets(s, x, y + 0.2, RIGHT - x, 1.2, [
+        "MapPID giữ nguyên bản đồ của Map, chỉ chọn bốn tham số PID",
+        "Map: không có điểm nào giữ cua trong 10 %, nên chọn theo điều kiện ổn định"], size=16)
     return s
 
 
-def table(s, y, widths, rows, pitch=0.36, size=16, x0=LEFT, head_pitch=None, center=()):
-    """Plain table: navy rules above and below, pale rules between rows; the first row is the header.
-    center: columns whose cells are centred (numbers). A cell named Map, PID or MapPID gets the colour
-    of that controller."""
-    x1 = x0 + sum(widths)
-    line(s, x0, y, x1, y, color=NAVY, width=1.25)
-    for i, row in enumerate(rows):
-        x, h = x0, head_pitch or pitch if i == 0 else pitch
-        for k, (w, cell) in enumerate(zip(widths, row)):
-            named = cell in BUILD
-            label(s, x + 0.05, y, w - 0.1, h, cell, size=size, bold=i == 0 or named,
-                  color=BUILD[cell] if named else NAVY if i == 0 else INK, align=C if k in center else L, math=True)
-            x += w
-        y += h
-        end = i == len(rows) - 1
-        line(s, x0, y, x1, y, color=NAVY if end or i == 0 else PALE, width=1.25 if end or i == 0 else 0.75)
-    assert y < 6.85, y
-    return y
-
-
-def compensator(prs):
-    s = page(prs, "Khâu bù sớm – trễ pha", 3)
-    text(s, LEFT, 1.3, 5.6, 0.3, "Hàm truyền mỗi khâu", size=16, color=GREY)
-    label(s, LEFT, 1.62, 5.6, 0.42, "G_{i}(s) = (τ_{i,in} · s + 1) / (τ_{i,out} · s + 1)", size=18, color=NAVY,
-          align=L, math=True)
-    text(s, 6.9, 1.3, 5.6, 0.3, "Mắc nối tiếp sau bản đồ", size=16, color=GREY)
-    label(s, 6.9, 1.62, 5.6, 0.42, "u_{map} = G_{1}(s) · G_{2}(s) · M(v, T_{s})", size=18, color=NAVY, align=L, math=True)
-    line(s, LEFT, 2.2, RIGHT, 2.2, color=PALE, width=0.75)
-    for x, name, value, items in [
-            (LEFT, "Khâu 1: sớm pha", "τ_{1,in} = 29.8 ms  >  τ_{1,out} = 1.49 ms",
-             ["Đưa lệnh đi trước, hãm dao động cột lái", "Phóng to nhiễu nhanh, tối đa 20 lần"]),
-            (6.9, "Khâu 2: trễ pha", "τ_{2,in} = 35.6 ms  <  τ_{2,out} = 93.6 ms",
-             ["Làm nhỏ gợn nhiễu nhanh, còn 0.38 lần", "Đổi lại lệnh trợ lực tới chậm hơn"])]:
-        head(s, x, 2.32, 5.6, name)
-        label(s, x, 2.68, 5.6, 0.42, value, size=18, color=NAVY, align=L, math=True)
-        bullets(s, x, 3.14, 5.6, 0.7, items)
-    text(s, LEFT, 4.05, 11.8, 0.3, "Tác dụng chung của hai khâu, với giá trị của bộ Map",
-         size=14, color=GREY)
-    table(s, 4.42, (3.3, 3.2, 5.33), [
-        ("Lệnh thay đổi", "Tình huống", "Khâu bù làm gì"),
-        ("Không đổi", "Giữ yên vô-lăng khi vào cua đều", "Giữ đúng giá trị của bản đồ"),
-        ("Chậm, 1 lần trong 2 giây", "Đánh lái từ tốn", "Giữ gần đủ (khoảng 97 %), tới chậm khoảng 0.03 giây"),
-        ("Khá nhanh, 2 lần mỗi giây", "Đánh lái dồn dập", "Còn khoảng 76 % giá trị"),
-        ("Nhanh, khoảng 10 lần mỗi giây", "Cột lái dao động", "Đưa lệnh đi trước để hãm dao động"),
-        ("Rất nhanh", "Nhiễu cảm biến", "Phóng to nhiều nhất khoảng 7.6 lần")])
-    return s
-
-
-def map_static_error(prs):
-    s = page(prs, "Sai lệch tĩnh của Map", None)
+def slippery(prs):
+    s = page(prs, "Kết quả trên đường trơn", STEP)
+    # stored run of the thesis figure, drawn by render_slip_zoom.py with a closer torque axis
     w = 5.75
-    h = thesis_figure(s, "ch3", "Hinh_3_4_Ts_static_Map.png", LEFT - 0.05, 1.55, w, crop_top=0.0515)
-    caption(s, LEFT, 1.65 + h, w, "Mô-men thanh xoắn khi giữ cua ở ba hệ số bám, tại 60 km/h")
-    x = 7.0
-    y = formulas(s, x, 1.45, [
-        ("Cân bằng khi giữ cua", ["T_{s} + M(v, T_{s}) = T_{r}(v, a_{y}, μ)"]),
-        ("Khi hệ số bám giảm, cùng v và a_{y}", ["ΔT_{s} = ΔT_{r} / (1 + s),   0 ≤ s ≤ K_{max}",
-                                               "|ΔT_{s}| ≥ |ΔT_{r}| / (1 + K_{max})"])])
-    symbols(s, x, y + 0.1, [("M(v, T_{s})", "trợ lực của bản đồ"),
-                            ("ΔT_{s}", "thay đổi mô-men thanh xoắn"),
-                            ("ΔT_{r}", "thay đổi mô-men phản lực"),
-                            ("s", "độ dốc trung bình của bản đồ"),
-                            ("K_{max}", "độ dốc lớn nhất cho phép")])
+    pic = picture(s, "slip_zoom.png", LEFT - 0.05, 1.35, w)
+    caption(s, LEFT, 1.42 + pic.height / 914400, w, "Giữ cua ở 60 km/h, góc vô-lăng không đổi. Trục mô-men được phóng to.")
+    x = 6.95
+    head(s, x, 1.4, RIGHT - x, "Tay lái lệch so với mục tiêu (%), âm là nhẹ hơn")
+    y = table(s, 1.85, (2.43, 1.05, 1.05, 1.1), [
+        ("Mặt đường", "Map", "PID", "MapPID"),
+        ("μ = 0.5", "−1.52", "−0.15", "−0.16"),
+        ("μ = 0.33", "−6.42", "−0.02", "−0.05"),
+        ("Vũng nước, μ = 0.2", "−12.6", "−0.84", "−0.51")], pitch=0.5, x0=x, center=(1, 2, 3), size=18)
+    text(s, x, y + 0.08, RIGHT - x, 0.3, "Vũng nước dài 2 s ở 80 km/h: trung bình trong lúc quá độ.", size=14, color=GREY)
+    bullets(s, x, y + 0.6, RIGHT - x, 2.3, [
+        "Đường càng trơn, tay lái của Map càng nhẹ",
+        "PID và MapPID giữ sát mục tiêu mà không cần biết hệ số bám",
+        "Chỉ xét các bậc mà xe còn giữ được cua"], size=18)
     return s
 
 
-def loop_slide(prs, title, png, fig, groups, rows, col, split=6.9, w=10.4):
-    """Closed-loop diagram of the thesis on top, equations bottom left, symbols bottom right."""
-    s = page(prs, title, 3)
-    h = thesis_figure(s, "ch3", png, (13.333 - w) / 2, 1.2, w)
-    caption(s, LEFT, 1.2 + h + 0.02, RIGHT - LEFT, fig)
-    y = 1.2 + h + 0.34
-    line(s, LEFT, y, RIGHT, y, color=PALE, width=0.75)
-    formulas(s, LEFT, y + 0.1, groups, right=split - 0.2)
-    symbols(s, split, y + 0.1, rows, col=col, pitch=0.34, rule=False)
+def dry_and_fast(prs):
+    s = page(prs, "Kết quả khi giữ cua và đánh lái nhanh", STEP)
+    label(s, LEFT + 2.1, 1.35, 3.9, 0.36, "Sai số bám E_{RMS} (N·m)", size=17, color=NAVY, bold=True)
+    label(s, LEFT + 6.0, 1.35, 2.85, 0.36, "Độ ồn trợ lực S (N·m)", size=17, color=NAVY, bold=True, math=True)
+    y = table(s, 1.75, (2.1, 0.95, 0.95, 1.0, 1.0, 0.9, 0.9, 1.05), [
+        ("Bài lái", "Map", "PID", "MapPID", "Giảm", "Map", "PID", "MapPID"),
+        ("Giữ cua đường khô", "1.059", "0.250", "0.250", "4.2 lần", "0.198", "0.565", "0.515"),
+        ("Đánh lái liên tục", "1.451", "0.200", "0.222", "6.5 lần", "0.290", "0.890", "0.756")],
+        pitch=0.5, center=range(1, 8), size=17)
+    text(s, LEFT, y + 0.06, 8.8, 0.3, "Giảm: MapPID so với Map. Trung bình năm chuỗi nhiễu cảm biến.", size=14, color=GREY)
+    y += 0.6
+    w, x2 = 4.2, LEFT + 4.55
+    head(s, LEFT, y, w, "MapPID so với Map")
+    bullets(s, LEFT, y + 0.4, w, 2.3, ["Bám sát hơn 4.2 và 6.5 lần, bản đồ giữ nguyên",
+                                       "Khoảng một nửa sai số của Map do ma sát cột lái; bỏ ma sát vẫn giảm 3.5 và 3.4 lần",
+                                       "Đổi lại trợ lực ồn hơn"], size=17)
+    head(s, x2, y, w, "MapPID so với PID")
+    bullets(s, x2, y + 0.4, w, 2.3, ["Êm hơn 8.9 % và 15.1 %", "Giữ cua: bám ngang nhau", "Đánh lái nhanh: bám kém hơn 10.9 %, vì nhánh PID có độ lợi nhỏ hơn"],
+            size=17)
+    # change of lane, column (b) of the figure
+    x, w = 10.0, 2.55
+    h = thesis_figure(s, "ch4", "Hinh_4_8_WEAVE.png", x, 1.35, w, top=0.055, left=0.672)
+    for k, (name, color) in enumerate((("Map", MAP), ("PID", PID), ("MapPID", MAPPID))):
+        label(s, x + 1.45, 1.52 + k * h * 0.318, 0.95, 0.28, name, size=14, color=color, bold=True, align=R)
+    text(s, x - 0.1, 1.4 + h, w + 0.1, 0.45, ["Mô-men tay lái (N·m) khi chuyển làn.", "Nét đứt: mục tiêu."], size=12, color=GREY, align=C, spacing=1.0)
     return s
 
 
-def pid_controller(prs):
-    return loop_slide(prs, "Bộ điều khiển PID", "Hinh_3_5_PID.png", "Sơ đồ vòng kín của bộ PID", [
-        ("Ba thành phần của lệnh trợ lực", ["u_{P} = K_{p} · e_{T},   e_{T} = T_{s,m} − T_{ref}",
-                                            "u_{I} = ∫(K_{i} · e_{T} + K_{aw} · ΔT_{a}) dt",
-                                            "u_{D} = K_{d} · dT_{s,f}/dt"])],
-        [("e_{T}", "sai số mô-men"),
-         ("K_{p}, K_{i}, K_{d}", "hệ số tỉ lệ, tích phân, vi phân"),
-         ("T_{s,m}, T_{s,f}", "mô-men đo, mô-men đo sau lọc"),
-         ("ΔT_{a}, K_{aw}", "phần lệnh bị chặn, hệ số chống bão hòa")], col=1.45, w=9.9)
-
-
-def pid_changes(prs):
-    s = page(prs, "Ba cải tiến của bộ PID", 3)
-    table(s, 1.45, (2.25, 2.55, 4.05, 2.98), [
-        ("Khâu", "PID thường", "PID của đề án", "Để làm gì"),
-        ("Sai số", "e = y_{sp} − y", "e_{T} = T_{s,m} − T_{ref}", "tăng trợ lực làm T_{s} giảm"),
-        ("Vi phân", "K_{d} · de/dt", "K_{d} · dT_{s,f}/dt   (c = 0)", "T_{ref} nhảy nấc không tạo xung"),
-        ("Lọc vi phân", "không có", "τ_{f} · dT_{s,f}/dt + T_{s,f} = T_{s,m}", "hạn chế khuếch đại nhiễu"),
-        ("Tích phân", "∫K_{i} · e dt", "∫(K_{i} · e_{T} + K_{aw} · ΔT_{a}) dt", "không cộng dồn khi bị chặn")],
-        pitch=0.56)
-    symbols(s, LEFT, 4.65, [("y_{sp}, y", "giá trị đặt, giá trị đo"),
-                            ("τ_{f} = T_{d} / N", "hằng số thời gian lọc, N là hệ số lọc"),
-                            ("ΔT_{a} = T_{a,lim} − T_{a,cmd}", "phần lệnh bị giới hạn trợ lực chặn lại"),
-                            ("K_{aw} = 1 / √(T_{i} · T_{d})", "hệ số chống bão hòa tích phân"),
-                            ("K_{i} = K_{p} / T_{i},  K_{d} = K_{p} · T_{d}", "bốn tham số cần chọn là K_{p}, T_{i}, T_{d} và N")], col=3.4)
+def checks(prs):
+    s = page(prs, "Kiểm tra độ tin cậy", STEP)
+    y = table(s, 1.4, (3.7, 4.5, 3.63), [
+        ("Kiểm gì", "Kết quả", "Cho biết"),
+        (["Đổi thông số lốp", [("cánh tay đòn tăng 25 %", GREY, False)]],
+         ["Map lệch từ 9.5 % lên hơn 54 %", "MapPID vẫn 0.64 %"], "MapPID ít phụ thuộc thông số lốp"),
+        (["Đối chiếu xe thật", [("số đo công khai, xe Golf VII", GREY, False)]],
+         ["Sai số gia tốc ngang: có lốp 20.6 %,", "bỏ lốp 67.5 %"], "Phần lốp trong mô hình là cần thiết"),
+        (["Chạy trên vi điều khiển", [("mã C, chip STM32F411", GREY, False)]],
+         ["0 nhịp lỡ trong hơn 1.5 triệu nhịp", "Tính lâu nhất 15.1 µs, chu kỳ là 1000 µs"], "Chạy đúng và kịp thời gian")],
+        pitch=0.82, head_pitch=0.46, size=17)
+    h = 6.42 - y - 0.15
+    w = h * 2090 / 1300
+    thesis_figure(s, "ch5", "STM32_PIL.jpg", LEFT, y + 0.2, w)
+    caption(s, LEFT, y + 0.23 + h, w, "Hệ thử trên vi điều khiển")
+    x = LEFT + w + 0.5
+    head(s, x, y + 0.3, RIGHT - x, "Chưa kiểm được")
+    bullets(s, x, y + 0.7, RIGHT - x, 1.5, ["Số đo xe thật chỉ có đường khô, chưa có mô-men trên cột lái",
+                                            "Trên vi điều khiển, chiếc xe vẫn là mô phỏng trên máy tính"], size=17)
     return s
 
 
-def mappid_controller(prs):
-    return loop_slide(prs, "Bộ điều khiển MapPID", "Hinh_3_6_MapPID.png", "Sơ đồ vòng kín của bộ MapPID", [
-        ("Lệnh trợ lực", ["T_{a,cmd} = u_{map} + u_{PID}"]),
-        ("Nhánh PID khi giữ cua (e_{T} = 0)", ["u_{PID,ss} = T_{r}(v, a_{y}, μ) − T_{ref} − M(v, T_{ref})"])],
-        [("u_{map}", "lệnh của bản đồ và khâu bù"),
-         ("u_{PID}", "lệnh của nhánh PID"),
-         ("T_{r} − T_{ref}", "trợ lực cần có để đạt mục tiêu"),
-         ("M(v, T_{ref})", "trợ lực bản đồ đã cấp")], col=1.45)
-
-
-SLIDES = (map_points, map_controller, compensator, pid_controller, pid_changes, mappid_controller)    # map_static_error: appendix
+SLIDES = (plant, tuning, slippery, dry_and_fast, checks)

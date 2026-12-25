@@ -2,7 +2,7 @@
 
 Lên lại ngày 25/12/2026 theo góp ý của thầy hướng dẫn: trình bày 10 phút, 10-15 slide chính, phần còn lại đẩy xuống dưới, mạch chuyện rõ hơn, dùng template của trường.
 
-**Trạng thái: kế hoạch, chờ Tân duyệt.** `PPT_main` hiện vẫn là bản cũ 48 slide, chưa sửa theo file này. Số slide dưới đây là số MỚI; bảng ở mục 5 cho biết slide cũ đi đâu.
+**Trạng thái: đã dựng xong `PPT_main`, 20 slide (15 slide nói, 5 slide dự phòng), theo template của trường.** Tân chốt tổng khoảng 20 slide. Bản cũ 48 slide xem trong git tại commit `b513d60`.
 
 ## 1. Câu chuyện
 
@@ -19,7 +19,7 @@ Mỗi phần trả lời một câu hỏi, câu trả lời của phần trướ
 | Đã thực hiện và kết quả | Em đã làm những gì, ra sao? | Bốn việc, mỗi việc một kết quả. | 8-12 | 3 phút 55 giây |
 | Tổng thể, ý nghĩa, hạn chế, tương lai | Vậy được gì, còn thiếu gì? | Trả lời lại từng chỗ thiếu ở slide 5, rồi nói phần chưa làm được. | 13-15 | 1 phút 20 giây |
 
-Tổng khoảng 9 phút 25 giây, chừa hơn nửa phút dự phòng. Lời nói cả bài giữ dưới 1700 chữ (bản cũ gần 3900 chữ, khoảng 20-22 phút).
+Tổng khoảng 9 phút 25 giây kể cả lúc chuyển slide. Lời nói cả bài khoảng 1370 chữ (bản cũ gần 3900 chữ).
 
 ## 2. Slide chính (1-15)
 
@@ -49,7 +49,7 @@ Câu in nghiêng là câu nối sang slide sau.
 
 | Slide | Trên slide | Nói gì |
 |---|---|---|
-| 6. Đề xuất MapPID | Sơ đồ cấu trúc MapPID trong quyển; `T_a = T_a,Map + T_a,PID` | Giữ nguyên bản đồ làm phần nền. Mắc song song một nhánh PID, so mô-men đo được với mục tiêu rồi sửa phần còn lệch. Đường trơn thì PID tự rút bớt phần trợ lực thừa, vì nó nhìn thẳng vào độ lệch ở tay lái, không cần biết nguyên nhân. Khâu tích phân đưa độ lệch về 0 khi giữ cua, với điều kiện hệ ổn định và động cơ chưa chạm giới hạn. |
+| 6. Đề xuất MapPID | Sơ đồ rút gọn hai nhánh; bảng ba trường hợp khi giữ cua | Giữ nguyên bản đồ làm phần nền. Mắc song song một nhánh PID, so mô-men đo được với mục tiêu rồi sửa phần còn lệch. Đường trơn thì PID tự rút bớt phần trợ lực thừa, vì nó nhìn thẳng vào độ lệch ở tay lái, không cần biết nguyên nhân. Khâu tích phân đưa độ lệch về 0 khi giữ cua, với điều kiện hệ ổn định và động cơ chưa chạm giới hạn. |
 | 7. Bên trong hai nhánh | Hai cột. Nhánh bản đồ: bảng tra, trần độ dốc, khâu bù sớm – trễ pha. Nhánh PID: vi phân trên tín hiệu đo, lọc vi phân, chống bão hòa tích phân | Nhánh bản đồ: chặn độ dốc để không rung, rồi thêm khâu bù; sớm pha hãm dao động cột lái, trễ pha làm nhỏ nhiễu. Nhánh PID khác PID thường ba chỗ: mục tiêu nhảy thì lệnh không giật, nhiễu không bị khuếch đại, động cơ chạm giới hạn thì tích phân không cộng dồn. *Làm sao biết cách này hơn thật?* |
 
 ### Đã thực hiện và kết quả
@@ -58,8 +58,8 @@ Câu in nghiêng là câu nối sang slide sau.
 |---|---|---|
 | 8. Mô hình và cách so sánh | Hình tổng quan ba cụm cột lái, lốp, thân xe; ba bộ Map, PID, MapPID | Việc một: dựng mô hình phi tuyến nối ba cụm, đường trơn đi vào lốp rồi lên tay lái. Trên cùng chiếc xe này, so ba bộ: chỉ bản đồ, chỉ PID, và cả hai. Có bộ chỉ PID để biết giữ bản đồ thì được gì. |
 | 9. Chọn tham số công bằng | Hình mặt Pareto; J của ba bộ | Việc hai: cả ba bộ chọn tham số trên cùng một bài lái 140 s, cùng một quy tắc: loại bộ dễ mất ổn định, rồi lấy bộ cân bằng nhất giữa bám đúng và êm. MapPID có J nhỏ nhất: 2.01, so với PID 2.51 và Map 5.31. *Tham số khóa lại, đem sang bài lái mới.* |
-| 10. Kết quả trên đường trơn | Hình thang hệ số bám (cắt tới bậc 0.33); ε_w ở μ = 0.5, 0.33 và vũng nước | **Slide quan trọng nhất, nói chậm.** Việc ba: thử đường trơn dần khi đang giữ cua. Map nhẹ dần: 1.5 % rồi 6.4 %. PID và MapPID lệch không quá 0.16 %. Qua vũng nước, trung bình lúc quá độ Map nhẹ 12.6 %, hai bộ kia dưới 1 %. Nói luôn: ở hai bậc giữ cua, Map vẫn trong mốc 10 %, nhưng càng trơn càng lệch. Chỉ xét các bậc xe còn giữ được cua. |
-| 11. Kết quả khi giữ cua và đánh lái nhanh | Bảng STEADY, WEAVE: E_RMS và S của ba bộ | So với Map: sai số bám giảm 4.2 lần khi giữ cua đường khô, 6.5 lần khi đánh lái liên tục. Khoảng một nửa sai số của Map là do ma sát cột lái; bỏ ma sát thì vẫn giảm 3.5 và 3.4 lần. So với PID: êm hơn 8.9 % và 15.1 %, sai số ngang nhau khi giữ cua, kém 10.9 % khi đánh lái nhanh. Nói thẳng, không né. |
+| 10. Kết quả trên đường trơn | Mô-men tay lái phóng to ở hai bậc hệ số bám (vẽ lại từ đúng dữ liệu Simulink của hình trong quyển, chỉ đổi thang trục); ε_w ở μ = 0.5, 0.33 và vũng nước | **Slide quan trọng nhất, nói chậm.** Việc ba: thử đường trơn dần khi đang giữ cua. Map nhẹ dần: 1.5 % rồi 6.4 %. PID và MapPID lệch không quá 0.16 %. Qua vũng nước, trung bình lúc quá độ Map nhẹ 12.6 %, hai bộ kia dưới 1 %. Nói luôn: ở hai bậc giữ cua, Map vẫn trong mốc 10 %, nhưng càng trơn càng lệch. Chỉ xét các bậc xe còn giữ được cua. |
+| 11. Kết quả khi giữ cua và đánh lái nhanh | Bảng E_RMS và S của ba bộ; hình phóng to lúc chuyển làn | So với Map: sai số bám giảm 4.2 lần khi giữ cua đường khô, 6.5 lần khi đánh lái liên tục. Khoảng một nửa sai số của Map là do ma sát cột lái; bỏ ma sát thì vẫn giảm 3.5 và 3.4 lần. So với PID: êm hơn 8.9 % và 15.1 %, sai số ngang nhau khi giữ cua, kém 10.9 % khi đánh lái nhanh. Nói thẳng, không né. |
 | 12. Kiểm tra độ tin cậy | Ba dòng, mỗi dòng một phép kiểm và một số chính; ảnh hệ thử vi điều khiển | Việc bốn: kiểm ba thứ. Đổi thông số lốp tăng 25 %: Map lệch từ 9.5 % lên hơn 54 %, MapPID vẫn 0.64 %. Đối chiếu số đo công khai của một xe Golf VII: có lốp thì sai 20.6 %, bỏ lốp thì 67.5 %, nên cấu trúc lốp là cần. Chạy mã C trên chip STM32F411: hơn 1.5 triệu nhịp không lỡ nhịp nào, tính lâu nhất 15.1 µs trong chu kỳ 1 ms. *Gộp lại thì được gì?* |
 
 ### Tổng thể, ý nghĩa, hạn chế, tương lai
@@ -67,7 +67,7 @@ Câu in nghiêng là câu nối sang slide sau.
 | Slide | Trên slide | Nói gì |
 |---|---|---|
 | 13. Kết quả tổng thể và ý nghĩa | Ba khoảng trống ở slide 5, mỗi cái một câu trả lời kèm số; ba ý nghĩa ở mục 4 | Quay lại đúng ba chỗ thiếu. Không cần biết hệ số bám: lệch không quá 0.16 %. Giữ được bản đồ: sai số giảm 4.2 và 6.5 lần mà bản đồ không sửa gì. Đã có phép so ba bộ cùng một quy tắc: PID một mình cũng bám tốt, MapPID êm hơn và giữ được bản đồ. Ý nghĩa: thêm được vào bộ điều khiển sẵn có bằng phần mềm. |
-| 14. Hạn chế và hướng phát triển | Hai cột, mỗi cột ba dòng | Hạn chế: mới là mô phỏng và chạy mã trên chip, chưa thử trên hệ lái thật; một bộ thông số xe; chưa có người lái trong vòng, và gần giới hạn bám thì giữ vô-lăng đúng mục tiêu có thể che dấu hiệu sắp trượt. Hướng: nhận dạng một xe cụ thể rồi thử HIL, thêm mô hình người lái, chỉnh PID cho thao tác nhanh. |
+| 14. Hạn chế và hướng phát triển | Hai cột, mỗi cột bốn dòng | Hạn chế: mới là mô phỏng và chạy mã trên chip, chưa thử trên hệ lái thật; một bộ thông số xe; chưa có người lái trong vòng, và gần giới hạn bám thì giữ vô-lăng đúng mục tiêu có thể che dấu hiệu sắp trượt. Hướng: nhận dạng một xe cụ thể rồi thử HIL, thêm mô hình người lái, chỉnh PID cho thao tác nhanh. |
 | 15. Cảm ơn | | Cảm ơn và mời hội đồng đặt câu hỏi. |
 
 ## 3. Nội dung slide 4 và 5 (phần mới)
@@ -102,39 +102,17 @@ Nhấn ở slide 3, 5 và 13. Chỉ dùng ý có căn cứ trong quyển.
 
 Không nói: "giảm tai nạn", "lái an toàn hơn", "là nghiên cứu đầu tiên", "dùng được ngay cho mọi xe". Đề án chưa thử với người lái hay xe thật nên các câu này không có căn cứ.
 
-## 5. Slide cũ đi đâu
+## 5. Slide dự phòng (16-20, chỉ mở khi được hỏi)
 
-Không bỏ nội dung nào: slide cũ hoặc gộp vào slide chính, hoặc xuống phụ lục.
+| Slide | Khi bị hỏi | Nội dung |
+|---|---|---|
+| 16. Mô-men lái mục tiêu | Mục tiêu lấy ở đâu, vì sao 10 % | Bảng mô-men người lái ưa thích, mốc 10 % |
+| 17. Phương trình và thông số mô hình | Mô hình gồm gì, thông số bao nhiêu | Phương trình cột lái, lốp, thân xe; bảng thông số |
+| 18. Khâu bù và luật điều khiển PID | Thuật toán chi tiết | Sơ đồ vòng kín MapPID, hàm truyền khâu bù, luật PID |
+| 19. Cách chọn và giá trị tham số | Chọn tham số thế nào (Y6) | Bốn bước loại dần, hai chỉ tiêu, bảng tham số |
+| 20. Kết quả chi tiết và vai trò của ma sát khô | Vì sao Map lệch nhiều (Y1, Y9) | Bảng đầy đủ kèm độ lệch chuẩn, bỏ ma sát thì sao |
 
-| Slide mới | Lấy từ slide cũ |
-|---|---|
-| 1 | 1 |
-| 2 | gộp 2, 3, 4 |
-| 3 | 36, thêm phần lý do |
-| 4 | làm mới |
-| 5 | làm mới, thêm ý chính của 5 |
-| 6 | gộp 6, 16 |
-| 7 | rút gọn 12, 13, 15 |
-| 8 | 7, thêm ba bộ điều khiển |
-| 9 | 19, thêm một câu từ 17, 18 |
-| 10 | 22 |
-| 11 | gộp 24, 25 |
-| 12 | rút gọn 26, 27, 29 |
-| 13, 14, 15 | 30, 31, 32 (13 viết lại) |
-
-### Phụ lục (slide 16-49, chỉ mở khi được hỏi)
-
-Slide 16 là danh mục, bấm vào tên mục thì nhảy tới slide đó.
-
-| Nhóm | Slide mới (số cũ trong ngoặc) |
-|---|---|
-| Mục tiêu và mô hình | 17 Mô-men lái mục tiêu (5), 18 Cột lái (8), 19 Lốp (9), 20 Thân xe (10), 21 Thông số mô hình (34), 22 Động cơ, cảm biến, giới hạn trợ lực (35) |
-| Bộ điều khiển | 23 Hiệu chỉnh bản đồ trên đường khô (11), 24 Bảng tra và trần độ dốc (12), 25 Khâu bù sớm – trễ pha (13), 26 Sai lệch tĩnh của Map, công thức đầy đủ (36), 27 PID (14), 28 Ba cải tiến của PID (15), 29 So sánh cấu trúc (39) |
-| Chọn tham số | 30 Kịch bản CALIB (17), 31 Cách chọn tham số (18), 32 Chỉ tiêu hiệu chỉnh (37), 33 Tham số ba bộ (40) |
-| Đánh giá | 34 Ba kịch bản (20), 35 Chỉ tiêu đánh giá (38), 36 STEADY (21), 37 WEAVE (23), 38 MapPID so với PID (25), 39 Kết quả đầy đủ (43), 40 Ma sát khô (41), 41 Giới hạn trợ lực (42), 42 Độ nhạy đầy đủ (44), 43 Gần giới hạn bám (48) |
-| Thử nghiệm | 44 Đối chiếu Golf VII (27), 45 Chi tiết Golf VII (45), 46 Cài đặt trên vi điều khiển (28), 47 Kết quả trên vi điều khiển (29), 48 Trễ của hệ thử (46), 49 Sai số trên chip và mô phỏng (47) |
-
-Khâu bù và ba cải tiến PID vẫn có mặt ở phần nói (slide 7), bản chi tiết ở slide 25 và 28.
+Các mục khác (chi tiết Golf VII, trễ của hệ thử, độ nhạy đầy đủ, gần giới hạn bám) không còn slide riêng: trả lời miệng theo quyển, hoặc lấy lại từ bản 48 slide.
 
 ## 6. Template của trường
 
@@ -144,10 +122,10 @@ Dùng bản 16:9 tải từ trang trường: [PP temple size 16-9 HCMUT.pptx](ht
 |---|---|
 | Bìa và slide cảm ơn | Bìa nền sáng, có logo ĐHQG và logo Bách khoa (template còn một bìa nền đen) |
 | Slide nội dung và phụ lục | Nền trắng, hoa văn tam giác hai bên, một logo Bách khoa ở góc dưới phải, số trang ở giữa chân slide |
-| Hai cột (slide 7, 14) | Bố cục so sánh của template, tiêu đề cột nền xanh đậm |
+| Hai cột (slide 7) | Kiểu so sánh của template, tiêu đề cột nền xanh đậm |
 
-- Bỏ thanh tên phần ở chân slide cũ, vì vướng số trang và logo của template.
-- Hoa văn chiếm hai mép slide, nên hình và bảng đặt trên nền trắng, chữ không đè lên hoa văn.
+- Bỏ thanh tên phần ở chân slide cũ; tên phần ghi chữ nhỏ phía trên tiêu đề.
+- Hoa văn hai mép được làm mờ để chữ dễ đọc.
 - Chữ trên template là tiếng Anh, đổi sang tên trường tiếng Việt.
 - Màu của ba bộ điều khiển trên hình giữ nguyên.
 
@@ -168,7 +146,6 @@ Nói ngắn, không giấu: các điểm này đều có trong quyển. Nói tr�
 
 ## 8. Các bước tiếp theo
 
-1. Tân duyệt câu chuyện và 15 slide chính.
-2. Dàn lại bố cục theo template của trường (đã tải).
-3. Dựng lại `PPT_main` và lời nói theo file này, soát bằng ảnh.
-4. Tân đọc thử có bấm giờ; quá 10 phút thì rút slide 9 và 12 trước.
+1. Tân xem slide và lời nói, mở thử bằng PowerPoint thật.
+2. Đọc thử có bấm giờ; quá 10 phút thì rút lời ở slide 9 và 12 trước.
+3. Gửi thầy xem lại.

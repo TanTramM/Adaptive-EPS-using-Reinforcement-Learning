@@ -9,10 +9,10 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `PPT_main.pptx` và `PPT_main.pdf`: bộ slide đầy đủ,
   - `PPT_main_loinoi.md`: lời nói từng slide,
   - `FLOW_BaoVe.md`: thứ tự, ý chính và mức nói từng slide,
-  - tám thư mục `00_DatVanDe_DeXuat`, `01_MoHinh`, `02_BoDieuKhien`, `03_HieuChinh`, `04_DanhGia`, `05_ThuNghiem`, `06_KetLuan`, `07_PhuLuc`, mỗi thư mục một file pptx cùng tên. Các file này do cùng một lệnh dựng sinh ra nên luôn khớp `PPT_main`, số slide cũng là số trong `PPT_main`.
+  - năm thư mục `00_DatVanDe`, `01_PhuongPhap`, `02_ThucHien_KetQua`, `03_KetLuan`, `04_DuPhong`, mỗi thư mục một file pptx cùng tên. Các file này do cùng một lệnh dựng sinh ra nên luôn khớp `PPT_main`, số slide cũng là số trong `PPT_main`.
 - KHÔNG tạo file v1, v2, bản nháp hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
-- `PPT_main` có 48 slide: 1-32 là phần nói, 33-48 là phụ lục. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
-- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py` đến `part_07.py` (nội dung và lời nói từng phần), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
+- `PPT_main` có 20 slide: 1-15 là phần nói (10 phút), 16-20 là dự phòng. Bản 48 slide xem trong git tại commit `b513d60`. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
+- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py` đến `part_04.py` (nội dung và lời nói từng phần), `make_template.py` (rút gọn template của trường), `render_slip_zoom.py` (hình slide 10), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
 
 ## 2. Quy trình làm một phần
 
@@ -33,7 +33,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 - **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
 - **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
 - Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; đề án giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
-- Tám phần, thanh tiến trình ở chân slide báo đang ở phần nào: Vấn đề, Đề xuất, Mô hình, Bộ điều khiển, Hiệu chỉnh, Đánh giá, Thử nghiệm, Kết luận.
+- Tên phần của câu chuyện ghi chữ nhỏ phía trên tiêu đề: Vấn đề, Động lực, Khảo sát, Đặt bài toán, Phương pháp, Thực hiện và kết quả, Kết quả tổng thể, Hạn chế và tương lai.
 - **Mọi con số phải có trong đề án đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong đề án đã nộp (ví dụ hình F_y, T_r theo góc trượt).
 - Kết luận chính là MapPID so với Map; so với PID thì nói thẳng chỗ MapPID kém (WEAVE: E_RMS kém 10.9 %), không nói quá (xem `QuyTac_LuanVan.md`).
 - **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, hình sơ đồ của đề án, sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh/hình của người khác, trừ MỘT ngoại lệ: ảnh cụm cột lái Hình 1.1 (Wikimedia CC BY-SA, Tân đồng ý dùng; ghi nguồn dưới ảnh). KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu.
@@ -41,7 +41,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 - **Cô đọng, ít slide:** hình vừa phải, không chiếm cả slide; gộp các ý cùng mạch vào một slide, ít slide hơn kế hoạch cũng được (phần 00 từ 5 xuống 3, phần 01 từ 5 xuống 4).
 - **Không lặp giữa các phần và trong một phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển (slide 11 chỉ nói đặc tính xác lập, không nhắc lại ý tưởng đã nói ở slide 3); định nghĩa chỉ tiêu ε_w ở phần Đánh giá; một hình đã dùng ở phần này thì phần khác không dùng lại; công thức đã có ở slide trước thì chỉ trỏ lại (ví dụ `T_s = T_r − T_a` chỉ viết ở slide 2).
 - **Thứ tự trong một phần đi theo đường của tín hiệu hoặc của lập luận** để người nghe không bị lạc (ví dụ phần mô hình: toàn hệ → cột lái → lốp → mô-men mục tiêu).
-- Slide cảm ơn ghi bài JSTT là bản thảo chưa công bố. Chưa có logo trường trong repo: không tự vẽ logo.
+- Slide cảm ơn ghi bài JSTT là bản thảo chưa công bố. Logo trường lấy từ template chính thức, không tự vẽ.
 - Repo là PUBLIC: không đưa thông tin cá nhân (ngày sinh, nơi sinh, địa chỉ) vào slide hay file nào.
 - Câu hỏi hội đồng (13 câu) chép lại sau khi xong slide.
 
@@ -57,7 +57,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 5. Theme, font, công thức
 
-- Theme 03 (Tân chốt): bìa nền navy `0B2545`, vạch vàng `F2A900`; slide nội dung nền trắng, tiêu đề navy, chữ `222222`, chữ phụ `6B7280`, đường kẻ nhạt `C9CED6`. Ba bộ điều khiển giữ đúng màu hình MATLAB: Map `0072BD`, PID `D95319`, MapPID `77AC30`; không dùng màu khác. Không dùng màu phong thủy, không dùng màu chói.
+- **Template 16:9 của trường** (`assets/template_hcmut.pptx`, thay theme 03 từ 25/12): bìa nền sáng có hai logo, slide nội dung nền trắng có hoa văn mờ và logo Bách khoa góc dưới phải, tiêu đề xanh đậm `1F3864`, chữ `222222`, chữ phụ `5F6875`, đường kẻ nhạt `C9CED6`. Ba bộ điều khiển giữ đúng màu hình MATLAB: Map `0072BD`, PID `D95319`, MapPID `77AC30`; không dùng màu khác. Không dùng màu phong thủy, không dùng màu chói.
 - **Font: Calibri cho mọi chữ** (đặt cả latin, ea, cs, sym và ngôn ngữ vi-VN). Không dùng Georgia, Trebuchet MS (thiếu 92/148 chữ Việt có dấu). Đổi font phải kiểm bảng ký tự (cmap, fontTools) đủ 148 chữ Việt có dấu TRƯỚC.
 - **Công thức là chữ thường có chỉ số dưới thật, KHÔNG dùng Equation gốc/OMML** (trên máy Tân Equation hiện `T_r` có gạch dưới) và KHÔNG dùng công thức dạng ảnh. Trong mã viết `T_{r}`: hàm `text()` đổi thành chỉ số dưới thật (baseline); hàm `equation()` ghép từ các phần tử `mrun`, `msub`, `mfrac`. Phân số viết một dòng `a / (b)`.
 - KHÔNG dùng ký tự chỉ số Unicode (ᵣ, ₛ, ₀...) vì Calibri thiếu, PowerPoint lấy font khác bù. KHÔNG dùng dấu chấm/hai chấm kết hợp trên chữ (θ̈, θ̇): hiển thị lệch; viết đạo hàm là `dθ_{2}/dt`, `d²θ_{2}/dt²`.
@@ -67,7 +67,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 6. Bố cục
 
-- Chân slide dành cho thanh tiến trình (từ y ≈ 6.8 in trở xuống): nội dung kết thúc trước y ≈ 6.7 in, không sát thanh.
+- Chân slide dành cho số trang (giữa) và logo (phải): nội dung kết thúc trước y ≈ 6.75 in.
 - Khối chữ đặt đủ cao để không xuống dòng ngoài ý muốn; chữ chú thích cỡ 10-14, chữ chính 15-22. Bố cục mới của phần 00 (24/12): tiêu đề slide 28, tiêu đề mục 17, chữ chính 16 dạng gạch đầu dòng, công thức chính 28, chú thích 12-14.
 - Khi hình rộng toàn slide (Hình 3.5, 3.6) đặt rộng khoảng 9.6 in và căn giữa để còn chỗ cho công thức và bảng bên dưới.
 
@@ -109,3 +109,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): trên slide không ghi số hình, số bảng, số mục, số phương trình hay "của đề án" để đối chiếu với quyển; chỉ ghi tên hình, tên phương trình. Nguồn số liệu ngoài ghi bằng tên, không ghi [số].
 - 25/12/2026 (Tân): số nào chưa chắc chắn thì bỏ hẳn khỏi slide, chỉ đưa số đã chắc.
 - 25/12/2026 (thầy hướng dẫn góp ý, Tân bảo lên lại kế hoạch): bài nói 10 phút, 10-15 slide chính, còn lại xuống phụ lục; phải thấy rõ mạch chuyện và ý nghĩa; có slide khảo sát và khoảng trống (thay quy tắc 18/12 không đưa tổng quan nghiên cứu); dùng template của trường (sẽ thay theme 03 khi dựng lại). Kế hoạch ở `FLOW_BaoVe.md`, `PPT_main` chưa sửa.
+- 25/12/2026 (Tân): làm lại còn khoảng 20 slide theo template của trường: 15 slide nói, 5 slide dự phòng (thay 34 slide phụ lục trong kế hoạch); năm thư mục phần.

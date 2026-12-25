@@ -1,33 +1,31 @@
 # Shared helpers and colours of the defence deck.
-import copy
 import os
-import re
-import mathtext
 
 from lxml import etree
-from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import mathtext
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
 DRAFT = os.path.join(ROOT, "Documents", "Thesis", "viet", "draft")
 TALK = os.path.join(ROOT, "Documents", "Thesis", "viet", "thuyet_trinh")
+ASSETS = os.path.join(HERE, "assets")
+TEMPLATE = os.path.join(ASSETS, "template_hcmut.pptx")    # made by make_template.py from the official file
 
-NAVY, GOLD, INK, GREY, PALE = "0B2545", "F2A900", "222222", "6B7280", "C9CED6"
+NAVY, INK, GREY, PALE = "1F3864", "222222", "5F6875", "C9CED6"    # NAVY: title colour of the template
+RED, SOFT = "A6192E", "DDE3EB"
 MAP, PID, MAPPID = "0072BD", "D95319", "77AC30"
+BUILD = {"Map": MAP, "PID": PID, "MapPID": MAPPID}    # controller colours, as in the MATLAB figures
 FONT = "Calibri"
 L, C, R = PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.RIGHT
-SECTIONS = ["Vấn đề", "Đề xuất", "Mô hình", "Bộ điều khiển", "Hiệu chỉnh", "Đánh giá",
-            "Thử nghiệm", "Kết luận"]
+MID = MSO_ANCHOR.MIDDLE
+LEFT, RIGHT, BOTTOM = 0.75, 12.58, 6.75
 first = {"slide": 1}    # deck number of the first slide in the file being built (set by build_main.py)
-
-NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
-NS_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
-NS_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
-NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 
 rgb = RGBColor.from_string
 
@@ -99,103 +97,120 @@ def text(s, x, y, w, h, lines, size=18, color=INK, bold=False, italic=False, ali
     return shp
 
 
-# ---------------------------------------------------------------- equations
-def mrun(t, upright=False):
-    return ("run", t, upright)
+# ---------------------------------------------------------------- pages
+def layout(prs, name):
+    return next(l for l in prs.slide_layouts if l.name == name)
 
 
-def msub(base, sub, upright_sub=False):
-    return ("sub", base, sub, upright_sub)
+def set_title(s, rows, size, align=L):
+    tf = s.shapes.title.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MID
+    for i, row in enumerate(rows):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment, p.line_spacing = align, 1.05
+        mathtext.add_runs(p, row, size, NAVY, True, False, style_run)
 
 
-def mfrac(num, den):
-    return ("frac", num, den)
-
-
-def build_math(parent, items, size, color):
-    def run(el, t, upright):
-        r = etree.SubElement(el, "{%s}r" % NS_M)
-        if upright:
-            rpr = etree.SubElement(r, "{%s}rPr" % NS_M)
-            etree.SubElement(rpr, "{%s}sty" % NS_M).set("{%s}val" % NS_M, "p")
-        a = etree.SubElement(r, qn("a:rPr"))
-        a.set("lang", "en-US")
-        a.set("sz", str(int(size * 100)))
-        a.set("i", "0" if upright else "1")
-        fill = etree.SubElement(a, qn("a:solidFill"))
-        etree.SubElement(fill, qn("a:srgbClr")).set("val", color)
-        etree.SubElement(a, qn("a:latin")).set("typeface", "Cambria Math")
-        etree.SubElement(r, "{%s}t" % NS_M).text = t
-
-    for it in items:
-        if it[0] == "run":
-            run(parent, it[1], it[2])
-        elif it[0] == "frac":
-            node = etree.SubElement(parent, "{%s}f" % NS_M)
-            build_math(etree.SubElement(node, "{%s}num" % NS_M), it[1], size, color)
-            build_math(etree.SubElement(node, "{%s}den" % NS_M), it[2], size, color)
-        else:
-            node = etree.SubElement(parent, "{%s}sSub" % NS_M)
-            run(etree.SubElement(node, "{%s}e" % NS_M), it[1], False)
-            run(etree.SubElement(node, "{%s}sub" % NS_M), it[2], it[3])
-
-
-def _math_text(items):
-    """Flatten math items to text where subscripts are written T_{r} (see text())."""
-    out = ""
-    for it in items:
-        if it[0] == "run":
-            out += f" {it[1]} " if it[1] in ("=", "+", "−", "≤") else it[1]
-        elif it[0] == "frac":
-            num, den = _math_text(it[1]), _math_text(it[2])
-            num = f"({num})" if len(it[1]) > 1 else num
-            den = f"({den})" if len(it[2]) > 1 else den
-            out += f"{num} / {den}"
-        else:
-            out += f"{it[1]}_{{{it[2]}}}"
-    return out
-
-
-def equation(s, x, y, w, h, items, plain, size=24, color=INK, align="centerGroup"):
-    """Formula as normal text with real subscript runs (Tan, 18/12: the native equation showed
-    up as T_r with underscores in his PowerPoint, so formulas are plain text with baseline
-    subscripts, identical everywhere). `plain` is kept for old callers and not used."""
-    return text(s, x, y, w, h, _math_text(items), size=size, color=color,
-                align=C if align == "centerGroup" else L, anchor=MSO_ANCHOR.MIDDLE, math=True)
-
-
-# ---------------------------------------------------------------- page parts
-def new_slide(prs, bg="FFFFFF"):
-    s = prs.slides.add_slide(prs.slide_layouts[6])
-    s.background.fill.solid()
-    s.background.fill.fore_color.rgb = rgb(bg)
+def page(prs, title, step):
+    """Content page of the school template. step: part of the story, shown in small type above the title."""
+    s = prs.slides.add_slide(layout(prs, "Nội dung"))
+    text(s, LEFT, 0.27, 8, 0.26, step, size=14, color=GREY)
+    set_title(s, [title], 30)
+    text(s, 6.17, 7.0, 1.0, 0.26, str(first["slide"] + len(prs.slides) - 1), size=12, color=GREY, align=C)
     return s
 
 
-def header(s, title, section, number):
-    text(s, 0.7, 0.42, 11.9, 0.62, title, size=32, color=NAVY, bold=True)
-    box(s, 0.7, 1.14, 0.9, 0.06, fill=GOLD)
-    # where we are in the talk, drawn as a road with one stop per part
-    x0, step, y = 1.0, 1.5, 6.93
-    line(s, x0, y, x0 + step * section, y, color=NAVY, width=1.5)
-    line(s, x0 + step * section, y, x0 + step * 7, y, color=PALE, width=1.5, dash=True)
-    for i, name in enumerate(SECTIONS):
-        cx = x0 + step * i
-        if i == section:
-            box(s, cx - 0.09, y - 0.09, 0.18, 0.18, fill=GOLD, kind=MSO_SHAPE.OVAL)
-        else:
-            box(s, cx - 0.055, y - 0.055, 0.11, 0.11, fill=NAVY if i < section else "FFFFFF",
-                line=NAVY if i < section else PALE, kind=MSO_SHAPE.OVAL)
-        text(s, cx - 0.72, y + 0.14, 1.44, 0.22, name, size=11,
-             color=NAVY if i == section else GREY, bold=i == section, align=C)
-    text(s, 12.35, 7.05, 0.6, 0.25, str(number), size=12, color=GREY, align=R)
+# ---------------------------------------------------------------- blocks of text
+def label(s, x, y, w, h, value, size=18, color=INK, bold=False, align=C, spacing=1.0, math=False):
+    return text(s, x, y, w, h, value, size=size, color=color, bold=bold, align=align, anchor=MID,
+                spacing=spacing, math=math)
 
 
-def block(s, x, y, w, h, label, color=INK, size=17):
-    box(s, x, y, w, h, fill="FFFFFF", line=color, lw=1.75)
-    text(s, x, y, w, h, label, size=size, color=color, align=C, anchor=MSO_ANCHOR.MIDDLE,
-         spacing=1.0)
+def head(s, x, y, w, value):
+    return text(s, x, y, w, 0.34, value, size=17, color=NAVY, bold=True, math=True)
+
+
+def bullets(s, x, y, w, h, items, size=16, math=True):
+    """Native PowerPoint bullets with a hanging indent."""
+    shp = text(s, x, y, w, h, items, size=size, spacing=1.0, math=math)
+    for i, p in enumerate(shp.text_frame.paragraphs):
+        ppr = p._p.get_or_add_pPr()
+        ppr.set("marL", str(Inches(0.2)))
+        ppr.set("indent", str(-Inches(0.2)))
+        if i:
+            p.space_before = Pt(4)
+        mark = etree.SubElement(ppr, qn("a:buChar"))
+        mark.set("char", "•")
+    return shp
+
+
+def block(s, x, y, w, h, value, color=INK, size=18, math=False):
+    box(s, x, y, w, h, fill="FFFFFF", line=color, lw=1.5)
+    label(s, x, y, w, h, value, size=size, color=color, math=math)
 
 
 def summing(s, cx, cy, r=0.2):
     box(s, cx - r, cy - r, 2 * r, 2 * r, fill="FFFFFF", line=INK, lw=1.5, kind=MSO_SHAPE.OVAL)
+
+
+def formulas(s, x, y, groups, right=RIGHT):
+    """groups: (label, [equations]) with the equations at 18 pt; returns the y below the last one."""
+    for name, eqs in groups:
+        text(s, x, y, right - x, 0.3, name, size=16, color=GREY, math=True)
+        y += 0.32
+        for eq in eqs:
+            label(s, x, y, right - x, 0.42, eq, size=18, color=NAVY, align=L, math=True)
+            y += 0.42
+        y += 0.14
+    return y
+
+
+def symbols(s, x, y, rows, col=1.25, pitch=0.36, rule=True):
+    """Thin rule (optional), then one line per symbol: symbol, meaning."""
+    if rule:
+        line(s, x, y, RIGHT, y, color=PALE, width=0.75)
+        y += 0.1
+    for sym, meaning in rows:
+        label(s, x, y, col, pitch, sym, size=16, color=NAVY, align=L, math=True)
+        label(s, x + col, y, RIGHT - x - col, pitch, meaning, size=16, align=L, math=True)
+        y += pitch
+    assert y < BOTTOM + 0.05, y
+
+
+def table(s, y, widths, rows, pitch=0.36, size=16, x0=LEFT, head_pitch=None, center=()):
+    """Plain table: navy rules above and below, pale rules between rows; the first row is the header.
+    center: columns whose cells are centred (numbers). A cell named Map, PID or MapPID gets the colour
+    of that controller."""
+    x1 = x0 + sum(widths)
+    line(s, x0, y, x1, y, color=NAVY, width=1.25)
+    for i, row in enumerate(rows):
+        x, h = x0, head_pitch or pitch if i == 0 else pitch
+        for k, (w, cell) in enumerate(zip(widths, row)):
+            named = isinstance(cell, str) and cell in BUILD
+            label(s, x + 0.05, y, w - 0.1, h, cell, size=size, bold=i == 0 or named,
+                  color=BUILD[cell] if named else NAVY if i == 0 else INK, align=C if k in center else L, math=True)
+            x += w
+        y += h
+        end = i == len(rows) - 1
+        line(s, x0, y, x1, y, color=NAVY if end or i == 0 else PALE, width=1.25 if end or i == 0 else 0.75)
+    assert y < BOTTOM + 0.05, y
+    return y
+
+
+# ---------------------------------------------------------------- figures
+def caption(s, x, y, w, value):
+    text(s, x, y, w, 0.25, value, size=12, color=GREY, align=C)
+
+
+def picture(s, name, x, y, w):
+    return s.shapes.add_picture(os.path.join(ASSETS, name), Inches(x), Inches(y), width=Inches(w))
+
+
+def thesis_figure(s, folder, name, x, y, w, top=0.0, left=0.0, right=0.0):
+    """Figure of the thesis scaled to width w; top, left, right: fractions cut away. Returns the height in inches."""
+    pic = s.shapes.add_picture(os.path.join(DRAFT, folder, name), Inches(x), Inches(y))
+    h = w * pic.height * (1 - top) / (pic.width * (1 - left - right))
+    pic.crop_top, pic.crop_left, pic.crop_right = top, left, right
+    pic.width, pic.height = Inches(w), Inches(h)
+    return h
