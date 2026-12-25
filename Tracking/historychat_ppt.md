@@ -94,3 +94,6 @@ Tân: xóa hết bản cũ, draft; làm một bản thôi, tên PPT_main. `thuye
 
 ### Lượt 30 (25/12/2026, cloud, CompanyMachine)
 Tân: không thấy nói PID khác PID thường chỗ nào và khâu sớm – trễ pha ra sao, đây là phần quan trọng. Thêm slide 12 (khâu bù: hàm truyền, hằng số thời gian, Bảng 2.2) và slide 15 (ba cải tiến của PID). Hình 2.5 LeadLag không có trong đề án đã nộp nên không dùng. PPT_main thành 16 slide.
+
+### Lượt 31 (25/12/2026, cloud, CompanyMachine)
+Tân: làm kế hoạch phần tiếp theo, đủ nội dung như thuyết minh, ghi rõ phần nào nói kỹ, phần nào lướt, phần nào yếu lý lẽ thì lướt; chưa làm PPT. `FLOW_BaoVe.md`: thêm slide 17-37 (chương 4-6) với ba mức KỸ, GỌN, LƯỚT, bảng 10 chỗ yếu kèm câu nên nói, bảng đối chiếu đủ mục thuyết minh, 8 slide dự phòng. Thêm slide 17 vì động cơ, cảm biến và giới hạn trợ lực chưa có ở slide 1-16. Chờ Tân duyệt.

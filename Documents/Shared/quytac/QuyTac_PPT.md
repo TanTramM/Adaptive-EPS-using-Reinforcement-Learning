@@ -10,7 +10,7 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `PPT_main_loinoi.md`: lời nói từng slide,
   - `FLOW_BaoVe.md`: thứ tự và ý chính từng slide.
 - KHÔNG tạo file v1, v2, bản nháp, thư mục theo phần hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
-- `PPT_main` hiện có slide 1-14 (đặt vấn đề và đề xuất, mô hình, bộ điều khiển). Các phần còn lại (hiệu chỉnh trở đi) dựng thêm dần vào cùng file. Bản cũ của các phần này và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
+- `PPT_main` hiện có slide 1-16 (đặt vấn đề và đề xuất, mô hình, bộ điều khiển). Các phần còn lại (hiệu chỉnh trở đi) theo kế hoạch slide 17-37 trong `FLOW_BaoVe.md`, dựng thêm dần vào cùng file. Bản cũ của các phần này và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
 - Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py`, `part_01.py`, `part_02.py` (nội dung và lời nói từng phần), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
 
 ## 2. Quy trình làm một phần
@@ -100,3 +100,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): mỗi lần xong một phần thì ghép lại bản tổng gồm các phần đã làm.
 - 25/12/2026 (Tân): xóa hết bản cũ, bản nháp, thư mục theo phần; chỉ còn một bản `PPT_main` (thay các dòng trên về thư mục phần, bản ghép và thư mục thử nghiệm).
 - 25/12/2026 (Tân): phần thuật toán phải nói rõ khâu bù sớm – trễ pha và chỗ PID của đề án khác PID thường; đây là nội dung quan trọng, không được lược.
+- 25/12/2026 (Tân): phần còn lại phải đủ nội dung như thuyết minh; `FLOW_BaoVe.md` ghi rõ mức nói từng mục (KỸ, GỌN, LƯỚT). Chỗ lý lẽ còn yếu thì nói ngắn, vẫn giữ một câu đúng mức như trong đề án. Cập nhật kế hoạch, Tân duyệt rồi mới dựng PPT.
