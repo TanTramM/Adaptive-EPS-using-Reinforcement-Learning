@@ -5,9 +5,9 @@ Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng fil
 ## TRẠNG THÁI HIỆN TẠI (25/12/2026)
 
 - Quy tắc làm PPT: `Documents/Shared/quytac/QuyTac_PPT.md`. Đọc file đó đầu phiên.
-- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (48 slide: 36 slide nói, 12 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
+- Bộ slide đã đủ các phần: `Documents/Thesis/viet/thuyet_trinh/PPT_main` (49 slide: 37 slide nói, 12 slide phụ lục), kèm tám thư mục theo phần. Thứ tự, mức nói và chỗ lý lẽ còn yếu: `FLOW_BaoVe.md`.
 - Dựng: `python tools/ppt_baove/build_main.py`. Sửa tay trên pptx sẽ mất khi dựng lại.
-- CHỜ: Tân duyệt slide 11 và 18-48; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
+- CHỜ: Tân duyệt slide 11-13 và 19-49; mở bằng PowerPoint thật để đối chiếu (cloud chỉ có LibreOffice).
 - Treo: câu hỏi hội đồng (13 câu cũ ở git `0dbe577`); logo trường chưa có trong repo; repo public nên không ghi thông tin cá nhân vào slide.
 
 ## BẢN NÉN
@@ -98,3 +98,6 @@ Tân: làm kế hoạch phần tiếp theo, đủ nội dung như thuyết minh,
 
 ### Lượt 32 (25/12/2026, cloud, CompanyMachine)
 Tân bảo làm tiếp slide, ít bảng số chi tiết, chỉ nêu số quan trọng, bổ sung chỗ thiếu ở phần đã làm, chia thư mục theo phần như trước, thêm một thư mục phụ lục, xong ghép vào `PPT_main`. Phần cũ: thêm slide 11 "Động cơ, cảm biến và giới hạn trợ lực" (PT 3.9, 3.10, 3.14, 3.17), vùng chết ở slide 12, công thức K_i, K_d và bốn tham số phải chọn ở slide 16, sửa trích dẫn ngưỡng 10.2-18 % ở slide 5 từ [26] thành [21]. Phần mới: `part_03.py` (18-21 hiệu chỉnh), `part_04.py` (22-30 đánh giá), `part_05.py` (31-33 thử nghiệm), `part_06.py` (34-36 kết luận), `part_07.py` (37-48 phụ lục, slide 37 có liên kết). `build_main.py` sinh tám file theo phần rồi `PPT_main` (có section của PowerPoint). `mathtext.py`: đơn vị giữ đứng, số và đơn vị không bị tách dòng. Đã xem ảnh cả 48 trang (LibreOffice); tám file theo phần khớp chữ với `PPT_main`. Lời nói 36 slide chính khoảng 21-24 phút. Chưa mở bằng PowerPoint thật. Cập nhật `FLOW_BaoVe.md` theo số slide thật và `QuyTac_PPT.md`.
+
+### Lượt 33 (25/12/2026, cloud, CompanyMachine)
+Tân hỏi sao chưa thấy phương pháp ra bảng ban đầu (chưa chặn độ dốc) của Map. Thêm slide 12 "Hiệu chỉnh bản đồ trên đường khô" (mục 3.3.1: lưới v, a_y; T_r từ cân bằng tĩnh; PT 3.16, 3.18, 3.19; sơ đồ cách ra một điểm), ví dụ số chỉ để trong lời nói. Slide 13 đổi tên thành "Bảng tra trợ lực và trần độ dốc" (mục 3.3.2), bỏ hai phương trình đã chuyển sang slide 12, thêm PT 3.21 viết dạng đối xứng lẻ. Các slide từ 13 cũ trở đi tăng một số; tổng 49. Đã xem ảnh slide 12, 13. Cập nhật `FLOW_BaoVe.md`, `QuyTac_PPT.md`.

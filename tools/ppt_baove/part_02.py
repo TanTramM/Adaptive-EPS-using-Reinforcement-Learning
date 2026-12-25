@@ -6,19 +6,26 @@ from pptx import Presentation
 from pptx.util import Inches
 
 from common import C, GREY, INK, L, MAP, MAPPID, NAVY, PALE, PID, line, text
-from part_00 import LEFT, RIGHT, bullets, head, label, page
+from part_00 import LEFT, RIGHT, block, bullets, head, label, page
 from part_01 import formulas, symbols, thesis_figure
 
 BUILD = {"Map": MAP, "PID": PID, "MapPID": MAPPID}    # controller colours, as in the MATLAB figures
 
 NOTES = [
-    ("Bộ điều khiển Map",
-     "Bộ thứ nhất là Map, tức bản đồ trợ lực như trên xe hiện nay. Em dựng bản đồ bằng cách tính ngược trên đường khô: "
-     "muốn tay lái nặng đúng bằng mục tiêu thì động cơ phải cấp phần còn lại, là mô-men phản lực trừ mô-men mục tiêu. "
-     "Mỗi chấm đen trên hình là một điểm tính ngược như vậy. Nếu nối thẳng qua mọi chấm thì bản đồ rất dốc, mà bản đồ dốc "
-     "quá thì vòng điều khiển dễ dao động và khuếch đại nhiễu. Vì vậy độ dốc bị chặn ở K max, là đường màu xanh. Phần tô "
-     "màu cam là chỗ bản đồ cấp thiếu so với nhu cầu. Quanh tâm lái có một vùng chết 0.3 N·m, ở đó bản đồ không trợ lực, để nhiễu "
-     "cảm biến không làm giật lệnh khi đi thẳng. Sau bản đồ còn có khâu bù sớm pha và trễ pha, em xin nói ngay sau đây."),
+    ("Hiệu chỉnh bản đồ trên đường khô",
+     "Bộ thứ nhất là Map, tức bản đồ trợ lực như trên xe hiện nay. Bản đồ cần một bảng ban đầu: ở mỗi vận tốc, khi tay lái "
+     "chịu chừng này thì động cơ phải cấp chừng nào. Trên xe thật bảng này được chỉnh bằng thực nghiệm, còn em tính ngược từ "
+     "mô hình trên đường khô. Chọn một vận tốc và một gia tốc ngang. Tra bảng mục tiêu được mô-men tay lái mong muốn. Cũng từ "
+     "gia tốc ngang đó, suy ra lực ngang cầu trước, rồi góc trượt, vệt lốp và mô-men phản lực. Phần chênh giữa phản lực và mục "
+     "tiêu là trợ lực động cơ phải cấp. Ví dụ ở 60 km/h và 0.1 g: mục tiêu 2.1, phản lực 2.67, nên cần trợ 0.57 N·m. Ở 0.3 g: "
+     "mục tiêu 2.8, phản lực 7.64, nên cần trợ 4.84 N·m. Làm vậy cho 17 vận tốc và cả dải gia tốc ngang thì được bảng ban đầu."),
+    ("Bảng tra trợ lực và trần độ dốc",
+     "Mỗi chấm đen trên hình là một điểm vừa tính ở slide trước, tại 60 km/h. Nếu nối thẳng qua mọi chấm thì bản đồ rất dốc, "
+     "vì mục tiêu tăng rất chậm còn phản lực tăng nhanh. Bản đồ dốc quá thì vòng điều khiển dễ dao động và khuếch đại nhiễu, "
+     "vì vậy độ dốc bị chặn ở K max, là đường màu xanh. Phần tô màu cam là chỗ bản đồ cấp thiếu so với nhu cầu. Quanh tâm "
+     "lái có vùng chết 0.3 N·m, ở đó bản đồ không trợ lực, để nhiễu cảm biến không làm giật lệnh khi đi thẳng. Làm như vậy ở "
+     "17 vận tốc, ghép lại thành bảng tra hai chiều theo vận tốc và mô-men tay lái, lái trái thì đổi dấu. Sau bản đồ còn có "
+     "khâu bù sớm pha và trễ pha, em xin nói ngay sau đây."),
     ("Khâu bù sớm – trễ pha",
      "Bản đồ chỉ cho biết cần trợ bao nhiêu, còn khâu bù quyết định lực đó tới sớm hay muộn. Có hai khâu mắc nối tiếp. "
      "Khâu sớm pha đưa lệnh đi trước một chút, bù phần chậm của động cơ để hãm dao động của cột lái, nhưng nó phóng to nhiễu "
@@ -62,20 +69,55 @@ def caption(s, x, y, w, value):
     text(s, x, y, w, 0.25, value, size=12, color=GREY, align=C)
 
 
+def map_points(prs):
+    s = page(prs, "Hiệu chỉnh bản đồ trên đường khô", 3)
+    # how one point of the first table is obtained
+    block(s, 0.75, 1.68, 1.95, 0.8, ["Chọn một điểm", "(v, a_{y})"], size=16, math=True)
+    block(s, 3.6, 1.35, 2.7, 0.62, "Bảng mục tiêu (Bảng 2.1)", size=16)
+    block(s, 3.6, 2.19, 2.7, 0.62, "Mô hình giữ cua, μ = 0.8", size=16, math=True)
+    block(s, 7.45, 1.68, 1.6, 0.8, "Lấy hiệu", size=16)
+    block(s, 10.25, 1.68, 2.33, 0.8, ["Một điểm của", "bảng ban đầu"], size=16, color=MAP)
+    line(s, 2.7, 2.08, 3.15, 2.08)
+    line(s, 3.15, 1.66, 3.15, 2.50)
+    line(s, 3.15, 1.66, 3.6, 1.66, arrow=True)
+    line(s, 3.15, 2.50, 3.6, 2.50, arrow=True)
+    for y, sym, to in ((1.66, "T_{ref}", 1.90), (2.50, "T_{r}", 2.26)):
+        line(s, 6.3, y, 6.9, y)
+        line(s, 6.9, y, 6.9, to)
+        line(s, 6.9, to, 7.45, to, arrow=True)
+        label(s, 6.3, y - 0.38, 0.6, 0.36, sym, size=16, math=True)
+    line(s, 9.05, 2.08, 10.25, 2.08, arrow=True)
+    label(s, 9.05, 1.68, 1.2, 0.36, "T_{s,cal}, T_{a,cal}", size=16, math=True)
+    line(s, LEFT, 3.0, RIGHT, 3.0, color=PALE, width=0.75)
+    formulas(s, LEFT, 3.14, [
+        ("Lưới hiệu chỉnh (3.16)", ["v = 20, 25, …, 100 km/h",
+                                    "a_{y} = 0.1 g đến a_{y,lim}(v), bước 0.005 g",
+                                    "a_{y,lim}(v) = min[a_{y,max}(v, 0.8), 0.4 g]"]),
+        ("Mô-men phản lực khi giữ cua", ["F_{yf} = m · a_{y} · l_{r} / (l_{f} + l_{r})",
+                                         "T_{r} = F_{yf} · (e_{c} + t_{p}) / n_{st}"])], right=6.6)
+    x = 6.9
+    y = formulas(s, x, 3.14, [
+        ("Điểm hiệu chỉnh (3.18), (3.19)", ["T_{s,cal} = T_{ref}(v, a_{y})",
+                                            "T_{a,cal} = T_{r}(v, a_{y}, μ = 0.8) − T_{ref}(v, a_{y})"])])
+    symbols(s, x, y - 0.04, [("a_{y,max}", "gia tốc ngang lớn nhất trên đường khô"),
+                             ("F_{yf}", "lực ngang cầu trước, từ đó ra góc trượt"),
+                             ("t_{p}, e_{c}", "vệt lốp, cánh tay đòn cơ khí"),
+                             ("m, l_{f}, l_{r}", "khối lượng xe, vị trí trọng tâm"),
+                             ("n_{st}", "tỉ số truyền lái")], col=1.45, pitch=0.34)
+    return s
+
+
 def map_controller(prs):
-    s = page(prs, "Bộ điều khiển Map", 3)
+    s = page(prs, "Bảng tra trợ lực và trần độ dốc", 3)
     w = 5.55
     h = thesis_figure(s, "ch3", "Hinh_3_3_Map_60.png", LEFT - 0.05, 1.5, w)
     caption(s, LEFT, 1.6 + h, w, "Hình 3.3 của đề án, tại 60 km/h")
     x = 6.7
     y = formulas(s, x, 1.35, [
-        ("Điểm tính ngược trên đường khô", ["T_{s,cal} = T_{ref}(v, a_{y})",
-                                           "T_{a,cal} = T_{r}(v, a_{y}, μ = 0.8) − T_{ref}(v, a_{y})"]),
         ("Vùng chết quanh tâm lái", ["M = 0  khi  |T_{s}| ≤ T_{s0}"]),
-        ("Chặn độ dốc bản đồ", ["M_{k} = max{0, min[T_{a,k}, M_{k−1} + K_{max} · (T_{s,k} − T_{s,k−1})]}"])])
-    symbols(s, x, y + 0.1, [("T_{ref}", "mô-men lái mục tiêu"),
-                            ("T_{r}", "mô-men phản lực mặt đường"),
-                            ("T_{s,k}, T_{a,k}", "điểm tính ngược thứ k"),
+        ("Chặn độ dốc bản đồ (3.20)", ["M_{k} = max{0, min[T_{a,k}, M_{k−1} + K_{max} · (T_{s,k} − T_{s,k−1})]}"]),
+        ("Hai chiều đánh lái (3.21)", ["M(v, −T_{s}) = −M(v, T_{s})"])])
+    symbols(s, x, y + 0.1, [("T_{s,k}, T_{a,k}", "điểm hiệu chỉnh thứ k"),
                             ("M_{k}", "trợ lực của bản đồ tại điểm k"),
                             ("T_{s0}", "nửa bề rộng vùng chết, 0.3 N·m"),
                             ("K_{max}", "độ dốc lớn nhất cho phép")])
@@ -198,4 +240,4 @@ def mappid_controller(prs):
          ("M(v, T_{ref})", "trợ lực bản đồ đã cấp")], col=1.45)
 
 
-SLIDES = (map_controller, compensator, map_static_error, pid_controller, pid_changes, mappid_controller)
+SLIDES = (map_points, map_controller, compensator, map_static_error, pid_controller, pid_changes, mappid_controller)
