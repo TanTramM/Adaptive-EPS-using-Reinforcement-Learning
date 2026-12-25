@@ -10,7 +10,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-from build_v3 import DRAFT, GREY, INK, L, NAVY, PALE, R, TALK, box, line, rgb, text
+from build_v3 import C, DRAFT, GREY, INK, L, NAVY, PALE, R, TALK, box, line, rgb, text
 from part_00 import ASSETS, LEFT, RED, RIGHT, block, bullets, head, label, page
 
 NAME = "01_MoHinh"
@@ -39,8 +39,8 @@ NOTES = {
         "tức lực ngang không đổi, thì chỉ riêng cánh tay đòn ngắn lại đã làm mô-men phản lực giảm khoảng 14 %."),
     10: ("Mô hình thân xe",
          "Cụm thứ ba là thân xe. Em dùng mô hình xe đạp, tức là gộp hai bánh mỗi cầu thành một bánh ở giữa. Lực ngang ở "
-         "hai cầu làm xe dịch ngang và quay quanh trục đứng. Chuyển động này lại làm thay đổi góc trượt của lốp, nên ba "
-         "cụm nối thành một vòng kín. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. "
+         "hai cầu làm xe dịch ngang và quay quanh trục đứng. Khi xe dịch ngang và quay thì góc trượt ở mỗi bánh cũng đổi theo, "
+         "nên lực ngang của lốp phải tính lại liên tục. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. "
          "Mô hình chỉ dùng cho chạy bình thường, không dùng khi xe gần mất ổn định hay phanh gấp. "
          "Có mô hình rồi, em xin sang phần bộ điều khiển."),
 }
@@ -110,7 +110,7 @@ def slide7(prs):
              ["Bánh bẻ góc thì lốp sinh lực ngang, kéo xe vào cua",
               "Đường trơn thì lốp bám kém, phản lực lên tay lái giảm"]),
             ("Thân xe: chuyển động của xe",
-             ["Lực ngang làm xe dịch ngang và quay, rồi chuyển động này tác động trở lại lốp",
+             ["Lực ngang của lốp làm xe dịch ngang và quay",
               "Cho gia tốc ngang a_{y} để tra mô-men mục tiêu"])]):
         x = LEFT + i * (w + 0.335)
         head(s, x, 4.48, w, name)
@@ -121,71 +121,64 @@ def slide7(prs):
     return s
 
 
+def formulas(s, x, y, groups):
+    """groups: (label, [equations]) with the equations at 18 pt; returns the y below the last one."""
+    for name, eqs in groups:
+        text(s, x, y, RIGHT - x, 0.3, name, size=16, color=GREY)
+        y += 0.32
+        for eq in eqs:
+            label(s, x, y, RIGHT - x, 0.42, eq, size=18, color=NAVY, align=L, math=True)
+            y += 0.42
+        y += 0.14
+    return y
+
+
+def symbols(s, x, y, rows, col=1.25, pitch=0.36):
+    """Thin rule, then one line per symbol: symbol, meaning."""
+    line(s, x, y, RIGHT, y, color=PALE, width=0.75)
+    y += 0.1
+    for sym, meaning in rows:
+        label(s, x, y, col, pitch, sym, size=16, color=NAVY, align=L, math=True)
+        label(s, x + col, y, RIGHT - x - col, pitch, meaning, size=16, align=L)
+        y += pitch
+    assert y < 6.85, y
+
+
 def slide8(prs):
     s = page(prs, "Mô hình cột lái", 2, 8)
-    thesis_figure(s, "ch2", "Hinh_2_2_Column.png", 1.05, 1.35, 4.1, crop_top=0.095)
-    text(s, LEFT, 6.38, 5.3, 0.45, ["Hình 2.1 của đề án. K: thanh xoắn;  T_{a}: động cơ;  T_{r}: mặt đường;", "T_{f}: ma sát khô;  x_{r}: dịch chuyển thanh răng."],
-         size=12, color=GREY, spacing=1.0, math=True)
-
-    x = 6.6
-    w = RIGHT - x
-    head(s, x, 1.4, w, "Cảm biến đo mô-men trên tay lái")
-    label(s, x, 1.76, w, 0.46, "T_{s} = K · (θ_{1} − θ_{2})", size=20, color=NAVY, align=L, math=True)
-    bullets(s, x, 2.28, w, 0.6, ["Tay lái càng nặng thì thanh xoắn càng nhiều"])
-    line(s, x, 2.72, RIGHT, 2.72, color=PALE, width=0.75)
-
-    head(s, x, 2.84, w, "Cân bằng mô-men trên trục lái dưới")
-    label(s, x, 3.2, w, 0.46, "J_{col} · d²θ_{2}/dt² = T_{s} + T_{a} − T_{r} − C_{col} · dθ_{2}/dt − T_{f} · tanh(c · dθ_{2}/dt)",
-          size=16, color=NAVY, align=L, math=True)
-    parts = [("T_{s} + T_{a}", "tay lái và động cơ cùng xoay trục"), ("T_{r}", "mặt đường đẩy ngược lại"),
-             ("C_{col}, T_{f}", "cản nhớt và ma sát khô của cơ cấu")]
-    for i, (sym, sub) in enumerate(parts):
-        label(s, x, 3.7 + 0.32 * i, 1.15, 0.32, sym, size=16, align=L)
-        label(s, x + 1.2, 3.7 + 0.32 * i, w - 1.2, 0.32, sub, size=16, align=L)
-
-    y = 4.86
-    line(s, x, y, RIGHT, y, color=NAVY, width=1.25)
-    cells = [("K", "143.24", "N·m/rad"), ("J_{col}", "0.11", "kg·m²"), ("C_{col}", "1.35", "N·m·s/rad"), ("T_{f}", "2", "N·m")]
-    cw = w / 4
-    for i, (sym, value, unit) in enumerate(cells):
-        label(s, x + i * cw, y + 0.03, cw, 0.32, sym, size=16, color=NAVY, bold=True, math=True)
-        label(s, x + i * cw, y + 0.36, cw, 0.32, value, size=16)
-        label(s, x + i * cw, y + 0.64, cw, 0.28, unit, size=13, color=GREY)
-    line(s, x, y + 0.97, RIGHT, y + 0.97, color=NAVY, width=1.25)
-    bullets(s, x, 5.93, w, 0.9, ["Thông số nhận dạng trên xe thật [2]",
-                                 "Tỉ số cản chỉ 0.17, dễ dao động: bản đồ trợ lực cần khâu bù"])
+    thesis_figure(s, "ch2", "Hinh_2_2_Column.png", 0.95, 1.35, 4.25, crop_top=0.095)
+    text(s, LEFT, 6.55, 4.65, 0.25, "Hình 2.1 của đề án", size=12, color=GREY, align=C)
+    x = 6.2
+    y = formulas(s, x, 1.45, [
+        ("Mô-men thanh xoắn", ["T_{s} = K · (θ_{1} − θ_{2})"]),
+        ("Cân bằng mô-men trên trục lái dưới",
+         ["J_{col} · d²θ_{2}/dt² = T_{s} + T_{a} − T_{r} − C_{col} · dθ_{2}/dt − T_{f} · tanh(c · dθ_{2}/dt)"])])
+    symbols(s, x, y + 0.1, [("θ_{1}, θ_{2}", "góc vô-lăng, góc trục lái dưới"),
+                            ("K", "độ cứng thanh xoắn"),
+                            ("T_{a}", "mô-men trợ lực của động cơ"),
+                            ("T_{r}", "mô-men phản lực mặt đường"),
+                            ("J_{col}, C_{col}", "quán tính, hệ số cản của cột lái"),
+                            ("T_{f}", "mô-men ma sát khô"),
+                            ("c", "hệ số làm trơn của hàm tanh")])
     return s
 
 
 def slide9(prs):
     s = page(prs, "Mô hình lốp", 2, 9)
-    h = thesis_figure(s, "ch2", "Hinh_2_3_Vet_lop.png", LEFT - 0.05, 1.35, 6.7)
-    text(s, LEFT, 1.35 + h + 0.03, 6.6, 0.25, "Hình 2.3 của đề án: vệt lốp theo mô hình lông bàn chải, không theo tỉ lệ.",
-         size=12, color=GREY)
-    y = 5.42
-    line(s, LEFT, y - 0.05, 7.35, y - 0.05, color=PALE, width=0.75)
-    head(s, LEFT, y + 0.03, 6.6, "Ví dụ: 60 km/h, giữ cua 0.3 g")
-    full = 3.9
-    for top, mu, value in [(y + 0.45, "μ = 0.8", 7.64), (y + 0.85, "μ = 0.35", 6.59)]:
-        dry = value > 7
-        label(s, LEFT, top, 1.0, 0.33, mu, size=16, align=L, math=True)
-        box(s, LEFT + 1.05, top, full * value / 7.64, 0.33, fill=NAVY if dry else RED)
-        label(s, LEFT + 1.13, top, 2.6, 0.33, "T_{r} = %.2f N·m" % value, size=16, color="FFFFFF", align=L)
-    label(s, LEFT + 1.05 + full + 0.12, y + 0.85, 1.1, 0.33, "−13.7 %", size=16, color=RED, bold=True, align=L)
-
-    x = 7.85
-    w = RIGHT - x
-    head(s, x, 1.4, w, "1. Lực ngang bị giới hạn")
-    label(s, x, 1.76, w, 0.42, "F_{yf} lớn nhất  =  μ · F_{z}", size=18, color=NAVY, align=L, math=True)
-    bullets(s, x, 2.22, w, 0.8, ["Tính bằng Magic Formula: tăng theo góc trượt α rồi bão hòa, đường trơn thì bão hòa sớm hơn"], math=True)
-    line(s, x, 2.96, RIGHT, 2.96, color=PALE, width=0.75)
-    head(s, x, 3.08, w, "2. Cánh tay đòn ngắn lại")
-    label(s, x, 3.44, w, 0.42, "cánh tay đòn  =  e_{c} + t_{p}", size=18, color=NAVY, align=L)
-    bullets(s, x, 3.9, w, 1.0, ["Vệt lốp t_{p} co lại khi lốp trượt, đường càng trơn co càng nhanh", "Phần cơ khí e_{c} không đổi"])
-    line(s, x, 4.95, RIGHT, 4.95, color=PALE, width=0.75)
-    head(s, x, 5.07, w, "3. Mô-men phản lực giảm theo")
-    label(s, x, 5.43, w, 0.42, "T_{r}  =  F_{yf} · (e_{c} + t_{p}) / n_{st}", size=18, color=NAVY, align=L)
-    bullets(s, x, 5.92, w, 0.9, ["Ở ví dụ bên, cùng 0.3 g nên lực ngang bằng nhau, phần giảm là do cánh tay đòn"])
+    h = thesis_figure(s, "ch2", "Hinh_2_3_Vet_lop.png", LEFT - 0.05, 1.95, 5.85)
+    text(s, LEFT, 2.0 + h, 5.75, 0.25, "Hình 2.3 của đề án, không theo tỉ lệ", size=12, color=GREY, align=C)
+    x = 6.9
+    y = formulas(s, x, 1.35, [
+        ("Lực ngang (Magic Formula)", ["F_{y} = D · sin{C · arctan[B · α − E · (B · α − arctan(B · α))]}",
+                                       "D = μ · F_{z},   B = C_{α} / (C · D)"]),
+        ("Vệt lốp", ["t_{p} = max(0, t_{0} − t_{0} · C_{α} · |tan α| / (3 · μ · F_{z}))"]),
+        ("Mô-men phản lực về trục lái", ["T_{r} = F_{yf} · (e_{c} + t_{p}) / n_{st}"])])
+    symbols(s, x, y, [("α, C_{α}", "góc trượt, độ cứng góc trượt"),
+                      ("μ, F_{z}", "hệ số bám, tải thẳng đứng"),
+                      ("D, B", "đỉnh lực ngang, hệ số độ cứng"),
+                      ("C, E", "hệ số hình dạng, hệ số độ cong"),
+                      ("t_{0}, e_{c}", "vệt lốp khi chưa trượt, cánh tay đòn cơ khí"),
+                      ("F_{yf}, n_{st}", "lực ngang cầu trước, tỉ số truyền lái")], pitch=0.34)
     return s
 
 
@@ -204,7 +197,7 @@ def turn_arrow(s, cx, cy, r, start, end, color):
 
 def slide10(prs):
     s = page(prs, "Mô hình thân xe", 2, 10)
-    px, py, pw = 0.62, 2.15, 6.6
+    px, py, pw = 0.62, 1.95, 6.6
     ph = pw * 600 / 1300
     picture(s, "than_xe_tren.png", px, py, pw).rotation = 180
     cy = py + ph / 2
@@ -242,26 +235,19 @@ def slide10(prs):
         line(s, (x1 + x2) / 2, yd, x1, yd, color=GREY, width=1, arrow=True)
         line(s, (x1 + x2) / 2, yd, x2, yd, color=GREY, width=1, arrow=True)
         label(s, (x1 + x2) / 2 - 0.3, yd + 0.03, 0.6, 0.34, sym, size=16)
-    text(s, LEFT, 1.4, 6.3, 0.6, "Mô hình xe đạp: gộp hai bánh mỗi cầu thành một bánh ở giữa xe", size=16)
-    text(s, LEFT, 6.1, 6.4, 0.5, ["β: góc trượt hông;  γ: tốc độ quay quanh trục đứng;  δ_{f}: góc bẻ bánh trước.",
-                                  "Hình minh họa, các góc được phóng to, xe chạy sang phải."], size=12, color=GREY, spacing=1.0,
-         math=True)
+    text(s, LEFT, 6.1, 6.4, 0.25, "Hình minh họa, các góc được phóng to", size=12, color=GREY, align=C)
 
-    x = 7.75
-    w = RIGHT - x
-    head(s, x, 1.4, w, "Lực ngang làm xe dịch ngang và quay")
-    label(s, x, 1.76, w, 0.42, "m · a_{y} = F_{yf} + F_{yr}", size=18, color=NAVY, align=L, math=True)
-    label(s, x, 2.16, w, 0.42, "I_{z} · dγ/dt = l_{f} · F_{yf} − l_{r} · F_{yr}", size=18, color=NAVY, align=L, math=True)
-    bullets(s, x, 2.66, w, 0.6, ["a_{y}: gia tốc ngang, dùng để tra mô-men lái mục tiêu"])
-    line(s, x, 3.3, RIGHT, 3.3, color=PALE, width=0.75)
-    head(s, x, 3.42, w, "Chuyển động của xe quay lại lốp")
-    label(s, x, 3.78, w, 0.42, "α_{f} = δ_{f} − β − l_{f} · γ / v", size=18, color=NAVY, align=L, math=True)
-    bullets(s, x, 4.26, w, 0.6, ["α_{f}: góc trượt bánh trước, quyết định lực ngang, nên ba cụm nối thành vòng kín"])
-    line(s, x, 5.0, RIGHT, 5.0, color=PALE, width=0.75)
-    head(s, x, 5.12, w, "Phạm vi dùng được")
-    bullets(s, x, 5.5, w, 1.3, ["Vận tốc dọc không đổi, góc nhỏ (không quá 10°)",
-                                "Bỏ qua thân xe nghiêng và chuyển tải",
-                                "Không xét phanh gấp hay xe sắp mất ổn định"])
+    x = 7.6
+    y = formulas(s, x, 1.35, [
+        ("Chuyển động ngang và chuyển động quay", ["m · a_{y} = F_{yf} + F_{yr},   a_{y} = v · (dβ/dt + γ)",
+                                                   "I_{z} · dγ/dt = l_{f} · F_{yf} − l_{r} · F_{yr}"]),
+        ("Góc trượt của bánh trước và bánh sau", ["α_{f} = δ_{f} − β − l_{f} · γ / v", "α_{r} = −β + l_{r} · γ / v"])])
+    symbols(s, x, y, [("m, I_{z}", "khối lượng, mô-men quán tính của xe"),
+                      ("v, a_{y}", "vận tốc xe, gia tốc ngang"),
+                      ("β, γ", "góc trượt hông, tốc độ quay của xe"),
+                      ("F_{yf}, F_{yr}", "lực ngang cầu trước, cầu sau"),
+                      ("l_{f}, l_{r}", "khoảng cách từ trọng tâm tới hai cầu"),
+                      ("δ_{f}", "góc bẻ bánh trước")], col=1.1)
     return s
 
 

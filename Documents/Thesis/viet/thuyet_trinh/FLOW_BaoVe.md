@@ -26,8 +26,8 @@ Người nghe được giả định là chưa biết gì về đề tài. Mỗi
 |---|---|
 | 7. Mô hình đối tượng | Tổng quan: ba cụm nối vòng là cột lái, lốp, thân xe, mỗi cụm nói một câu nó làm gì. Độ bám chỉ đi vào lốp, rồi từ lốp lên tay lái. |
 | 8. Mô hình cột lái | Thanh xoắn ở giữa cột lái cho biết tay lái nặng bao nhiêu. Tay lái và động cơ cùng xoay trục, mặt đường và ma sát cản lại. Cột lái dễ dao động nên bản đồ phải có khâu bù. |
-| 9. Mô hình lốp | Đường trơn làm lực đẩy ngược giảm theo hai đường: lốp bám kém hơn, và điểm đặt lực dịch lại gần tâm nên cánh tay đòn ngắn đi. Trong ví dụ trên slide, lực đẩy ngược giảm khoảng 14 %. |
-| 10. Mô hình thân xe | Gộp hai bánh mỗi cầu thành một. Lực ngang làm xe dịch ngang và quay, chuyển động này tác động trở lại lốp. Từ đây có gia tốc ngang để tra mục tiêu. *Bản đồ xử lý lượng giảm của mặt đường thế nào?* |
+| 9. Mô hình lốp | Đường trơn làm lực đẩy ngược giảm theo hai đường: lốp bám kém hơn, và điểm đặt lực dịch lại gần tâm nên cánh tay đòn ngắn đi. Ví dụ nói miệng: cùng một khúc cua, lực đẩy ngược giảm khoảng 14 %. |
+| 10. Mô hình thân xe | Gộp hai bánh mỗi cầu thành một. Lực ngang của lốp làm xe dịch ngang và quay, góc trượt ở mỗi bánh cũng đổi theo. Từ đây có gia tốc ngang để tra mục tiêu. *Bản đồ xử lý lượng giảm của mặt đường thế nào?* |
 
 ## Bộ điều khiển
 

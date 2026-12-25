@@ -30,6 +30,7 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 3. Nội dung
 
+- **Slide chi tiết từng cụm (Tân, 25/12): chỉ có hình, phương trình và giải thích ký hiệu.** Không thêm gạch đầu dòng diễn giải, bảng thông số, ví dụ số, phạm vi áp dụng; người đọc xem bản thuyết minh. Diễn giải để trong lời nói. Tránh câu tối nghĩa kiểu "chuyển động của xe quay lại lốp".
 - **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, ghi số hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
 - **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
 - **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
@@ -97,3 +98,4 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 24/12/2026 (Tân): phần 01 dựng lại theo bố cục phần 00 và FLOW, còn 2 slide (7 Mô hình đối tượng, 8 Lốp và mô-men phản lực mặt đường), lời nói nằm trong `part_01.py`. Sơ đồ cột lái và giới hạn trợ lực đưa sang slide dự phòng khi làm phần 06.
 - 24/12/2026 (Tân): phần 01 tách thành 4 slide vì bản 2 slide quá chung chung: 7 tổng quan (không công thức), 8 cột lái, 9 lốp, 10 thân xe, mỗi slide có hình. Hình 3D vẽ bằng `render_steering_3d.py` (PART = column, tyre, car), lưu ở `tools/ppt_baove/assets/`. Slide phần chi tiết: mỗi cụm một slide có hình, không gộp. FLOW thành 25 slide chính.
 - 24/12/2026 (Tân): slide 8-10 đổi sang hình trong quyển (slide 8: Hình 2.1, slide 9: Hình 2.3); slide 7 và 10 giữ hình tự vẽ (thay cho dòng trên về hình của phần 01).
+- 25/12/2026 (Tân): slide 8-10 rút còn hình, phương trình, giải thích ký hiệu.

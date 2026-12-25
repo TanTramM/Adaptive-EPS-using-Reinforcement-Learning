@@ -16,4 +16,4 @@ File slide: `01_MoHinh.pptx` (slide 7-10). Lời nói cũng nằm trong Notes c�
 
 ## Slide 10. Mô hình thân xe
 
-"Cụm thứ ba là thân xe. Em dùng mô hình xe đạp, tức là gộp hai bánh mỗi cầu thành một bánh ở giữa. Lực ngang ở hai cầu làm xe dịch ngang và quay quanh trục đứng. Chuyển động này lại làm thay đổi góc trượt của lốp, nên ba cụm nối thành một vòng kín. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. Mô hình chỉ dùng cho chạy bình thường, không dùng khi xe gần mất ổn định hay phanh gấp. Có mô hình rồi, em xin sang phần bộ điều khiển."
+"Cụm thứ ba là thân xe. Em dùng mô hình xe đạp, tức là gộp hai bánh mỗi cầu thành một bánh ở giữa. Lực ngang ở hai cầu làm xe dịch ngang và quay quanh trục đứng. Khi xe dịch ngang và quay thì góc trượt ở mỗi bánh cũng đổi theo, nên lực ngang của lốp phải tính lại liên tục. Gia tốc ngang tính được ở đây chính là đại lượng dùng để tra mô-men lái mục tiêu. Mô hình chỉ dùng cho chạy bình thường, không dùng khi xe gần mất ổn định hay phanh gấp. Có mô hình rồi, em xin sang phần bộ điều khiển."

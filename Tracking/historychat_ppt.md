@@ -79,3 +79,6 @@ Tân: hình 3D chỉ để phần giới thiệu, slide mô hình phải dùng h
 
 ### Lượt 25 (24/12/2026, cloud, CompanyMachine)
 Tân: slide 10 giữ lại hình xe nhìn từ trên, vì quyển chưa có hình mô hình thân xe, Hình 2.2 là của bánh trước. Đã đưa lại hình đó, bỏ Hình 3.1 và 2.2 khỏi slide 10.
+
+### Lượt 26 (25/12/2026, cloud, CompanyMachine)
+Tân: các slide thành phần râu ria quá, chỉ nên có phương trình và giải thích phần tử; cụm "chuyển động của xe quay lại lốp" tối nghĩa. Slide 8-10 bỏ bảng thông số, ví dụ số, phạm vi và các gạch đầu dòng; slide 7 bỏ câu "tác động trở lại lốp".
