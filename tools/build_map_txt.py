@@ -227,7 +227,7 @@ add('Ở trạng thái xác lập, mô-men cản $T_r$ do mô-men trợ lực $T
 add('')
 add('  (3)  T_s,cal = T_d,ref(v, a_y),   T_a,cal = T_r(v, a_y, 0.8) - T_d,ref(v, a_y)',
     '  [ T_{s,cal}=T_{d,ref}(v,a_y),\\qquad T_{a,cal}=T_r(v,a_y,0.8)-T_{d,ref}(v,a_y) ]', '')
-add('Khác [5], nơi mô-men vô-lăng khi chưa có trợ lực lấy từ mô phỏng của một xe khác, ở đây $T_r$ tính bằng cách giải trạng thái xác lập của chính đối tượng điều khiển của luận văn: với vận tốc $v$ và gia tốc ngang $a_y$ cho trước, '
+add('Khác [5], nơi mô-men vô-lăng khi chưa có trợ lực lấy từ mô phỏng của một xe khác, ở đây $T_r$ tính bằng cách giải trạng thái xác lập của chính đối tượng điều khiển của đề án: với vận tốc $v$ và gia tốc ngang $a_y$ cho trước, '
     'ba ẩn góc trượt thân xe $\\beta$, tốc độ quay thân xe $\\gamma$ và góc bánh trước $\\delta_f$ thỏa ba phương trình của mô hình hai bậc tự do (đạo hàm của $\\beta$ và $\\gamma$ bằng không, $a_y$ bằng giá trị đang quét) với lực lốp theo công thức Magic Formula, '
     'rồi $T_r$ tính từ lực bên bánh trước và cánh tay đòn kéo lệch. Với mỗi vận tốc từ 20 km/h đến 100 km/h, bước 5 km/h, gia tốc ngang được quét từ 0.1 g (hàng nhỏ nhất của Bảng 4 của [5], dưới mức đó không có số liệu) tới giá trị nhỏ hơn trong hai giá trị '
     '0.4 g (hàng lớn nhất của bảng) và gia tốc ngang lớn nhất mà đối tượng điều khiển đạt được ở $\\mu = 0.8$, bước 0.005 g; được %d điểm hiệu chỉnh, không điểm nào đòi trợ lực vượt $T_{a,max}$. '

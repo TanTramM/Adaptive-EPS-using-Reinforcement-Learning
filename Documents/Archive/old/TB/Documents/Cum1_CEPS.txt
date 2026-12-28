@@ -3,7 +3,7 @@ CỤM 1: ĐỘNG LỰC HỌC CƠ CẤU LÁI (STEERING COLUMN)
 CÓ THANH XOẮN ĐÀN HỒI - HAI KHỐI QUÁN TÍNH (THAY HẲN BẢN TRỤC CỨNG TRƯỚC ĐÂY)
 ================================================================================
 Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết - KHÔNG chép nguyên vào
-luận văn. Bản rút gọn để đưa vào luận văn nằm ở PHẦN CUỐI file này.
+đề án. Bản rút gọn để đưa vào đề án nằm ở PHẦN CUỐI file này.
 
 Quy ước: mỗi công thức có thêm 1 dòng dạng LaTeX trong ngoặc [ ]. Dán dòng đó
 vào ô công thức Word (Insert > Equation, hoặc Alt+=) với chế độ nhập LaTeX
@@ -190,7 +190,7 @@ BẢNG THAM SỐ CỤM 1 (nguồn [1] Lee, Kim, Kim (2018), PT(14) + Table III -
   sát (T_f) và 1 số hạng cản riêng (C).
 
 ================================================================================
-KẾT QUẢ ĐƯA VÀO LUẬN VĂN (bản rút gọn - chỉ nêu công thức + giải thích ngắn,
+KẾT QUẢ ĐƯA VÀO ĐỀ ÁN (bản rút gọn - chỉ nêu công thức + giải thích ngắn,
 không lặp lại suy diễn Lagrange ở trên)
 ================================================================================
 

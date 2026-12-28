@@ -4,7 +4,7 @@ Bản 2, viết 2026-11-29 (khung ROBUST, Lượt 11), thay toàn bộ bản 1 c
 
 ---
 
-## 0. Câu hỏi của thầy và khoảng trống trong luận văn hiện tại
+## 0. Câu hỏi của thầy và khoảng trống trong đề án hiện tại
 
 | Mã | Câu hỏi | Khoảng trống trong `draft/v3` |
 |---|---|---|
@@ -30,7 +30,7 @@ Bản 2, viết 2026-11-29 (khung ROBUST, Lượt 11), thay toàn bộ bản 1 c
 
 - Mọi chênh lệch giữa hai bộ báo bằng **N·m tuyệt đối** và bằng **% của mô-men lái mục tiêu tại chính đoạn đó**, rồi đặt cạnh JND của [26] nội suy theo mức mô-men: 1 N·m 14.8 % (chiều kim đồng hồ) và 18 % (ngược chiều), 5 N·m 10.2 % và 12.7 % (đã kiểm trong PDF, Lượt 9). Xếp loại: **dưới ngưỡng** (nhỏ hơn cận dưới của dải), **trong dải**, **vượt ngưỡng**.
 - Đại lượng so trực tiếp với JND: **sai lệch có dấu $\epsilon_w$ ở các cửa sổ giữ** (mô-men kéo dài, đúng loại kích thích [26] đo). $E_{RMS}$ toàn kịch bản và RMS cửa sổ có đảo chiều lái chỉ là chỉ báo (trung bình theo thời gian, không phải một mức mô-men giữ), ghi rõ như vậy.
-- Giới hạn ghi trong bài: [26] đo mô-men tĩnh, người lái không lái, mức 1-5 N·m; ngoài 1-5 N·m không ngoại suy. Mô-men lái mục tiêu của luận văn 1.0-3.4 N·m nằm trong dải đo.
+- Giới hạn ghi trong bài: [26] đo mô-men tĩnh, người lái không lái, mức 1-5 N·m; ngoài 1-5 N·m không ngoại suy. Mô-men lái mục tiêu của đề án 1.0-3.4 N·m nằm trong dải đo.
 
 ### 2.2. Thước đo cảm nhận cho độ ồn (trả lời Q-B)
 
@@ -53,7 +53,7 @@ Bản 2, viết 2026-11-29 (khung ROBUST, Lượt 11), thay toàn bộ bản 1 c
 | Trọng số khi chọn $J=\bar R^{a}\bar S$ | $a$ = 0.5, 1, 2 | như trên |
 | Ngưỡng $e_{rel,max}$ | 5, 10, 15 % | như trên |
 
-Tần số cắt của $S$ **không thử** (đã chốt, 5.2): giữ 5 Hz, ghi là lựa chọn của luận văn, đặt ở cận trên dải đánh lái của người lái [15, tr. 19].
+Tần số cắt của $S$ **không thử** (đã chốt, 5.2): giữ 5 Hz, ghi là lựa chọn của đề án, đặt ở cận trên dải đánh lái của người lái [15, tr. 19].
 
 Kiểm trước: với lựa chọn mặc định, quy tắc tái lập đúng ba thiết kế ở `ParetoCommon_select.csv`. Điểm chọn đổi thì chỉ báo "đổi", không chạy thiết kế mới.
 
@@ -70,8 +70,8 @@ Kiểm trước: với lựa chọn mặc định, quy tắc tái lập đúng b
 - **Cùng một xe, đổi theo nguyên nhân.** Mỗi biến thể là một chuyện xảy ra khi dùng xe; mọi đại lượng mà chuyện đó chạm tới đổi cùng lúc theo công thức vật lý, không đổi từng đại lượng rời.
 - **Giữ nguyên:** ba bộ điều khiển (Bảng 4.2), bảng mô-men lái mục tiêu, bảng $T_{a,max}$ (dù xe chở nặng hơn), cảm biến, kịch bản, seed.
 - **Khoảng có nguồn, mỗi đại lượng một khoảng**, không một mức phần trăm chung. Nguyên nhân nào không tìm được nguồn thì bỏ, ghi là giới hạn.
-- **Không đổi $t_0$, $e_c$** (người dùng chốt). Lý do ghi trong luận văn: hai số này luận văn tự chọn khi không có số đo (mục 3.1.2) nên không có khoảng có nguồn để thử; vẫn nêu ở hạn chế (6.2). Không viết lý do "vì có thể đổi thứ tự các bộ".
-- **"Xe khác" không chạy**, ghi là hạn chế: luận văn chỉnh bản đồ, bảng mục tiêu và tham số PID cho từng xe (mục 3.5.3).
+- **Không đổi $t_0$, $e_c$** (người dùng chốt). Lý do ghi trong đề án: hai số này đề án tự chọn khi không có số đo (mục 3.1.2) nên không có khoảng có nguồn để thử; vẫn nêu ở hạn chế (6.2). Không viết lý do "vì có thể đổi thứ tự các bộ".
+- **"Xe khác" không chạy**, ghi là hạn chế: đề án chỉnh bản đồ, bảng mục tiêu và tham số PID cho từng xe (mục 3.5.3).
 - Mọi giá trị điền vào bảng 3.2 và người dùng duyệt TRƯỚC khi chạy.
 
 ### 3.2. Biến thể và nguồn cần tìm (chưa tìm)
@@ -133,7 +133,7 @@ Mỗi seed là một chuỗi nhiễu cảm biến; ba bộ chạy cùng chuỗi 
 
 ### 5.2. Tần số cắt của độ ồn $S$ — ĐÃ CHỐT 2026-11-29: bỏ phép thử
 
-Người dùng: tìm xem người ta đánh giá thế nào; không có thì bỏ phép thử, nêu 5 Hz là lựa chọn của luận văn. Kết quả tìm (không thấy nguồn nào thử độ nhạy theo tần số cắt của một chỉ tiêu ồn lọc cao qua):
+Người dùng: tìm xem người ta đánh giá thế nào; không có thì bỏ phép thử, nêu 5 Hz là lựa chọn của đề án. Kết quả tìm (không thấy nguồn nào thử độ nhạy theo tần số cắt của một chỉ tiêu ồn lọc cao qua):
 
 | Nguồn | Cách đánh giá ồn, rung | Mức đã kiểm |
 |---|---|---|
@@ -147,7 +147,7 @@ Chưa kiểm được: định nghĩa tổng biến thiên (TV) của Skogestad 
 
 ### 5.3. Cách lấy biến thể cho K3 (gồm cả điểm 4 và 5 cũ) — ĐÃ CHỐT 2026-11-29: theo nguyên nhân trên cùng một xe
 
-Người dùng nhận xét: đổi xe thì thông số đổi theo bộ, không đổi từng đại lượng một, nên cách min, max từng đại lượng không ổn. Không chọn cách "mỗi biến thể là một xe thật" vì (i) $I_z$, độ cứng lốp, thông số cột lái, $e_c$, $t_0$ không công bố theo mẫu xe nên vẫn phải ước lượng; (ii) luận văn chỉnh bộ điều khiển cho từng xe và $T_{a,max}$ tính từ thông số xe, chạy xe khác mà không chỉnh lại là thử điều luận văn không nhận; (iii) không tách được nguyên nhân. Điểm 4 ($I_z$, $l_f$, $l_r$) được giải quyết bằng cơ học đặt tải (3.2); điểm 5 (tổ hợp) là biến thể `worst`. Phân khúc sedan cùng cỡ chỉ còn dùng để lấy tải trọng cho phép.
+Người dùng nhận xét: đổi xe thì thông số đổi theo bộ, không đổi từng đại lượng một, nên cách min, max từng đại lượng không ổn. Không chọn cách "mỗi biến thể là một xe thật" vì (i) $I_z$, độ cứng lốp, thông số cột lái, $e_c$, $t_0$ không công bố theo mẫu xe nên vẫn phải ước lượng; (ii) đề án chỉnh bộ điều khiển cho từng xe và $T_{a,max}$ tính từ thông số xe, chạy xe khác mà không chỉnh lại là thử điều đề án không nhận; (iii) không tách được nguyên nhân. Điểm 4 ($I_z$, $l_f$, $l_r$) được giải quyết bằng cơ học đặt tải (3.2); điểm 5 (tổ hợp) là biến thể `worst`. Phân khúc sedan cùng cỡ chỉ còn dùng để lấy tải trọng cho phép.
 
 Kiểm được trong mã: `load_derived.m` tính lại $F_{zf}$, $F_{zr}$ theo $m$, $l_f$, $l_r$, nhưng $C_{\alpha f}$, $C_r$ là hằng số, nên đổi tải phải đổi độ cứng lốp theo công thức; `make_ta_max.m` tính $T_{a,max}$ từ thông số xe, phải giữ bảng danh định.
 
@@ -161,9 +161,9 @@ Dùng mức 0.2 N·m [7] và 0.3 N·m [2] làm mốc tham khảo cho phần nhan
 
 ### 5.9. Bảng giá trị K3 (K3-1, 02/12/2026 00:10) — ĐÃ DUYỆT 02/12/2026 00:14
 
-Bản nháp: `Result/Compare/Robust_v2/Robust2_ranges.csv`. Nguồn đã đọc tại bản gốc: Pacejka, Tyre and Vehicle Dynamics, Eq. (4.E25) tr. 187 và Bảng A3.1 tr. 629 (lốp 205/60R15, 2.2 bar, $F_{z0}=4000$ N, $p_{Ky2}=2.130$, $p_{Ky4}=2$) cho độ cứng góc trượt theo tải đứng; FMVSS 138 S4.2(a) (đèn cảnh báo ở mức thiếu 25 % áp suất khuyến nghị); Schmeitz, Besselink và cộng sự 2005 (dạng công thức có áp suất, tr. 15 bản TU/e; đo 2.0-2.8 bar, dùng được trong khoảng 1 bar), bài này không cho số $p_{py1}$, $p_{py2}$. Chưa đọc được tại bản gốc: Quy định EU 1230/2012 (75 kg mỗi người đặt tại điểm R; legislation.gov.uk và EUR-Lex trả trang rỗng). Không có nguồn: ma sát cột lái theo nhiệt độ, lão hóa (chỉ có bằng sáng chế, diễn đàn) nên bỏ `col_lo`, `col_hi`, ghi giới hạn. Vị trí hàng ghế là giả định của luận văn. Hệ số áp suất chỉ có trong tệp lốp ví dụ của Simscape (245/60R16, không ghi nguồn đo); với hệ số đó, lốp thiếu 25 % áp suất lại CỨNG hơn khoảng 14-15 %.
+Bản nháp: `Result/Compare/Robust_v2/Robust2_ranges.csv`. Nguồn đã đọc tại bản gốc: Pacejka, Tyre and Vehicle Dynamics, Eq. (4.E25) tr. 187 và Bảng A3.1 tr. 629 (lốp 205/60R15, 2.2 bar, $F_{z0}=4000$ N, $p_{Ky2}=2.130$, $p_{Ky4}=2$) cho độ cứng góc trượt theo tải đứng; FMVSS 138 S4.2(a) (đèn cảnh báo ở mức thiếu 25 % áp suất khuyến nghị); Schmeitz, Besselink và cộng sự 2005 (dạng công thức có áp suất, tr. 15 bản TU/e; đo 2.0-2.8 bar, dùng được trong khoảng 1 bar), bài này không cho số $p_{py1}$, $p_{py2}$. Chưa đọc được tại bản gốc: Quy định EU 1230/2012 (75 kg mỗi người đặt tại điểm R; legislation.gov.uk và EUR-Lex trả trang rỗng). Không có nguồn: ma sát cột lái theo nhiệt độ, lão hóa (chỉ có bằng sáng chế, diễn đàn) nên bỏ `col_lo`, `col_hi`, ghi giới hạn. Vị trí hàng ghế là giả định của đề án. Hệ số áp suất chỉ có trong tệp lốp ví dụ của Simscape (245/60R16, không ghi nguồn đo); với hệ số đó, lốp thiếu 25 % áp suất lại CỨNG hơn khoảng 14-15 %.
 
-Quyết định K3-2 (02/12/2026 00:14): người dùng duyệt `load_full` với số trong `Robust2_ranges.csv` (5 người x 75 kg, hàng trước x = 1.10 m, hàng sau x = 2.00 m là giả định của luận văn, không hành lý); người dùng tự kiểm điểm 2.6.2 của EU 1230/2012 tại bản gốc. Bỏ `tire_soft`, `tire_stiff` (hệ số áp suất không có nguồn đo), `col_lo`, `col_hi` (không có nguồn), `worst` (trùng `load_full`); ghi ba điều này là giới hạn. Số lượt chạy: 1 biến thể x 3 bộ x 5 seed, cộng xe danh định để kiểm R1.
+Quyết định K3-2 (02/12/2026 00:14): người dùng duyệt `load_full` với số trong `Robust2_ranges.csv` (5 người x 75 kg, hàng trước x = 1.10 m, hàng sau x = 2.00 m là giả định của đề án, không hành lý); người dùng tự kiểm điểm 2.6.2 của EU 1230/2012 tại bản gốc. Bỏ `tire_soft`, `tire_stiff` (hệ số áp suất không có nguồn đo), `col_lo`, `col_hi` (không có nguồn), `worst` (trùng `load_full`); ghi ba điều này là giới hạn. Số lượt chạy: 1 biến thể x 3 bộ x 5 seed, cộng xe danh định để kiểm R1.
 
 Trạng thái K3 (02/12/2026 01:42): K3-0 đến K3-7 xong. Bản lẻ `Result/Compare/Robust_v2/banle/K3_donhay.txt` (mục 4.8, số tạm: phương trình (4.13)-(4.16), Bảng 4.7, 4.8, Hình 4.6; tài liệu mới đánh [MỚI]) và câu đề xuất cho 1.6.2, 6.1, 6.2 ở `banle/K3_cau_de_xuat.txt`. Còn treo: người dùng kiểm EU 1230/2012 điểm 2.6.2 tại bản gốc; commit khi người dùng bảo; khung THESIS ghép vào ch4.
 
@@ -196,7 +196,7 @@ Mục này thay mục 4 (lịch cũ đã trễ) cho phần K3 và sửa các ch�
 | Bước | Việc | Đầu ra | Điều kiện qua bước | Hạn đề xuất |
 |---|---|---|---|---|
 | K3-0 | Đọc mục 0, 1, 3, 5, 6 của file này; đọc nhật ký ROBUST; chốt 6.1 với người dùng; hẹn giờ máy với khung VERIFY_P2 | dòng chốt ở mục 5 | người dùng trả lời 6.1 | 01/12 trưa |
-| K3-1 | Tìm nguồn cho bảng 3.2, mỗi đại lượng một khoảng, đọc tại bản gốc (số trang, phương trình); ứng viên ở `References/`: Pacejka (độ cứng góc trượt theo tải đứng trong Magic Formula), Rajamani, Mehrabi, Lee 2018 (ma sát cột lái), ADAC hoặc auto-data (tải trọng cho phép, khối lượng người) | `Robust2_ranges.csv` (biến thể, đại lượng, danh định, giá trị, nguồn, trang) và bảng tóm tắt trong nhật ký | mỗi giá trị có nguồn đã đọc, hoặc ghi rõ là giả định của luận văn kèm lý do; nguyên nhân nào không có nguồn tới 16:00 thì bỏ, ghi là giới hạn | 01/12 16:00 |
+| K3-1 | Tìm nguồn cho bảng 3.2, mỗi đại lượng một khoảng, đọc tại bản gốc (số trang, phương trình); ứng viên ở `References/`: Pacejka (độ cứng góc trượt theo tải đứng trong Magic Formula), Rajamani, Mehrabi, Lee 2018 (ma sát cột lái), ADAC hoặc auto-data (tải trọng cho phép, khối lượng người) | `Robust2_ranges.csv` (biến thể, đại lượng, danh định, giá trị, nguồn, trang) và bảng tóm tắt trong nhật ký | mỗi giá trị có nguồn đã đọc, hoặc ghi rõ là giả định của đề án kèm lý do; nguyên nhân nào không có nguồn tới 16:00 thì bỏ, ghi là giới hạn | 01/12 16:00 |
 | K3-2 | **Người dùng duyệt bảng giá trị** | dòng "đã duyệt" ở mục 5 | người dùng nói duyệt | 01/12 17:00 |
 | K3-3 | Viết `robust2_variants.m` (bảng biến thể, công thức đặt tải ở 3.2), `robust2_run.m` (chạy tiếp được: bỏ qua lượt đã có file; ghi tiến độ), `robust2_check.m` | mã | grep xác nhận `load_map`, `load_pid`, `load_mappid`, `load_ref`, `load_assistlimit` không tính gì từ $m$, $C_\alpha$, $T_f$ (nếu có: dừng, hỏi người dùng) | 01/12 19:00 |
 | K3-4 | Kiểm trước khi chạy dài: R0 (biến trong workspace đúng bảng, lệch < 1e-12; biến ngoài biến thể đúng danh định), R1 (xe danh định chạy lại trùng `Result/Controllers/<Ctrl>/Cases_ssw/` seed 99999), chạy thử một biến thể một bộ | `Robust2_R0R1.txt` | R0, R1 đạt | 01/12 20:00 |
@@ -219,7 +219,7 @@ Người dùng nhận xét K3 chỉ có biến thể chở người thì chưa �
 
 Câu hỏi: mỗi bộ điều khiển chịu được cánh tay đòn mô-men tự hồi lệch bao nhiêu so với giá trị đã dùng khi chỉnh, trước khi sai lệch giữ cua vượt ngưỡng đã dùng khi chọn ($e_{rel,max}=10\%$)?
 
-Lý do chọn hai đại lượng (lý lẽ của luận văn, viết trong bản lẻ): khi giữ cua, mô-men phản lực về cột lái xấp xỉ $(t_0+e_c)F_{yf}$ cộng ma sát; bản đồ của Map và bảng mô-men lái mục tiêu cố định nên không biết cánh tay đòn đã đổi, còn khâu tích phân của PID, MapPID có thể kéo sai lệch về 0 cho tới khi động cơ chạm $T_{a,max}$. Lee 2018 [2] tr. 7 xếp pneumatic trail và mechanical trail vào nhóm bất định chính của EPS (cơ sở chọn đại lượng, không có khoảng số). Hai đại lượng không trùng vai: trong Plant $t_0$ co lại theo góc trượt và $\mu$, $e_c=e_{p0}-t_0$ không đổi (`load_derived.m`), nên $t_0$ tác động mạnh ở cua nhẹ trên mặt khô, $e_c$ ở cua mạnh và mặt trơn. Tải (đổi $F_{yf}$) đã có ở `load_full`.
+Lý do chọn hai đại lượng (lý lẽ của đề án, viết trong bản lẻ): khi giữ cua, mô-men phản lực về cột lái xấp xỉ $(t_0+e_c)F_{yf}$ cộng ma sát; bản đồ của Map và bảng mô-men lái mục tiêu cố định nên không biết cánh tay đòn đã đổi, còn khâu tích phân của PID, MapPID có thể kéo sai lệch về 0 cho tới khi động cơ chạm $T_{a,max}$. Lee 2018 [2] tr. 7 xếp pneumatic trail và mechanical trail vào nhóm bất định chính của EPS (cơ sở chọn đại lượng, không có khoảng số). Hai đại lượng không trùng vai: trong Plant $t_0$ co lại theo góc trượt và $\mu$, $e_c=e_{p0}-t_0$ không đổi (`load_derived.m`), nên $t_0$ tác động mạnh ở cua nhẹ trên mặt khô, $e_c$ ở cua mạnh và mặt trơn. Tải (đổi $F_{yf}$) đã có ở `load_full`.
 
 Cách đọc mức ±25, ±50 %: đường độ nhạy và phép thử căng, KHÔNG phải dải thực tế của xe; bản lẻ phải nói rõ điều này. Điểm có căn cứ vật lý chỉ đánh dấu lên đường nếu đọc được nguồn tại bản gốc (7.3, bước K3b-5).
 

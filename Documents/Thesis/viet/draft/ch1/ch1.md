@@ -18,12 +18,12 @@ Nguồn: `ch1.txt` (sửa ở đây). `ch1.docx`, `ch1.pdf` sinh bằng `python 
 - 1.6.1. Đối tượng nghiên cứu
 - 1.6.2. Phạm vi nghiên cứu
 - 1.7. Phương pháp nghiên cứu
-- 1.8. Đóng góp của luận văn
-- 1.9. Cấu trúc luận văn
+- 1.8. Đóng góp của đề án
+- 1.9. Cấu trúc đề án
 
 ## Hình và bảng
 - Hình 1.1: Cụm cột lái trợ lực điện
-- Bảng 1.1: Các công trình liên quan và hạn chế đối với bài toán của luận văn
+- Bảng 1.1: Các công trình liên quan và hạn chế đối với bài toán của đề án
 Tài liệu | Hướng | Phương pháp | Kiểm chứng | Hạn chế đối với bài toán
 Li và Xia (2012) [13] | Hiệu chỉnh trợ lực | Chọn đường đặc tính theo mặt đường nhận dạng bằng mạng BP | Mô phỏng ADAMS/Car | Cần nhận dạng mặt đường; chỉ chọn trong các đường lập sẵn
 Li và cộng sự (2023) [1] | Hiệu chỉnh trợ lực | Nhiều bản đồ theo tải trục trước và hệ số bám; mô-men cản lái từ mạng BP | Đồng mô phỏng TruckSim và Simulink | Cần tải trục và hệ số bám; chưa thử thực nghiệm
@@ -38,14 +38,14 @@ Lee và cộng sự (2021) [7] | Phản hồi mô-men lái | Bám mô-men lái m
 1
 
 ## Bố cục đã chốt (29/11)
-Đóng góp đứng ngay trước cấu trúc luận văn; mọi mục khác đứng trước đóng góp. 1.4 ba khoảng trống, 1.8 ba đóng góp trỏ về khoảng trống (đóng góp thứ ba củng cố phép so sánh của đóng góp thứ hai).
+Đóng góp đứng ngay trước cấu trúc đề án; mọi mục khác đứng trước đóng góp. 1.4 ba khoảng trống, 1.8 ba đóng góp trỏ về khoảng trống (đóng góp thứ ba củng cố phép so sánh của đóng góp thứ hai).
 
 ## Văn phong (sửa 02/12)
 Thầy góp ý 29/11 là dài dòng; bản rút gọn 29/11 lại cắt câu vụn, người dùng không nhận (02/12). Cách viết hiện tại: câu đủ ý, nối bằng quan hệ nguyên nhân, tương phản, hệ quả; không lặp ý giữa các mục; mỗi mục mở sao cho người mới đọc hiểu được (1.1 có hai đoạn dẫn nhập trước 1.1.1). "Không cần ước lượng hệ số bám" chỉ nêu ở bài toán (1.4) và đóng góp (1.8); "bốn tham số" chỉ nêu ở 1.8.
 
 ## Biến thể câu không có PIL (dùng nếu bỏ mục 5.2)
-- 1.6.2, gạch đầu dòng thứ nhất: "Bộ điều khiển được đánh giá bằng mô phỏng. Luận văn chưa thử trên vi điều khiển, trên hệ lái thật hay xe thật."
-- 1.7, câu mở đầu: "Luận văn dùng mô hình hóa và mô phỏng, kết hợp đối chiếu một phần mô hình với số đo, theo bốn bước."
+- 1.6.2, gạch đầu dòng thứ nhất: "Bộ điều khiển được đánh giá bằng mô phỏng. Đề án chưa thử trên vi điều khiển, trên hệ lái thật hay xe thật."
+- 1.7, câu mở đầu: "Đề án dùng mô hình hóa và mô phỏng, kết hợp đối chiếu một phần mô hình với số đo, theo bốn bước."
 - 1.7, gạch đầu dòng thứ tư: đổi tên thành "Xác thực" và bỏ câu về mã C trên STM32F411.
 - 1.8, đóng góp thứ ba: "Kiểm tra độ tin cậy của phép so sánh trên: xác thực một phần phương trình của đối tượng bằng số đo trên xe thật (Chương 5)."
 - 1.9, Chương 5: "xác thực mô hình bằng số đo trên xe thật."

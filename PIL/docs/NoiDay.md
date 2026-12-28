@@ -50,7 +50,7 @@ Tạo 2026-11-25 (gói PIL_FW). Điện áp mục tiêu đo bằng ST-LINK: 2.90
 - TIM2 ưu tiên 0, nhận USART2 qua DMA1 Stream5, gửi qua DMA1 Stream6 (kênh 4). Chip tự dừng nhịp sau 3 s không có đầu vào.
 - Sao lưu Flash ngay trước khi nạp bản này: `Desktop/Adaptive-EPS_backup_2026-11-30_PIL_truoc_RT/flash_truoc_RT.bin` (PC). Trả board vẫn nạp lại `board_flash_original.bin`.
 
-## Chế độ ECU thời gian thực (2026-12-01 trưa; dùng cho luận văn)
+## Chế độ ECU thời gian thực (2026-12-01 trưa; dùng cho đề án)
 
 - Firmware nạp 01/12 11:14: thêm chế độ ECU (chip chạy cả giới hạn trợ lực và phép chặn; nhận T_s mỗi 1 ms, v và a_y mỗi 10 ms). Hai chế độ cũ vẫn còn. Nối dây, chân PD13, DMA, TIM2 như mục trên.
 

@@ -6,7 +6,7 @@ Cách ghép K2_phuongphap.txt:
 - Đánh số: K2 thêm Bảng 4.7 và Hình 4.6, đứng trước mục độ nhạy theo tải. Bản lẻ K3_donhay.txt vì vậy dời thành Bảng 4.8, 4.9 và Hình 4.7; phương trình (4.13)-(4.16) của K3 giữ nguyên. Chép hình Result/Compare/MetricSens/K2_perception.png sang Documents/Thesis/figures/ khi ghép.
 
 Mục 4.2.5, thêm một đoạn sau Bảng 4.3 (độ nhạy của quy tắc chọn; chỉ dùng bảng điểm CALIB có sẵn, không chạy thiết kế mới):
-Quy tắc chọn có ba lựa chọn của luận văn: ngưỡng hòa 3 %, số mũ 1 của $\bar R$ trong $J$ và ngưỡng $e_{rel,max}=10\%$. Đổi ngưỡng hòa thành 1 hoặc 5 %, hay đổi ngưỡng $e_{rel,max}$ thành 5 hoặc 15 %, không đổi thiết kế nào của Bảng 4.2. Đổi số mũ thì có đổi. Với $J=\bar R^{0.5}\bar S$, Map chuyển sang một điểm rất êm nhưng bám kém ($\bar R=118.59\%$, $\bar S=0.110$ N·m, $e_{rel,max}=218.64\%$) và MapPID chuyển sang $\bar R=3.47\%$, $\bar S=0.685$ N·m. Với $J=\bar R^{2}\bar S$, PID chuyển sang $\bar R=2.59\%$, $\bar S=1.028$ N·m. Mọi điểm mới này đã có kết quả của phép thử chấp nhận.
+Quy tắc chọn có ba lựa chọn của đề án: ngưỡng hòa 3 %, số mũ 1 của $\bar R$ trong $J$ và ngưỡng $e_{rel,max}=10\%$. Đổi ngưỡng hòa thành 1 hoặc 5 %, hay đổi ngưỡng $e_{rel,max}$ thành 5 hoặc 15 %, không đổi thiết kế nào của Bảng 4.2. Đổi số mũ thì có đổi. Với $J=\bar R^{0.5}\bar S$, Map chuyển sang một điểm rất êm nhưng bám kém ($\bar R=118.59\%$, $\bar S=0.110$ N·m, $e_{rel,max}=218.64\%$) và MapPID chuyển sang $\bar R=3.47\%$, $\bar S=0.685$ N·m. Với $J=\bar R^{2}\bar S$, PID chuyển sang $\bar R=2.59\%$, $\bar S=1.028$ N·m. Mọi điểm mới này đã có kết quả của phép thử chấp nhận.
 
 Mục 4.6, đoạn chu kỳ ngắn dần, sau "tăng từ 7.8 % lên 11.9 % rồi 13.0 %", thêm:
 , tức 0.013, 0.033 và 0.060 N·m.

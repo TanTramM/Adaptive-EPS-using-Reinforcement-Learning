@@ -87,8 +87,8 @@ assert len(pil_rank) == 6 and all(r['SameAsMIL'] == '1' for r in pil_rank)
 # ---------------------------------------------------------------------------------------------- text
 t = []
 w = t.append
-w('[Bản lẻ của mục 5.2, ngày %s, chưa gộp vào luận văn. Số mục, hình, bảng và phương trình theo bản sáu chương; các mục, bảng và phương trình '
-  'ngoài mục 5.2 được nhắc tới là của luận văn.]' % DATE)
+w('[Bản lẻ của mục 5.2, ngày %s, chưa gộp vào đề án. Số mục, hình, bảng và phương trình theo bản sáu chương; các mục, bảng và phương trình '
+  'ngoài mục 5.2 được nhắc tới là của đề án.]' % DATE)
 w('')
 w('5.2. Chạy bộ điều khiển trên vi điều khiển')
 w('')

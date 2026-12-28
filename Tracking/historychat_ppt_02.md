@@ -1,0 +1,6 @@
+# Nhật ký khung PPT phần 02 (Bộ điều khiển, slide 8-11)
+
+Khung riêng cho phần 02 (chạy song song với các khung phần 03-06). Quy tắc: `Documents/Shared/quytac/QuyTac_PPT.md`. Mã dựng: `tools/ppt_baove/part_02.py` (dùng hàm của `build_v3.py`, không sửa file đó). Lời nói đọc từ `KeHoach_ThuyetTrinh_BaoVe.md` mục slide 8-11 (không sửa kế hoạch), slide 11 thêm một câu trong `part_02.py`.
+
+## Lượt 1 (18/12/2026, cloud, CompanyMachine)
+Tân bảo "phần 2 chưa làm". Bản cũ (commit 1856182) đã có trong nhánh; đọc QuyTac_PPT.md, xem lại 4 trang bản cũ, đối chiếu số với luanvan.txt (7.87-16.22, K_max 6.77, T_s0 0.3, 7.64 → 6.59, 1.047, 13.7 %, 85 %, 0.158, 5.6 %, công thức 3.19, 3.20, 3.22, 3.24-3.27, 3.31, 3.33): đều khớp. Giữ: nội dung, thứ tự, hình 3.3-3.6, số liệu. Đổi: bỏ chữ đậm làm nhãn và đánh số 1-2-3 ở slide 8 (thay bằng dòng tên xám, công thức, ghi chú, kẻ mảnh), bỏ chữ đậm ở slide 9-11, thêm khoảng trắng quanh dấu nhân, bảng slide 11 ghi rõ u_{PID,ss}, hình slide 11 thu còn 9.0 in để bảng cách xa thanh tiến trình, caption slide 9 sát hình hơn. Lời nói slide 11 thêm câu tóm xác lập (Bảng 3.3). Dựng bằng part_02.py, PDF xem bằng ảnh 110 dpi: không tràn, chỉ số dưới đúng, không đè thanh tiến trình. Chưa so với PowerPoint thật.

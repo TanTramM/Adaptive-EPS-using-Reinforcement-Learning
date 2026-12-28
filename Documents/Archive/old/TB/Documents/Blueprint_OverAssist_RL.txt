@@ -1,5 +1,5 @@
 ================================================================================
-BẢN THIẾT KẾ CHI TIẾT (BLUEPRINT) LUẬN VĂN THẠC SĨ - PHIÊN BẢN 3
+BẢN THIẾT KẾ CHI TIẾT (BLUEPRINT) ĐỀ ÁN TỐT NGHIỆP - PHIÊN BẢN 3
 ĐỀ TÀI: ĐIỀU KHIỂN TRỢ LỰC LÁI ĐIỆN THÍCH ỨNG (ADAPTIVE C-EPS)
         NHẰM KHẮC PHỤC HIỆN TƯỢNG TRỢ LỰC THỪA (OVER-ASSIST) KHI HỆ SỐ BÁM THAY ĐỔI
 Học viên: Trần Minh Tân
@@ -350,7 +350,7 @@ Nội dung 3.2-3.9 dưới đây GIỮ NGUYÊN như đã kiểm chứng (lịch 
   LƯU Ý CHƯA GIẢI QUYẾT: mô phỏng dừng ở t=8s CHƯA chắc đã tới điểm xác lập
   thật sự (T_r(t) vẫn còn tăng nhẹ cuối khoảng mô phỏng, do K_tr nhỏ nên
   đáp ứng "giống lò xo" chậm) - số % chênh lệch nêu trên là ước lượng tại
-  t=8s, CHƯA phải giá trị xác lập chính xác. Muốn số chính xác cho luận văn
+  t=8s, CHƯA phải giá trị xác lập chính xác. Muốn số chính xác cho đề án
   cần giải xác lập bằng fsolve trên hệ đại số (thay vì mô phỏng theo thời
   gian) - CHƯA LÀM, để bước sau nếu cần.
 

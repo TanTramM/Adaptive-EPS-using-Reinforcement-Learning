@@ -14,11 +14,11 @@ Khối `@@PART` trong `others.txt`: front_head (bìa, trang xác nhận, nhiệm
 
 ## Danh mục tài liệu dùng chung cũ (từ `Documents/Shared/References.txt`)
 
-Số [n] ở đây là số mà các ghi chú cũ trong `Documents/` và vài script dẫn tới; KHÁC số tài liệu của luận văn (khối `refs` trong `others.txt`).
+Số [n] ở đây là số mà các ghi chú cũ trong `Documents/` và vài script dẫn tới; KHÁC số tài liệu của đề án (khối `refs` trong `others.txt`).
 
 ```text
 ================================================================================
-DANH MỤC TÀI LIỆU THAM KHẢO - DÙNG CHUNG TOÀN LUẬN VĂN
+DANH MỤC TÀI LIỆU THAM KHẢO - DÙNG CHUNG TOÀN ĐỀ ÁN
 ================================================================================
 Quy ước: [n] trong mọi file .txt của Documents/ khớp đúng số ở đây. Mỗi nguồn 1 dòng, không giải thích thêm; xem giải thích dùng ở đâu, dùng cho gì tại chỗ trích dẫn trong từng file (đặc biệt Documents/Plant/plant.txt mục cuối "Nguồn trích dẫn", và các chỗ ghi "Tự chọn(n)" trong Documents/Plant/plant.txt mục 6).
 --------------------------------------------------------------------------------
@@ -72,6 +72,6 @@ Số ở đây là số NHÁP của khối `refs`. Bản trước khi sửa: `De
 
 - Bỏ khỏi danh mục: 27 (Vehicle Dynamics Blockset), 30 (bộ số đo KIT), không chỗ nào trích. Bỏ trích 20 (Nexteer) ở mục 6.2 (trang sản phẩm không nói điều của câu đó).
 - Thêm: 33 (datasheet STM32F411, 5.2.1), 34 (Miettinen 1998, mặt Pareto, 1.7; mới kiểm thông tin thư mục, chưa đọc sách). Thêm vị trí: [16, mục 4.1.5] cho (2.7)-(2.8), [25, mục 14.7] cho dự trữ biên, [24, tr. 96-98] cho rời rạc hóa.
-- Sửa nội dung gán sai hoặc quá: Fan [10] 25 %; độ dốc và nhiễu [2,7] (1.2, 2.6.1); "ánh xạ một-một" (2.6.1); Bảng 2.1 so với [18]; sigma vận tốc [23]; điều kiện nhận dạng của [2]; PID ở [4,7] (1.5); đường khô và 1380 kg (5.1); điều kiện Delta t K_aw < 2 là phân tích của luận văn (4.1).
+- Sửa nội dung gán sai hoặc quá: Fan [10] 25 %; độ dốc và nhiễu [2,7] (1.2, 2.6.1); "ánh xạ một-một" (2.6.1); Bảng 2.1 so với [18]; sigma vận tốc [23]; điều kiện nhận dạng của [2]; PID ở [4,7] (1.5); đường khô và 1380 kg (5.1); điều kiện Delta t K_aw < 2 là phân tích của đề án (4.1).
 - Sửa thêm: tác giả 18 là X. N. Ren (Ren Xianan), đường dẫn JTEKT mới; Phụ lục B "(3.23)" thành "(3.22)".
 - Chưa làm: bản `eng/` chưa nhận các sửa này; Phụ lục B.2 còn tả bộ script PIL cũ.

@@ -25,7 +25,7 @@ Hướng Nghiên Cứu Chính
 
 Công nghệ tập trung: RL (Reinforcement Learning) áp dụng vào hệ thống tự động
 
-3. Chủ Đề Luận Văn (Đã Xác Định)
+3. Chủ Đề Đề án (Đã Xác Định)
 Tên Đề Tài
 
 "Adaptive EPS (Electric Power Steering) using Reinforcement Learning"

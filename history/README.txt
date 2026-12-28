@@ -3,7 +3,7 @@ Không ai trong mã đang dùng gọi các file này; muốn chạy lại phải
 
 Đợt dọn thứ hai, 2026-11-12 (khung VDB_TIRE, Lượt 85, người dùng giao "dọn theo bạn, không cần duyệt"). Bản sao lưu: C:/Users/Admin/Desktop/Adaptive-EPS_backup_2026-11-12_don_repo.
 Đã chuyển vào đây (giữ đường dẫn gốc):
-- Model/original/Controllers/{PI, SMC, ISMC, SMC_KI, MapOpt, MapPIDLag}: bộ điều khiển đã bỏ khỏi bài báo và luận văn. GIỮ PIDLag ở chỗ cũ vì PID dùng pidlag_eval, pidlag_variables của nó.
+- Model/original/Controllers/{PI, SMC, ISMC, SMC_KI, MapOpt, MapPIDLag}: bộ điều khiển đã bỏ khỏi bài báo và đề án. GIỮ PIDLag ở chỗ cũ vì PID dùng pidlag_eval, pidlag_variables của nó.
 - Result/Controllers/{PI, SMC, ISMC}; Result/Compare/{Map_vs_ISMC, Map_vs_SMC, PID_vs_ISMC, PID_vs_SMC, PI_vs_ISMC, PI_vs_SMC, SMC_vs_ISMC}; Result/Compare/Map_PID_MapPID_optimised_CALIB_crossseed.csv; các file cờ *_DONE.txt, *_GO.txt, CODE_READY.txt của Result/Compare/Pareto_common.
 - tools/jobs (pipeline chạy đêm đã xong; gộp vào history/tools/jobs, ram_log.csv mới đổi tên ram_log_2026-11-06.csv); tools/make_fig_* ghi vào các thư mục hình cũ (Figures/new, JSTT, v5_Huypt, drawio, Figure_N ở gốc Figures); tools/paper2jstt*, paper_jstt_*, paper_to_jstt_*, paper_refs_2026-10-14.py, number_eqs_docx.py (chuyển định dạng JSTT cũ); summarize_drews_v2/v3, combine_drews_v2 (DREWS đã thay bằng SSW); make_fig_results.py, make_seed_stats.py, build_outline_docx.py, build_report_en.py, build_report_opt.py (tài liệu cũ có PI hoặc MapOpt; file docx đã sinh vẫn ở Documents/).
 - Documents/Shared/{3D_modelling_plan.txt (Unreal, đã bỏ), DREWS_v3_LOCKED.txt, framework_baibao.txt, framework_luanvan.txt, PhuongPhap_TimThamSo.docx (bản cũ của .txt)}.

@@ -55,7 +55,7 @@ def git_log():
 def auto_part(rows):
     out = [BEGIN, '',
            '## Máy', '',
-           '- PC (máy bàn chính, tên máy %s): chạy phần lớn mô phỏng và viết bài; nhánh làm việc cuối cùng đã gộp vào main.' % PC_HOST,
+           '- PC (máy bàn chính, tên máy %s): chạy phần lớn mô phỏng và viết bài; nhánh làm việc cuối cùng đã gộp vào develop (trước là main).' % PC_HOST,
            '- laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.',
            '- Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).',
            '',
@@ -91,7 +91,7 @@ def main():
     if a.note:
         mach = a.machine or machine_here()
         notes = notes.rstrip('\n') + '\n- %s [%s] %s\n' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), mach, a.note)
-    head = '# Lịch sử repo: máy nào làm gì\n\nFile này do `tools/update_repo_history.py` cập nhật (phần tự động đọc từ git log; phần ghi chú tay ở cuối). Laptop và PC dùng chung một file qua main.\n\n'
+    head = '# Lịch sử repo: máy nào làm gì\n\nFile này do `tools/update_repo_history.py` cập nhật (phần tự động đọc từ git log; phần ghi chú tay ở cuối). Laptop và PC dùng chung một file qua develop.\n\n'
     open(OUT, 'w', encoding='utf-8', newline='\n').write(head + auto_part(git_log()) + '\n\n' + notes)
     print('wrote', OUT)
 

@@ -32,7 +32,7 @@ Trong đó:
       α_r(t) = β(t) - (l_r × γ(t)) / v
       F_yr(t) = - C_r × α_r(t) = C_r × [ - β(t) + (l_r × γ(t)) / v ]
     Cụm 3 tái sử dụng trực tiếp kết quả này, không định nghĩa lại, để
-    tránh trùng lặp và đảm bảo tính nhất quán duy nhất trong toàn luận văn.
+    tránh trùng lặp và đảm bảo tính nhất quán duy nhất trong toàn đề án.
 
 
 3.3.2. Phương trình gia tốc ngang và tải trọng động cầu xe

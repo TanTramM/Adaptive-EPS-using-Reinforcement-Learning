@@ -128,7 +128,7 @@ for xv in (0.05, 0.2, 0.5, 0.8, 0.95):
     assert abs(brush_closed(xv) - brush_numeric(xv)) < 2e-3, (xv, brush_closed(xv), brush_numeric(xv))
 xs_ = np.linspace(0, 1.15, 600)
 fig, ax = plt.subplots(figsize=(6.4, 4.2))
-ax.plot(xs_, np.maximum(0, 1 - xs_), color=BLUE, lw=2.2, label='Mô hình của luận văn, PT (2.10)')
+ax.plot(xs_, np.maximum(0, 1 - xs_), color=BLUE, lw=2.2, label='Mô hình của đề án, PT (2.10)')
 ax.plot(xs_, brush_closed(xs_), color=ORANGE, lw=2.2, label='Mô hình chổi, PT (2.12)')
 ax.axvline(1.0, color=GREY, lw=1.0, ls=':')
 ax.text(1.015, 0.06, 'trượt hoàn toàn', color=GREY, rotation=90, fontsize=10.5)

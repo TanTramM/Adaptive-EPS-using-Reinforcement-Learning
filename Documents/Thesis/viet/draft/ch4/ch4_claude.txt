@@ -1,6 +1,6 @@
 CHƯƠNG 4. MÔ PHỎNG VÀ ĐÁNH GIÁ
 
-Chương này chọn tham số của ba bộ điều khiển ở Chương 3 bằng mô phỏng, rồi chấm chúng trên các kịch bản độc lập với kịch bản chọn tham số. Trên xe thật, cảm giác lái do bản đồ và khâu bù tạo ra được chỉnh bằng thử nghiệm, một công việc tốn nhiều thời gian [8]. Luận văn thay việc đó bằng một quy trình chung cho cả ba bộ: cùng kịch bản hiệu chỉnh, cùng chỉ tiêu, cùng điều kiện chấp nhận và cùng quy tắc chọn điểm cuối. Các giá trị chọn được cố định trước khi đánh giá.
+Chương này chọn tham số của ba bộ điều khiển ở Chương 3 bằng mô phỏng, rồi chấm chúng trên các kịch bản độc lập với kịch bản chọn tham số. Trên xe thật, cảm giác lái do bản đồ và khâu bù tạo ra được chỉnh bằng thử nghiệm, một công việc tốn nhiều thời gian [8]. Đề án thay việc đó bằng một quy trình chung cho cả ba bộ: cùng kịch bản hiệu chỉnh, cùng chỉ tiêu, cùng điều kiện chấp nhận và cùng quy tắc chọn điểm cuối. Các giá trị chọn được cố định trước khi đánh giá.
 
 Mục 4.1 nêu thiết lập mô phỏng và mục 4.2 trình bày việc hiệu chỉnh. Các mục 4.3 đến 4.7 chấm ba thiết kế đã chọn trên ba kịch bản khác kịch bản hiệu chỉnh, với năm chuỗi nhiễu cảm biến khác, để trả lời câu hỏi: nhánh phản hồi mô-men của PID và MapPID đưa mô-men thanh xoắn lại gần mô-men lái mục tiêu hơn Map bao nhiêu khi vận tốc, mức đánh lái và hệ số bám thay đổi, với cái giá bao nhiêu độ ồn của mô-men trợ lực. Toàn bộ phép đánh giá dùng một bộ tham số của xe; việc đối chiếu bộ tham số đó với số đo trên xe thật nằm ở Chương 5.
 
@@ -20,7 +20,7 @@ Số tham số của ba bộ khác nhau (Bảng 3.3): Map có hai biến ngoài 
 
 Tham số được chọn trên một kịch bản mô phỏng dài 140 s gọi là CALIB (CALIBration, hiệu chỉnh), gồm chín khối vận tốc từ 20 đến 100 km/h, cách nhau 10 km/h. Góc vô-lăng lấy từ bảng cân bằng trên đường khô ở các mức gia tốc ngang danh định; đối tượng sau đó tự tạo ra gia tốc ngang của nó, và giá trị này đi vào mô-men lái mục tiêu của bộ điều khiển qua mô hình cảm biến. Bảng 4.1 liệt kê 68 cửa sổ chấm điểm; thời điểm của từng cửa sổ ở Phụ lục A.
 
-Kịch bản có ba phần. Các bậc giữ không đổi, từ 0.10 đến 0.30 g, cho biết sai lệch khi giữ cua: bộ điều khiển có đưa mô-men về mục tiêu trong giây cuối của đoạn giữ hay không (ở 20 km/h đối tượng chỉ đạt 0.20 g nên ở đó chỉ dùng 0.10 và 0.18 g). Các đoạn lái hình sin, từ 40 km/h, cho biết đáp ứng động: bộ điều khiển có bám khi người lái đang lái hay không. Chu kỳ 2 s và 1 s (0.5 và 1 Hz) nằm trong dải đánh lái của người lái, khoảng 0.2 đến 2.0 Hz và không vượt 5.0 Hz [15, tr. 19]. Bậc hệ số bám từ 0.8 xuống 0.35 rồi về 0.8 ở 60 km/h là điều kiện mà bài toán của luận văn nhắm tới (mục 1.2). Mỗi mức bậc mở đầu bằng một đoạn dốc 1 s rồi giữ 2 s; giây cuối của đoạn giữ thuộc nhóm tĩnh (static), và 2 s đầu của mức thuộc nhóm động (dyn).
+Kịch bản có ba phần. Các bậc giữ không đổi, từ 0.10 đến 0.30 g, cho biết sai lệch khi giữ cua: bộ điều khiển có đưa mô-men về mục tiêu trong giây cuối của đoạn giữ hay không (ở 20 km/h đối tượng chỉ đạt 0.20 g nên ở đó chỉ dùng 0.10 và 0.18 g). Các đoạn lái hình sin, từ 40 km/h, cho biết đáp ứng động: bộ điều khiển có bám khi người lái đang lái hay không. Chu kỳ 2 s và 1 s (0.5 và 1 Hz) nằm trong dải đánh lái của người lái, khoảng 0.2 đến 2.0 Hz và không vượt 5.0 Hz [15, tr. 19]. Bậc hệ số bám từ 0.8 xuống 0.35 rồi về 0.8 ở 60 km/h là điều kiện mà bài toán của đề án nhắm tới (mục 1.2). Mỗi mức bậc mở đầu bằng một đoạn dốc 1 s rồi giữ 2 s; giây cuối của đoạn giữ thuộc nhóm tĩnh (static), và 2 s đầu của mức thuộc nhóm động (dyn).
 
 Bảng 4.1: Các cửa sổ chấm điểm của CALIB. Mức gia tốc ngang xác định góc đặt, vận tốc xác định khối.
 Kích thích | Điều kiện danh định | Số cửa sổ | Thời lượng mỗi cửa sổ | Nhóm
@@ -41,7 +41,7 @@ Chỉ tiêu sai số bám chung là trung bình nhân của ba nhóm $g$ (static
 (4.2)  R = [ prod over g of max(R_g, 1) ]^(1/3)
 [ R=\brack{\prod_{g}\max(R_g,1)}^{1/3} ]
 
-Trung bình nhân cho ba nhóm trọng số như nhau dù độ dài khác nhau (nhóm động có 87 s, nhóm tĩnh 26 s, nhóm hệ số bám 4 s), và giảm sai số của một nhóm 10 % làm $R$ giảm 3.4 % dù nhóm đó có sai số lớn hay nhỏ. Sàn 1 % ngăn một nhóm có sai số gần không làm mất ý nghĩa của hai nhóm còn lại. Cả hai là lựa chọn của luận văn.
+Trung bình nhân cho ba nhóm trọng số như nhau dù độ dài khác nhau (nhóm động có 87 s, nhóm tĩnh 26 s, nhóm hệ số bám 4 s), và giảm sai số của một nhóm 10 % làm $R$ giảm 3.4 % dù nhóm đó có sai số lớn hay nhỏ. Sàn 1 % ngăn một nhóm có sai số gần không làm mất ý nghĩa của hai nhóm còn lại. Cả hai là lựa chọn của đề án.
 
 Độ ồn của mô-men trợ lực được đo trên mô-men trợ lực thực $T_a$ sau động học của động cơ, vì $T_a$ là tín hiệu mà động cơ tạo ra và người lái cảm nhận qua tay lái. Một bộ lọc bậc nhất với hằng số thời gian $\tau_S=31.8310$ ms (tần số cắt 5 Hz, cận trên của dải đánh lái [15, tr. 19]) tách phần chậm của tín hiệu bằng hệ thức truy hồi
 
@@ -81,7 +81,7 @@ Trước khi mô phỏng phi tuyến, các ứng viên được sàng lọc trê
 (4.8)  rho_gain = R_gain/R_nom <= 2,  rho_delay = R_delay/R_nom <= 2
 [ \rho_{gain}=\frac{R_{gain}}{R_{nom}}\le2,\qquad \rho_{delay}=\frac{R_{delay}}{R_{nom}}\le2 ]
 
-Hệ số 2 là lựa chọn của luận văn, và độ lợi gấp đôi tương ứng dự trữ độ lợi 2 trong khoảng 1.7 đến 4.0 của [25, tr. 256]. Yêu cầu về độ chính xác là $e_{rel,max}\le10\%$ theo (4.7). Ngưỡng 10 % lấy xấp xỉ ngưỡng phân biệt (JND, Just Noticeable Difference, độ chênh nhỏ nhất mà người lái nhận ra) của mô-men vô-lăng mà [26, tr. 5] đo được, từ 10.2 % ở 5 N·m tới 18 % ở 1 N·m. Thí nghiệm đo khi người lái không lái và với mô-men tĩnh, nên ngưỡng này chỉ là mốc tham khảo.
+Hệ số 2 là lựa chọn của đề án, và độ lợi gấp đôi tương ứng dự trữ độ lợi 2 trong khoảng 1.7 đến 4.0 của [25, tr. 256]. Yêu cầu về độ chính xác là $e_{rel,max}\le10\%$ theo (4.7). Ngưỡng 10 % lấy xấp xỉ ngưỡng phân biệt (JND, Just Noticeable Difference, độ chênh nhỏ nhất mà người lái nhận ra) của mô-men vô-lăng mà [26, tr. 5] đo được, từ 10.2 % ở 5 N·m tới 18 % ở 1 N·m. Thí nghiệm đo khi người lái không lái và với mô-men tĩnh, nên ngưỡng này chỉ là mốc tham khảo.
 
 4.2.4. Quy trình tìm kiếm và lựa chọn tham số
 
@@ -94,7 +94,7 @@ Từ kết quả trên seed chung, hai mặt được dựng. Mặt safe bỏ đ
 (4.9)  J = R_bar*S_bar
 [ J=\bar{R}\,\bar{S} ]
 
-Các điểm trong 3 % của $J$ nhỏ nhất trên mặt đã chọn được coi là hòa, và điểm cuối chọn trong số đó theo thứ hạng của sàng lọc tuyến tính (dự trữ pha lớn hơn được ưu tiên). Tích $J$ đổi một phần trăm độ ồn lấy một phần trăm sai số bám, không có đơn vị và không có ngưỡng tự chọn; một tổng có trọng số $aR+bS$ thì phải chọn $a$, $b$ và phụ thuộc đơn vị. Trên mặt phẳng lấy logarit cả hai trục, điểm được chọn là chỗ mặt Pareto chạm đường $J$ không đổi thấp nhất (đường thẳng dốc $-1$). Ngưỡng hòa 3 % là lựa chọn của luận văn.
+Các điểm trong 3 % của $J$ nhỏ nhất trên mặt đã chọn được coi là hòa, và điểm cuối chọn trong số đó theo thứ hạng của sàng lọc tuyến tính (dự trữ pha lớn hơn được ưu tiên). Tích $J$ đổi một phần trăm độ ồn lấy một phần trăm sai số bám, không có đơn vị và không có ngưỡng tự chọn; một tổng có trọng số $aR+bS$ thì phải chọn $a$, $b$ và phụ thuộc đơn vị. Trên mặt phẳng lấy logarit cả hai trục, điểm được chọn là chỗ mặt Pareto chạm đường $J$ không đổi thấp nhất (đường thẳng dốc $-1$). Ngưỡng hòa 3 % là lựa chọn của đề án.
 
 4.2.5. Kết quả hiệu chỉnh
 
@@ -166,7 +166,7 @@ Sai số bám trên cả kịch bản được đo bằng căn của trung bình
 
 trong đó $|\mathcal I|$ là số mẫu được chấm. Khác với $R$ của CALIB (4.2), $E_{RMS}$ không chia cho độ lớn mục tiêu và có đơn vị N·m, để so được trực tiếp giữa ba kịch bản và với mô-men lái mục tiêu 1.0 đến 3.4 N·m (Bảng 2.1). Độ ồn $S$ giữ định nghĩa (4.3) và (4.4) nhưng tính trên khoảng 2 đến 100 s. Phần dư gồm cả dao động do nhiễu cảm biến lẫn phản ứng với những lần đảo chiều lái nhanh, nên $S$ nhỏ hơn không tự nó có nghĩa là bám tốt hơn hay cảm giác lái êm hơn.
 
-$E_{RMS}$ trộn sai lệch xác lập với sai lệch quá độ, nên ở các cửa sổ mà mô-men lái mục tiêu có trung bình khác không và giữ nguyên chiều, luận văn báo thêm độ lệch tương đối có dấu:
+$E_{RMS}$ trộn sai lệch xác lập với sai lệch quá độ, nên ở các cửa sổ mà mô-men lái mục tiêu có trung bình khác không và giữ nguyên chiều, đề án báo thêm độ lệch tương đối có dấu:
 
 (4.11)  eps_w = 100*sgn(mean_w T_ref)*mean_w(e_T)/mean_w(|T_ref|)
 [ \epsilon_w=100\,\operatorname{sgn}\paren{\operatorname{mean}_w T_{ref}}\frac{\operatorname{mean}_w(e_T)}{\operatorname{mean}_w(|T_{ref}|)} ]
@@ -176,7 +176,7 @@ $E_{RMS}$ trộn sai lệch xác lập với sai lệch quá độ, nên ở cá
 (4.12)  Delta(A,B) = 100*(E_A - E_B)/E_B
 [ \Delta(A,B)=100\,\frac{E_A-E_B}{E_B} ]
 
-và âm nghĩa là A có chỉ tiêu nhỏ hơn B. Chênh lệch nhỏ hơn độ phân tán giữa các seed của chính hai bộ được ghi là ngang nhau. Mốc để đọc độ lớn của một độ lệch tương đối là ngưỡng phân biệt 10.2 đến 18 % của [26] (mục 4.2.3); mốc này chỉ để tham khảo, vì luận văn không đo cảm nhận của người lái và không kết luận về cảm giác lái.
+và âm nghĩa là A có chỉ tiêu nhỏ hơn B. Chênh lệch nhỏ hơn độ phân tán giữa các seed của chính hai bộ được ghi là ngang nhau. Mốc để đọc độ lớn của một độ lệch tương đối là ngưỡng phân biệt 10.2 đến 18 % của [26] (mục 4.2.3); mốc này chỉ để tham khảo, vì đề án không đo cảm nhận của người lái và không kết luận về cảm giác lái.
 
 4.4. Kịch bản 1: Quay vòng ổn định trên đường khô
 
@@ -206,7 +206,7 @@ Khi hệ số bám giảm theo bậc, độ lệch của Map tăng dần từ �
 
 [Hình 4.4: Thang hệ số bám của SLIP. 60 km/h, góc vô-lăng ứng với −0.30 g, seed 99999: (a) mô-men thanh xoắn của ba bộ và mô-men lái mục tiêu, (b) mô-men trợ lực, (c) hệ số bám. Khi $\mu$ giảm theo bậc 0.8, 0.5, 0.33, 0.24, mô-men của Map nhẹ dần so với mục tiêu (trợ lực thừa), còn PID và MapPID về mục tiêu sau mỗi bậc; khi $\mu$ trở về 0.8 ở 66.5 s cả ba bộ lệch lớn, Map lệch nhiều nhất. $T_{ref}$ vẽ theo lần chạy của MapPID. | Documents/Thesis/viet/draft/ch4/Hinh_5_4_SlipStair.png@14.0]
 
-Trong vũng nước, độ lệch là −12.56 % với Map, −0.84 % với PID và −0.51 % với MapPID (RMS trong cửa sổ 0.3836, 0.0875 và 0.0462 N·m, gồm cả quá độ nên không phải sai số xác lập). Độ lệch lớn nhất ở cả ba bộ xảy ra ngay khi hệ số bám trở lại, ở 66.5 và 87 s: ở 87 s mô-men của Map đạt 12.78 N·m so với mục tiêu 3.30 N·m, còn của MapPID lên 6.69 N·m (Hình 4.3b), và bước ở 66.5 s có cùng dạng, với cực trị −8.19 N·m của Map và −4.80 N·m của MapPID. Một cách đọc phù hợp với mục 3.5.2 là với PID và MapPID khâu tích phân đã rút bớt trợ lực cho mặt trơn theo (3.37), nên khi mô-men phản lực tăng đột ngột trợ lực còn thiếu cho tới khi tích phân phục hồi; luận văn không kiểm cách đọc này. Trên cả kịch bản, MapPID giảm $E_{RMS}$ của Map 3.51 lần, từ 0.6895 xuống 0.196 N·m (Bảng 4.5).
+Trong vũng nước, độ lệch là −12.56 % với Map, −0.84 % với PID và −0.51 % với MapPID (RMS trong cửa sổ 0.3836, 0.0875 và 0.0462 N·m, gồm cả quá độ nên không phải sai số xác lập). Độ lệch lớn nhất ở cả ba bộ xảy ra ngay khi hệ số bám trở lại, ở 66.5 và 87 s: ở 87 s mô-men của Map đạt 12.78 N·m so với mục tiêu 3.30 N·m, còn của MapPID lên 6.69 N·m (Hình 4.3b), và bước ở 66.5 s có cùng dạng, với cực trị −8.19 N·m của Map và −4.80 N·m của MapPID. Một cách đọc phù hợp với mục 3.5.2 là với PID và MapPID khâu tích phân đã rút bớt trợ lực cho mặt trơn theo (3.37), nên khi mô-men phản lực tăng đột ngột trợ lực còn thiếu cho tới khi tích phân phục hồi; đề án không kiểm cách đọc này. Trên cả kịch bản, MapPID giảm $E_{RMS}$ của Map 3.51 lần, từ 0.6895 xuống 0.196 N·m (Bảng 4.5).
 
 4.6. Kịch bản 3: Đánh lái liên tục
 
@@ -220,7 +220,7 @@ Chu kỳ ngắn lại thì sai lệch tăng ở cả ba bộ: ở đoạn 70 km/
 
 Thứ hạng chỉ đảo lại trong các cửa sổ rất ngắn. Trong cửa sổ vũng nước 0.4 s của lần chuyển làn thứ hai (35.3 đến 35.7 s), RMS là 0.0790 N·m với MapPID, 0.1060 N·m với PID và 2.2962 N·m với Map; ở cửa sổ đối chứng 0.4 s trên đường khô của lần thứ nhất (30.8 đến 31.2 s) là 0.0644, 0.0889 và 2.0899 N·m, nên MapPID thấp hơn PID cả khi không có vũng nước. Map cách xa mục tiêu ngay cả trên đường khô (độ lệch có dấu dịch từ −76.59 % sang −86.65 %, chỉ −10.06 điểm phần trăm), nên toàn bộ độ lệch ở cửa sổ ướt không thể quy cho vũng nước. Trên cả kịch bản, MapPID có $E_{RMS}$ lớn hơn PID 10.9 % nhưng $S$ nhỏ hơn 15.1 %; vì $S$ gồm cả phản ứng với các lần đảo chiều lái, chênh lệch này không tách riêng được tác động của nhiễu cảm biến.
 
-Luận văn không tách nguyên nhân của khoảng cách này. Hai bộ khác nhau ở hai chỗ: MapPID có thêm nhánh bản đồ, dù ở các cửa sổ chu kỳ ngắn mô-men lái mục tiêu nằm ở đầu dưới của bản đồ nên phần lệnh do bản đồ tạo ra nhỏ; và hệ số PID của MapPID nhỏ hơn của PID ($K_p$ bằng 2.08 so với 2.90, Bảng 4.2) vì được chọn khi đã có nhánh bản đồ.
+Đề án không tách nguyên nhân của khoảng cách này. Hai bộ khác nhau ở hai chỗ: MapPID có thêm nhánh bản đồ, dù ở các cửa sổ chu kỳ ngắn mô-men lái mục tiêu nằm ở đầu dưới của bản đồ nên phần lệnh do bản đồ tạo ra nhỏ; và hệ số PID của MapPID nhỏ hơn của PID ($K_p$ bằng 2.08 so với 2.90, Bảng 4.2) vì được chọn khi đã có nhánh bản đồ.
 
 4.7. Tổng hợp và so sánh kết quả
 

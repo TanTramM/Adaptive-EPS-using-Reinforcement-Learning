@@ -26,8 +26,8 @@ for l in L[r0 + 1:]:
     elif l.startswith(('PHỤ LỤC', 'LÝ LỊCH', '@@SECTION')):
         break
 assert cited <= set(refs), sorted(cited - set(refs))
-note = ('[Bản lẻ của Chương 6, ngày 26/11/2026, chưa gộp vào luận văn. Số mục, hình, bảng, phương trình và tài liệu tham khảo theo luận văn; '
-        'các mục, phương trình và bảng ngoài Chương 6 được nhắc tới là của luận văn. Danh mục tài liệu cuối file chỉ gồm các tài liệu chương này dẫn.]')
+note = ('[Bản lẻ của Chương 6, ngày 26/11/2026, chưa gộp vào đề án. Số mục, hình, bảng, phương trình và tài liệu tham khảo theo đề án; '
+        'các mục, phương trình và bảng ngoài Chương 6 được nhắc tới là của đề án. Danh mục tài liệu cuối file chỉ gồm các tài liệu chương này dẫn.]')
 doc = [out[0], '', note, ''] + out[1:] + ['', 'TÀI LIỆU THAM KHẢO', ''] + [refs[n] for n in sorted(cited)] + ['']
 io.open(T + r'\Verification\chuong6_xacthuc.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(doc))
 

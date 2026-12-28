@@ -4,11 +4,11 @@ Lập 10/12/2026 (khung OVERALL), đi kèm `KeHoach_SuaPhanBien_eng.md` (cùng t
 
 ## 0. Nguyên tắc chung (áp dụng cho cả sáu lần chạy)
 
-- **Chỉ để báo cáo.** Không chọn lại tham số, không đổi cổng, ngưỡng, ca thử hay seed của luận văn. Tham số của ba bộ giữ đúng Bảng 4.2 (`map.json`, `pid.json`, `mappid.json`, trường `design`).
+- **Chỉ để báo cáo.** Không chọn lại tham số, không đổi cổng, ngưỡng, ca thử hay seed của đề án. Tham số của ba bộ giữ đúng Bảng 4.2 (`map.json`, `pid.json`, `mappid.json`, trường `design`).
 - **Kế hoạch có trước khi chạy.** Câu hỏi, biến thể, seed, chỉ tiêu và cách đọc kết quả ghi ở đây. Nếu phải sửa sau khi đã thấy kết quả thì ghi số cũ, số mới, lý do và thời điểm vào mục 9 của file này.
-- **Kết quả cũ chỉ là kinh nghiệm.** Các lần chạy cũ (`Result/Compare/Friction/`, `Result/Controllers/MapPID/Cases_ssw_branch/`, `Result/Verification/RealData/GolfB/GolfB_channels.txt`) chỉ dùng để biết rủi ro và chỗ cần kiểm, không làm căn cứ kết luận. Văn bản luận văn chỉ dẫn số của các lần chạy theo kế hoạch này, hoặc số đã có trong luận văn.
+- **Kết quả cũ chỉ là kinh nghiệm.** Các lần chạy cũ (`Result/Compare/Friction/`, `Result/Controllers/MapPID/Cases_ssw_branch/`, `Result/Verification/RealData/GolfB/GolfB_channels.txt`) chỉ dùng để biết rủi ro và chỗ cần kiểm, không làm căn cứ kết luận. Văn bản đề án chỉ dẫn số của các lần chạy theo kế hoạch này, hoặc số đã có trong đề án.
 - **Seed.** Ca chấm STEADY, SLIP, WEAVE dùng 99995-99999 (như mục 4.3). CALIB dùng 99990-99994 (như mục 4.2.2). Phép thử nhiễu loạn dùng 99990 (như (4.8)).
-- **Kiểm tái lập (R0) trước mỗi đợt.** Chạy lại một lần đã có trong luận văn rồi so với file gốc, sai lệch tương đối phải ≤ 1e-6 (cùng cách làm với `run_friction_check('R0')`). Có ba mốc:
+- **Kiểm tái lập (R0) trước mỗi đợt.** Chạy lại một lần đã có trong đề án rồi so với file gốc, sai lệch tương đối phải ≤ 1e-6 (cùng cách làm với `run_friction_check('R0')`). Có ba mốc:
   - R0a: Map, SSW, seed 99999, so với `Result/Controllers/Map/Cases_ssw/`.
   - R0b: MapPID, SSW, seed 99999, so với `Result/Controllers/MapPID/Cases_ssw/`.
   - R0c: CALIB của Map, seed 99990, phải ra $e_{rel,max}$ = 26.0407 % (`Friction_CALIB_runs.csv`).
@@ -25,7 +25,7 @@ Lập 10/12/2026 (khung OVERALL), đi kèm `KeHoach_SuaPhanBien_eng.md` (cùng t
 | `Model/shared/Sim/script/run_review_checks.m` | Hàm `run_review_checks(stage)`, với stage là 'R0', 'R1', 'R2', 'R3', 'R4', 'R5' hoặc 'all'. Dựng theo khung `run_friction_check.m`: kiểm đĩa, tiến độ, chạy tiếp được |
 | `Model/shared/Sim/script/summarize_review_checks.m` | Đọc các csv ở `Result/Compare/Review/`, sinh bảng tóm tắt csv và txt cho từng R, kèm cách đọc theo quy tắc của mục 2-6 |
 | `Model/validation/RealData/script/run_golf_review.m` | R6: nhận dạng một kênh và nhận dạng có hệ số thang, chấm trên tập thử theo bốn cách chia của `run_golf_b.m` |
-| `tools/make_fig_review.m` (tùy chọn) | Hình cho R2 (các nhánh lệnh quanh lúc μ trở lại) và R4 (một khoảng giữ cua khi $c$ lớn), nếu đưa vào luận văn |
+| `tools/make_fig_review.m` (tùy chọn) | Hình cho R2 (các nhánh lệnh quanh lúc μ trở lại) và R4 (một khoảng giữ cua khi $c$ lớn), nếu đưa vào đề án |
 
 Code và comment trong `.m` viết bằng tiếng Anh. Mỗi hàm phụ đặt ở cuối file dùng nó.
 
@@ -42,7 +42,7 @@ Code và comment trong `.m` viết bằng tiếng Anh. Mỗi hàm phụ đặt �
   - $f\le0{,}2$ ở cả 5 seed: "phần lớn do tương tác với nhánh map";
   - còn lại: "cả hai", báo $f$.
   - Không suy rộng sang STEADY và SLIP; số của hai ca này chỉ báo cáo.
-- **Vào luận văn:** việc T4 (mục 4.6) và T14 (6.2 ý thứ bảy, 6.3 ý thứ ba). Nếu đã có câu trả lời thì bỏ câu "No dedicated test isolated why".
+- **Vào đề án:** việc T4 (mục 4.6) và T14 (6.2 ý thứ bảy, 6.3 ý thứ ba). Nếu đã có câu trả lời thì bỏ câu "No dedicated test isolated why".
 
 ## 3. R2: gai mô-men khi μ trở lại 0,8 (SLIP), và vì sao bỏ ma sát lại làm PID, MapPID kém đi
 
@@ -61,7 +61,7 @@ Code và comment trong `.m` viết bằng tiếng Anh. Mỗi hàm phụ đặt �
   - Lệnh không chạm trần và $u_I$ chưa đi được 90 % quãng đổi lúc có đỉnh: gai do khâu tích phân nạp lại.
   - Còn lại: báo số, không quy nguyên nhân.
   - (ii) chỉ báo phần tăng nằm ở đoạn nào và nhánh nào thay đổi. Nếu không tách được thì ghi "chưa rõ", không suy đoán.
-- **Vào luận văn:** T3 (số $T_f=0$ kèm giải thích) và mục 4.5: bỏ câu "no separate experiment was run" nếu (i) có câu trả lời. Có thể thêm một hình nhánh lệnh (tùy chọn).
+- **Vào đề án:** T3 (số $T_f=0$ kèm giải thích) và mục 4.5: bỏ câu "no separate experiment was run" nếu (i) có câu trả lời. Có thể thêm một hình nhánh lệnh (tùy chọn).
 
 ## 4. R3: dự trữ trễ của ba thiết kế đã chọn
 
@@ -70,13 +70,13 @@ Code và comment trong `.m` viết bằng tiếng Anh. Mỗi hàm phụ đặt �
 - **Chỉ tiêu:** $\rho_{delay}=R/R_{nom}$, $S/S_{nom}$, $e_{rel,max}$, tín hiệu có hữu hạn không, và trễ lớn nhất còn đạt $\rho\le2$ (cùng ngưỡng của (4.8)).
 - **Cách đọc.** Báo trễ lớn nhất đạt ngưỡng của từng bộ trên lưới đã cho. Không đổi kết quả chọn. Nếu một bộ không đạt ở 3 ms (trong dải trễ đã đo) thì ghi rõ là rủi ro.
 - **Ghi chú khi viết.** Trễ trong R3 nằm trên lệnh, còn trễ của PIL nằm trên đầu vào $T_{s,m}$, $v_m$, $a_{y,m}$. Với vòng một kênh chính ($T_s\to T_a$) hai cách tương đương về pha, nhưng phải ghi khác biệt này trong văn bản.
-- **Vào luận văn:** T11 (mục 4.2.3 và 5.2.4) và T14.
+- **Vào đề án:** T11 (mục 4.2.3 và 5.2.4) và T14.
 
 ## 5. R4: độ nhạy theo hệ số làm trơn ma sát $c$
 
 - **Câu hỏi.** Kết quả "Map không đạt $e_{rel}\le10\%$" và các con số trong STEADY, SLIP phụ thuộc bao nhiêu vào $c=100$ s/rad? Khâu tích phân của PID và MapPID có dao động kiểu "hunting" khi ma sát gần Coulomb hơn không?
 - **Hướng vật lý cần nhớ khi đọc.** $c$ càng lớn thì ma sát càng gần Coulomb. Giảm chấn tương đương gần vận tốc 0 là $cT_f$ (200 N·m·s/rad khi $c=100$), và hằng số bò về cân bằng $cT_f/K$ tăng theo $c$ (1,4 s khi $c=100$; khoảng 14 s khi $c=1000$). Vì vậy $c$ lớn dự kiến làm Map xấu đi; giới hạn $c\to\infty$ tương ứng ma sát dính thật.
-- **Biến thể:** $c$ = 30, 300, 1000 (danh định 100 đã có trong luận văn). Mỗi giá trị chạy:
+- **Biến thể:** $c$ = 30, 300, 1000 (danh định 100 đã có trong đề án). Mỗi giá trị chạy:
   - (a) CALIB, ba bộ, 5 seed 99990-99994: 45 lần, khoảng 1 giờ;
   - (b) SSW, ba bộ, 5 seed 99995-99999, chỉ cho $c$ = 300 và 1000: khoảng 25 phút.
 - **Kiểm solver trước.** Chạy một lần CALIB của Map ở $c=1000$, đo thời gian. Nếu chậm hơn 5 lần lần danh định hoặc solver báo lỗi thì dừng R4 ở $c$ = 300 và ghi lý do. `MaxStep` 0,002 s giữ nguyên, không đổi solver.
@@ -88,7 +88,7 @@ Code và comment trong `.m` viết bằng tiếng Anh. Mỗi hàm phụ đặt �
   - Báo bảng theo $c$ và trạng thái của Map ở cổng 10 %.
   - Gắn cờ "hunting" cho một bộ khi, ở một $c$ nào đó, độ lệch chuẩn $T_s$ trong khoảng giữ lớn hơn 3 lần lần danh định và có tần số trội rõ (đỉnh phổ lớn hơn 5 lần trung vị phổ) ở ít nhất 3 trên 5 seed.
   - Thứ hạng Map, PID, MapPID trên CALIB và SSW: báo có giữ hay không, theo quy ước cặp seed của mục 4.7.
-- **Vào luận văn:** T5, T14 (6.2 ý thứ nhất; câu "c was fixed without a sensitivity sweep" sửa theo kết quả).
+- **Vào đề án:** T5, T14 (6.2 ý thứ nhất; câu "c was fixed without a sensitivity sweep" sửa theo kết quả).
 
 ## 6. R5: trần trợ lực $T_{a,max}$
 
@@ -100,29 +100,29 @@ Code và comment trong `.m` viết bằng tiếng Anh. Mỗi hàm phụ đặt �
   - **R5c (tùy chọn):** biến thể đầy tải của mục 4.8 với R5a, chỉ SLIP. Cần dùng lại cách tạo biến thể trong `robust2_variants.m` và `run_robust_cases.m`; phải kiểm tái lập số 0,3781 và 0,3719 trước khi chạy.
 - **Chỉ tiêu:** $E_{RMS}$, $S$, `Sat_pct` (có sẵn trong bảng metrics của `run_cases`), $\Delta$ theo cặp seed giữa MapPID và PID (dạng Bảng 4.6), tỷ số Map/MapPID.
 - **Cách đọc.** Thứ hạng "giữ" khi dấu của $\Delta$ theo cặp ở cả 5 seed không đổi so với Bảng 4.6. "Đổi" thì báo đúng như thế trong mục 4.8 và 6.2, không chỉnh lại gì.
-- **Vào luận văn:** T8 (mục 3.2.3, 4.4, 4.8, 6.2 ý thứ năm).
+- **Vào đề án:** T8 (mục 3.2.3, 4.4, 4.8, 6.2 ý thứ năm).
 
 ## 7. R6: nhận dạng Golf khi hai kênh lệch thang
 
-- **Câu hỏi.** Kết luận "tham số của luận văn đoán cao $a_y$ khoảng 18 % nên không mô tả xe này" có đứng không, khi $a_y$ đo chỉ bằng 0,77-0,82 lần $v\gamma$ đo (mục 5.1.4)? Độ cứng nhận dạng thay đổi thế nào nếu chỉ dùng kênh $\gamma$, hoặc cho phép hệ số thang trên $a_y$?
+- **Câu hỏi.** Kết luận "tham số của đề án đoán cao $a_y$ khoảng 18 % nên không mô tả xe này" có đứng không, khi $a_y$ đo chỉ bằng 0,77-0,82 lần $v\gamma$ đo (mục 5.1.4)? Độ cứng nhận dạng thay đổi thế nào nếu chỉ dùng kênh $\gamma$, hoặc cho phép hệ số thang trên $a_y$?
 - **Kinh nghiệm, không phải căn cứ.** `GolfB_channels.txt` (27/11) có thử khớp một kênh trên tập S0. Kết quả: chỉ $\gamma$ cho $C_{\alpha f}$ ≈ 51 400 và $C_{\alpha r}$ ≈ 50 000 N/rad, chỉ $a_y$ cho 63 300 và 80 500. Tức là bỏ kênh $a_y$ không làm độ cứng tăng lên như GE A6 giả định. R6 chạy lại theo kế hoạch này, đủ bốn cách chia và có chấm điểm.
 - **Biến thể** (dùng `load_jkk`, `sim_cum23`, mặt nạ, cách chia S0-S3 và RK4 NSUB = 4 y như `run_golf_b.m`):
   - **R6a:** khớp chỉ kênh $\gamma$ (ẩn: $C_{\alpha f}$, $C_{\alpha r}$, $\delta_0$).
   - **R6b:** khớp hai kênh, thêm ẩn $k_a$ sao cho $a_{y,đo}\approx k_a\,a_{y,mô hình}$ (cận 0,6-1,2).
-  - **R6c:** tham số của luận văn, chấm lại kèm $k_a$ của R6b (chỉ để báo).
+  - **R6c:** tham số của đề án, chấm lại kèm $k_a$ của R6b (chỉ để báo).
   - Sửa `identify_cum23` thành bản mới trong `run_golf_review.m`, không sửa file cũ. Mỗi lần khớp khoảng 7-15 phút, tổng khoảng 1-1,5 giờ.
 - **Chỉ tiêu:** độ cứng nhận dạng, $K_{us}$, $k_a$; NRMSE và $e_{RMS}$ của $a_y$ và $\gamma$ theo dải (dạng Bảng 5.3) trên tập thử của từng cách chia; độ dốc hồi quy qua gốc.
 - **Cách đọc.** Báo cả ba bộ số cạnh kết quả cũ của Bảng 5.2 và 5.3.
-  - Nếu thứ tự giữa tham số Golf và tham số luận văn trên kênh $\gamma$ giữ nguyên ở cả 4 cách chia, câu "thesis parameters do not describe this car" phải đổi thành: chênh lệch trên $a_y$ chủ yếu nằm trong độ lệch thang giữa hai cảm biến.
+  - Nếu thứ tự giữa tham số Golf và tham số đề án trên kênh $\gamma$ giữ nguyên ở cả 4 cách chia, câu "thesis parameters do not describe this car" phải đổi thành: chênh lệch trên $a_y$ chủ yếu nằm trong độ lệch thang giữa hai cảm biến.
   - Mọi kết luận ghi rõ là phụ thuộc vào việc tin kênh nào.
-- **Vào luận văn:** T10 (5.1.3-5.1.5, 5.3) và T1 (câu Golf trong Abstract).
+- **Vào đề án:** T10 (5.1.3-5.1.5, 5.3) và T1 (câu Golf trong Abstract).
 
 ## 8. Thứ tự, thời gian, đầu ra
 
 | Bước | Việc | Thời gian máy (ước lượng từ log cũ: SSW khoảng 22 s với Map, khoảng 73 s với PID, MapPID; CALIB khoảng 80 s) |
 |---|---|---|
 | 1 | Viết `run_review_checks.m`, `summarize_review_checks.m`; chạy R0a, R0b, R0c | khoảng 5 phút máy |
-| 2 | R1 và R2 (rẻ, trả lời hai câu luận văn tự để ngỏ) | khoảng 15 phút |
+| 2 | R1 và R2 (rẻ, trả lời hai câu đề án tự để ngỏ) | khoảng 15 phút |
 | 3 | R3 | khoảng 30 phút |
 | 4 | R5a, R5b (R5c nếu được chốt) | khoảng 30 phút (thêm khoảng 10 phút) |
 | 5 | Kiểm solver rồi chạy R4 | khoảng 1,5 giờ |

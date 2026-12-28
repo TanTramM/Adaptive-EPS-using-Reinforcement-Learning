@@ -1,6 +1,6 @@
 # KẾ HOẠCH PHẦN 2: CHẠY BỘ ĐIỀU KHIỂN TRÊN STM32F411 (PIL TỰ LÀM)
 
-Kế hoạch DUY NHẤT của Phần 2 kiểm chứng luận văn. Viết lại hoàn chỉnh 2026-11-25 từ mọi điều đã biết sau khi gói PIL_C và PIL_FW chạy xong và sau các phép đo độ trễ. Lịch sử: tạo 2026-11-24 ở `Documents/Thesis/Verification/`, cùng ngày chuyển vào dự án con `PIL/` và tách khỏi `KeHoach_KiemChung.md` (file đó nay chỉ còn Phần 1 và Phần 3); 2026-11-25 đổi Keil sang STM32CubeIDE. Nội dung gốc trước khi đổi cách làm giữ nguyên văn ở mục 10. Nhật ký khung điều phối: `Tracking/historychat_verify_p2.md`. Theo dõi kết quả cho luận văn: `Documents/Thesis/Verification/TheoDoi_KiemChung.md` mục 7. Nối dây, board, clock, độ trễ: `PIL/docs/NoiDay.md`.
+Kế hoạch DUY NHẤT của Phần 2 kiểm chứng đề án. Viết lại hoàn chỉnh 2026-11-25 từ mọi điều đã biết sau khi gói PIL_C và PIL_FW chạy xong và sau các phép đo độ trễ. Lịch sử: tạo 2026-11-24 ở `Documents/Thesis/Verification/`, cùng ngày chuyển vào dự án con `PIL/` và tách khỏi `KeHoach_KiemChung.md` (file đó nay chỉ còn Phần 1 và Phần 3); 2026-11-25 đổi Keil sang STM32CubeIDE. Nội dung gốc trước khi đổi cách làm giữ nguyên văn ở mục 10. Nhật ký khung điều phối: `Tracking/historychat_verify_p2.md`. Theo dõi kết quả cho đề án: `Documents/Thesis/Verification/TheoDoi_KiemChung.md` mục 7. Nối dây, board, clock, độ trễ: `PIL/docs/NoiDay.md`.
 
 ---
 
@@ -19,12 +19,12 @@ Kế hoạch DUY NHẤT của Phần 2 kiểm chứng luận văn. Viết lại 
 
 | Gói | Việc | Trạng thái | Kết quả chính |
 |---|---|---|---|
-| PIL_C | mã C ba bộ, tham số, MEX SIL-d và SIL-s, kiểm so MIL | **XONG**; sửa theo phương án A (mục 4.2) và kiểm lại trên bộ ca luận văn | SIL-d so MIL tối đa 4.8e-12 N·m; SIL-s so MIL tới 2.4e-3 N·m (Map, MapPID), cỡ 1.5e-5 (PID) |
+| PIL_C | mã C ba bộ, tham số, MEX SIL-d và SIL-s, kiểm so MIL | **XONG**; sửa theo phương án A (mục 4.2) và kiểm lại trên bộ ca đề án | SIL-d so MIL tối đa 4.8e-12 N·m; SIL-s so MIL tới 2.4e-3 N·m (Map, MapPID), cỡ 1.5e-5 (PID) |
 | PIL_FW | firmware CubeIDE, UART, gói tin, đo DWT, `pil_ping` | **XONG**: HSE 8 MHz (có lùi về HSI), `pil_ping` dùng .NET; nạp lại sau phương án A | 10 000 bước cho ba bộ không lỗi, vòng 1.7-2.0 ms; `ctrl_step` lớn nhất 8.6 µs (Map), 4.9 µs (PID), 12.8 µs (MapPID); Flash 20.5 KB |
 | Đo độ trễ | tìm nguyên nhân 15.5 ms mỗi bước | **XONG** (khung điều phối) | nguyên nhân là lớp `serialport` của MATLAB; .NET SerialPort chỉ 1.72 ms (mục 3.3) |
 | PIL_SIM | cầu nối MATLAB, model vòng kín PIL | **XONG**; vòng đại số `T_a_lim` giải bằng phương án A | `test_pil_bridge` PASS: ba bộ SIL-d khớp MIL gốc 1.1e-13 đến 7.3e-13 N·m (tới lần lật bộ lượng tử đầu); chip 2.7-3.0 ms mỗi bước trong Simulink |
 | PIL_RUN | chạy chính thức, phân tích, hình | **XONG** 2026-11-25 (khung điều phối chạy thay, người dùng bảo); còn ảnh và video board (người dùng chụp) | PIL so MIL vòng kín: E_RMS lệch tối đa 0.083 %, S 0.054 %; thứ hạng không đổi; bảng ở mục 5.4 |
-| Viết luận văn | mục chạy trên vi điều khiển | bản lẻ `Documents/Thesis/Verification/muc5_2_PIL.*` (mục 5.2, 28/11) | chỉ so PIL với MIL |
+| Viết đề án | mục chạy trên vi điều khiển | bản lẻ `Documents/Thesis/Verification/muc5_2_PIL.*` (mục 5.2, 28/11) | chỉ so PIL với MIL |
 | **K1: PIL thời gian thực** (góp ý buổi báo cáo 28/11, `Documents/Thesis/KeHoach_GopY_2811.md`) | nhịp 1 ms do chip tạo, đo thời gian trên chip và đo độc lập | **KẾ HOẠCH, CHỜ CHỐT** (mục 11) | quyết định giữ hay bỏ mục 5.2 ngày 04/12 |
 
 Mã, firmware và kết quả của các gói trên đã commit (4936c9b, 27/11).
@@ -34,7 +34,7 @@ Mã, firmware và kết quả của các gói trên đã commit (4936c9b, 27/11)
 ## 2. CÂU HỎI VÀ CÁCH LÀM
 
 ### 2.1 Câu hỏi
-Đưa bộ điều khiển xuống vi điều khiển thật thì kết quả của luận văn có đổi không. Cụ thể:
+Đưa bộ điều khiển xuống vi điều khiển thật thì kết quả của đề án có đổi không. Cụ thể:
 - (a) Mã C viết tay có tái tạo đúng mô hình Simulink không.
 - (b) Số thực đơn (FPU của F411 chỉ có single) có làm đổi kết quả và thứ hạng ba bộ không.
 - (c) Thời gian tính một bước có đủ nhỏ so với chu kỳ 1 ms không.
@@ -45,23 +45,23 @@ PIL không kiểm plant, cảm biến thật, động cơ thật, CAN, người 
 ### 2.1b Quyết định đã chốt: MÃ C VIẾT TAY (người dùng chốt 2026-11-25)
 - Không dùng gói "Embedded Coder Support Package for STM32" (không cài thêm được gói hỗ trợ). Gói này chỉ lo phần gắn với board (sinh project, nạp, kênh PIL tự động); phần đó đã tự làm ở PIL_FW và PIL_SIM.
 - **Không dùng mã sinh tự động (gencode) từ model.** Đã xét: máy có license Embedded Coder, Simulink Coder, MATLAB Coder và mẫu `ert.tlc`, nên về nguyên tắc sinh được mã C từ `Map.mdl`, `PID.mdl`, `MapPID.mdl` (chưa thử). Không chọn vì: (1) mã sinh ra là double, muốn bản single phải đổi kiểu dữ liệu của model (không có license Simulink Fixed-Point để đổi tự động; đổi tay từng khối dễ sót), hoặc đổi tên kiểu `double` thành `float` khi sinh mã (Data Type Replacement), nhưng hằng số và hàm toán học vẫn có thể còn double, phải kiểm thêm; (2) không sửa model gốc, nên phải chép model sang `PIL/` và chứng minh bản chép giống bản gốc; (3) mã viết tay đã xong và đã khớp mô hình tới khoảng 1e-12 N·m; (4) lịch tới 29/11 không đủ cho đường thứ hai. Gencode ghi vào hướng phát triển.
-- Hệ quả: câu (a) hỏi về mã **viết tay** ("mã C viết tay có tái tạo đúng mô hình không"), không phải mã sinh tự động như bản gốc (mục 10, 2.1). Ghi trung thực trong luận văn; bằng chứng là SIL-d khớp MIL tới sai số làm tròn của số thực kép.
+- Hệ quả: câu (a) hỏi về mã **viết tay** ("mã C viết tay có tái tạo đúng mô hình không"), không phải mã sinh tự động như bản gốc (mục 10, 2.1). Ghi trung thực trong đề án; bằng chứng là SIL-d khớp MIL tới sai số làm tròn của số thực kép.
 - Không dùng số nguyên cố định (fixed-point): chip có FPU 32 bit; fixed-point chỉ thêm rủi ro tràn số và chọn tỉ lệ, đúng ở các khâu đang nhạy nhất (khâu bù có cực gần vòng tròn đơn vị, khâu tích phân).
 
 ### 2.2 Bốn chế độ chạy, cùng một vòng kín
 
 | Chế độ | Bộ điều khiển chạy ở đâu | Số thực | Vai trò |
 |---|---|---|---|
-| MIL | khối Simulink gốc `<Ctrl>.mdl` | double | mốc, chính là kết quả luận văn |
+| MIL | khối Simulink gốc `<Ctrl>.mdl` | double | mốc, chính là kết quả đề án |
 | SIL-d | mã C trong `PIL/c/`, MEX trên máy tính | double | chẩn đoán: mã C có đúng mô hình không (câu a) |
 | SIL-s | cùng mã C, MEX, `real_t = float` | single | chẩn đoán: ảnh hưởng riêng của số thực đơn (câu b) |
 | PIL | cùng mã C, CubeIDE, chạy trên STM32F411 | single (FPU) | **phép so chính với MIL**; đo thời gian tính (câu c) |
 
-- **Phép so chính là MIL với PIL.** SIL-d và SIL-s là công cụ chẩn đoán: khi PIL khớp MIL thì SIL chứng minh mã viết tay đúng; khi lệch thì SIL chỉ ra lệch do mã (MIL khác SIL-d), do số thực đơn (SIL-d khác SIL-s) hay do chip và trình biên dịch (SIL-s khác PIL). Trong luận văn, bảng chính chỉ gồm MIL và PIL; SIL vào bảng phụ hoặc một câu ghi chú.
+- **Phép so chính là MIL với PIL.** SIL-d và SIL-s là công cụ chẩn đoán: khi PIL khớp MIL thì SIL chứng minh mã viết tay đúng; khi lệch thì SIL chỉ ra lệch do mã (MIL khác SIL-d), do số thực đơn (SIL-d khác SIL-s) hay do chip và trình biên dịch (SIL-s khác PIL). Trong đề án, bảng chính chỉ gồm MIL và PIL; SIL vào bảng phụ hoặc một câu ghi chú.
 - **Hai kiểu chạy:** (1) chạy hở (open-loop replay): ghi đầu vào và đầu ra của khối bộ điều khiển trong lần chạy MIL rồi phát lại đầu vào đó qua SIL-d, SIL-s, PIL, so đầu ra từng mẫu; tách lỗi mã khỏi sai lệch tích lũy trong vòng kín. (2) chạy vòng kín: Plant, Sensors, AssistLimit, Actuator chạy trong Simulink, khối bộ điều khiển thay bằng khối MATLAB Function gọi `pil_step` mỗi bước 1 ms.
 - Vòng kín chạy kiểu chờ từng bước (không thời gian thực): đầu ra bước k phụ thuộc đầu vào bước k như khối gốc, không thêm trễ. Trễ tính toán thật xét riêng ở phép thử trễ (mục 5.4).
 - **So tại mẫu k·1 ms, cảm biến có seed 99999.** Không dùng cảm biến `ideal`: khi đó nhiều khối của PID có thời gian mẫu bằng 0 nên T_a của MIL liên tục giữa các mẫu, so ở mẫu rời rạc không còn đúng (phát hiện của PIL_C).
-- Ca: ba ca chấm của luận văn, bộ **SSW** (`make_cases('SSW')`: `STEADY`, `SLIP`, `WEAVE`; số trong `Result/Controllers/<Ctrl>/Cases_ssw/` khớp Bảng 5.2 luận văn), mỗi ca 100 s, tức 100 001 mẫu. SỬA 2026-11-25: bản trước ghi `DRY` là STEADY và dùng `make_cases()` mặc định là SAI (đó là bộ DREWS v3, khác STEADY và khác cả SLIP, WEAVE); dữ liệu bộ v3 đã chuyển vào `PIL/results/io_drews_v3/`.
+- Ca: ba ca chấm của đề án, bộ **SSW** (`make_cases('SSW')`: `STEADY`, `SLIP`, `WEAVE`; số trong `Result/Controllers/<Ctrl>/Cases_ssw/` khớp Bảng 5.2 đề án), mỗi ca 100 s, tức 100 001 mẫu. SỬA 2026-11-25: bản trước ghi `DRY` là STEADY và dùng `make_cases()` mặc định là SAI (đó là bộ DREWS v3, khác STEADY và khác cả SLIP, WEAVE); dữ liệu bộ v3 đã chuyển vào `PIL/results/io_drews_v3/`.
 
 ---
 
@@ -77,7 +77,7 @@ PIL không kiểm plant, cảm biến thật, động cơ thật, CAN, người 
 ### 3.2 Công cụ
 - STM32CubeIDE 1.19.0 (có sẵn trình cấu hình `.ioc` kiểu CubeMX; bản 1.11.2 cũ đã gỡ), GCC Arm 13.3.rel1, STM32CubeProgrammer 2.24.0, gói STM32Cube FW_F4 V1.28.3. Lỗi tải `crdb.zip` khi mở CubeIDE không chặn việc tạo project, bỏ qua được.
 - MATLAB R2023a; MEX biên dịch bằng Microsoft Visual C++ 2022.
-- Cờ biên dịch firmware: `-mcpu=cortex-m4 -O2 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb`; không có `-ffp-contract` nên GCC mặc định gộp nhân cộng (FMA, 16 lệnh `vfma`), còn MEX trên máy tính thì không: đây là nguồn lệch nhỏ giữa PIL và SIL-s, ghi vào luận văn.
+- Cờ biên dịch firmware: `-mcpu=cortex-m4 -O2 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb`; không có `-ffp-contract` nên GCC mặc định gộp nhân cộng (FMA, 16 lệnh `vfma`), còn MEX trên máy tính thì không: đây là nguồn lệch nhỏ giữa PIL và SIL-s, ghi vào đề án.
 
 ### 3.3 Độ trễ một vòng gửi nhận (đo 2026-11-25, 921 600 baud, COM3)
 
@@ -146,7 +146,7 @@ real_t ctrl_step(const ctrl_in_t *in);     /* một bước Ts_ctrl = 1 ms, tr�
 - Phía MATLAB dùng .NET SerialPort (mục 3.3); chờ trả lời tối đa 0.5 s, quá hạn gửi lại một lần, lần hai vẫn hỏng thì dừng và báo k. Không gọi `flush` mỗi bước (tốn khoảng 47 ms), chỉ xóa bộ đệm trước khi gửi lại.
 - Cài đặt phía chip đã có: `PIL/c/pil_proto.c/.h` (CRC, khung, bộ tách khung đồng bộ lại theo `0xA5 0x5A`). PIL_SIM có thể dùng làm đối chiếu.
 
-Từ 01/12 chế độ dùng cho luận văn là chế độ ECU thời gian thực (mục 11.2): lệnh RT_START_ECU, RT_TS, RT_ESC và khung trả RT_OUT_ECU, mô tả đầy đủ ở `PIL/c/pil_proto.h`; kết quả ở `PIL/results/rt_ecu/`.
+Từ 01/12 chế độ dùng cho đề án là chế độ ECU thời gian thực (mục 11.2): lệnh RT_START_ECU, RT_TS, RT_ESC và khung trả RT_OUT_ECU, mô tả đầy đủ ở `PIL/c/pil_proto.h`; kết quả ở `PIL/results/rt_ecu/`.
 
 ### 4.4 Đặt tên kết quả
 `PIL/results/PIL_<Ctrl>_<CA>_<nội dung>_<sens>.<đuôi>` theo quy tắc chung (ví dụ `PIL_MapPID_SLIP_cmp_s99999.png`, `PIL_metrics_s99999.csv`, `PIL_exectime.csv`, `PIL_replay_<Ctrl>_<CA>.csv`). Đã có: `PIL_<Ctrl>_<CA>_io_s99999.mat` (9 file), `PIL_ctrl_sil_error.csv`.
@@ -203,12 +203,12 @@ PIL_FW (XONG) ─┘     (2 việc nhỏ còn lại của PIL_FW làm song song)
 - **Xong khi:** SIL-d vòng kín khớp MIL cho ba bộ; `'pil'` chạy 10 000 bước liên tục và 10 s vòng kín không lỗi; có số đo thời gian mỗi bước trong Simulink.
 
 ### 5.4 Gói PIL_RUN: chạy chính thức, phân tích, hình (XONG 2026-11-25)
-- **Đã chạy 2026-11-25, 10:44 đến 12:35, không bước nào lỗi**, bằng `PIL/matlab/run_pil_all.m` (chạy hở, MIL, PIL, SIL-d và SIL-s, thử trễ; mỗi bước chạy tiếp được), sau đó `analyze_pil.m` và `plot_pil.m`. Kết quả: `PIL/results/PIL_replay_summary_s99999.csv`, `ssw_mil/`, `ssw_pil/`, `ssw_sil_d/`, `ssw_sil_s/`, `ssw_mil_delay1ms/`; chấm bằng đúng `run_cases(..., 'SSW')` của luận văn. Phép thử trễ đặt biến `ctrl_delay` có sẵn trong vòng kín (trễ vận chuyển giữa lệnh và Actuator, luận văn đặt 0), không sửa model.
+- **Đã chạy 2026-11-25, 10:44 đến 12:35, không bước nào lỗi**, bằng `PIL/matlab/run_pil_all.m` (chạy hở, MIL, PIL, SIL-d và SIL-s, thử trễ; mỗi bước chạy tiếp được), sau đó `analyze_pil.m` và `plot_pil.m`. Kết quả: `PIL/results/PIL_replay_summary_s99999.csv`, `ssw_mil/`, `ssw_pil/`, `ssw_sil_d/`, `ssw_sil_s/`, `ssw_mil_delay1ms/`; chấm bằng đúng `run_cases(..., 'SSW')` của đề án. Phép thử trễ đặt biến `ctrl_delay` có sẵn trong vòng kín (trễ vận chuyển giữa lệnh và Actuator, đề án đặt 0), không sửa model.
 - **Sở hữu:** `PIL/matlab/run_pil_replay.m`, `run_pil_cases.m`, `run_delay_test.m`, `run_pil_all.m`, `analyze_pil.m`, `plot_pil.m`, mọi file kết quả chính thức trong `PIL/results/` (trừ file `_io_` của PIL_C); nhật ký `Tracking/historychat_pil_run.md`.
 - **Việc, theo thứ tự ưu tiên:**
   1. **Chạy hở trên chip:** phát lại 9 file `_io_` qua board, so với SIL-s và MIL từng mẫu (bổ sung số thật cho câu b; chỉ cần `pil_serial`, không cần Simulink).
   2. **Thời gian tính:** từ dữ liệu bước 1: trung bình, lớn nhất, phân vị 99.9 %, % của 1 ms; Flash và RAM (câu c).
-  3. **Vòng kín:** MIL, SIL-d, SIL-s, PIL cho ba bộ × ba ca, seed 99999; E_RMS, S và thứ hạng bằng đúng hàm chấm của luận văn. Báo riêng các chỗ số thực đơn có thể gây lệch: khâu bù `Disc_H` của Map và MapPID (đã thấy lệch lớn nhất ở chạy hở), khâu tích phân (cộng dồn qua 100 000 bước) và khâu đạo hàm có lọc (hệ số `Kd/(Tf+Ts)` 30.6 và 18.3 nhân hiệu hai mẫu) của PID và MapPID; hai khâu sau mới là suy đoán, vòng kín mới cho số thật.
+  3. **Vòng kín:** MIL, SIL-d, SIL-s, PIL cho ba bộ × ba ca, seed 99999; E_RMS, S và thứ hạng bằng đúng hàm chấm của đề án. Báo riêng các chỗ số thực đơn có thể gây lệch: khâu bù `Disc_H` của Map và MapPID (đã thấy lệch lớn nhất ở chạy hở), khâu tích phân (cộng dồn qua 100 000 bước) và khâu đạo hàm có lọc (hệ số `Kd/(Tf+Ts)` 30.6 và 18.3 nhân hiệu hai mẫu) của PID và MapPID; hai khâu sau mới là suy đoán, vòng kín mới cho số thật.
   4. **Phép thử trễ:** MIL thêm trễ một bước 1 ms ở `T_a` (thời gian tính lớn nhất 12.8 µs làm tròn lên bội của 1 ms, là cận trên bảo thủ), chạy ba ca, so E_RMS, S, thứ hạng (câu d).
   5. Hình: T_a MIL và PIL chồng nhau, phân bố thời gian tính; bảng chính MIL so PIL, bảng phụ SIL.
   6. Ảnh và video board đang chạy (người dùng chụp, lưu `PIL/docs/`).
@@ -216,7 +216,7 @@ PIL_FW (XONG) ─┘     (2 việc nhỏ còn lại của PIL_FW làm song song)
 
 #### Kết quả (2026-11-25; bộ SSW, seed 99999; mô tả, không ngưỡng)
 
-**Mốc MIL:** MIL chạy lại ở đây trùng đúng số của luận văn: sai lệch 0 ở mọi cửa sổ và mọi cột chỉ tiêu của ba bộ (`PIL_milcheck_s99999.csv`).
+**Mốc MIL:** MIL chạy lại ở đây trùng đúng số của đề án: sai lệch 0 ở mọi cửa sổ và mọi cột chỉ tiêu của ba bộ (`PIL_milcheck_s99999.csv`).
 
 **Chạy hở trên chip** (9 lần phát lại, 900 009 bước; `PIL_replay_summary_s99999.csv`), sai lệch T_a lớn nhất theo bộ, đơn vị N·m (T_a lớn nhất trên các ca 7 đến 18 N·m):
 
@@ -256,7 +256,7 @@ Chênh lệch lớn nhất trên chín cặp bộ và ca:
 - **T_a từng mẫu trong vòng kín** (`PIL_tasample_s99999.csv`, mẫu lưu mỗi 10 ms): PIL lệch MIL bằng các xung ngắn, RMS tối đa 0.042 N·m, đỉnh lớn nhất 0.80 N·m. Không phải riêng của số thực đơn hay của chip: SIL-d (số thực kép) cũng có đỉnh tới 0.89 N·m. Tính tay cho MỘT nấc lượng tử của cảm biến T_s (0.01 N·m) nhân độ lợi tức thời của bộ điều khiển (Map 6.77 × 5.86 = 39.7; PID Kp + Kd/(Tf+Ts) = 33.5; MapPID 60.1) và phần động cơ theo kịp trong 1 ms (46.6 %): 0.185, 0.156, 0.280 N·m. Độ cao trung vị của các xung trên 0.05 N·m ở ca SLIP (tính lại bằng `tools/make_fig_thesis_ch6_pil.m`, 2026-11-25): Map 0.172 (63 xung, lớn nhất 0.223), PID 0.155 (180 xung, lớn nhất 0.181), MapPID 0.097 (455 xung, lớn nhất 0.798). Khớp ở Map và PID: hai lần chạy lệch nhau rất ít, đến lúc bộ lượng tử làm tròn khác nấc thì T_a nhảy một xung. SỬA: bản trước ghi "thường gặp 0.185, 0.157, 0.277" không tái lập được bằng script; ở MapPID độ cao phân tán, chưa phân tích. Vì vậy vòng kín so bằng chỉ tiêu, không so từng mẫu. Ba trường hợp không có lần lật nào đáng kể (SIL-d, ca WEAVE) khớp MIL suốt 100 s (PID, MapPID tới 3e-9 N·m; Map tới 1e-5).
 - **Chỗ nhạy của số thực đơn** (câu hỏi của bước 3): khâu bù `Disc_H` tạo lệch chạy hở cỡ 1e-3 N·m (Map, MapPID); PID (tích phân và đạo hàm có lọc) chỉ cỡ 1e-5 N·m sau 100 000 bước, không thấy trôi tích phân. Suy đoán trước đó rằng hai khâu của PID có thể gây lệch đáng kể KHÔNG xảy ra.
 - **Hình:** `PIL_<CA>_cmp_s99999.png` (T_a MIL và PIL, hiệu), `PIL_exectime_s99999.png`, `PIL_bars_s99999.png`.
-- **Đã viết vào luận văn (bản lẻ, 2026-11-25):** `Documents/Thesis/Verification/chuong6_xacthuc.txt` mục 6.2 (Bảng 6.5-6.7, Hình 6.4 khung chờ ảnh, Hình 6.5 `Hinh_6_5_PIL_SLIP.png`, Hình 6.6 `Hinh_6_6_PIL_Delta.png`), số và hình sinh bằng `tools/make_fig_thesis_ch6_pil.m`; chưa gộp vào `luanvan.*`.
+- **Đã viết vào đề án (bản lẻ, 2026-11-25):** `Documents/Thesis/Verification/chuong6_xacthuc.txt` mục 6.2 (Bảng 6.5-6.7, Hình 6.4 khung chờ ảnh, Hình 6.5 `Hinh_6_5_PIL_SLIP.png`, Hình 6.6 `Hinh_6_6_PIL_Delta.png`), số và hình sinh bằng `tools/make_fig_thesis_ch6_pil.m`; chưa gộp vào `luanvan.*`.
 - **Còn lại:** ảnh board cho Hình 6.4 và video (việc 6, người dùng).
 
 ---
@@ -294,7 +294,7 @@ Nếu chậm lịch: giữ bước 1-2 của PIL_RUN (chạy hở trên chip và
 
 ---
 
-## 8. ĐƯA VÀO LUẬN VĂN (Phần 3, sau 29/11)
+## 8. ĐƯA VÀO ĐỀ ÁN (Phần 3, sau 29/11)
 
 - Mục mới "Chạy bộ điều khiển trên vi điều khiển" trong chương kiểm chứng: ảnh board đang chạy; sơ đồ vòng PIL; bảng thời gian tính và tài nguyên; bảng chính MIL so PIL (E_RMS, S, thứ hạng); bảng phụ SIL (mã C so mô hình, số thực đơn); kết quả phép thử trễ.
 - Ghi trung thực: mã C viết tay (không phải mã sinh tự động); vòng kín chạy kiểu chờ từng bước, không thời gian thực; chip 100 MHz (ECU trợ lực lái thật thường 200-300 MHz, nên thời gian đo được là cận trên); có FMA trên chip; kết quả báo dạng mô tả, không ngưỡng.
@@ -323,7 +323,7 @@ Nếu chậm lịch: giữ bước 1-2 của PIL_RUN (chạy hở trên chip và
 
 ## 10. PHỤ LỤC: NỘI DUNG GỐC CỦA PHẦN 2 (chuyển từ KeHoach_KiemChung.md ngày 2026-11-24, để tra)
 
-Bản viết trước khi đổi sang PIL tự làm. Mục 2.1 (mục tiêu), 2.6 (rủi ro) và 2.7 (đưa vào luận văn) vẫn đúng; 2.2-2.4 (dùng gói MathWorks, MIL single, đầu ra ở `Result/Verification/PIL/`) và 2.5 (ngưỡng) đã được thay bằng mục 2-8 ở trên. Số mục dưới đây giữ như bản gốc.
+Bản viết trước khi đổi sang PIL tự làm. Mục 2.1 (mục tiêu), 2.6 (rủi ro) và 2.7 (đưa vào đề án) vẫn đúng; 2.2-2.4 (dùng gói MathWorks, MIL single, đầu ra ở `Result/Verification/PIL/`) và 2.5 (ngưỡng) đã được thay bằng mục 2-8 ở trên. Số mục dưới đây giữ như bản gốc.
 
 ### 2.1 Mục tiêu và lý do
 Chạy code C sinh tự động của Map, PID, MapPID trên STM32F411 trong chế độ PIL (processor-in-the-loop: bộ điều khiển chạy trên chip, plant vẫn chạy trong Simulink, trao đổi qua cổng nối tiếp mỗi bước 1 ms). Trả lời: đưa bộ điều khiển xuống phần cứng thật thì (a) code sinh tự động có đúng thiết kế không, (b) số thực đơn (FPU của F411 chỉ hỗ trợ single) có làm đổi kết quả và thứ hạng không, (c) thời gian tính có đủ nhanh cho chu kỳ 1 ms không, (d) nếu thêm trễ tính toán đúng bằng thời gian đo được thì kết quả đổi bao nhiêu. Hội đồng hay hỏi "bộ điều khiển có chạy được trên ECU thật không". PIL KHÔNG kiểm plant, cảm biến thật, động cơ thật, CAN, người lái (hướng phát triển: HIL).
@@ -366,7 +366,7 @@ Chạy code C sinh tự động của Map, PID, MapPID trên STM32F411 trong ch�
 | PIL qua UART quá chậm | tăng baud; chạy cửa sổ chấm; chạy qua đêm |
 | Không có CAN | không làm CAN (đã chốt); trễ CAN ước 0.3-1 ms nằm trong phép thử trễ bước 5 |
 
-### 2.7 Đưa vào luận văn
+### 2.7 Đưa vào đề án
 Mục mới "Chạy bộ điều khiển trên vi điều khiển" (chương 5): ảnh board, bảng thời gian thực thi, bảng double so single, kết quả phép thử trễ. Giới hạn ở chương 6: chưa HIL, chưa cảm biến và motor thật.
 
 **Nguồn phần cứng và phần mềm:** Embedded Coder Support Package for STM32 (https://www.mathworks.com/matlabcentral/fileexchange/43093); hướng dẫn PIL của gói (https://www.mathworks.com/help/stm32b/ug/pil-execution-matlab-coder.html); trang hỗ trợ STM32 (https://www.mathworks.com/hardware-support/stm32.html). Không dùng được trên máy này (không cài thêm gói).
@@ -382,9 +382,9 @@ Bản cũ (11.0-11.10 của 29/11 và trạng thái đêm 30/11) sao lưu ở `D
 - Bản 1 (đêm 30/11) đặt AssistLimit (bảng T_a,max theo v) và phép chặn mô-men trên máy tính, nên khâu chống bão hòa tích phân (anti-windup) của PID và MapPID nhận thông tin chặn trễ 2-3 bước; phải chữa bằng "phần bị chặn". Người dùng chỉ ra (01/12) đó là chia khối sai: trên ECU thật, giới hạn và phép chặn là phần mềm chạy ngay trên ECU.
 - Người dùng chốt 01/12:
   1. **Chip chạy mọi phần mềm của ECU** (Ref, luật điều khiển, AssistLimit, phép chặn, chống bão hòa); MATLAB chỉ còn Plant, Sensors và động cơ.
-  2. **Không có ai chờ ai:** cảm biến gửi liên tục theo chu kỳ của chính nó như trên xe, chip phải xử lý kịp tốc độ đó. Phần chạy "chờ từng bước" (lockstep, số đo 25/11, Bảng 5.4, 5.5 hiện tại) **bỏ khỏi luận văn**; firmware vẫn giữ lệnh cũ để tra, không chạy cho luận văn.
+  2. **Không có ai chờ ai:** cảm biến gửi liên tục theo chu kỳ của chính nó như trên xe, chip phải xử lý kịp tốc độ đó. Phần chạy "chờ từng bước" (lockstep, số đo 25/11, Bảng 5.4, 5.5 hiện tại) **bỏ khỏi đề án**; firmware vẫn giữ lệnh cũ để tra, không chạy cho đề án.
   3. **Bỏ đoạn động cơ và chu kỳ cập nhật v, a_y** ở 5.2.6 (mức thử không có nguồn, hệ thử không có CAN). Số quét giữ trong `PIL/results/sweep/` để tra.
-- Kết quả bản 1 (`PIL/results/rt/`, `BaoCao_RT_SoBo.md`) chỉ để tra, không vào luận văn, không dùng làm lập luận.
+- Kết quả bản 1 (`PIL/results/rt/`, `BaoCao_RT_SoBo.md`) chỉ để tra, không vào đề án, không dùng làm lập luận.
 
 ### 11.2 Cách chia và luồng tín hiệu
 
@@ -428,7 +428,7 @@ Bản cũ (11.0-11.10 của 29/11 và trạng thái đêm 30/11) sao lưu ở `D
 |---|---|---|---|
 | B0 | Sao lưu file sắp sửa và Flash hiện tại; người dùng tắt game, Word; hẹn giờ máy với việc độ nhạy K3 của khung COMMON (không chạy cùng lúc); ghi tiến trình và tải CPU | có bản sao, máy rảnh | 15 phút |
 | B1 | Mã C, xuất bảng, SIL | `ctrl_tamax` lệch `Lookup_Tamax` ≤ 1e-5 N·m (số thực đơn) trên mọi v của 9 file io và lưới 0-40 m/s; `ctrl_step_ecu` số thực kép trùng MIL (lệnh đã chặn) cỡ 1e-12 N·m | 1-1.5 giờ |
-| B2 | Firmware chế độ 3, dựng, nạp; thử trên bàn với luồng giả (MATLAB gửi hằng) | 0 lỗi, 0 cảnh báo; chip nhận đủ 1 000 + 100 khung mỗi giây, không mất khung, không lỡ nhịp trong 60 s; lệnh cũ vẫn chạy (kiểm nội bộ, không vào luận văn) | 1.5 giờ |
+| B2 | Firmware chế độ 3, dựng, nạp; thử trên bàn với luồng giả (MATLAB gửi hằng) | 0 lỗi, 0 cảnh báo; chip nhận đủ 1 000 + 100 khung mỗi giây, không mất khung, không lỡ nhịp trong 60 s; lệnh cũ vẫn chạy (kiểm nội bộ, không vào đề án) | 1.5 giờ |
 | B3 | `pil_rt_mex`, `run_pil_rt` chế độ 3; kiểm pha cờ ESC khớp ZOH 10 ms của Sensors | cờ lên đúng bước v, a_y đổi giá trị trong 100 s | 1 giờ |
 | B4 | MIL đối chứng `pil_add_delay_seq` chế độ 3 | D = 0 trùng MIL công bố (E_RMS, S lệch ≤ 1e-6 tương đối) | 1 giờ |
 | B5 | Thử khói: mỗi bộ 10 s SLIP thời gian thực | không lỡ nhịp, không mất khung; số bước máy tính phải chặn thêm = 0; D_T, D_E hợp lý (D_E ≤ D_T + 10 bước) | 20 phút |
@@ -456,9 +456,9 @@ Tổng khoảng 11-13 giờ, máy chạy khoảng 3 giờ. Lịch đề xuất: 
 | R8 | MATLAB sập (heap corruption) | thiếu file | mỗi lần chạy một file, chạy tiếp bỏ qua file đã có | chạy lại phần thiếu |
 | R9 | COM3, CP2102 mất kết nối, chip treo | ping lỗi, chip dừng sau 3 s không khung S_T | ping trước mỗi lần; reset chip qua ST-LINK | cần người rút cắm USB: dừng, ghi lại |
 | R10 | Tích phân dồn khi Simulink khựng lúc đầu | sai số lớn giây đầu | chạy nháp 2 s, chấm từ 2 s | |
-| R11 | Không còn phép kiểm "trùng từng bit" (đã bỏ chờ từng bước) | | B7 so với số thực kép trên đúng đầu vào chip dùng: cho sai lệch do số học, đúng câu hỏi luận văn cần | so thêm với `ctrl_mex` số thực đơn (không trùng bit vì khác trình biên dịch, chỉ báo độ lớn) |
+| R11 | Không còn phép kiểm "trùng từng bit" (đã bỏ chờ từng bước) | | B7 so với số thực kép trên đúng đầu vào chip dùng: cho sai lệch do số học, đúng câu hỏi đề án cần | so thêm với `ctrl_mex` số thực đơn (không trùng bit vì khác trình biên dịch, chỉ báo độ lớn) |
 | R12 | Biến base bị `load_` ghi đè; đầy ổ C | lỗi giữa loạt; ổ C < 10 GB | không đặt biến ngắn trong batch; `Simulink.sdi.clear`, TEMP sang `D:\tmp\pil_rt` | |
-| R13 | Khung khác sửa luận văn cùng lúc | | chỉ dựng `--only ch5_2`, chỉ sửa `ch5_2.*`, `Hinh_PIL_*` | |
+| R13 | Khung khác sửa đề án cùng lúc | | chỉ dựng `--only ch5_2`, chỉ sửa `ch5_2.*`, `Hinh_PIL_*` | |
 | R14 | Không kịp 03/12 (viết lại 5.2 nhiều hơn bản 2) | tối 02/12 chưa xong B6 | ưu tiên B1-B6, B8 rồi mới B7 | nếu B7 chưa có: 5.2.3 chỉ báo thời gian tính, sai lệch số học để giới hạn |
 
 Giới hạn ghi trong văn bản: cảm biến do máy tính giả lập qua UART, có rung thời điểm; chu kỳ ESC 10 ms là giả định; động cơ là mô hình; một board, một máy tính, một seed; người lái là nguồn góc đặt trước.
@@ -491,7 +491,7 @@ Người dùng trả lời 01/12: chạy, tự sửa lỗi; máy đang mở ứn
 
 ### 11.9 Các yếu tố có thể làm MIL lệch HIL và xe thật (giữ nguyên từ 11.0b bản cũ, 29/11; 5.2.6 dùng)
 
-Độ quan trọng = khả năng làm đổi kết luận của luận văn (thứ hạng ba bộ, "MapPID giữ mô-men lái mục tiêu"), nhân với độ lớn thực tế của yếu tố đó. Khả thi = làm xong và có số trước tối 03/12. Biến có sẵn trong base workspace (không sửa model): `ctrl_delay` (trễ thuần trên lệnh), `motor_wm` (băng thông động cơ), `act_gain_mult` (hệ số mô-men động cơ), `sens_Tupd_*` (chu kỳ cập nhật), bước lượng tử và nhiễu của từng cảm biến (`sensor_noise_vars`). Lệch không của cảm biến và mô hình tay người KHÔNG có biến: phải chép model vòng kín sang `PIL/models/` rồi thêm khối (như `build_pil_model`), không sửa `Model/original/`.
+Độ quan trọng = khả năng làm đổi kết luận của đề án (thứ hạng ba bộ, "MapPID giữ mô-men lái mục tiêu"), nhân với độ lớn thực tế của yếu tố đó. Khả thi = làm xong và có số trước tối 03/12. Biến có sẵn trong base workspace (không sửa model): `ctrl_delay` (trễ thuần trên lệnh), `motor_wm` (băng thông động cơ), `act_gain_mult` (hệ số mô-men động cơ), `sens_Tupd_*` (chu kỳ cập nhật), bước lượng tử và nhiễu của từng cảm biến (`sensor_noise_vars`). Lệch không của cảm biến và mô hình tay người KHÔNG có biến: phải chép model vòng kín sang `PIL/models/` rồi thêm khối (như `build_pil_model`), không sửa `Model/original/`.
 
 | Hạng | Yếu tố | Vì sao MIL có thể lệch thực tế | Trong MIL hiện nay | Phương án kiểm | Khả thi | Cần board |
 |---|---|---|---|---|---|---|

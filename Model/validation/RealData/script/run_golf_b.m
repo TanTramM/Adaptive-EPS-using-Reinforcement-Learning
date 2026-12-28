@@ -183,7 +183,7 @@ set(groot, 'defaultAxesFontName', 'Times New Roman', 'defaultTextFontName', 'Tim
 f = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2 2 16 15]);
 subplot(3, 1, 1); plot(tt, (s.delta(w) - d0) * 180 / pi, 'k', 'LineWidth', 1); ylabel('Góc bánh trước (độ)'); grid on;
 subplot(3, 1, 2); plot(tt, s.ay(w), 'k', tt, z.aF(w), 'r--', tt, z.aT(w), 'b-.', 'LineWidth', 1); ylabel('a_y (m/s^2)'); grid on;
-legend('Đo', 'Độ cứng nhận dạng', 'Thông số luận văn', 'Location', 'northoutside', 'Orientation', 'horizontal', 'FontSize', 9);
+legend('Đo', 'Độ cứng nhận dạng', 'Thông số đề án', 'Location', 'northoutside', 'Orientation', 'horizontal', 'FontSize', 9);
 subplot(3, 1, 3); plot(tt, s.r(w) * 180 / pi, 'k', tt, z.gF(w) * 180 / pi, 'r--', tt, z.gT(w) * 180 / pi, 'b-.', 'LineWidth', 1);
 ylabel('Vận tốc góc yaw (độ/s)'); xlabel('Thời gian (s)'); grid on;
 exportgraphics(f, fullfile(outDir, 'GolfB_S0_time.png'), 'Resolution', 200); close(f);

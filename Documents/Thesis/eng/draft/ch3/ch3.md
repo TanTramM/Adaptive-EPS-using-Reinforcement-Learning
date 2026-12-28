@@ -51,7 +51,7 @@ Nền: `ch3_gemini.txt`; script `scratchpad/mix3.py` (40 phép thay có assert �
 | Mục | Gemini | `ch3_mix` | Lý do |
 |---|---|---|---|
 | 3.1.1 | "relies strictly on three measured inputs" | "uses at most three measured inputs" | Map chỉ dùng $T_s$, $v$ (Bảng 3.3) |
-| 3.1.2 | "setting c = 100 s/rad" | "the coefficient c = 100 s/rad (Table 3.2)" | giá trị do luận văn chọn |
+| 3.1.2 | "setting c = 100 s/rad" | "the coefficient c = 100 s/rad (Table 3.2)" | giá trị do đề án chọn |
 | 3.1.2 | "masking over-assist completely", "grip limit", "grip drops", "Neither omission ... all three caveats" | viết lại, "adhesion limit", "friction drop", "None of the three simplifications" | từ cấm grip; "neither" sai số lượng (ba hạn chế) |
 | 3.1.2 | "covers routine driving maneuvers instead of limit-handling instability ..." | "covers normal driving; operation near the stability limit and hard braking or acceleration fall outside it" | văn rõ hơn |
 | 3.1.3 | "measured noise σ of 0.37 to 0.38 km/h [23]" | σ lấy từ đường phương sai [23] lắp tới khoảng 50 km/h, khoảng 0.38 km/h ở 40-50 km/h | [23] không ghi sẵn con số; đây là số tính từ đường lắp |
@@ -59,7 +59,7 @@ Nền: `ch3_gemini.txt`; script `scratchpad/mix3.py` (40 phép thay có assert �
 | 3.2.1 | "would integrate that offset and pull the steering wheel toward it" | "would then pull $T_s$ toward this false target" | nói rõ đại lượng bị kéo |
 | 3.2.3 | "Nexteer C-EPS units deliver 40 to 95 N·m [20] to cover heavy parking loads [2]" | "The standard C-EPS of Nexteer delivers 40 to 95 N·m of assist [20], a capacity sized for high loads such as parking, where the largest assist torque is needed [2]" | đúng chữ "standard CEPS ... of assist" của [20], đúng ý [2] III.A |
 | 3.3.1 | "high-grip, heavy-load design basis noted in [1]" | "according to [1], conventional assist characteristics are designed for high adhesion and full load" | đúng chữ [1]; từ cấm grip |
-| 3.3.2 | "0.3 N·m provides a margin of 28.8 times" | "the thesis chooses 0.3 N·m, which is 28.8 times ..." | lựa chọn của luận văn |
+| 3.3.2 | "0.3 N·m provides a margin of 28.8 times" | "the thesis chooses 0.3 N·m, which is 28.8 times ..." | lựa chọn của đề án |
 | 3.3.2 | "establishes a single worst-case gain for compensator synthesis [2, III.D]" | "the largest loop gain does not change with speed, and the compensator can be designed for this single worst case, as in [2, III.D]" | [2] thiết kế ở trường hợp xấu nhất (đỗ xe) |
 | 3.3.4 | "the unique intersection ... [24, 3.2, p. 63]" | thêm "unique because both characteristics are monotone" | đúng điều kiện ở tr. 63 |
 | 3.3.4 | "Over-assist is therefore structural: no static map ..." | "Over-assist therefore cannot be removed by any static map whose slope is bounded by a finite $K_{max}$" | humanizer (câu kiểu châm ngôn) |

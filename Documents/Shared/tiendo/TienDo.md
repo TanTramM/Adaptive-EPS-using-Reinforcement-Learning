@@ -1,6 +1,6 @@
 # Tiến độ các việc đã làm (tóm tắt các kế hoạch đã đóng)
 
-Viết 2026-11-29 khi dọn `Documents/Shared/`. Mỗi mục thay một file kế hoạch cũ đã xóa; bản đầy đủ còn trong git (trước commit dọn thư mục, ví dụ `git show 35914ef:Documents/Shared/<tên file>`). Số ghi ở đây chỉ để tra, không dùng làm căn cứ cho thiết kế mới. Kế hoạch còn dùng ở `../kehoach/`; luận văn ở `Documents/Thesis/KeHoach_LuanVan.md`.
+Viết 2026-11-29 khi dọn `Documents/Shared/`. Mỗi mục thay một file kế hoạch cũ đã xóa; bản đầy đủ còn trong git (trước commit dọn thư mục, ví dụ `git show 35914ef:Documents/Shared/<tên file>`). Số ghi ở đây chỉ để tra, không dùng làm căn cứ cho thiết kế mới. Kế hoạch còn dùng ở `../kehoach/`; đề án ở `Documents/Thesis/KeHoach_LuanVan.md`.
 
 ## Hướng đề tài
 
@@ -18,16 +18,16 @@ Viết 2026-11-29 khi dọn `Documents/Shared/`. Mỗi mục thay một file k�
 | KeHoachMatlab.txt | Nhật ký chạy Matlab tìm tham số (tới 23/10) | Đã xong phần chọn thiết kế | cùng thư mục kết quả trên |
 | KeHoach_PID_Sach.txt | Thiết kế lại khâu PID theo Åström-Hägglund, chạy lại 27/10 | Tham số chốt 27/10 là kết quả của đợt này | `pid.json`, `mappid.json` |
 
-## Kiểm tra thêm (một phần đã vào luận văn rồi bỏ)
+## Kiểm tra thêm (một phần đã vào đề án rồi bỏ)
 
 | File cũ | Việc | Kết quả chính | Nơi có số |
 |---|---|---|---|
-| KeHoach_DoBenThamSo.txt | Độ bền khi tám nhóm tham số xe đổi ±20 % | Map cuối ở mọi điều kiện; PID, MapPID sai lệch tĩnh STEADY dưới 0.6 % (Map tới 92 %); E_RMS ở SLIP của PID, MapPID tăng tới 71.7 và 76.6 % khi khối lượng +20 %. Đã bỏ khỏi luận văn 28/11; thay bằng gói K3 | `Result/Compare/Robust/` |
-| KeHoach_WEAVE_HaiNhanh.txt | Vì sao MapPID kém PID ở WEAVE | Kém 10.93 ± 1.06 %; nhánh Map rất nhỏ; ba phép chẩn đoán đóng tối đa 0.9 % khoảng cách; giả thuyết hệ số PID chưa kiểm. Đã bỏ khỏi luận văn 28/11 | `Result/Compare/PID_vs_MapPID/` |
+| KeHoach_DoBenThamSo.txt | Độ bền khi tám nhóm tham số xe đổi ±20 % | Map cuối ở mọi điều kiện; PID, MapPID sai lệch tĩnh STEADY dưới 0.6 % (Map tới 92 %); E_RMS ở SLIP của PID, MapPID tăng tới 71.7 và 76.6 % khi khối lượng +20 %. Đã bỏ khỏi đề án 28/11; thay bằng gói K3 | `Result/Compare/Robust/` |
+| KeHoach_WEAVE_HaiNhanh.txt | Vì sao MapPID kém PID ở WEAVE | Kém 10.93 ± 1.06 %; nhánh Map rất nhỏ; ba phép chẩn đoán đóng tối đa 0.9 % khoảng cách; giả thuyết hệ số PID chưa kiểm. Đã bỏ khỏi đề án 28/11 | `Result/Compare/PID_vs_MapPID/` |
 | KeHoach_MaSatCotLai.txt | Map với ma sát khô T_f = 0 | Ma sát là nguyên nhân chính của e_rel 26.2 % (còn 6.0 %) và độ lệch đổi dấu ở SLIP (+11.6/−9.3 % còn +1.5/+0.6 %). Còn dùng ở mục 4.2.5 và 4.5 | `Result/Compare/Friction/`, `run_friction_check.m` |
 | KeHoach_NguoiLai.txt | Người lái theo lực tay | Chạy xong 48 lần; không trả lời câu hỏi đề tài, không đưa vào hướng chính | `Model/original/PRSM/Driver/` |
 
-## Vehicle Dynamics Blockset (VDB), đã bỏ khỏi luận văn
+## Vehicle Dynamics Blockset (VDB), đã bỏ khỏi đề án
 
 | File cũ | Việc | Kết quả chính |
 |---|---|---|
@@ -46,9 +46,9 @@ Bản đầy đủ lấy bằng `git show 35914ef:<đường dẫn>`. Lý thuy�
 |---|---|---|
 | Notes/Controllers/DieuKhien_PI.txt | Lý thuyết PI, PID, giới hạn của PI, quy tắc so mặt Pareto (mục A9, B4), nhật ký 10/2026 | Chốt không dùng lọc notch và feedforward; quy tắc so cả mặt Pareto nay ở quy chuẩn |
 | DieuKhien_Linear.txt | PI, PID làm lại từ 10/10 | Dẫn tới bộ PID tuyến tính; tham số cuối chốt ở đợt 27/10 |
-| DieuKhien_Map.txt, KeHoach_Map2_Dense.md | Map lead-lag, lưới chọn và bản Map2 dày hơn (21/10) | Chọn theo quy chuẩn 6.2 với g_band 0.707 tại 2 Hz; thiết kế dùng trong luận văn là bản chốt 27/10 (K_max 6.77) |
-| DieuKhien_MapOpt.txt | Map thuần tối ưu đồng thời năm tham số, nhiều seed | Chạy xong hai lần (16 và 17/10); không dùng trong luận văn |
-| DieuKhien_MapPID.txt, DieuKhien_MapPIDLag.txt | MapPID, MapPIDOpt, MapPIDLag | MapPIDLag và Opt đã chạy, không đưa vào luận văn; MapPID cuối là bản chốt 27/10 |
+| DieuKhien_Map.txt, KeHoach_Map2_Dense.md | Map lead-lag, lưới chọn và bản Map2 dày hơn (21/10) | Chọn theo quy chuẩn 6.2 với g_band 0.707 tại 2 Hz; thiết kế dùng trong đề án là bản chốt 27/10 (K_max 6.77) |
+| DieuKhien_MapOpt.txt | Map thuần tối ưu đồng thời năm tham số, nhiều seed | Chạy xong hai lần (16 và 17/10); không dùng trong đề án |
+| DieuKhien_MapPID.txt, DieuKhien_MapPIDLag.txt | MapPID, MapPIDOpt, MapPIDLag | MapPIDLag và Opt đã chạy, không đưa vào đề án; MapPID cuối là bản chốt 27/10 |
 | DieuKhien_SMC.txt | SMC, ISMC (điều khiển trượt) | Chạy thử 10/10; không đưa vào đề tài |
 
 ## Ghi chú khác đã xóa

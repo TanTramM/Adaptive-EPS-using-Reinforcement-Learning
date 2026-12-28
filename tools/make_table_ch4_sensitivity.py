@@ -5,7 +5,7 @@ Nguồn (chạy bằng Model/shared/Sim/script/run_review_checks.m):
   Result/Compare/Review/R3/R3_delay_CALIB_s99990.csv   CALIB, trễ lệnh 0-10 ms, seed 99990
   Result/Compare/Review/R4/R4_summary.csv       STEADY, SLIP, WEAVE, c = 300, 1000, seed 99995-99999
   Result/Compare/Review/R5/R5_summary.csv       STEADY, SLIP, WEAVE, trần phẳng 40 N·m (R5a), bỏ độ lõm 20-25 km/h (R5b)
-Dòng danh định (c = 100, trần theo bảng) lấy từ Bảng 4.3, 4.5, 4.6 của luận văn nên không in ở đây.
+Dòng danh định (c = 100, trần theo bảng) lấy từ Bảng 4.3, 4.5, 4.6 của đề án nên không in ở đây.
 
 Chạy: C:/Users/Admin/anaconda3/python.exe -I -X utf8 tools/make_table_ch4_sensitivity.py
 """
@@ -24,7 +24,7 @@ def read(path):
 
 
 def f3(x):
-    """Ba chữ số có nghĩa kiểu bảng luận văn."""
+    """Ba chữ số có nghĩa kiểu bảng đề án."""
     x = float(x)
     if abs(x) >= 10:
         return f'{x:.1f}'

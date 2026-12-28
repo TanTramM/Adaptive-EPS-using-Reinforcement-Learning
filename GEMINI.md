@@ -5,11 +5,11 @@
 ## Bắt buộc đầu mỗi phiên làm việc
 1. Đọc `Tracking/GEMINI_MEMORY.md` (bộ nhớ hiện trạng dự án) và `Tracking/historychat_gemini.md` (mục `TRẠNG THÁI HIỆN TẠI` và các lượt gần nhất).
 2. Đọc lượt mới nhất (1 lượt cuối) của `Tracking/historychat_thesis.md` và `Tracking/historychat_common.md` (chỉ đọc) để nắm thay đổi mới từ các khung Claude / máy kia (PC ↔ laptop).
-3. Tham chiếu quy chuẩn luận văn tại **`Documents/Shared/quytac/QuyTac_LuanVan.md`** (nơi duy nhất ghi quy tắc luận văn cho cả hai ngôn ngữ, lập 10/12/2026) và quy chuẩn chung của dự án tại `Tracking/CLAUDE.md`.
+3. Tham chiếu quy chuẩn đề án tại **`Documents/Shared/quytac/QuyTac_LuanVan.md`** (nơi duy nhất ghi quy tắc đề án cho cả hai ngôn ngữ, lập 10/12/2026) và quy chuẩn chung của dự án tại `Tracking/CLAUDE.md`.
 
 ## Bắt buộc cuối mỗi lượt hỏi-đáp
 1. Thêm một mục `### Lượt N` vào `Tracking/historychat_gemini.md` (và cập nhật `TRẠNG THÁI HIỆN TẠI` nếu trạng thái thay đổi).
-2. Cập nhật `Tracking/GEMINI_MEMORY.md` khi có thay đổi lớn về hiện trạng luận văn, quy tắc góp ý, số liệu, công cụ hoặc đồng bộ giữa hai máy.
+2. Cập nhật `Tracking/GEMINI_MEMORY.md` khi có thay đổi lớn về hiện trạng đề án, quy tắc góp ý, số liệu, công cụ hoặc đồng bộ giữa hai máy.
 3. Sau mỗi 10 lượt kể từ dòng `Nén lần cuối` trong `Tracking/historychat_gemini.md`, sao lưu ra `C:/Users/Admin/Desktop/Adaptive-EPS_backup_<ngày>_historychat_gemini/` và tự nén theo quy tắc 3 phần (`TRẠNG THÁI HIỆN TẠI`, `BẢN NÉN`, giữ nguyên văn 5 lượt gần nhất).
 
 ## Quy tắc riêng khi Gemini viết bản nháp (`*_gemini`)

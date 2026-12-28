@@ -1,6 +1,6 @@
 LÝ THUYẾT XÂY DỰNG BỘ ĐIỀU KHIỂN BẢN ĐỒ (MAP) - TỪ ĐẦU ĐẾN CUỐI, KÈM LÝ LUẬN CỦA TỪNG BƯỚC
 ==============================================================================================================================================================================================
-Mục đích: ghi chép đủ chi tiết để viết chương Map của luận văn và để trả lời được câu hỏi "tại sao làm bước này, công thức ở đâu ra, số này chọn thế nào". Mỗi bước trình bày theo 4 ý: làm
+Mục đích: ghi chép đủ chi tiết để viết chương Map của đề án và để trả lời được câu hỏi "tại sao làm bước này, công thức ở đâu ra, số này chọn thế nào". Mỗi bước trình bày theo 4 ý: làm
 gì, vì sao, nguồn (tài liệu hoặc LỰA CHỌN của tác giả), kiểm bằng gì. Nguồn số liệu: chương Documents/Thesis/map.txt và Model/data/map.json (kết quả chạy; từ 2026-10-09 Map do khung Map
 làm); bài gốc [1]
 Lee, Kim, Kim (2018), References/Controller Design of an Electric Power Steering System.pdf (đã đọc lại mục III.A, III.D ngày 2026-10-09); phần "kiểm độc lập" do khung 1 tính ngày 2026-10-09 bằng MATLAB (mục 4.7).
@@ -29,7 +29,7 @@ PHẦN 3 - DỰNG BẢN ĐỒ TRÊN ĐƯỜNG KHÔ
 3.1. Điểm hiệu chỉnh. Muốn T_s bằng giá trị đặt trên đường khô (mu = 0.8), từ T_s = T_r - T_a suy ra phải cấp đúng trợ lực bằng mô-men cản trừ giá trị đặt, đúng cách [5] (mục III.D, Bảng 5):
   (3)  T_s,cal = T_d,ref(v, a_y),   T_a,cal = T_r(v, a_y, 0.8) - T_d,ref(v, a_y)
 Vì sao chọn mu = 0.8: trên đường khô T_r lớn nhất, nên nhu cầu trợ lực lớn nhất; hiệu chỉnh ở đó cho tay lái đúng ở điều kiện nặng nhất, và đó cũng chính là lý do khi mu giảm thì trợ lực
-thừa. T_r không lấy từ xe khác như [5] mà tính bằng cách giải trạng thái xác lập của chính Plant của luận văn: với v và a_y cho trước, ba ẩn góc trượt thân xe beta, tốc độ quay gamma, góc
+thừa. T_r không lấy từ xe khác như [5] mà tính bằng cách giải trạng thái xác lập của chính Plant của đề án: với v và a_y cho trước, ba ẩn góc trượt thân xe beta, tốc độ quay gamma, góc
 bánh trước delta_f thỏa ba phương trình của mô hình hai bậc tự do (đạo hàm beta, gamma bằng 0, a_y bằng giá trị quét) với lực lốp theo Magic Formula, rồi T_r tính từ lực bên bánh trước và
 cánh tay đòn kéo lệch.
 Lưới: v từ 20 tới 100 km/h bước 5; a_y từ 0.1 g (hàng nhỏ nhất của Bảng 4 của [5], dưới đó không có số liệu) tới giá trị nhỏ hơn trong hai giá trị 0.4 g (hàng lớn nhất của bảng) và a_y lớn
@@ -241,7 +241,7 @@ PHẦN 9 - VIỆC CÒN LẠI (CẬP NHẬT 2026-10-12; khung Map sở hữu Map)
   điểm đã chọn (PID: Tf của khâu D; SMC: lớp biên); (c) tùy khung COMMON: thêm cửa sổ static ở 40 hoặc 80 km/h vào CALIB (người dùng đã bác 2026-10-11), khi đó Map chạy lại sweep; (d) thử
   lại bản hai bậc theo v5 nếu người dùng muốn; (e) hình Bode vòng hở có và không lead cho trả lời H1 bằng một hình.
 ==============================================================================================================================================================================================
-PHẦN 10 - KHÂU BÙ LEAD-LAG: LÝ THUYẾT RÚT GỌN, QUY TRÌNH LÀM VÀ CÁCH ĐƯA VÀO BÀI BÁO, LUẬN VĂN (2026-10-11)
+PHẦN 10 - KHÂU BÙ LEAD-LAG: LÝ THUYẾT RÚT GỌN, QUY TRÌNH LÀM VÀ CÁCH ĐƯA VÀO BÀI BÁO, ĐỀ ÁN (2026-10-11)
 ==============================================================================================================================================================================================
 10.0. Phạm vi và trạng thái. Người dùng đề nghị (2026-10-11) dùng khâu lead-lag làm Map chính, đúng nguồn [1] mục III.A phương trình (16) và III.D (lead tăng pha tối đa khoảng 55 độ, thêm
 một khâu lag để hạ độ lợi tần số cao). Các Phần 2 tới 9 đã cập nhật ngày 2026-10-12 cho lead-lag theo QuyChuan v5 (phần 4.4, 4.7-4.9 giữ làm minh họa bản lead đơn). Số trong phần này lấy từ
@@ -310,9 +310,9 @@ Bước F. Chạy năm ca DREWS với seed local (run_cases('Map', 0); đã làm
     chọn.
 Bước G. Tài liệu (đã làm 2026-10-12): data/map.json (design và x_design_note), LyThuyet_Map.txt, map.txt (tools/build_map_txt.py), hai dàn ý docx (tools/build_outline_docx.py), QuyChuan mục
     2, 6.2, 6.7 và 9.5.
-10.8. Cách đưa vào BÀI BÁO (đầy đủ) và LUẬN VĂN (rút gọn). Bài báo, mục "Khâu bù": công thức (1) và (2); định nghĩa độ lợi, pha bằng sóng sin kèm công thức (3); hình Bode của lead, lag và
+10.8. Cách đưa vào BÀI BÁO (đầy đủ) và ĐỀ ÁN (rút gọn). Bài báo, mục "Khâu bù": công thức (1) và (2); định nghĩa độ lợi, pha bằng sóng sin kèm công thức (3); hình Bode của lead, lag và
 tích (độ lợi và pha); một câu cho mỗi ý: lead cho pha ở tần số cắt (PM -6.5 -> 45.2 độ), lag rút độ lợi cao tần (188 -> 87, nhiễu lệnh 1.46 -> 0.75 N.m), hai khâu ở hai dải tần khác nhau nên
-pha giữ được; cái giá của lag (trễ 45 ms với tín hiệu chậm); quy trình thiết kế (lưới, tiêu chí, cổng); ví dụ miền thời gian (bảng 10.6). Luận văn: công thức (1), một hình Bode ghép, một
+pha giữ được; cái giá của lag (trễ 45 ms với tín hiệu chậm); quy trình thiết kế (lưới, tiêu chí, cổng); ví dụ miền thời gian (bảng 10.6). Đề án: công thức (1), một hình Bode ghép, một
 bảng số (PM, GM, độ lợi tần số cao, nhiễu lệnh), hai câu lý do (cần lead, cần lag), phần ví dụ thời gian và quy trình từng bước để ở phụ lục. Không dùng cách nói "huề"; nói "lag rút độ lợi
 tần số cao, giữ pha tại tần số cắt".
 10.9. Giới hạn của các số trong phần này. (i) Mô hình tuyến tính tại một điểm làm việc; bản đồ thật có vùng chết và giới hạn độ dốc, T_a bị chặn bởi T_a,max, có nhiễu. (ii) Phép tính độ lợi,

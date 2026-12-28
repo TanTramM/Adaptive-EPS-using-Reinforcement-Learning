@@ -143,9 +143,9 @@ def thesis():
     res = read_csv('Result', 'Controllers', 'PI', 'Design', 'PI_plant_resonance.csv')
     ref = read_csv('Result', 'PRSM', 'Reference', 'Reference_Ta_max_by_speed_mu0p8.csv')
 
-    D = Doc('Dàn ý luận văn: Adaptive C-EPS', 'Dàn ý, chưa lý luận sâu. Chỗ đã có kết quả thì điền số và hình; chỗ chưa có ghi "[Chưa có]". '
+    D = Doc('Dàn ý đề án: Adaptive C-EPS', 'Dàn ý, chưa lý luận sâu. Chỗ đã có kết quả thì điền số và hình; chỗ chưa có ghi "[Chưa có]". '
             'Số liệu đọc từ Result/ và Model/shared/data/ ngày 2026-10-10. Nhiễu cảm biến, seed chung 99999.')
-    D.h1('Khung luận văn: 7 chương')
+    D.h1('Khung đề án: 7 chương')
 
     D.h2('Chương 1. Tổng quan')
     D.b('Trợ lực lái điện cột lái (C-EPS), hiện tượng trợ lực thừa khi hệ số bám mu đổi; bản đồ trợ lực vòng hở là thực hành hiện tại.')
@@ -222,7 +222,7 @@ def paper():
     r0 = res[0]
 
     D = Doc('Dàn ý bài báo: Map với PI, PID', 'Dàn ý, chưa lý luận sâu. Bài so sánh công bằng giữa bản đồ trợ lực Map và bộ hồi tiếp tuyến tính '
-            '(PI, PID) trên cùng mô hình và cùng nhiễu cảm biến. SMC để dành cho luận văn.')
+            '(PI, PID) trên cùng mô hình và cùng nhiễu cảm biến. SMC để dành cho đề án.')
     D.h2('Đóng góp chính')
     D.b('Quy chuẩn đặt cổng trước khi chạy, có cổng chống rung (không bang-bang).')
     D.b('So cả mặt Pareto (đường đánh đổi giữa bám và êm), không chỉ một điểm.')

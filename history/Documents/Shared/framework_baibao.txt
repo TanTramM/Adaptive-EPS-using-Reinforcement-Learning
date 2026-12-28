@@ -23,7 +23,7 @@ So sánh công bằng giữa bản đồ trợ lực (Map) và điều khiển h
   1.1).
 - C3 (kết quả so sánh). Số đo bám và ồn của Map (lead-only, lead-lag), PI, PID trên TC1-TC6, trong đó có các ca mu đổi (TC3, TC4) cho thấy trợ lực thừa của Map.
 1.4. Ngoài phạm vi (nói thẳng trong bài)
-- Không RL, không SMC (để dành luận văn). Không động học vòng dòng motor ngoài trễ 100 Hz của Actuator, không lọc đo, không notch, không feedforward theo góc vô-lăng (người dùng chốt là quá
+- Không RL, không SMC (để dành đề án). Không động học vòng dòng motor ngoài trễ 100 Hz của Actuator, không lọc đo, không notch, không feedforward theo góc vô-lăng (người dùng chốt là quá
   phức tạp).
 - Kết quả hoàn toàn trên mô phỏng; chưa có thử trên xe hay HIL.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -96,6 +96,6 @@ Mỗi luận điểm kèm số liệu hiện có. Số TK (ca chọn tham số) 
 - B-3. Map đưa vào bài là lead-only, lead-lag, hay cả hai? Cả hai làm bài dày nhưng công sức Map lệch so với PID.
 - B-4. Có nên đưa PI_2K và Map hai bậc vào bài không: đề xuất chỉ một dòng bảng cổng đáng giá (kết quả âm).
 - B-5. Chọn đóng góp chính: C1 (phương pháp), C2 (cộng hưởng), hay C3 (số so sánh)?
-- B-6. Có đưa phần SMC hoặc RL vào bài hay để dành luận văn? Đề xuất để dành, để luận văn có đóng góp riêng.
+- B-6. Có đưa phần SMC hoặc RL vào bài hay để dành đề án? Đề xuất để dành, để đề án có đóng góp riêng.
 - B-7. Bao giờ chốt D1 (QuyChuan v1)? Mọi việc sau đều chờ.
 ==============================================================================================================================================================================================

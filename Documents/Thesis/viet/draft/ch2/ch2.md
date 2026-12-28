@@ -25,7 +25,7 @@ Nguồn: `ch2.txt` (sửa ở đây). `ch2.docx`, `ch2.pdf` sinh bằng `python 
 - Bảng 2.1: Mô-men vô-lăng lý tưởng mà người lái ưa thích (N·m), lấy từ Bảng 4 của [13]
 
 ## Ghi chú
-Cơ sở lý thuyết từ tài liệu đã công bố; phần của luận văn ở Chương 3 và 4. Công thức có số phương trình và trang của nguồn, đã kiểm ở bản gốc trong `References/`.
+Cơ sở lý thuyết từ tài liệu đã công bố; phần của đề án ở Chương 3 và 4. Công thức có số phương trình và trang của nguồn, đã kiểm ở bản gốc trong `References/`.
 
 ## Việc còn lại
 - Hình 2.2 vẽ mũi tên F_yf ngược chiều khi alpha_f > 0 (phải hướng về phía bánh đang chỉ); cùng ảnh với `Figures/main/Fig_3_Tire_force.png`. Sửa sau khi thầy xem.

@@ -1,5 +1,5 @@
 ================================================================================
-DANH MỤC TÀI LIỆU THAM KHẢO - DÙNG CHUNG TOÀN LUẬN VĂN
+DANH MỤC TÀI LIỆU THAM KHẢO - DÙNG CHUNG TOÀN ĐỀ ÁN
 ================================================================================
 Quy ước: đánh số theo THỨ TỰ XUẤT HIỆN LẦN ĐẦU qua các file cụm (Cum1, Cum2,
 Cum3...). Khi 1 cụm dùng thêm nguồn MỚI (chưa từng xuất hiện ở cụm trước), số

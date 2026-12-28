@@ -58,8 +58,8 @@ Bảng đầy đủ: `Result/Compare/Review/R2/R2_table.csv`. Đỉnh |e_T| (N·
 |---|---|---|---|---|
 | R6a (chỉ yaw) | 32.3 % | 8.0 % | 1.144 | 0.984 |
 | R6b (hai kênh, hệ số ka = 0.893) | 21.1 % | 8.9 % | 0.969 | 0.944 |
-| Tham số luận văn | 35.2 % | 8.3 % | 1.180 | 0.987 |
-| Tham số luận văn nhân ka | 27.6 % | 8.3 % | 1.053 | 0.987 |
+| Tham số đề án | 35.2 % | 8.3 % | 1.180 | 0.987 |
+| Tham số đề án nhân ka | 27.6 % | 8.3 % | 1.053 | 0.987 |
 | Kết quả `run_golf_b` | 20.6 % | 11.9 % | 1.025 | 0.911 |
 Chỉ S0 xong; S1-S3 chưa có. Chưa rút kết luận.
 
@@ -76,29 +76,29 @@ Chỉ S0 xong; S1-S3 chưa có. Chưa rút kết luận.
 
 ### R6, cập nhật (12:50): S1, S2 xong, S3 đang chạy
 NRMSE a_y băng 0.1-0.4 g trên tập kiểm:
-| Split | R6a (yaw) | R6b (ka) | R6b không nhân ka | Luận văn | Luận văn × ka | `run_golf_b` |
+| Split | R6a (yaw) | R6b (ka) | R6b không nhân ka | Đề án | Đề án × ka | `run_golf_b` |
 |---|---|---|---|---|---|---|
 | S0 | 32.3 | 21.1 | 24.9 | 35.2 | 27.6 | 20.6 |
 | S1 | 29.6 | 20.1 | 23.1 | 33.0 | 25.0 | 18.7 |
 | S2 | 19.6 | 21.9 | 18.9 | 28.6 | 23.7 | 17.1 |
-- ka nhận dạng được: 0.893, 0.873, 0.847 (cùng chiều, nhỏ hơn 1). Tham số luận văn có a_y mô hình cao hơn đo (độ dốc 1.10-1.18); nhân ka kéo NRMSE a_y xuống 23.7-27.6 %, yaw không đổi.
+- ka nhận dạng được: 0.893, 0.873, 0.847 (cùng chiều, nhỏ hơn 1). Tham số đề án có a_y mô hình cao hơn đo (độ dốc 1.10-1.18); nhân ka kéo NRMSE a_y xuống 23.7-27.6 %, yaw không đổi.
 - NRMSE yaw của R6b là 8.9, 9.1, 12.1 %, tệ hơn R6a (8.0, 7.3, 8.2 %). Hệ số ka làm yaw kém đi một chút để a_y tốt hơn.
-- Kus (độ/g): R6a 1.31-1.48, R6b 1.60-1.65, luận văn 0.99.
+- Kus (độ/g): R6a 1.31-1.48, R6b 1.60-1.65, đề án 0.99.
 - S2 là ngoại lệ: R6a có a_y tốt hơn R6b. Chờ S3 trước khi tổng hợp.
 
 ### R6, kết thúc (10/12 12:51): split S3 và tổng hợp
 Chi tiết: `Result/Verification/RealData/GolfB/Review/GolfReview_summary.txt` và `GolfReview_S*_metrics.csv`. NRMSE a_y (%), băng 0.1-0.4 g, tập kiểm:
-| Split | R6a (yaw) | R6b (ka) | R6b không ka | Luận văn | Luận văn × ka | `run_golf_b` |
+| Split | R6a (yaw) | R6b (ka) | R6b không ka | Đề án | Đề án × ka | `run_golf_b` |
 |---|---|---|---|---|---|---|
 | S0 | 32.3 | 21.1 | 24.9 | 35.2 | 27.6 | 20.6 |
 | S1 | 29.6 | 20.1 | 23.1 | 33.0 | 25.0 | 18.7 |
 | S2 | 19.6 | 21.9 | 18.9 | 28.6 | 23.7 | 17.1 |
 | S3 | 20.4 | 17.4 | 16.0 | 32.6 | 25.9 | 15.9 |
-NRMSE yaw (%): R6a 8.0, 7.3, 8.2, 9.1; R6b 8.9, 9.1, 12.1, 16.3; luận văn 8.3, 8.2, 9.7, 11.7.
+NRMSE yaw (%): R6a 8.0, 7.3, 8.2, 9.1; R6b 8.9, 9.1, 12.1, 16.3; đề án 8.3, 8.2, 9.7, 11.7.
 - ka = 0.893, 0.873, 0.847, 0.917 (khoảng 0.85-0.92 trên cả bốn split): a_y đo khoảng 8-15 % thấp hơn a_y mô hình. Đo kênh a_y và kênh yaw không thống nhất về thang, và đây là dấu hiệu rõ nhất của sự lệch đó.
-- Tham số luận văn có NRMSE a_y 28.6-35.2 % với độ dốc a_y 1.10-1.19 (mô hình cao hơn đo). Nhân ka kéo xuống 23.7-27.6 %, chưa bằng các bộ được nhận dạng lại (16-22 %).
+- Tham số đề án có NRMSE a_y 28.6-35.2 % với độ dốc a_y 1.10-1.19 (mô hình cao hơn đo). Nhân ka kéo xuống 23.7-27.6 %, chưa bằng các bộ được nhận dạng lại (16-22 %).
 - Chỉ dùng kênh yaw (R6a) cho NRMSE yaw tốt nhất (7.3-9.1 %), nhưng a_y 19.6-32.3 %. Kết hợp hai kênh làm yaw kém đi (đặc biệt S3: 16.3 %) để cải thiện a_y.
-- Kus (độ/g): R6a 1.31-1.58, R6b 1.60-2.13, luận văn 0.99: mọi cách nhận dạng lại đều cho độ thiếu lái lớn hơn tham số luận văn.
+- Kus (độ/g): R6a 1.31-1.58, R6b 1.60-2.13, đề án 0.99: mọi cách nhận dạng lại đều cho độ thiếu lái lớn hơn tham số đề án.
 - Tóm lại: kênh a_y và yaw không cùng thang trong dữ liệu Golf, nên một bộ tham số khó khớp cả hai. Không có bộ nào thắng trên mọi split và mọi kênh.
 
 ### R5a. Trần T_a,max phẳng 40 N·m, seed 99999 (10/12 13:02; số thô, chờ bảng tổng hợp)
@@ -161,10 +161,10 @@ E = RMS e_T trung bình 5 seed 99995-99999 (N·m). Với c = 100 (gốc, seed 99
 | 1000 | WEAVE | 1.555 | 0.206 | 0.232 | 6.7 | +12.3 % | 0/5 |
 - Trên ba ca chấm, Map chỉ xấu thêm 9-19 % (STEADY), 8-25 % (SLIP), 2-7 % (WEAVE) khi c tăng từ 100 lên 300-1000, nhỏ hơn nhiều so với CALIB (R gấp 1.3-1.7 lần). Thứ hạng và tỉ lệ Map/MapPID (3.7-6.7) giữ nguyên.
 - Δ MapPID so PID giống R5: không khác ở STEADY, tốt hơn ở SLIP (5/5 seed), kém hơn ở WEAVE (+11-12 %). MapPID luôn có S thấp hơn PID 15 % ở WEAVE và 9 % ở STEADY.
-- Chưa thực hiện: cờ "hunting" và kiểm solver trong kế hoạch R4 không được script ghi ra; mọi lần chạy đều hữu hạn (`finite = 1`), nên chưa có dấu hiệu bất thường, nhưng đây chưa phải kiểm tra solver. Cần ghi rõ điều này nếu luận văn dẫn R4.
+- Chưa thực hiện: cờ "hunting" và kiểm solver trong kế hoạch R4 không được script ghi ra; mọi lần chạy đều hữu hạn (`finite = 1`), nên chưa có dấu hiệu bất thường, nhưng đây chưa phải kiểm tra solver. Cần ghi rõ điều này nếu đề án dẫn R4.
 
 ## Tóm tắt theo quy tắc đọc đặt trước (10/12 14:40)
 - R0: tái lập đạt. R1 (đã sửa 15:10): ở WEAVE, MapPID kém PID do bộ hệ số PID nhỏ hơn (f 1.18-1.22); ở SLIP, lợi thế của MapPID do nhánh bản đồ (bỏ bản đồ thì sai số tăng 13 %). R2: bỏ T_f làm đỉnh |e_T| ở hai bước mu gần gấp đôi, cả PID và MapPID; lệnh chạm giới hạn 75-91 % trước đỉnh ở bước 87 s.
 - R3: trễ 0-10 ms không đổi thứ hạng; mọi tỉ số dưới 2. R4: Map nhạy với c trên CALIB, ít hơn trên ba ca chấm; thứ hạng giữ nguyên. R5: Map không đổi với dạng trần; MapPID so PID không ổn định theo ca.
 - R6: ka 0.85-0.92 trên cả bốn split; không bộ tham số nào thắng mọi split và mọi kênh. Kênh a_y và yaw không cùng thang.
-- Chưa làm: sửa văn bản luận văn, commit, dựng lại `luanvan_eng`.
+- Chưa làm: sửa văn bản đề án, commit, dựng lại `luanvan_eng`.

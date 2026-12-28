@@ -1,4 +1,4 @@
-# Kế hoạch sửa luận văn theo góp ý của thầy ngày 11/12/2026
+# Kế hoạch sửa đề án theo góp ý của thầy ngày 11/12/2026
 
 Lập: 11/12/2026 15:11 (khung THESIS). Áp dụng cho bản Việt `Documents/Thesis/viet/draft/`. Nguồn góp ý: ảnh ghi chú viết tay và `Documents/Thesis/GopYCuaThay.txt` (dòng 11-17).
 Đã làm theo các câu đã chốt (xem mục 6, 11/12/2026 15:42). Mục nào ghi [CẦN CHỐT] thì chờ người dùng trả lời rồi mới làm.
@@ -21,16 +21,16 @@ Thầy yêu cầu: mục tiêu phải nói cải thiện trợ lực thừa th�
 Nội dung dự kiến thêm vào 1.7 (giữ bốn bước hiện có, thêm phần chỉ tiêu):
 
 1. **Đại lượng đo trợ lực thừa:** sai lệch có dấu $\varepsilon=(T_s-T_{ref})/T_{ref}$ trong các đoạn giữ cua; $\varepsilon<0$ là vô-lăng nhẹ hơn mức người lái ưa thích, tức trợ lực thừa.
-2. **Hiện trạng:** bản đồ cố định (Map) làm vô-lăng nhẹ dần khi hệ số bám giảm. Số của Map ($-1.5$, $-6.4$, $-13.9$ % ở $\mu$ = 0.5, 0.33, 0.24; vũng nước $-12.6$ %) là kết quả mô phỏng của luận văn.
+2. **Hiện trạng:** bản đồ cố định (Map) làm vô-lăng nhẹ dần khi hệ số bám giảm. Số của Map ($-1.5$, $-6.4$, $-13.9$ % ở $\mu$ = 0.5, 0.33, 0.24; vũng nước $-12.6$ %) là kết quả mô phỏng của đề án.
 3. **Đạt khi nào:** phần sai lệch còn lại nhỏ đến mức người lái không nhận ra, $|\varepsilon|\le10\%$. Ở bậc trơn nhất, như vậy là phải giảm sai lệch từ 13.9 % xuống dưới 10 %, tức ít nhất khoảng 28 % so với Map.
-4. **Cơ sở của mốc 10 %:** ngưỡng phân biệt JND của Deborne và cộng sự [26]: chiều kim đồng hồ 14.8 % (1 N·m) đến 10.2 % (5 N·m), ngược chiều 18 % đến 12.7 %. Luận văn lấy giá trị thấp nhất. Chính [26] nêu kết quả dùng để đánh giá luật điều khiển, "such as acceptable steady state error" (đã đọc tại PDF gốc).
+4. **Cơ sở của mốc 10 %:** ngưỡng phân biệt JND của Deborne và cộng sự [26]: chiều kim đồng hồ 14.8 % (1 N·m) đến 10.2 % (5 N·m), ngược chiều 18 % đến 12.7 %. Đề án lấy giá trị thấp nhất. Chính [26] nêu kết quả dùng để đánh giá luật điều khiển, "such as acceptable steady state error" (đã đọc tại PDF gốc).
 5. **Vì sao mốc này chặt:** [26] đo tĩnh, người thử không lái xe; [26] cũng ghi người thử khó nhận ra hơn khi mô-men thử nhỏ hơn mô-men chuẩn, mà trợ lực thừa đúng là trường hợp này. Hai điều này đều cho thấy ngưỡng thật khi lái còn rộng hơn.
 6. **Ràng buộc giữ lại:** bộ điều khiển không cần biết hệ số bám.
 
 Người dùng đã chốt: BỎ ràng buộc "giữ nguyên nhánh bản đồ" khỏi danh sách chỉ tiêu; giữ ràng buộc "không cần biết hệ số bám".
 
 Cần nói thật trong văn bản:
-- Map ở −13.9 % vượt mốc 10 % nhưng vẫn nằm trong khoảng 10.2-18 % của [26]; ghi rõ luận văn chọn giá trị thận trọng nhất và lý do (ý 5).
+- Map ở −13.9 % vượt mốc 10 % nhưng vẫn nằm trong khoảng 10.2-18 % của [26]; ghi rõ đề án chọn giá trị thận trọng nhất và lý do (ý 5).
 - JND chỉ đo cho mô-men tĩnh, nên chỉ chấm đạt/không đạt ở cửa sổ giữ cua; đoạn đánh lái liên tục (WEAVE) và độ ồn $S$ chỉ so sánh, không chấm.
 - Mốc 10 % đã có trước lần tìm tham số cuối (dùng ở 4.2.3); dùng nó để chấm trên đường trơn là cách trình bày, không đổi kết quả nào.
 

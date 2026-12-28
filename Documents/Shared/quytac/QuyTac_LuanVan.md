@@ -1,6 +1,6 @@
-# Quy tắc viết luận văn (bản tiếng Việt `viet/` và bản tiếng Anh `eng/`)
+# Quy tắc viết đề án (bản tiếng Việt `viet/` và bản tiếng Anh `eng/`)
 
-Lập 10/12/2026 theo yêu cầu người dùng: gộp quy tắc luận văn từ `Tracking/CLAUDE.md` (mục QUY TẮC LUẬN VĂN, gộp 29/11/2026), phần BÀN GIAO của `historychat_overall.md` và `historychat_thesis.md`, và các ghi nhớ về bản tiếng Anh. Mẫu: `References/luanvan_mau.pptx`. Đây là NƠI DUY NHẤT ghi quy tắc luận văn; các file khác chỉ trỏ tới đây. Kế hoạch chung: `Documents/Shared/kehoach/KeHoach_LuanVan.md`; phản biện: `Documents/Shared/phanbien/PhanBien_LuanVan.md`; văn tiếng Anh: `Documents/Shared/kehoach/KeHoach_SkillVanPhong.md`.
+Lập 10/12/2026 theo yêu cầu người dùng: gộp quy tắc đề án từ `Tracking/CLAUDE.md` (mục QUY TẮC ĐỀ ÁN, gộp 29/11/2026), phần BÀN GIAO của `historychat_overall.md` và `historychat_thesis.md`, và các ghi nhớ về bản tiếng Anh. Mẫu: `References/luanvan_mau.pptx`. Đây là NƠI DUY NHẤT ghi quy tắc đề án; các file khác chỉ trỏ tới đây. Kế hoạch chung: `Documents/Shared/kehoach/KeHoach_LuanVan.md`; phản biện: `Documents/Shared/phanbien/PhanBien_LuanVan.md`; văn tiếng Anh: `Documents/Shared/kehoach/KeHoach_SkillVanPhong.md`.
 
 ---
 
@@ -8,6 +8,7 @@ Lập 10/12/2026 theo yêu cầu người dùng: gộp quy tắc luận văn t�
 
 ## 1. Hai bản ngôn ngữ và dựng
 
+- **Tên gọi (người dùng chốt 24/12/2026):** đây là "đề án tốt nghiệp", gọn là "đề án"; không viết "luận văn". Tên file cũ (`luanvan.*`, `QuyTac_LuanVan.md`...) giữ nguyên vì mã dựng trỏ tới.
 - `Documents/Thesis/viet/` (draft/ và luanvan.*) và `Documents/Thesis/eng/` (cùng cây thư mục). Hình nằm ngay trong thư mục chương đang dùng (ch5_1, ch5_2 dùng hình ở ch5/).
 - Lời cảm ơn, Tóm tắt/Abstract và Lời cam đoan có CẢ HAI ngôn ngữ. Trong `eng/draft/`: cảm ơn và cam đoan ở `0_phan_mo_dau/`, tóm tắt ở `abstract/`.
 - Nguồn: `Documents/Thesis/<viet|eng>/draft/<others|ch1..ch6|ch5/ch5_1|ch5/ch5_2>/<tên>.txt`. Mỗi thư mục đúng các file `<tên>.md` (kế hoạch và việc còn lại của phần đó), `.txt`, `.docx`, `.pdf`; không tạo bản tạm kiểu `_v2`, `_old`.
@@ -19,13 +20,13 @@ Lập 10/12/2026 theo yêu cầu người dùng: gộp quy tắc luận văn t�
 
 - Thứ tự: bìa, trang xác nhận, nhiệm vụ (không số trang); lời cảm ơn, tóm tắt, abstract, cam đoan, mục lục, danh mục hình, bảng, viết tắt, ký hiệu (số La Mã); các chương; danh mục công trình; tài liệu tham khảo; phụ lục; lý lịch.
 - A4, lề theo BIỂU MẪU 4: trái 3 cm, phải 1.5 cm, trên và dưới 2 cm; đầu mỗi đoạn văn thụt 1 cm (thầy yêu cầu 11/12/2026; câu viết tiếp sau phương trình không thụt); Times 13, giãn dòng 1.5 (thầy yêu cầu 05/12/2026); tiêu đề chương hoa đậm giữa trang mới; phương trình đánh số (chương.số); chú thích hình dưới, bảng trên; mục tới cấp 3.
-- Bìa và trang 1 (phụ bìa) theo BIỂU MẪU 4 (`Documents/BIỂU MẪU 4_...doc`): cùng nội dung, có khung; ĐHQG 12, TRƯỜNG 13 đậm, họ tên 16 đậm, tên đề tài 20 đậm, chuyên ngành và mã ngành 16, LUẬN VĂN THẠC SĨ 20 đậm, địa danh và tháng 13. Chưa in trang "Công trình được hoàn thành tại" và tờ nhiệm vụ (người dùng chốt 11/12/2026).
+- Bìa và trang 1 (phụ bìa) theo BIỂU MẪU 4 (`Documents/BIỂU MẪU 4_...doc`): cùng nội dung, có khung; ĐHQG 12, TRƯỜNG 13 đậm, họ tên 16 đậm, tên đề tài 20 đậm, chuyên ngành và mã ngành 16, ĐỀ ÁN TỐT NGHIỆP 20 đậm, địa danh và tháng 13. Chưa in trang "Công trình được hoàn thành tại" và tờ nhiệm vụ (người dùng chốt 11/12/2026).
 - Văn xuôi, gạch đầu dòng, tài liệu tham khảo và chú thích BẢNG căn đều hai bên; chỉ chú thích HÌNH căn giữa (người dùng chốt 11/12/2026).
 - KHÔNG chú thích nào bị tách khỏi hình hay bảng của nó hoặc vắt qua hai trang (thầy yêu cầu 05/12/2026; `txt2docx.py` đã đặt keep-with-next và keep-together). Hình hoặc bảng bị đẩy sang trang sau để lại khoảng trống lớn thì dời vị trí trong nguồn, vẫn sau lần nhắc đầu tiên, không chen giữa câu dẫn và phương trình.
 - Số hình, bảng liên tục theo chương; mọi hình, bảng được nhắc trước khi xuất hiện.
 - Đề mục là cụm danh từ nói thẳng đối tượng, không câu hỏi, không "đặt vấn đề".
 - Trang đầu: Tóm tắt và Abstract mỗi bên MỘT đoạn khoảng 150-250 từ, không công thức, ký hiệu, trích dẫn, phần trăm (bội số được); không dòng từ khóa. Không bịa dữ liệu cá nhân hay hành chính: để ô `[điền]`.
-- Chương 1: thực tiễn, tổng quan theo từng hướng (kết bằng hạn chế), khoảng trống, mục tiêu, đối tượng và phạm vi, phương pháp, rồi ĐÓNG GÓP ngay trước CẤU TRÚC LUẬN VĂN.
+- Chương 1: thực tiễn, tổng quan theo từng hướng (kết bằng hạn chế), khoảng trống, mục tiêu, đối tượng và phạm vi, phương pháp, rồi ĐÓNG GÓP ngay trước CẤU TRÚC ĐỀ ÁN.
 
 ## 3. Tài liệu tham khảo (IEEE)
 
@@ -34,7 +35,7 @@ Số trong nguồn là số nháp (khối `refs` trong `others.txt`); script đ�
 ## 4. Nội dung
 
 - Mọi số lấy từ file kết quả. Công thức và con số từ tài liệu phải kiểm tại bản gốc ở `References/` (nêu phương trình, trang, điểm khác gốc).
-- Lập luận của luận văn viết rõ là của luận văn. Không nói quá điều dữ liệu hỗ trợ (một xe mô phỏng). "Xác thực" là so với số đo xe thật, "kiểm chứng" là phương trình được giải đúng.
+- Lập luận của đề án viết rõ là của đề án. Không nói quá điều dữ liệu hỗ trợ (một xe mô phỏng). "Xác thực" là so với số đo xe thật, "kiểm chứng" là phương trình được giải đúng.
 - Không nhắc "bài báo" ngoài danh mục công trình và cam đoan. Không dùng lý lẽ "trước hay sau khi thấy kết quả".
 - Người dùng thích bài gọn: bỏ hình và phép phụ không mang ý nghĩa. Gọn là bỏ ý lặp, KHÔNG chẻ câu vụn.
 

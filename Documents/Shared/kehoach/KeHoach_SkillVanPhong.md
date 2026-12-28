@@ -66,11 +66,11 @@ Trang: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (bản đọc
 - Công cụ dò như GPTZero, Pangram tốt hơn đoán mò nhưng sai không ít, và dễ bị đánh lừa khi diễn đạt lại.
 - Người đọc phán theo cảm giác gần như đoán mò; văn người viết ngày càng nhiễm thói quen của AI.
 
-**Phần trang có mà humanizer chưa có, và có liên quan tới bài báo, luận văn:**
+**Phần trang có mà humanizer chưa có, và có liên quan tới bài báo, đề án:**
 
 | Mục trang | Dấu hiệu | Liên quan |
 |---|---|---|
-| 7.2, 7.3 | DOI hay ISBN không hợp lệ; DOI dẫn tới bài khác (trang có ví dụ hai trích dẫn IEEE bịa) | danh mục tài liệu bài báo và luận văn |
+| 7.2, 7.3 | DOI hay ISBN không hợp lệ; DOI dẫn tới bài khác (trang có ví dụ hai trích dẫn IEEE bịa) | danh mục tài liệu bài báo và đề án |
 | 7.4 | trích sách không có số trang, hoặc trang đó không chứa điều được trích | khớp quy tắc "kiểm nguồn tại trang gốc" |
 | 7.6 | đuôi `utm_source=chatgpt.com`, `utm_source=openai` trong đường link | link trong tài liệu tham khảo |
 | 5.3 | chỗ giữ chỗ quên điền (`2025-XX-XX`, `INSERT_SOURCE_URL`) | bản nháp |
@@ -96,9 +96,9 @@ Trang không có mục riêng cho văn học thuật hay kỹ thuật, và chỉ
 
 ## 4. Phạm vi áp dụng
 
-Áp cho văn tiếng Anh: `Documents/Paper/paper.txt`, Abstract tiếng Anh của luận văn, mail gửi JSTT (khung MAIL), báo cáo tiếng Anh trong `Documents/Report/`.
+Áp cho văn tiếng Anh: `Documents/Paper/paper.txt`, Abstract tiếng Anh của đề án, mail gửi JSTT (khung MAIL), báo cáo tiếng Anh trong `Documents/Report/`.
 
-Không áp cho văn tiếng Việt của luận văn. Humanizer có nói mẫu "not X but Y" có ở mọi ngôn ngữ, nhưng danh sách từ và ví dụ đều là tiếng Anh. Làm bản tiếng Việt là việc riêng, chưa làm khi người dùng chưa yêu cầu (mục 6, câu Q3).
+Không áp cho văn tiếng Việt của đề án. Humanizer có nói mẫu "not X but Y" có ở mọi ngôn ngữ, nhưng danh sách từ và ví dụ đều là tiếng Anh. Làm bản tiếng Việt là việc riêng, chưa làm khi người dùng chưa yêu cầu (mục 6, câu Q3).
 
 Skill không thay đổi nội dung kỹ thuật, ký hiệu, số liệu, trích dẫn, và vẫn tuân A5, A6: chỉ sửa đúng mục được yêu cầu, không tự sinh docx hay pdf.
 
@@ -119,7 +119,7 @@ Rủi ro cần nói trước: skill không bảo đảm qua công cụ dò AI (c
 
 - **Q1.** Tên skill (đề xuất `paper-style`) và ngôn ngữ phần thân skill (đề xuất tiếng Anh, vì skill sửa văn tiếng Anh và ví dụ là câu tiếng Anh; phần mô tả cho người đọc vẫn có thể tiếng Việt).
 - **Q2.** Sáu chỗ vênh ở mục 3: đồng ý các đề xuất hay sửa.
-- **Q3.** Có làm bản cho văn tiếng Việt của luận văn không (đề xuất: chưa).
+- **Q3.** Có làm bản cho văn tiếng Việt của đề án không (đề xuất: chưa).
 - **Q4.** Có viết script ở bước 4 không.
 - **Q5.** ĐÃ CHỐT 08/12/2026: cài. Plugin `humanizer@humanizer` 4.0.0 đã cài trên PC (phạm vi user); laptop chưa cài.
 - **Q6.** Submodule `humanizer/` đang được stage: giữ để lần `sync_repo.sh` sau đẩy lên, hay gỡ khỏi git và chỉ để làm thư mục đọc trên máy này.

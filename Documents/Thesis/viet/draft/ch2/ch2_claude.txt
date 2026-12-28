@@ -1,6 +1,6 @@
 CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
 
-Chương này trình bày các mô hình và phương pháp đã công bố mà luận văn sử dụng: cấu tạo và động lực học cột lái, mô hình lốp và mô-men phản lực mặt đường, mô hình động lực học ngang một vết của thân xe, mô-men lái mong muốn của người lái, bản đồ trợ lực cùng khâu bù sớm – trễ pha, và bộ điều khiển PID. Công thức được dẫn từ tài liệu gốc kèm số phương trình hoặc số trang, viết lại bằng ký hiệu thống nhất của luận văn. Các điểm điều chỉnh, thông số và thiết kế do luận văn thực hiện trên cơ sở đó được trình bày ở Chương 3.
+Chương này trình bày các mô hình và phương pháp đã công bố mà đề án sử dụng: cấu tạo và động lực học cột lái, mô hình lốp và mô-men phản lực mặt đường, mô hình động lực học ngang một vết của thân xe, mô-men lái mong muốn của người lái, bản đồ trợ lực cùng khâu bù sớm – trễ pha, và bộ điều khiển PID. Công thức được dẫn từ tài liệu gốc kèm số phương trình hoặc số trang, viết lại bằng ký hiệu thống nhất của đề án. Các điểm điều chỉnh, thông số và thiết kế do đề án thực hiện trên cơ sở đó được trình bày ở Chương 3.
 
 2.1. Cấu tạo hệ thống lái trợ lực điện cột lái
 
@@ -10,7 +10,7 @@ Về mặt động lực học, Lee và cộng sự [2, mục II.A] mô tả h�
 
 2.2. Động lực học cột lái
 
-Lee và cộng sự [2] viết định luật Newton cho cả bốn khối (phương trình (1) đến (4) của [2]). Vì chuyển động của động cơ và thanh răng tỉ lệ với góc cột lái qua tỉ số truyền (phương trình (5)), ba khối cột lái, động cơ và thanh răng gộp được thành một khối quy đổi về trục lái (phương trình (6) và (7)), nối với vô-lăng qua thanh xoắn; Hình 2.1 vẽ cơ cấu này. Viết bằng ký hiệu của luận văn, trong đó $J_{col}$ và $C_{col}$ là quán tính và hệ số cản quy đổi ($J_2$ và $C_2$ trong [2]), $T_a$ là mô-men trợ lực quy đổi ($\tau_a$) và $T_r$ là mô-men phản lực mặt đường quy đổi ($\tau_l$), phương trình chuyển động của trục lái dưới và mô-men mà cảm biến đo được là [2, PT (6) và (8)]:
+Lee và cộng sự [2] viết định luật Newton cho cả bốn khối (phương trình (1) đến (4) của [2]). Vì chuyển động của động cơ và thanh răng tỉ lệ với góc cột lái qua tỉ số truyền (phương trình (5)), ba khối cột lái, động cơ và thanh răng gộp được thành một khối quy đổi về trục lái (phương trình (6) và (7)), nối với vô-lăng qua thanh xoắn; Hình 2.1 vẽ cơ cấu này. Viết bằng ký hiệu của đề án, trong đó $J_{col}$ và $C_{col}$ là quán tính và hệ số cản quy đổi ($J_2$ và $C_2$ trong [2]), $T_a$ là mô-men trợ lực quy đổi ($\tau_a$) và $T_r$ là mô-men phản lực mặt đường quy đổi ($\tau_l$), phương trình chuyển động của trục lái dưới và mô-men mà cảm biến đo được là [2, PT (6) và (8)]:
 
 (2.1)  J_col*theta2_ddot + C_col*theta2_dot + K*(theta2 - theta1) = T_a - T_r
 [ J_{col}\ddot\theta_2+C_{col}\dot\theta_2+K\paren{\theta_2-\theta_1}=T_a-T_r ]
@@ -74,7 +74,7 @@ trong đó $\alpha$ là góc trượt, $\mu$ là hệ số bám, $C_\alpha$ là 
 
 2.3.3. Vệt khí nén và cánh tay đòn hiệu dụng
 
-Lực ngang của bánh trước tác dụng lên trục quay đứng của bánh qua một cánh tay đòn gồm thành phần cơ khí do góc caster, coi là không đổi, và vệt khí nén (pneumatic trail), tức khoảng cách từ tâm vùng tiếp xúc tới điểm đặt của hợp lực ngang, ngắn lại khi lốp bắt đầu trượt. Li và cộng sự [1] viết mô-men tự lựa bằng tích của lực ngang với tổng hai thành phần đó, và cho vệt khí nén giảm theo $\tan\alpha$ (phương trình (3) và (4) của [1]). Viết bằng ký hiệu của luận văn, $e_c$ là thành phần cơ khí ($e_m$ trong [1]), $t_0$ là vệt khí nén ở góc trượt bằng không ($e_{p0}$ trong [1]), $C_\alpha$ là độ cứng góc trượt ($k_\alpha$) và $F_z$ là tải ($W$):
+Lực ngang của bánh trước tác dụng lên trục quay đứng của bánh qua một cánh tay đòn gồm thành phần cơ khí do góc caster, coi là không đổi, và vệt khí nén (pneumatic trail), tức khoảng cách từ tâm vùng tiếp xúc tới điểm đặt của hợp lực ngang, ngắn lại khi lốp bắt đầu trượt. Li và cộng sự [1] viết mô-men tự lựa bằng tích của lực ngang với tổng hai thành phần đó, và cho vệt khí nén giảm theo $\tan\alpha$ (phương trình (3) và (4) của [1]). Viết bằng ký hiệu của đề án, $e_c$ là thành phần cơ khí ($e_m$ trong [1]), $t_0$ là vệt khí nén ở góc trượt bằng không ($e_{p0}$ trong [1]), $C_\alpha$ là độ cứng góc trượt ($k_\alpha$) và $F_z$ là tải ($W$):
 
 (2.11)  T_z = F_y*(e_c + t_p)
 [ T_z=F_y\paren{e_c+t_p} ]
@@ -152,7 +152,7 @@ trong đó $K_p$ là độ lợi tỉ lệ ($K$ trong [24]), $T_i$ là thời gi
 
 2.7.2. Các cải tiến khi triển khai thực tế
 
-Luật (2.19) hiếm khi được dùng nguyên dạng, vì các bản sửa đổi cho chất lượng điều khiển tốt hơn nhiều [24, tr. 70]. Ba cải tiến dưới đây được dùng trong bộ điều khiển của luận văn.
+Luật (2.19) hiếm khi được dùng nguyên dạng, vì các bản sửa đổi cho chất lượng điều khiển tốt hơn nhiều [24, tr. 70]. Ba cải tiến dưới đây được dùng trong bộ điều khiển của đề án.
 
 Thứ nhất là trọng số giá trị đặt: khâu tỉ lệ và khâu vi phân tác dụng lên sai lệch có trọng số [24, PT (3.19) đến (3.21), tr. 73]:
 
@@ -177,4 +177,4 @@ trong đó $T_t$ là hằng số thời gian bám. Khi không bão hòa thì $u_
 
 2.8. Kết luận chương
 
-Chương này trình bày cơ sở lý thuyết của luận văn: mô hình cột lái gộp và động cơ trợ lực của Lee và cộng sự; góc trượt, lực ngang theo Magic Formula, vệt khí nén và mô-men phản lực, qua đó hệ số bám của mặt đường tác động tới cột lái; mô hình một vết của thân xe; bảng mô-men vô-lăng mà người lái ưa thích; bản đồ trợ lực với khâu bù sớm – trễ pha; và bộ điều khiển PID với các cải tiến thực tế. Chương 3 ghép các mô hình này thành mô hình hệ thống nghiên cứu, nêu các điểm điều chỉnh và thông số của luận văn, rồi xây dựng mô-men lái mục tiêu và các bộ điều khiển.
+Chương này trình bày cơ sở lý thuyết của đề án: mô hình cột lái gộp và động cơ trợ lực của Lee và cộng sự; góc trượt, lực ngang theo Magic Formula, vệt khí nén và mô-men phản lực, qua đó hệ số bám của mặt đường tác động tới cột lái; mô hình một vết của thân xe; bảng mô-men vô-lăng mà người lái ưa thích; bản đồ trợ lực với khâu bù sớm – trễ pha; và bộ điều khiển PID với các cải tiến thực tế. Chương 3 ghép các mô hình này thành mô hình hệ thống nghiên cứu, nêu các điểm điều chỉnh và thông số của đề án, rồi xây dựng mô-men lái mục tiêu và các bộ điều khiển.

@@ -1,4 +1,4 @@
-# Câu cần sửa ở các phần khác sau khi mục 5.2 đổi (02/12/2026, khung VERIFY_P2 gửi khung luận văn)
+# Câu cần sửa ở các phần khác sau khi mục 5.2 đổi (02/12/2026, khung VERIFY_P2 gửi khung đề án)
 
 Mục 5.2 nay mô tả chip chạy theo thời gian thực, gồm cả giới hạn trợ lực và chống bão hòa. Các câu dưới đây còn nói theo bản cũ (chờ từng bước, 13.2 µs, 0.083 %, 0.054 %). Khung VERIFY_P2 chưa sửa file nào của các phần này. Số dòng theo bản ngày 02/12 00:14.
 

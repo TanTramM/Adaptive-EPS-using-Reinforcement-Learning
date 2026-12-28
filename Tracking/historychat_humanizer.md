@@ -5,7 +5,7 @@ Việc của khung: skill sửa văn tiếng Anh cho khỏi dấu hiệu văn AI
 ## TRẠNG THÁI HIỆN TẠI
 
 - Plugin `humanizer@humanizer` 4.0.0 đã cài trên PC, phạm vi user (dùng được ở mọi project), đang bật. Laptop chưa cài.
-- Repo `humanizer/` ở gốc repo luận văn là submodule để đọc (commit `a32f244`), đang stage, chưa commit. Plugin cài từ GitHub, không phụ thuộc thư mục này.
+- Repo `humanizer/` ở gốc repo đề án là submodule để đọc (commit `a32f244`), đang stage, chưa commit. Plugin cài từ GitHub, không phụ thuộc thư mục này.
 - Kế hoạch bản 1 đã viết. Chưa viết skill riêng. Đã thử humanizer trên Abstract bản mix: `Documents/Thesis/draft/abstract/abstract_humanizer.{txt,docx,pdf}`, chờ người dùng duyệt; `abstract_mix` và `others.txt` giữ nguyên.
 - Treo: các câu Q1-Q4, Q6 ở mục 6 của kế hoạch; dòng `git submodule update --init --recursive` trong `tools/sync_repo.sh` chưa thêm.
 

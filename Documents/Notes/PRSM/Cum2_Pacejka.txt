@@ -2,7 +2,7 @@
 CỤM 2: TƯƠNG TÁC LỐP PHI TUYẾN (PACEJKA TIRE)
 KHỐI ĐẠI SỐ - KHÔNG CÓ TRẠNG THÁI RIÊNG
 ==============================================================================================================================================================================================
-  Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết, KHÔNG chép nguyên vào luận văn. Bản CHÍNH THỨC đưa vào luận văn đã gộp vào Documents/Plant/plant.txt (thay cho "PHẦN CUỐI file này" bên dưới, nay
+  Tài liệu SUY DIỄN/KIỂM CHỨNG cho riêng người viết, KHÔNG chép nguyên vào đề án. Bản CHÍNH THỨC đưa vào đề án đã gộp vào Documents/Plant/plant.txt (thay cho "PHẦN CUỐI file này" bên dưới, nay
   đã lạc hậu). SỬA LỖI TRÍCH DẪN (không sửa lại toàn văn, xem plant.txt mục 6): C_alpha_f, C_r ghi 80000 N/rad là "CẤP CẦU" trong file này SAI - [3] định nghĩa 80000 N/rad là độ cứng CỦA MỖI
   BÁNH và luôn nhân hệ số 2 khi ra lực cấp cầu (F_yf = 2*C_Df*alpha_f, [3] tr.20 và tr.48); giá trị cấp cầu đúng là 160000 N/rad, đã sửa trong Model/data/params.json và plant.txt.
   Quy ước: mỗi công thức có thêm 1 dòng LaTeX trong ngoặc [ ]. Dán dòng đó vào ô công thức Word (Insert > Equation, chế độ nhập LaTeX bật) - Word 2016+ tự dựng thành công thức chuẩn. Trích dẫn
@@ -167,7 +167,7 @@ LÝ GIẢI CHỌN e_p0 = 0.048 m VÀ K_tr(alpha_f, mu) ĐỘNG
     [ T_r = K_{tr} F_{yf} ]
 
 ==============================================================================================================================================================================================
-KẾT QUẢ ĐƯA VÀO LUẬN VĂN
+KẾT QUẢ ĐƯA VÀO ĐỀ ÁN
 ==============================================================================================================================================================================================
   Bản rút gọn: chỉ nêu công thức và giải thích ngắn, không lặp lại suy diễn hình học và tĩnh học. Tất cả công thức dạng ký hiệu, tra Bảng tham số hoặc params_plant.xlsx để lấy giá trị. Khối đại
   số, không có trạng thái; đầu vào theta2, beta, gamma, v, mu.
