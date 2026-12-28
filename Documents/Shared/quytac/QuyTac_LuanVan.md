@@ -29,7 +29,7 @@ Lập 10/12/2026 theo yêu cầu người dùng: gộp quy tắc luận văn t�
 
 ## 3. Tài liệu tham khảo (IEEE)
 
-Số trong nguồn là số nháp (khối `refs` trong `others.txt`); script đánh lại theo thứ tự trích. Không ghi [n] ở phần đầu và phụ lục. Chỉ ghi điều nguồn nói. Công trình chưa công bố ghi "not yet published". Tên file trong `References/` là tiêu đề bài; mở file lạ trước khi nói không có nguồn.
+Số trong nguồn là số nháp (khối `refs` trong `others.txt`); script đánh lại theo thứ tự trích. Không ghi [n] ở phần đầu và phụ lục. Chỉ ghi điều nguồn nói. Công trình chưa công bố ghi "not yet published"; công trình đã nộp tạp chí và đang phản biện ghi "in review" (người dùng chốt 22/12/2026). Tên file trong `References/` là tiêu đề bài; mở file lạ trước khi nói không có nguồn.
 
 ## 4. Nội dung
 

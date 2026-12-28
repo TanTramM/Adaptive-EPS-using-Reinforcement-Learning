@@ -1,6 +1,6 @@
 # Kế hoạch và hiện trạng luận văn
 
-**Cập nhật lần cuối: 11/12/2026 15:42** (chi tiết ở mục 7).
+**Cập nhật lần cuối: 22/12/2026 12:48** (chi tiết ở mục 7).
 
 **Quy tắc cập nhật (áp dụng từ 30/11/2026, mọi khung):** mỗi lần sửa file này phải (1) sửa dòng "Cập nhật lần cuối"; (2) thêm một dòng mới lên đầu bảng ở mục 7, gồm ngày giờ dạng dd/mm/yyyy HH:MM lấy từ đồng hồ máy, khung nào, đổi gì; (3) không sửa hay xóa dòng cũ của mục 7. Đọc bản trên đĩa trước khi sửa vì nhiều khung cùng dùng.
 
@@ -63,6 +63,8 @@ C1 Tổng quan; C2 Cơ sở lý thuyết; C3 Mô hình hóa hệ thống và đ�
 
 | Ngày giờ | Khung | Thay đổi |
 |---|---|---|
+| 22/12/2026 12:48 | MAIL | Thầy phản biện nhắc: bài chỉ là đề án, gửi là luận văn thạc sĩ thì bị chấm theo kiểu luận văn nên điểm thấp. Bản Việt đổi "luận văn thạc sĩ" thành "đề án tốt nghiệp" (đúng tên ở BIỂU MẪU 4, 5 của trường): bìa, phụ bìa, tờ Nhiệm vụ, Tóm tắt, Lời cam đoan, mục lục và mọi chỗ "luận văn" trong ch1-ch6, others (129 chỗ; "thesis" trong Abstract, Acknowledgements, Declaration thành "project"). Tên file, thư mục, script giữ nguyên. Dựng lại còn 117 trang. Bản gửi thầy: `Desktop\Gui_PhanBien\DeAn_TotNghiep_TramMinhTan.pdf` (ngoài repo). Bản trên đĩa còn ngày sinh và địa chỉ ở lý lịch, chưa commit. Bản eng chưa đổi theo. |
+| 22/12/2026 12:33 | MAIL | Sửa lỗi bản Việt theo rà soát trước khi gửi thầy phản biện (người dùng bảo sửa hết lỗi nên sửa, bỏ qua lỗi nhỏ): Bảng 4.7 (chấm theo chỉ tiêu 1.7) dời ra cuối mục 4.7 nên thứ tự bảng là 4.5, 4.6, 4.7, 4.8; "đối chiếu" mô hình với dữ liệu xe thật đổi thành "thử nghiệm" ở ch1 (1.6.2, 1.7, 1.8, 1.9), ch4 (4.1, hết 4.8), ch6, Tóm tắt, Nhiệm vụ, Phụ lục B (góp ý thầy 12/11; giữ "đối chiếu" nghĩa là so với ở ch3, ch4); Danh mục ký hiệu thêm l_f, l_r, F_z, e_c, t_p, t_0, e_eff, tau_m, Delta, sigma, T_u; Danh mục công trình ghi bài JSTT "in review" (QuyTac_LuanVan.md mục 3 thêm quy ước này). Dựng lại luanvan 118 trang. Bản trên đĩa còn ngày sinh và địa chỉ ở lý lịch (để gửi thầy), chưa commit; trước khi commit phải trả hai dòng đó về bản sạch. |
 | 11/12/2026 15:42 | THESIS | Chỉ tiêu đánh giá (góp ý thầy 11/12): 1.7 đổi tên "Phương pháp nghiên cứu và chỉ tiêu đánh giá", đạt khi $|\varepsilon_w| \le$ 10 % theo JND [26]; Chương 4 bỏ giải thích JND lặp, thêm Bảng 4.7 chấm đạt/không đạt; 6.1, 6.2 sửa theo; gộp Hình 2.3 vệt lốp (bánh xe + cánh tay đòn), caster thành Hình 2.4 ở 2.3.4; bỏ "Hình vẽ bằng MATLAB" ở mọi chú thích. viet/luanvan 118 trang, 0 vấn đề. |
 | 11/12/2026 14:58 | THESIS | Góp ý thầy 11/12 (trừ ý đầu bài, bàn sau): "vệt khí nén" -> "vệt lốp" (16 chỗ); Hình caster lên đầu 2.3.3 (nay Hình 2.3), hình cánh tay đòn thành Hình 2.4 ở cuối 2.3.4; bỏ Hình 2.5 và đoạn giải thích nó; 1.7 thêm cách chạy MATLAB R2023a/Simulink và nguồn dữ liệu JKK (Golf VII); tên Chương 4 "MÔ PHỎNG VÀ ĐÁNH GIÁ"; tên Chương 5 "THỬ NGHIỆM VỚI DỮ LIỆU ĐO VÀ CÀI ĐẶT TRÊN VI ĐIỀU KHIỂN". viet/luanvan 116 trang, 0 vấn đề. |
 | 11/12/2026 11:28 | THESIS | Rà soát trích dẫn bản Việt: bỏ nguồn thừa, thêm nguồn thiếu, sửa câu gán nguồn sai; luanvan 116 trang, 32 tài liệu. Bản eng chưa sửa theo. |
