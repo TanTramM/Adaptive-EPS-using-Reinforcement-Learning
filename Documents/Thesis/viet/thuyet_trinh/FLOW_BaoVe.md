@@ -1,151 +1,188 @@
 # Flow thuyết trình bảo vệ (bản 10 phút)
 
-Lên lại ngày 25/12/2026 theo góp ý của thầy hướng dẫn: trình bày 10 phút, 10-15 slide chính, phần còn lại đẩy xuống dưới, mạch chuyện rõ hơn, dùng template của trường.
+Viết lại ngày 29/12/2026 theo góp ý của thầy hướng dẫn (25/12 và 28/12).
 
-**Trạng thái: đã dựng xong `PPT_main`, 20 slide (15 slide nói, 5 slide dự phòng), theo template của trường.** Tân chốt tổng khoảng 20 slide. Bản cũ 48 slide xem trong git tại commit `b513d60`.
+**Trạng thái: ĐÃ DỰNG ngày 29/12/2026.** `PPT_main` là bản 23 slide theo kế hoạch này (16 nói, 7 dự phòng), đã xuất PDF bằng PowerPoint và soát ảnh từng slide. Chưa đọc bấm giờ, chưa chạy Simulink trên laptop mang đi. Bản 20 slide ngày 25/12 xem trong git tại commit `ce9a123`.
 
-## 1. Câu chuyện
+## 1. Góp ý của thầy và cách xử lý
 
-**Cả bài trong một câu:** bản đồ trợ lực trên xe không biết đường trơn nên vô-lăng nhẹ đi đúng lúc người lái cần cảm nhận mặt đường; đề án giữ nguyên bản đồ, thêm một nhánh PID để kéo vô-lăng về độ nặng mong muốn mà không cần đo đường trơn cỡ nào.
-
-Mỗi phần trả lời một câu hỏi, câu trả lời của phần trước sinh ra câu hỏi của phần sau.
-
-| Phần | Người nghe đang hỏi | Trả lời ngắn | Slide | Khoảng |
-|---|---|---|---|---|
-| Vấn đề | Chuyện gì đang sai? | Đường trơn thì bản đồ trợ lực giúp quá tay, vô-lăng nhẹ bất thường. | 1-2 | 1 phút 10 giây |
-| Động lực | Sao phải làm, chỉnh lại bản đồ không được à? | Không được: bản đồ dốc thêm thì dễ rung, nên luôn còn một phần lệch. | 3 | 45 giây |
-| Khảo sát, đặt đầu bài | Người ta làm sao rồi, còn thiếu gì? | Có ba hướng; hướng thì phải biết đường trơn cỡ nào, hướng thì bỏ luôn bản đồ. Đề án làm phần còn thiếu. | 4-5 | 1 phút 35 giây |
-| Phương pháp | Em làm thế nào? | Bản đồ lo phần nền, PID song song sửa phần còn lệch. | 6-7 | 1 phút 40 giây |
-| Đã thực hiện và kết quả | Em đã làm những gì, ra sao? | Bốn việc, mỗi việc một kết quả. | 8-12 | 3 phút 55 giây |
-| Tổng thể, ý nghĩa, hạn chế, tương lai | Vậy được gì, còn thiếu gì? | Trả lời lại từng chỗ thiếu ở slide 5, rồi nói phần chưa làm được. | 13-15 | 1 phút 20 giây |
-
-Tổng khoảng 9 phút 25 giây kể cả lúc chuyển slide. Lời nói cả bài khoảng 1370 chữ (bản cũ gần 3900 chữ).
-
-## 2. Slide chính (1-15)
-
-Câu in nghiêng là câu nối sang slide sau.
-
-### Vấn đề
-
-| Slide | Trên slide | Nói gì |
+| Góp ý | Bản 20 slide hiện tại | Kế hoạch này |
 |---|---|---|
-| 1. Bìa | Tên đề tài, học viên, thầy hướng dẫn, theo bìa của template trường | Chào hội đồng, tên mình, tên đề tài. |
-| 2. Trợ lực thừa trên đường trơn | Hình 3D hệ thống lái; `T_s = T_r − T_a` ở trạng thái giữ cua; hai trường hợp đường khô và đường trơn | Vào cua thì mặt đường đẩy ngược lên vô-lăng. Động cơ điện gánh bớt một phần, tay người lái chịu phần còn lại. Động cơ gánh bao nhiêu thì tra từ một bản đồ chỉnh sẵn cho đường khô. Đường trơn thì lực đẩy ngược giảm, nhưng bản đồ không biết, nên giúp nhiều hơn mức cần. Vô-lăng nhẹ bất thường, người lái dễ đánh lái quá tay. *Vậy chỉnh lại bản đồ là xong?* |
+| Mạch chuyện: vấn đề, động lực, khảo sát và đặt đầu bài, phương pháp, đã làm gì và kết quả, ý nghĩa, hạn chế, tương lai | Đã theo | Giữ mạch, gộp khảo sát với khoảng trống (slide 4) |
+| Làm rõ vấn đề, tăng ý nghĩa | Đã có, đầu bài còn nói bằng lời | Slide 5 phát biểu bài toán điều khiển: biết gì, không biết gì, điều khiển gì, đạt khi nào |
+| 10 phút nhưng thấy rõ phương pháp và tính khoa học | **Còn thiếu.** Slide 6, 7 chủ yếu là chữ; chưa có vòng kín, phân tích ổn định hay lấy mẫu | Bốn slide phương pháp 6-9, thêm slide 9 về ổn định và rời rạc hóa |
+| Slide có một chút toán | Phương trình nằm ở phần dự phòng | Mỗi slide 3, 5, 6, 8, 9 có một đến ba phương trình chính |
+| Hội đồng hỏi sâu điều khiển, hàm truyền, lấy mẫu | Chỉ có một slide dự phòng về khâu bù | Slide 9, dự phòng 19 và 20, nhóm câu hỏi A |
+| Hội đồng hỏi chỗ dễ hiểu sai, nhầm lẫn | Có bảng chỗ yếu | Nhóm câu hỏi B, mục 6 |
+| Rà lại sơ đồ khối | Chưa rà | Đã rà, lỗi ở mục 5 |
+| Chuẩn bị Simulink, không chỉ code | Chưa có | Dự phòng 21, 22 và phần mở model trực tiếp, mục 7 |
+| Script để nói | Đã có | Viết lại cùng lúc với slide |
+| Cập nhật thông tin tòa soạn, sửa nộp vòng 2 | Slide cảm ơn ghi "chưa công bố" | Việc của khung MAIL và PAPER; slide chỉ sửa trạng thái bài, mục 8 |
 
-### Động lực
+## 2. Câu chuyện
 
-| Slide | Trên slide | Nói gì |
-|---|---|---|
-| 3. Vì sao bản đồ không tự sửa được | Hình đặc tính tĩnh của Map; `ΔT_s = ΔT_r / (1 + s)`; ví dụ 60 km/h, 0.3 g, μ từ 0.8 xuống 0.35 | Khi đường trơn, bản đồ cũng tự giảm trợ lực, nhưng chỉ bù được một phần: trong ví dụ này là 85 %, phần còn lại dồn lên tay lái. Muốn bù nhiều hơn thì bản đồ phải dốc hơn, mà dốc hơn thì hệ lái dễ rung và khuếch đại nhiễu. Đây là giới hạn của cả kiểu điều khiển, không phải do chỉnh chưa khéo. Trong khi đó bản đồ là phần nhà sản xuất đã tốn nhiều công chỉnh trên xe, nên không nên bỏ. *Vậy các nghiên cứu trước xử lý thế nào?* |
+**Cả bài trong một câu:** bản đồ trợ lực không biết đường trơn nên vô-lăng nhẹ đi bất thường; đề án giữ nguyên bản đồ, mắc thêm một nhánh PID để kéo mô-men tay lái về mức mong muốn mà không cần biết hệ số bám.
 
-### Khảo sát và đặt đầu bài
+| Phần | Người nghe đang hỏi | Slide | Thời gian |
+|---|---|---|---|
+| Vấn đề, động lực | Chuyện gì đang sai, sao không chỉnh lại bản đồ? | 1-3 | 1 phút 35 giây |
+| Khảo sát, đặt bài toán | Người ta làm sao rồi, còn thiếu gì? | 4-5 | 1 phút 15 giây |
+| Phương pháp | Em làm thế nào, có cơ sở không? | 6-9 | 2 phút 45 giây |
+| Đã thực hiện và kết quả | Ra sao, có đáng tin không? | 10-13 | 3 phút |
+| Ý nghĩa, hạn chế, tương lai | Vậy được gì, còn thiếu gì? | 14-16 | 1 phút 5 giây |
 
-| Slide | Trên slide | Nói gì |
-|---|---|---|
-| 4. Các hướng đã có | Bảng ba hàng: hướng, cách làm, còn vướng gì (nội dung ở mục 3) | Ba hướng. Hướng một: đổi bản đồ hoặc bù dòng theo mặt đường, nhưng phải nhận dạng đường hoặc ước lượng hệ số bám. Hướng hai: điều khiển mờ, chủ yếu lo ổn định, chưa nhắm vào phần lệch do đường trơn. Hướng ba: phản hồi mô-men lái, gần với đề án nhất, nhưng hoặc bám theo chính bản đồ, hoặc bỏ hẳn bản đồ. *Còn thiếu đúng chỗ nào?* |
-| 5. Khoảng trống và bài toán | Ba khoảng trống bên trái, ba việc của đề án bên phải; một dòng đầu bài | Thiếu ba thứ: cách không cần biết hệ số bám; cách vừa giữ bản đồ vừa có mục tiêu riêng; và một phép so công bằng trên đường trơn với lốp phi tuyến. Đầu bài: giữ mô-men vô-lăng `T_s` sát mức người lái ưa thích `T_ref` khi mặt đường thay đổi, không cần biết μ, không sửa bản đồ. `T_ref` lấy từ bảng có sẵn, tra theo vận tốc và gia tốc ngang. *Giải bài này bằng cách nào?* |
+Tổng khoảng 9 phút 40 giây, là ước lượng, phải đọc bấm giờ. So với bản cũ, phần phương pháp dài thêm khoảng một phút, lấy từ khảo sát, kết quả phụ và kiểm chứng.
+
+## 3. Slide nói (1-16)
+
+14 slide nội dung, cộng bìa và cảm ơn. Chữ trên slide ít; câu in nghiêng là câu nối.
+
+### Vấn đề, khảo sát, bài toán
+
+| Slide | Giây | Trên slide | Nói gì |
+|---|---|---|---|
+| 1. Bìa | 15 | Như cũ | Chào hội đồng, tên, tên đề tài. |
+| 2. Trợ lực thừa trên đường trơn | 45 | Như cũ: hình 3D, `T_s = T_r − T_a`, hai thanh đường khô và đường trơn | Mặt đường đẩy ngược lên vô-lăng, động cơ gánh một phần theo bản đồ chỉnh cho đường khô. Đường trơn thì phản lực giảm, bản đồ không biết, vô-lăng nhẹ bất thường. *Chỉnh lại bản đồ có hết không?* |
+| 3. Vì sao bản đồ không tự sửa được | 35 | Hình đặc tính tĩnh; `ΔT_s = ΔT_r / (1 + s_m)`, `s_m ≤ K_max`; ví dụ 60 km/h, 0.3 g | Từ cân bằng tĩnh, độ lệch chỉ về 0 khi độ dốc vô hạn, mà độ dốc bị chặn vì ổn định. Ví dụ μ từ 0.8 xuống 0.35: bản đồ bù 85 %, tay lái vẫn nhẹ 5.6 %. Đây là giới hạn của cấu trúc, không phải lỗi chỉnh. *Các nghiên cứu trước xử lý thế nào?* |
+| 4. Khảo sát và khoảng trống | 40 | Một bảng ba hàng: hướng, cách làm, còn thiếu (mục 4) | Hướng một cần nhận dạng mặt đường; hướng hai lo ổn định; hướng ba gần nhất nhưng bám theo chính bản đồ hoặc bỏ hẳn bản đồ. Còn thiếu: cách vừa giữ bản đồ, vừa có mục tiêu riêng, vừa không cần hệ số bám. |
+| 5. Bài toán điều khiển | 35 | Bảng nhỏ: đo được `T_s, v, a_y` · không biết `μ` · điều khiển `T_a`, chặn bởi `T_a,max(v)` · sai số `e_T = T_s − T_ref(v, a_y)` · đạt khi lệch không quá 10 % lúc giữ cua · giữ bản đồ (còn trợ lực khi mất `a_y` hoặc ngoài dải mục tiêu) | Phát biểu đúng một bài toán bám giá trị đặt có nhiễu tải chưa biết: phản lực mặt đường là nhiễu, hệ số bám làm nó đổi. *Muốn khử nhiễu hằng mà không đo nó thì cần khâu tích phân.* |
 
 ### Phương pháp
 
-| Slide | Trên slide | Nói gì |
-|---|---|---|
-| 6. Đề xuất MapPID | Sơ đồ rút gọn hai nhánh; bảng ba trường hợp khi giữ cua | Giữ nguyên bản đồ làm phần nền. Mắc song song một nhánh PID, so mô-men đo được với mục tiêu rồi sửa phần còn lệch. Đường trơn thì PID tự rút bớt phần trợ lực thừa, vì nó nhìn thẳng vào độ lệch ở tay lái, không cần biết nguyên nhân. Khâu tích phân đưa độ lệch về 0 khi giữ cua, với điều kiện hệ ổn định và động cơ chưa chạm giới hạn. |
-| 7. Bên trong hai nhánh | Hai cột. Nhánh bản đồ: bảng tra, trần độ dốc, khâu bù sớm – trễ pha. Nhánh PID: vi phân trên tín hiệu đo, lọc vi phân, chống bão hòa tích phân | Nhánh bản đồ: chặn độ dốc để không rung, rồi thêm khâu bù; sớm pha hãm dao động cột lái, trễ pha làm nhỏ nhiễu. Nhánh PID khác PID thường ba chỗ: mục tiêu nhảy thì lệnh không giật, nhiễu không bị khuếch đại, động cơ chạm giới hạn thì tích phân không cộng dồn. *Làm sao biết cách này hơn thật?* |
+| Slide | Giây | Trên slide | Nói gì |
+|---|---|---|---|
+| 6. Mô hình đối tượng | 35 | Sơ đồ ba khối (như cũ), dưới mỗi khối một phương trình: `J_col·d²θ₂/dt² = T_s + T_a − T_r − …`; `F_y = Magic Formula(α, μ·F_z)`; `m·a_y = F_yf + F_yr` | Mô hình phi tuyến bốn trạng thái. Hệ số bám vào lốp, đổi phản lực, rồi lên tay lái. Cột lái tự dao động khoảng 0.17 giây một chu kỳ và tắt chậm (tỉ số cản 0.17), nên bộ điều khiển phải hãm dao động. |
+| 7. Đề xuất MapPID | 45 | Sơ đồ vòng kín MapPID của quyển (Hình 3.6), một dòng về chống bão hòa | Đi theo đường tín hiệu một vòng. Nhánh trên giữ nguyên. Nhánh dưới so mô-men đo với mục tiêu. Tay lái nặng hơn mục tiêu thì tăng trợ lực, nên phản hồi là âm. |
+| 8. Luật điều khiển | 45 | `u_map`: bản đồ → sớm pha → trễ pha; `u_PID = K_p·e_T + ∫(K_i·e_T + K_aw·ΔT_a)dt + K_d·dT_s,f/dt`; khi xác lập `e_T = 0`, `u_PID = T_r − T_ref − M(v, T_ref)` | Ba chỗ khác PID cơ bản: vi phân trên tín hiệu đo, lọc vi phân, chống bão hòa. Phương trình cuối là ý chính: đường trơn thì nhánh PID ra số âm, đúng bằng phần trợ lực thừa. Điều kiện: hệ ổn định và động cơ chưa chạm giới hạn. |
+| 9. Ổn định và cài đặt số | 40 | Công thức vòng hở `L(s)` và nghĩa từng phần; dưới trái: 68 điểm, dự trữ pha ≥ 30°, dự trữ độ lợi ≥ 2, thử lại phi tuyến; dưới phải: một bảng cách rời rạc và chu kỳ tín hiệu | Cắt vòng, đưa dao động nhỏ vào, xem sau một vòng lớn và chậm bao nhiêu. Kiểm ở 68 điểm, thử lại phi tuyến, chip tính mỗi 1 ms. |
 
 ### Đã thực hiện và kết quả
 
-| Slide | Trên slide | Nói gì |
+| Slide | Giây | Trên slide | Nói gì |
+|---|---|---|---|
+| 10. Chọn tham số cho ba bộ | 35 | Hình mặt Pareto; bảng R, S, J | Ba bộ Map, PID, MapPID: cùng xe, cùng bài lái 140 s, cùng quy tắc, chọn `J = R·S` nhỏ nhất. MapPID 2.01, PID 2.51, Map 5.31. Nói luôn: Map không có bộ nào vừa bền vững vừa lệch dưới 10 % trên bài này. *Khóa tham số, đem sang bài lái mới.* |
+| 11. Kết quả khi đường trơn dần | 65 | Như cũ; đề nghị thêm hàng μ = 0.24 (mục 8) | **Slide quan trọng nhất, nói chậm.** Map lệch −1.5 %, −6.4 %, −13.9 %: vượt mốc 10 %. PID và MapPID không quá 0.16 %. Càng trơn càng lệch, đúng như công thức slide 3. |
+| 12. Giữ cua và đánh lái nhanh | 45 | Bảng sai số và độ ồn; hình chuyển làn | So với Map: sai số giảm 4.2 và 6.5 lần; khoảng một nửa sai số của Map do ma sát khô, bỏ ma sát vẫn giảm khoảng 3.4 lần. So với PID: êm hơn 8.9 % và 15.1 %, nhưng kém 10.9 % khi đánh lái nhanh. |
+| 13. Kiểm tra độ tin cậy | 35 | Ba dòng: đổi thông số lốp, thử với số đo xe Golf VII, chạy trên STM32F411 | Mỗi dòng một câu. Nêu đúng mức: số đo xe ủng hộ cấu trúc lốp và thân xe; chip chạy kịp 15.1 µs trong 1 ms, xe vẫn là mô phỏng. |
+
+### Kết luận
+
+| Slide | Giây | Trên slide | Nói gì |
+|---|---|---|---|
+| 14. Kết quả tổng thể và ý nghĩa | 35 | Ba điều còn thiếu ở slide 4, mỗi điều một câu trả lời kèm số; một dòng giữ bản đồ được gì, mất gì so với PID | Không cần hệ số bám; giữ được bản đồ, thêm bằng phần mềm với tín hiệu sẵn có trên xe; có phép so ba bộ cùng quy tắc. |
+| 15. Hạn chế và hướng phát triển | 25 | Hai cột, mỗi cột ba dòng | Mới là mô phỏng một xe và mã trên chip; chưa có người lái trong vòng; gần giới hạn bám có thể che dấu hiệu sắp trượt. Hướng: nhận dạng một xe rồi thử trên bàn thử, thêm người lái, thêm thao tác nhanh vào bài hiệu chỉnh, chuyển êm về bản đồ khi mất `a_y`. |
+| 16. Cảm ơn | 5 | | |
+
+Quá giờ thì rút lời ở slide 12 và 13 trước, không rút 7-9 và 11.
+
+## 4. Nội dung slide 4
+
+Trên slide ghi tên tác giả và năm. Khi nói thêm "trong các tài liệu em đã khảo sát".
+
+| Hướng | Cách làm | Còn thiếu với bài toán này |
 |---|---|---|
-| 8. Mô hình và cách so sánh | Hình tổng quan ba cụm cột lái, lốp, thân xe; ba bộ Map, PID, MapPID | Việc một: dựng mô hình phi tuyến nối ba cụm, đường trơn đi vào lốp rồi lên tay lái. Trên cùng chiếc xe này, so ba bộ: chỉ bản đồ, chỉ PID, và cả hai. Có bộ chỉ PID để biết giữ bản đồ thì được gì. |
-| 9. Chọn tham số công bằng | Hình mặt Pareto; J của ba bộ | Việc hai: cả ba bộ chọn tham số trên cùng một bài lái 140 s, cùng một quy tắc: loại bộ dễ mất ổn định, rồi lấy bộ cân bằng nhất giữa bám đúng và êm. MapPID có J nhỏ nhất: 2.01, so với PID 2.51 và Map 5.31. *Tham số khóa lại, đem sang bài lái mới.* |
-| 10. Kết quả trên đường trơn | Mô-men tay lái phóng to ở hai bậc hệ số bám (vẽ lại từ đúng dữ liệu Simulink của hình trong quyển, chỉ đổi thang trục); ε_w ở μ = 0.5, 0.33 và vũng nước | **Slide quan trọng nhất, nói chậm.** Việc ba: thử đường trơn dần khi đang giữ cua. Map nhẹ dần: 1.5 % rồi 6.4 %. PID và MapPID lệch không quá 0.16 %. Qua vũng nước, trung bình lúc quá độ Map nhẹ 12.6 %, hai bộ kia dưới 1 %. Nói luôn: ở hai bậc giữ cua, Map vẫn trong mốc 10 %, nhưng càng trơn càng lệch. Chỉ xét các bậc xe còn giữ được cua. |
-| 11. Kết quả khi giữ cua và đánh lái nhanh | Bảng E_RMS và S của ba bộ; hình phóng to lúc chuyển làn | So với Map: sai số bám giảm 4.2 lần khi giữ cua đường khô, 6.5 lần khi đánh lái liên tục. Khoảng một nửa sai số của Map là do ma sát cột lái; bỏ ma sát thì vẫn giảm 3.5 và 3.4 lần. So với PID: êm hơn 8.9 % và 15.1 %, sai số ngang nhau khi giữ cua, kém 10.9 % khi đánh lái nhanh. Nói thẳng, không né. |
-| 12. Kiểm tra độ tin cậy | Ba dòng, mỗi dòng một phép kiểm và một số chính; ảnh hệ thử vi điều khiển | Việc bốn: kiểm ba thứ. Đổi thông số lốp tăng 25 %: Map lệch từ 9.5 % lên hơn 54 %, MapPID vẫn 0.64 %. Đối chiếu số đo công khai của một xe Golf VII: có lốp thì sai 20.6 %, bỏ lốp thì 67.5 %, nên cấu trúc lốp là cần. Chạy mã C trên chip STM32F411: hơn 1.5 triệu nhịp không lỡ nhịp nào, tính lâu nhất 15.1 µs trong chu kỳ 1 ms. *Gộp lại thì được gì?* |
+| Hiệu chỉnh trợ lực theo mặt đường (Li và Xia 2012; Fan 2014; Li 2020, 2023) | Nhiều bản đồ, hoặc cộng thêm dòng bù | Phải nhận dạng mặt đường hoặc ước lượng hệ số bám |
+| Điều khiển mờ, mờ nơ-ron (Saifia 2015; Nguyen 2025) | Ổn định hóa và bám trên mô hình phi tuyến | Chưa nhắm vào phần lệch do đường trơn |
+| Phản hồi mô-men lái (Zhao 2011; Lee 2018, 2021) | Đo mô-men, đưa vào vòng kín | Bám theo chính bản đồ, hoặc thay hẳn bản đồ |
 
-### Tổng thể, ý nghĩa, hạn chế, tương lai
+Khoảng trống thứ ba, chưa có phép so chung ba kiểu điều khiển trên lốp phi tuyến và đường trơn, ghi thành một dòng dưới bảng.
 
-| Slide | Trên slide | Nói gì |
+## 5. Kết quả rà sơ đồ khối và ký hiệu
+
+**Tân chốt 30/12: slide dùng đúng sơ đồ của quyển, không vẽ lại; bảng dưới chỉ để biết trước chỗ có thể bị hỏi.** Rà ba sơ đồ vòng kín trong quyển, các sơ đồ trên slide và mô hình Simulink. **Dấu và chiều tín hiệu đều đúng:** `e_T = T_s − T_ref`, tăng trợ lực thì `T_s` giảm, nên phản hồi là âm. Các chỗ còn thiếu trong sơ đồ:
+
+| Chỗ | Vấn đề | Cách sửa trên slide |
 |---|---|---|
-| 13. Kết quả tổng thể và ý nghĩa | Ba khoảng trống ở slide 5, mỗi cái một câu trả lời kèm số; ba ý nghĩa ở mục 4 | Quay lại đúng ba chỗ thiếu. Không cần biết hệ số bám: lệch không quá 0.16 %. Giữ được bản đồ: sai số giảm 4.2 và 6.5 lần mà bản đồ không sửa gì. Đã có phép so ba bộ cùng một quy tắc: PID một mình cũng bám tốt, MapPID êm hơn và giữ được bản đồ. Ý nghĩa: thêm được vào bộ điều khiển sẵn có bằng phần mềm. |
-| 14. Hạn chế và hướng phát triển | Hai cột, mỗi cột bốn dòng | Hạn chế: mới là mô phỏng và chạy mã trên chip, chưa thử trên hệ lái thật; một bộ thông số xe; chưa có người lái trong vòng, và gần giới hạn bám thì giữ vô-lăng đúng mục tiêu có thể che dấu hiệu sắp trượt. Hướng: nhận dạng một xe cụ thể rồi thử HIL, thêm mô hình người lái, chỉnh PID cho thao tác nhanh. |
-| 15. Cảm ơn | | Cảm ơn và mời hội đồng đặt câu hỏi. |
+| Sơ đồ rút gọn MapPID (slide 6 cũ) | Không phải vòng kín: thiếu khâu giới hạn, động cơ, xe, cảm biến; không thấy vi phân lấy từ `T_s` | Thay bằng sơ đồ vòng kín đầy đủ ở slide 7 |
+| Sơ đồ vòng kín MapPID của quyển | Thiếu chấm nối ở chỗ rẽ `T_s,m` lên nhánh bản đồ và chỗ rẽ `v_m`; `v_m` không rõ từ đâu ra | Thêm chấm nối; cho `v` đi qua khối cảm biến |
+| Khâu giới hạn (cả ba sơ đồ) | Giới hạn phụ thuộc vận tốc nhưng không vẽ tín hiệu vào | Thêm `T_a,max(v_m)` |
+| Đường chống bão hòa | Quyển ghi "không vẽ trong hình" | Vẽ `ΔT_a = T_a,lim − T_a,cmd` về khâu tích phân |
+| Chữ "Motor", chữ quá nhỏ khi chiếu | Lẫn tiếng Anh, không đọc được | Ghi "Động cơ"; vẽ bằng hình khối PowerPoint |
+| Ký hiệu `s` | Slide 3 dùng `s` là độ dốc bản đồ, slide 7 cũ dùng `s` là biến Laplace | Độ dốc luôn viết `s_m`; `s` chỉ dành cho Laplace |
+| `u_map = G₁(s)·G₂(s)·M(v, T_s)` | Nhân hàm truyền với một hàm phi tuyến là viết tắt không chặt | Vẽ thành chuỗi khối: bản đồ → `G₁(s)` → `G₂(s)` |
+| `K`, `K_max`, `K_p` | Ba đại lượng khác nhau dễ lẫn: độ cứng thanh xoắn, trần độ dốc, độ lợi PID | Chú thích ngay cạnh công thức |
 
-## 3. Nội dung slide 4 và 5 (phần mới)
+Quyển đã nộp không sửa. Nếu bị hỏi về chấm nối hay đường chống bão hòa thì trả lời theo chú thích hình trong quyển.
 
-Lấy từ mục 1.3 và 1.4 của quyển. Trên slide ghi tên tác giả và năm, không ghi số tài liệu.
+## 6. Câu hỏi có thể gặp
 
-| Hướng | Cách làm | Còn vướng gì với bài toán này |
-|---|---|---|
-| Hiệu chỉnh trợ lực theo mặt đường (Li và Xia 2012; Fan 2014; Li 2020, 2023) | Nhiều bản đồ cho nhiều loại đường, hoặc cộng thêm dòng bù | Phải nhận dạng mặt đường hoặc ước lượng hệ số bám |
-| Điều khiển mờ, mờ nơ-ron (Saifia 2015; Nguyen 2025) | Ổn định hóa và bám trên mô hình phi tuyến của hệ lái | Chưa nhắm vào phần lệch mô-men do đường trơn |
-| Phản hồi mô-men lái (Zhao 2011; Lee 2018, 2021) | Đo mô-men, đưa vào vòng kín | Hoặc bám theo mô-men của chính bản đồ, hoặc thay hẳn bản đồ; bộ thay bản đồ mới thử với lốp tuyến tính hoặc khi xe đứng yên |
+Dấu **[ngoài quyển]** là số tính từ mã và dữ liệu thiết kế, không có trong quyển: chỉ dùng khi trả lời và nói rõ như vậy.
 
-| Khoảng trống | Đề án làm gì | Kết quả trả lời ở |
-|---|---|---|
-| Cần biết mặt đường trơn cỡ nào | Phản hồi thẳng từ độ lệch ở tay lái, không dùng hệ số bám | Slide 10 |
-| Chưa có cách vừa giữ bản đồ vừa có mục tiêu lái riêng | MapPID: PID song song với bản đồ, bám `T_ref` | Slide 11 |
-| Chưa có phép so chung cho ba kiểu điều khiển trên lốp phi tuyến và đường trơn | So Map, PID, MapPID cùng mô hình, cùng quy tắc chọn tham số | Slide 9, 10, 11 |
+### Nhóm A. Điều khiển, hàm truyền, lấy mẫu
 
-Khi nói, luôn thêm "trong các tài liệu em đã khảo sát".
-
-## 4. Làm rõ ý nghĩa của đề tài
-
-Nhấn ở slide 3, 5 và 13. Chỉ dùng ý có căn cứ trong quyển.
-
-| Nên nhấn | Căn cứ |
+| Câu hỏi | Ý trả lời |
 |---|---|
-| Vấn đề nằm ở chính cách làm bằng bản đồ, không phải lỗi chỉnh của một xe | Bản đồ chỉ nhận mô-men và vận tốc, không có thông tin mặt đường; độ dốc bị chặn vì ổn định |
-| Không cần thêm khâu nhận dạng mặt đường | Chỉ dùng ba tín hiệu sẵn có trên xe: mô-men thanh xoắn, vận tốc, gia tốc ngang |
-| Không bỏ công chỉnh bản đồ | Bản đồ và khâu bù giữ nguyên, thêm bốn tham số PID và một bảng mục tiêu |
-| Ít phụ thuộc thông số lốp | Cánh tay đòn tăng 25 %: Map lệch hơn 54 %, MapPID 0.64 % |
-| Đủ nhẹ để chạy trên vi điều khiển | 15.1 µs trong chu kỳ 1000 µs, khoảng 1.5 % |
+| Hàm truyền của đối tượng là gì? (mở slide 19) | Đối tượng phi tuyến nên không có một hàm truyền duy nhất. Tuyến tính hóa quanh từng điểm giữ cua, vào `T_a`, ra `T_s`, bốn trạng thái. Nếu coi mặt đường như một lò xo `k_r`: `G(s) = −K / (J_col·s² + C_col·s + K + k_r)`. Dấu âm vì trợ lực tăng thì tay lái nhẹ. |
+| Hệ kín có ổn định không, chứng minh thế nào? | Kiểm bằng dự trữ ổn định trên 68 mô hình tuyến tính, rồi mô phỏng phi tuyến với độ lợi động cơ gấp đôi và thêm trễ. Đây là kiểm tra trên các điểm và bài lái đã chọn, **không phải chứng minh ổn định toàn cục** kiểu Lyapunov. |
+| Dự trữ của bộ đã chọn là bao nhiêu? | Dự trữ pha nhỏ nhất: Map 45.5°, PID 50.8°, MapPID 39.0°. Dự trữ biên độ: 5.2, 6.2, 3.1 lần. **[ngoài quyển]** MapPID thấp hơn PID vì hai nhánh cùng khuếch đại `T_s`; vẫn trên ngưỡng 30° và 2. |
+| Vì sao lấy mẫu 1 ms, có đủ nhanh không? | 1 kHz là mức tài liệu nêu cho EPS. Tần số cắt lớn nhất của ba bộ khoảng 27 Hz **[ngoài quyển]**, tức lấy mẫu nhanh hơn khoảng 37 lần. |
+| Rời rạc hóa thế nào? | Tích phân Euler tiến, vi phân sai phân lùi, khâu bù Tustin. Phương trình sai phân ở dự phòng 20. Hai điều kiện `T_i ≥ 10 ms` và `Δt·K_aw < 2` đều đạt (24 ms và 0.04). |
+| Bộ lọc vi phân 1.64 ms gần bằng chu kỳ 1 ms, có còn đúng không? | Ở mức này bộ lọc số không còn sát bộ lọc liên tục. Nhưng sai phân lùi luôn ổn định, và mọi mô phỏng, mã trên chip đều chạy đúng bản rời rạc, nên kết quả không dựa vào phép xấp xỉ. Chỉ bước sàng lọc dùng dạng liên tục. |
+| `T_i` và `T_d` gần bằng nhau (24.0 và 23.3 ms), PID thường lấy `T_i` lớn hơn nhiều? | Khi đó hai điểm không của PID là cặp phức ở khoảng 6.7 Hz, gần dao động riêng của cột lái 5.7 Hz **[ngoài quyển]**, nên có tác dụng hãm dao động này. Giá trị do tìm trên lưới; `T_d` sát cận dưới 20 ms, đã nêu là hạn chế. |
+| `v`, `a_y` cập nhật 10 ms, `T_s` 1 ms thì sao? | Đã mô hình bằng khâu giữ bậc không. `a_y` chỉ đi vào mục tiêu, không đi vào vi phân, nên nấc nhảy không gây xung vi phân. |
+| Có lọc chống chồng phổ không? | Mô hình cảm biến chưa có; nhiễu được cộng thẳng vào mẫu. Trên hệ thật cần thêm và phải tính trễ của nó vào vòng. |
+| Trễ bao nhiêu thì mất ổn định? | Mô phỏng một chuỗi nhiễu: tới 10 ms cả ba bộ vẫn ổn định. Tuyến tính thì thận trọng hơn, MapPID chỉ chịu thêm khoảng 4 ms **[ngoài quyển]**, vì mô hình tuyến tính bỏ ma sát khô, vốn góp phần hãm dao động. Trễ đo trên hệ thử trung bình 2.1-2.8 ms, lớn nhất 6 ms. |
+| Vì sao tích phân khử được lệch do đường trơn? | Phản lực đổi là nhiễu tải; khi giữ cua nó gần hằng. Tích phân chỉ dừng khi `e_T = 0`. Cần hệ ổn định và động cơ chưa chạm giới hạn. |
 
-Không nói: "giảm tai nạn", "lái an toàn hơn", "là nghiên cứu đầu tiên", "dùng được ngay cho mọi xe". Đề án chưa thử với người lái hay xe thật nên các câu này không có căn cứ.
+### Nhóm B. Chỗ dễ hiểu sai hoặc bị vặn
 
-## 5. Slide dự phòng (16-20, chỉ mở khi được hỏi)
-
-| Slide | Khi bị hỏi | Nội dung |
+| Câu hỏi | Ý trả lời | Không nên nói |
 |---|---|---|
-| 16. Mô-men lái mục tiêu | Mục tiêu lấy ở đâu, vì sao 10 % | Bảng mô-men người lái ưa thích, mốc 10 % |
-| 17. Phương trình và thông số mô hình | Mô hình gồm gì, thông số bao nhiêu | Phương trình cột lái, lốp, thân xe; bảng thông số |
-| 18. Khâu bù và luật điều khiển PID | Thuật toán chi tiết | Sơ đồ vòng kín MapPID, hàm truyền khâu bù, luật PID |
-| 19. Cách chọn và giá trị tham số | Chọn tham số thế nào (Y6) | Bốn bước loại dần, hai chỉ tiêu, bảng tham số |
-| 20. Kết quả chi tiết và vai trò của ma sát khô | Vì sao Map lệch nhiều (Y1, Y9) | Bảng đầy đủ kèm độ lệch chuẩn, bỏ ma sát thì sao |
+| Mục tiêu `T_ref` phụ thuộc `a_y`, mà `a_y` là đầu ra của xe. Vậy có thêm một vòng phản hồi? | Đúng. Mô phỏng phi tuyến có đủ vòng này nên kết quả đã gồm nó. Bước sàng lọc tuyến tính chỉ xét vòng qua `T_s`; tính lại có thêm đường này (khâu giữ 10 ms) thì dự trữ pha nhỏ nhất là Map 45.5°, PID 47.3° (giảm 3.5°), MapPID 38.4° (giảm 0.6°), dự trữ độ lợi không đổi, cả ba vẫn ổn định **[ngoài quyển]**. | "`T_ref` là tín hiệu đặt từ ngoài." |
+| Sao không làm PID thay hẳn ngay từ đầu, giữ bản đồ làm gì? | Trong dải thiết kế, đủ tín hiệu, PID bám gần bằng MapPID. Nhưng PID cần mô-men mục tiêu: `a_y` lấy từ ESC qua mạng trên xe, PID chỉ thiết kế cho 20-100 km/h. Giữ bản đồ thì ngắt nhánh PID vẫn còn trợ lực, và không phải chỉnh lại toàn bộ trợ lực. Logic ngắt **chưa thiết kế, chưa mô phỏng** (hướng phát triển). PID muốn dự phòng cũng phải mang theo một bản đồ. | "Giữ bản đồ thì bám tốt hơn", "giữ được cảm giác lái", "đã an toàn khi mất tín hiệu". |
+| MapPID có tốt hơn PID không? | Không hơn ở mọi mặt. Êm hơn ở cả ba bài; bám ngang ở giữ cua, hơn 4.6 % khi đường trơn, kém 10.9 % khi đánh lái nhanh. Cái được chính là giữ bản đồ. | "MapPID là tốt nhất." |
+| Em chọn Map yếu để so cho dễ? | Ba bộ cùng quy trình. Map lệch 26.2 % trên bài hiệu chỉnh phần lớn do ma sát khô và chỉ giữ cua 2 giây: bỏ ma sát còn 6.0 %. Map ở đây chưa có khối bù ma sát như ECU bán trên xe. | "Bản đồ trên xe thật không đạt 10 %." |
+| `ΔT_s = ΔT_r/(1 + s_m)` lấy ở đâu, đúng khi nào? | Trừ hai phương trình cân bằng tĩnh trước và sau khi đường trơn. Đúng khi giữ cua, bỏ ma sát khô, động cơ chưa bão hòa. | |
+| Đường khô thì nhánh PID có nghỉ không? | Chỉ ở chỗ bản đồ khớp mục tiêu. Bản đồ bị chặn độ dốc nên cua gắt PID vẫn cấp thêm. Muốn giữ cảm giác lái của xe có sẵn thì phải lập bảng mục tiêu khớp bản đồ xe đó. | "Đường khô PID không can thiệp." |
+| Giữ tay lái đúng mục tiêu có làm mất cảm giác sắp trượt? | Có thể, ở gần giới hạn bám: `a_y` không tăng nữa nên mục tiêu đứng yên. Đề án chưa khảo sát vùng này. | "Lái an toàn hơn." |
+| Mốc 10 % ở đâu ra? | Thấp hơn chênh lệch nhỏ nhất người lái nhận ra được, 10.2-18 %, đo khi không lái xe. Là thước đo của đề án. | "Dưới 10 % thì không ai nhận ra." |
+| Đã kiểm chứng trên xe thật chưa? | Số đo công khai của một xe Golf VII, giả thiết đường khô, chỉ ủng hộ cấu trúc lốp và thân xe. Cột lái, phản lực và đường trơn chưa kiểm được. | "Mô hình đã được kiểm chứng." |
+| Chạy trên chip có phải thử nghiệm thực tế? | Không. Chip chạy bộ điều khiển thật, xe vẫn mô phỏng trên máy tính (PIL). | "Đã thử nghiệm thực tế." |
+| Giới hạn trợ lực 9.8 N·m quá nhỏ so với động cơ thật? | Suy từ nhu cầu đường khô của mô hình, chung cho cả ba bộ. Đổi thành 40 N·m thì sai số của PID và MapPID giảm khoảng một nửa ở bài đường trơn, và hai bộ ngang nhau ở đó. | |
+| Năm chuỗi nhiễu có đủ kết luận? | Chỉ cho biết thứ hạng ổn định trước nhiễu cảm biến trên một xe, không đại diện cho xe khác. | "Đúng về mặt thống kê." |
+| Vì sao PID, không dùng trượt, LQR, mờ? | Trọng tâm là cách ghép vào bản đồ có sẵn. PID có bốn tham số, đã được dùng cho vòng mô-men của EPS. Thay nhánh này bằng bộ khác là hướng mở. | "PID là tối ưu." |
 
-Các mục khác (chi tiết Golf VII, trễ của hệ thử, độ nhạy đầy đủ, gần giới hạn bám) không còn slide riêng: trả lời miệng theo quyển, hoặc lấy lại từ bản 48 slide.
+## 7. Slide dự phòng và Simulink
 
-## 6. Template của trường
+| Slide | Nội dung | Dùng cho |
+|---|---|---|
+| 17. Mô-men lái mục tiêu | Đồ thị bảng ưa thích, mốc 10 % | Nhóm B |
+| 18. Phương trình và thông số mô hình | Phương trình ba cụm và thông số | Hỏi mô hình |
+| 19. Vòng hở và dự trữ ổn định | Công thức `L(s)` và ký hiệu, bảng dự trữ, đồ thị Bode tại điểm khó nhất của MapPID (ghi "tính thêm từ mô hình") | Nhóm A |
+| 20. Bộ điều khiển rời rạc và trễ | Ba phương trình sai phân bên dưới; chu kỳ từng tín hiệu; trễ đo trên hệ thử | Nhóm A |
+| 21. Mô hình Simulink: vòng kín | Ảnh `Model_MapPID` cấp ngoài cùng | Nhóm A |
+| 22. Mô hình Simulink: khối MapPID | Ảnh bên trong khối, bảng tên khối ứng với sơ đồ vòng kín | Nhóm A |
+| 23. Tham số và kết quả chi tiết | Bảng tham số, bảng kết quả, trường hợp bỏ ma sát | Nhóm B |
 
-Dùng bản 16:9 tải từ trang trường: [PP temple size 16-9 HCMUT.pptx](https://hcmut.edu.vn/document/1775632501998_PP%20temple%20size%2016-9%20HCMUT.pptx). Khổ 13.33 × 7.5 in, trùng khổ slide hiện tại nên không phải đổi tỉ lệ hình.
+Phương trình cho slide 20, đúng như trong Simulink và mã C:
 
-| Phần | Dùng gì trong template |
-|---|---|
-| Bìa và slide cảm ơn | Bìa nền sáng, có logo ĐHQG và logo Bách khoa (template còn một bìa nền đen) |
-| Slide nội dung và phụ lục | Nền trắng, hoa văn tam giác hai bên, một logo Bách khoa ở góc dưới phải, số trang ở giữa chân slide |
-| Hai cột (slide 7) | Kiểu so sánh của template, tiêu đề cột nền xanh đậm |
+- `u_I[k+1] = u_I[k] + Δt·(K_i·e_T[k] + K_aw·(T_a,lim[k] − T_a,cmd[k]))`
+- `u_D[k] = a·u_D[k−1] + b·(T_s,m[k] − T_s,m[k−1])`, với `a = τ_f/(τ_f + Δt)`, `b = K_d/(τ_f + Δt)`
+- `T_a,cmd[k] = u_map[k] + K_p·e_T[k] + u_I[k] + u_D[k]`
 
-- Bỏ thanh tên phần ở chân slide cũ; tên phần ghi chữ nhỏ phía trên tiêu đề.
-- Hoa văn hai mép được làm mờ để chữ dễ đọc.
-- Chữ trên template là tiếng Anh, đổi sang tên trường tiếng Việt.
-- Màu của ba bộ điều khiển trên hình giữ nguyên.
+**Mở Simulink trực tiếp.** Model đã có sẵn, không phải làm mới: `Model/original/Controllers/{Map,PID,MapPID}/Model_*.mdl`, các khối con đặt tên theo đại lượng trong quyển.
 
-## 7. Chỗ lý lẽ còn yếu
+1. Mở `Model_MapPID` bằng MATLAB R2023a trên laptop sẽ mang đi, chạy thử một lần đủ 100 giây.
+2. So từng khối với sơ đồ slide 7; tên nào khác thì ghi ra (trong model mục tiêu tên là `T_d_ref`, slide ghi `T_ref`).
+3. Tập đi đường tín hiệu trong model khoảng một phút, không đọc mã.
+4. Lưu sẵn kết quả chạy và ảnh chụp, phòng khi MATLAB không mở được lúc bảo vệ.
 
-Nói ngắn, không giấu: các điểm này đều có trong quyển. Nói trước một câu đúng mức thì an toàn hơn bị hỏi ra.
+## 8. Đã chốt khi dựng
 
-| Mã | Chỗ yếu | Vì sao yếu | Câu nên nói | Không nên nói |
-|---|---|---|---|---|
-| Y1 | Map làm mốc bị thiệt vì ma sát (4.2.5, 4.7) | Map lệch 26.2 % trên CALIB phần lớn do ma sát khô và đoạn giữ chỉ 2 s: bỏ ma sát còn 6.0 %, giữ 4 s còn 5.9 %. Map cũng không có khối bù ma sát như ECU bán trên xe. | "Khoảng một nửa sai số của Map ở STEADY và WEAVE là do ma sát cột lái. Bỏ ma sát ở cả ba bộ, MapPID vẫn giảm sai số của Map 3.46 và 3.38 lần." | "Bản đồ trên xe thật không thể đạt 10 %." |
-| Y3 | Đối chiếu Golf VII (5.1) | Một xe, giả thiết đường khô, trên 0.2 g chỉ có 44 s. Độ cứng lốp nhận dạng chỉ bằng 40 % và 47 % của đề án. Không kiểm được cột lái, T_r và đường trơn. | "Số đo ủng hộ cấu trúc mô hình lốp và thân xe, chưa kiểm được cột lái và đường trơn." | "Mô hình đã được kiểm chứng bằng xe thật." |
-| Y5 | Thử trên vi điều khiển (5.2) | Một chuỗi nhiễu, một bo mạch, chip chỉ chạy một tác vụ, xe vẫn là mô phỏng. | "Bước này kiểm tra mã chạy đúng và kịp thời gian, chưa phải thử trên hệ lái." | "Đã thử nghiệm thực tế." |
-| Y6 | Các con số quy ước khi chọn tham số (4.2) | Sàn 1 %, tỉ số 2, hòa 3 % là đề án tự chọn. T_d của PID và MapPID là 23.3 ms, nằm sát cận dưới 20 ms của miền tìm. | "Đây là lựa chọn của đề án, áp dụng giống nhau cho cả ba bộ." | "Đây là bộ tham số tối ưu nhất." |
-| Y7 | Mốc 10 % (1.7) | Suy từ ngưỡng đo khi người thử không lái xe. | "10 % là thước đo của đề án, chưa phải kết luận về cảm giác lái." | "Dưới 10 % thì người lái không nhận ra." |
-| Y9 | Năm chuỗi nhiễu (4.3) | Cả năm lần chạy cùng một xe, chỉ khác nhiễu cảm biến. | "Độ lệch chuẩn cho biết kết quả có ổn định trước nhiễu, không phải giữa các xe." | "Kết quả đúng về mặt thống kê cho mọi xe." |
-| Y10 | "Đường khô thì nhánh PID nghỉ" (3.5.3) | Chỉ đúng ở chỗ bản đồ khớp mục tiêu. Bản đồ đã bị chặn độ dốc nên ở cua gắt nhánh PID vẫn cấp thêm trên đường khô. | "Chỗ nào bản đồ đã đúng thì PID gần như không làm gì." | "Đường khô PID không can thiệp." |
-| Y11 | Map vẫn trong mốc 10 % ở hai bậc đường trơn (slide 10) | Độ lệch −1.5 % và −6.4 % đều nhỏ hơn 10 %, nên có thể bị hỏi "vậy cần gì sửa". | "Ở hai bậc này Map vẫn trong mốc 10 %. Vấn đề là độ lệch lớn dần theo độ trơn và bản đồ không tự hết được. Trên vũng nước, trung bình lúc quá độ là 12.6 %. Hai bộ có phản hồi thì gần như không lệch." | "Map không đạt trên đường trơn." |
+Tân bảo "làm lại slide hoàn chỉnh theo flow này" (29/12), nên ba đề nghị của kế hoạch được áp dụng. Muốn đổi thì nói:
 
-## 8. Các bước tiếp theo
+1. Bậc μ = 0.24 đã đưa lại vào slide 11. Số Bảng 4.7 tính lại từ dữ liệu lưu cả năm seed, khớp: Map −1.52, −6.42, −13.94 %; PID và MapPID không quá 0.16 %.
+2. Tổng 23 slide, hơn kế hoạch một slide: ảnh Simulink tách hai slide (21, 22) cho đọc được.
+3. Slide 19 có số và đồ thị ngoài quyển (dự trữ ổn định, Bode), ghi "tính thêm từ mô hình". Mã tính: `tools/ppt_baove/matlab_assets.m`.
 
-1. Tân xem slide và lời nói, mở thử bằng PowerPoint thật.
-2. Đọc thử có bấm giờ; quá 10 phút thì rút lời ở slide 9 và 12 trước.
-3. Gửi thầy xem lại.
+## 9. Việc còn lại
+
+1. Đọc lời nói bấm giờ. Ước lượng theo số âm tiết: 7,5 phút ở nhịp 3,5 âm tiết/giây, 8,7 phút ở nhịp 3,0, chưa tính lúc chỉ hình và chuyển slide.
+2. Mở `Model_MapPID` trên laptop mang đi và chạy đủ 100 giây (mục 7). Trên PC đã chạy lại: `E_RMS` = 0.2498 N·m, khớp quyển. Ảnh slide 21, 22 là bố cục đã sắp lại; mở model thật thì khối nằm khác và có chỗ đè nhau.
+3. Gửi thầy `PPT_main` cùng `PPT_main_loinoi.md`.
+
+Template của trường, cách dựng và quy tắc trình bày giữ như `Documents/Shared/quytac/QuyTac_PPT.md`.
+
+## 10. Không nói
+
+"Giảm tai nạn", "lái an toàn hơn", "nghiên cứu đầu tiên", "dùng được ngay cho mọi xe", "tối ưu nhất". Đề án chưa thử với người lái hay xe thật nên không có căn cứ.

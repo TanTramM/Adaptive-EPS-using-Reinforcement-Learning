@@ -1,4 +1,4 @@
-# Part 00 of the defence deck: problem, motivation, survey, problem statement. Built by build_main.py.
+# Part 00 of the defence deck: problem, motivation, survey, problem statement (slides 1-5). Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 from pptx.enum.shapes import MSO_SHAPE
 
@@ -7,27 +7,27 @@ from common import (C, GREY, INK, L, LEFT, NAVY, PALE, R, RED, RIGHT, SOFT, box,
 
 NOTES = [
     ("Trang bìa",
-     "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày đề án về bù trợ lực cho hệ thống trợ lực điện cột lái "
+     "Kính chào quý Thầy Cô trong Hội đồng. Em là Trầm Minh Tân. Em xin trình bày đề án bù trợ lực cho hệ thống trợ lực điện cột lái "
      "khi mặt đường thay đổi, do thầy Phùng Thanh Huy hướng dẫn."),
     ("Trợ lực thừa trên đường trơn",
      "Khi xe vào cua, mặt đường đẩy ngược lên vô-lăng. Động cơ điện trên cột lái gánh bớt một phần, tay người lái chịu phần còn lại. "
-     "Động cơ gánh bao nhiêu thì tra từ một bản đồ trợ lực, chỉnh sẵn cho đường khô. Khi đường trơn, lực đẩy ngược giảm. Bản đồ không có tín hiệu "
-     "nào báo đường trơn, nên vẫn giúp nhiều hơn mức cần. Vô-lăng nhẹ đi bất thường, người lái dễ đánh lái quá tay trong khúc cua. "
-     "Hiện tượng này gọi là trợ lực thừa. Vậy chỉnh lại bản đồ có hết không?"),
+     "Động cơ gánh bao nhiêu thì tra từ một bản đồ trợ lực, chỉnh sẵn cho đường khô. Khi đường trơn, lực đẩy ngược giảm, mà bản đồ không có "
+     "tín hiệu nào báo đường trơn, nên vẫn giúp nhiều hơn mức cần. Vô-lăng nhẹ đi bất thường, người lái dễ đánh lái quá tay. "
+     "Đó là trợ lực thừa. Vậy chỉnh lại bản đồ có hết không?"),
     ("Vì sao bản đồ không tự sửa được",
-     "Câu trả lời là không hết được. Khi tay lái nhẹ đi, bản đồ cũng giảm trợ lực theo, nhưng chỉ bù được một phần. Ví dụ ở 60 km/h, khi hệ số bám giảm "
-     "từ 0.8 xuống 0.35, bản đồ bù được 85 %, phần còn lại làm tay lái nhẹ đi 5.6 %. Muốn bù nhiều hơn thì bản đồ phải dốc hơn, mà dốc hơn thì "
-     "hệ lái dễ rung và nhiễu bị phóng to. Nghĩa là đây là giới hạn của chính cách làm bằng bản đồ, không phải do chỉnh chưa khéo. "
-     "Nhưng bản đồ cũng là phần đã tốn nhiều công chỉnh trên xe, nên em muốn giữ lại. Vậy các nghiên cứu trước đã làm thế nào?"),
-    ("Các hướng nghiên cứu đã có",
-     "Có ba hướng chính. Hướng thứ nhất chỉnh trợ lực theo mặt đường, bằng nhiều bản đồ hoặc cộng thêm dòng bù, nhưng phải nhận dạng mặt đường hoặc "
-     "ước lượng hệ số bám. Hướng thứ hai dùng điều khiển mờ, tập trung vào ổn định, chưa nhắm vào phần lệch do đường trơn. "
-     "Hướng thứ ba đưa mô-men tay lái vào vòng kín, gần với đề án nhất. Tuy nhiên các công trình này hoặc bám theo chính bản đồ, hoặc bỏ hẳn bản đồ."),
-    ("Khoảng trống và bài toán",
-     "Như vậy, trong các tài liệu em đã khảo sát, còn thiếu ba điều: một cách không cần biết hệ số bám; một cách vừa giữ bản đồ vừa có mục tiêu lái riêng; "
-     "và một phép so công bằng giữa các kiểu điều khiển trên đường trơn. Từ đó em đặt bài toán: giữ mô-men tay lái sát mức người lái ưa thích "
-     "khi mặt đường thay đổi, không dùng hệ số bám và không sửa bản đồ. Mức ưa thích này lấy từ một bảng đã công bố, tra theo vận tốc và gia tốc ngang, "
-     "hai đại lượng đo được sẵn trên xe."),
+     "Câu trả lời là không. Lấy hai phương trình cân bằng trước và sau khi đường trơn rồi trừ nhau, độ lệch ở tay lái bằng độ giảm của phản lực "
+     "chia cho một cộng độ dốc bản đồ. Độ lệch chỉ về không khi độ dốc vô hạn, mà độ dốc bị chặn vì ổn định. Ví dụ hệ số bám từ 0.8 xuống 0.35, "
+     "bản đồ bù được 85 %, tay lái vẫn nhẹ đi 5.6 %. Đây là giới hạn của cấu trúc. Vậy các nghiên cứu trước làm thế nào?"),
+    ("Khảo sát và khoảng trống",
+     "Có ba hướng. Hướng thứ nhất chỉnh trợ lực theo mặt đường, nhưng phải nhận dạng mặt đường hoặc ước lượng hệ số bám. Hướng thứ hai dùng "
+     "điều khiển mờ, lo ổn định, chưa nhắm vào phần lệch do đường trơn. Hướng thứ ba đưa mô-men tay lái vào vòng kín, gần đề án nhất, "
+     "nhưng hoặc bám theo chính bản đồ, hoặc bỏ hẳn bản đồ. Trong các tài liệu em đã khảo sát, chưa có cách vừa giữ bản đồ, vừa có mục tiêu "
+     "riêng, vừa không cần hệ số bám."),
+    ("Bài toán điều khiển",
+     "Từ đó em đặt bài toán. Đo được mô-men tay lái, vận tốc và gia tốc ngang. Không đo được hệ số bám, nó làm phản lực đổi, giống một nhiễu tải. "
+     "Điều khiển mô-men trợ lực, có giới hạn theo vận tốc. Yêu cầu khi giữ cua là tay lái lệch mục tiêu không quá 10 %, và giữ bản đồ sẵn có. Lý do: mục tiêu lái cần gia tốc ngang lấy từ bộ ổn định điện tử và chỉ có trong một dải vận tốc, "
+     "còn bản đồ chỉ cần mô-men và vận tốc, nên vẫn làm nền được khi thiếu mục tiêu. "
+     "Muốn khử một nhiễu gần hằng mà không đo nó thì cần khâu tích phân."),
 ]
 
 
@@ -89,8 +89,8 @@ def map_limit(prs):
     caption(s, LEFT, 1.55 + h, w, "Mô-men tay lái khi giữ cua ở ba hệ số bám, 60 km/h")
     x, w = 6.95, RIGHT - 6.95
     head(s, x, 1.4, w, "Đường trơn thì tay lái luôn nhẹ đi một phần")
-    label(s, x, 1.8, w, 0.6, "ΔT_{s} = ΔT_{r} / (1 + s),   s ≤ K_{max}", size=24, color=NAVY, align=L, math=True)
-    text(s, x, 2.45, w, 0.3, "s: độ dốc của bản đồ,  K_{max}: độ dốc lớn nhất cho phép", size=16, color=GREY, math=True)
+    label(s, x, 1.8, w, 0.6, "ΔT_{s} = ΔT_{r} / (1 + s_{m}),   s_{m} ≤ K_{max}", size=24, color=NAVY, align=L, math=True)
+    text(s, x, 2.45, w, 0.3, "s_{m}: độ dốc của bản đồ,  K_{max}: độ dốc lớn nhất cho phép", size=16, color=GREY, math=True)
     line(s, x, 2.95, RIGHT, 2.95, color=PALE, width=0.75)
     head(s, x, 3.07, w, "Ví dụ: 60 km/h, 0.3 g, μ từ 0.8 xuống 0.35")
     symbols(s, x, 3.45, [("13.7 %", "mức giảm của phản lực mặt đường"), ("85 %", "phần giảm mà bản đồ tự bù được"),
@@ -103,37 +103,41 @@ def map_limit(prs):
     return s
 
 
-def survey(prs):
-    s = page(prs, "Các hướng nghiên cứu đã có", "Khảo sát")
-    table(s, 1.45, (4.5, 3.6, 3.73), [
-        ("Hướng", "Cách làm", "Còn vướng gì với bài toán này"),
+def survey_gap(prs):
+    s = page(prs, "Khảo sát và khoảng trống", "Khảo sát")
+    y = table(s, 1.45, (4.5, 3.6, 3.73), [
+        ("Hướng", "Cách làm", "Còn thiếu với bài toán này"),
         (["Chỉnh trợ lực theo mặt đường", [("Li và Xia 2012, Fan 2014, Li 2020, Li 2023", GREY, False)]],
          "Nhiều bản đồ cho nhiều loại đường, hoặc cộng thêm dòng bù", "Phải nhận dạng mặt đường hoặc ước lượng hệ số bám"),
         (["Điều khiển mờ, mờ nơ-ron", [("Saifia 2015, Nguyen 2025", GREY, False)]],
          "Ổn định hóa và bám trên mô hình phi tuyến của hệ lái", "Chưa nhắm vào phần lệch mô-men do đường trơn"),
         (["Phản hồi mô-men lái", [("Zhao 2011, Lee 2018, Lee 2021", GREY, False)]],
          "Đo mô-men tay lái rồi điều khiển vòng kín", "Bám theo mô-men của chính bản đồ, hoặc thay hẳn bản đồ")],
-        pitch=1.2, head_pitch=0.5, size=18)
-    text(s, LEFT, 5.8, RIGHT - LEFT, 0.4, "Hướng thứ ba gần với đề án nhất, nhưng chưa vừa giữ bản đồ vừa có mục tiêu lái riêng.",
-         size=18, color=NAVY, bold=True)
+        pitch=1.05, head_pitch=0.5, size=18)
+    y += 0.3
+    head(s, LEFT, y, 11.8, "Khoảng trống (trong các tài liệu đã khảo sát)")
+    bullets(s, LEFT, y + 0.42, RIGHT - LEFT, 0.9, [
+        "Chưa có cách vừa giữ bản đồ, vừa có mục tiêu lái riêng, vừa không cần biết hệ số bám",
+        "Chưa có phép so chung ba kiểu điều khiển trên lốp phi tuyến và đường trơn"], size=18)
     return s
 
 
-def problem(prs):
-    s = page(prs, "Khoảng trống và bài toán", "Đặt bài toán")
-    y = table(s, 1.4, (5.9, 5.93), [
-        ("Còn thiếu (trong các tài liệu đã khảo sát)", "Đề án làm"),
-        ("Phải biết mặt đường trơn cỡ nào", "Phản hồi từ độ lệch ở tay lái, không dùng hệ số bám"),
-        ("Chưa vừa giữ bản đồ vừa có mục tiêu lái riêng", "Mắc nhánh PID song song với bản đồ (MapPID)"),
-        ("Chưa có phép so chung trên lốp phi tuyến và đường trơn", "So ba bộ cùng mô hình, cùng cách chọn tham số")],
-        pitch=0.62, head_pitch=0.5, size=18)
+def control_problem(prs):
+    s = page(prs, "Bài toán điều khiển", "Đặt bài toán")
+    y = table(s, 1.4, (3.0, 8.83), [
+        ("Thành phần", "Nội dung"),
+        ("Đo được", "mô-men tay lái T_{s}, vận tốc v, gia tốc ngang a_{y}"),
+        ("Không đo được", "hệ số bám μ: làm phản lực T_{r} đổi, đóng vai trò nhiễu tải"),
+        ("Điều khiển", "mô-men trợ lực T_{a}, với |T_{a}| ≤ T_{a,max}(v)"),
+        ("Sai số", "e_{T} = T_{s} − T_{ref}(v, a_{y}),  T_{ref}: mô-men người lái ưa thích, tra bảng"),
+        ("Đạt khi", "giữ cua trên đường trơn: tay lái lệch mục tiêu không quá 10 %"),
+        ("Ràng buộc", "giữ bản đồ và khâu bù sẵn có: còn trợ lực khi mất a_{y} hoặc ngoài dải mục tiêu lái")],
+        pitch=0.6, head_pitch=0.48, size=18)
     y += 0.35
-    head(s, LEFT, y, 11.8, "Bài toán")
-    label(s, LEFT, y + 0.36, 11.83, 0.6, "Giữ T_{s} sát T_{ref} khi mặt đường thay đổi", size=28, color=NAVY, bold=True, align=L)
-    bullets(s, LEFT, y + 1.08, RIGHT - LEFT, 1.2, [
-        "T_{ref}: mô-men lái người lái ưa thích, tra theo vận tốc và gia tốc ngang, đo được sẵn trên xe",
-        "Không dùng hệ số bám μ, không sửa bản đồ và khâu bù đã chỉnh"], size=18)
+    head(s, LEFT, y, 11.8, "Bám giá trị đặt khi có nhiễu tải không đo được")
+    text(s, LEFT, y + 0.42, RIGHT - LEFT, 0.4, "Muốn khử một nhiễu gần hằng mà không đo nó thì bộ điều khiển cần có khâu tích phân.",
+         size=18)
     return s
 
 
-SLIDES = (cover, over_assist, map_limit, survey, problem)
+SLIDES = (cover, over_assist, map_limit, survey_gap, control_problem)

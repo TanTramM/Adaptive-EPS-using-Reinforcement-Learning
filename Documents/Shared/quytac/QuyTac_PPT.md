@@ -11,8 +11,8 @@ Lập 18/12/2026 theo yêu cầu người dùng (Tân), viết lại gọn 18/12
   - `FLOW_BaoVe.md`: thứ tự, ý chính và mức nói từng slide,
   - năm thư mục `00_DatVanDe`, `01_PhuongPhap`, `02_ThucHien_KetQua`, `03_KetLuan`, `04_DuPhong`, mỗi thư mục một file pptx cùng tên. Các file này do cùng một lệnh dựng sinh ra nên luôn khớp `PPT_main`, số slide cũng là số trong `PPT_main`.
 - KHÔNG tạo file v1, v2, bản nháp hay thư mục thử nghiệm trong repo. Cần thử phương án thì làm ở ngoài repo và gửi ảnh qua khung chat; chốt rồi mới sửa mã.
-- `PPT_main` có 20 slide: 1-15 là phần nói (10 phút), 16-20 là dự phòng. Bản 48 slide xem trong git tại commit `b513d60`. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
-- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py` đến `part_04.py` (nội dung và lời nói từng phần), `make_template.py` (rút gọn template của trường), `render_slip_zoom.py` (hình slide 10), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
+- `PPT_main` có 23 slide (bản 29/12): 1-16 là phần nói (10 phút), 17-23 là dự phòng. Bản 20 slide ngày 25/12 xem trong git tại commit `ce9a123`. Bản 48 slide xem trong git tại commit `b513d60`. Bản cũ và kế hoạch cũ `KeHoach_ThuyetTrinh_BaoVe.md` (có 13 câu hỏi hội đồng) xem trong git tại commit `0dbe577`.
+- Mã ở `tools/ppt_baove/`: `build_main.py` (dựng cả bộ), `part_00.py` đến `part_04.py` (nội dung và lời nói từng phần), `make_template.py` (rút gọn template của trường), `render_slip_zoom.py` (hình đường trơn dần, slide 11), `matlab_assets.m` (dự trữ ổn định, Bode, ảnh Simulink), `common.py` và `mathtext.py` (hàm dùng chung), `render_steering_3d.py` và `assets/` (hình 3D). Khung PPT chỉ ghi nhật ký `Tracking/historychat_ppt.md`.
 
 ## 2. Quy trình làm một phần
 
@@ -28,20 +28,20 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 ## 3. Nội dung
 
-- **Slide chi tiết từng cụm (Tân, 25/12): chỉ có hình, phương trình và giải thích ký hiệu.** Không thêm gạch đầu dòng diễn giải, bảng thông số, ví dụ số, phạm vi áp dụng; người đọc xem bản thuyết minh. Diễn giải để trong lời nói. Chỉ đưa hình, bảng thật sự có ý nghĩa, quan trọng; mỗi slide một hình (ví dụ phần 02 bỏ Hình 3.2 và Bảng 3.3). Tránh câu tối nghĩa kiểu "chuyển động của xe quay lại lốp".
-- **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide 7 tổng quan mô hình. Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, chú thích bằng tên hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
+- **Slide phương pháp có một đến ba phương trình chính (thầy hướng dẫn, 28/12), theo `FLOW_BaoVe.md`.** Quy tắc cũ cho slide chi tiết từng cụm (Tân, 25/12): chỉ có hình, phương trình và giải thích ký hiệu. Không thêm gạch đầu dòng diễn giải, bảng thông số, ví dụ số, phạm vi áp dụng; người đọc xem bản thuyết minh. Diễn giải để trong lời nói. Chỉ đưa hình, bảng thật sự có ý nghĩa, quan trọng; mỗi slide một hình (ví dụ phần 02 bỏ Hình 3.2 và Bảng 3.3). Tránh câu tối nghĩa kiểu "chuyển động của xe quay lại lốp".
+- **Hình (Tân, 24/12):** hình 3D chỉ dùng cho phần giới thiệu (phần 00) và slide tổng quan mô hình (slide 6 của bản 29/12). Từ slide chi tiết trở đi dùng ĐÚNG hình trong quyển đề án, chú thích bằng tên hình; không vẽ thêm hình hay đồ thị không có trong quyển. Ngoại lệ Tân chốt: slide 10 dùng hình xe nhìn từ trên tự vẽ, vì quyển không có hình mô hình thân xe (Hình 2.2 chỉ là bánh trước).
 - **Gọi là "đề án tốt nghiệp" (gọn: "đề án"), KHÔNG gọi là "luận văn"** (Tân, 24/12), trên slide, lời nói và mọi tài liệu trong repo.
 - **Tên phần, tên slide và thuật ngữ dùng đúng chữ trong đề án thuyết minh** (Tân, 18/12): chữ nào đề án gọi thế nào thì slide gọi thế đó, không tự đặt tên mới (ví dụ phần "Chạy thêm" nghe lạ nên đã đổi thành "Thử nghiệm", lấy từ tên Chương 5).
 - Mạch nói một câu: bản đồ trợ lực không biết mặt đường nên đường trơn thì vô-lăng nhẹ đi; đề án giữ bản đồ và mắc thêm nhánh PID song song; dựng mô hình, thiết kế ba bộ điều khiển, chọn tham số cả ba theo cùng một cách, so trên các kịch bản mới.
 - Tên phần của câu chuyện ghi chữ nhỏ phía trên tiêu đề: Vấn đề, Động lực, Khảo sát, Đặt bài toán, Phương pháp, Thực hiện và kết quả, Kết quả tổng thể, Hạn chế và tương lai.
-- **Mọi con số phải có trong đề án đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong đề án đã nộp (ví dụ hình F_y, T_r theo góc trượt).
+- **Mọi con số phải có trong đề án đã nộp**, ghi rõ mục/bảng/hình nguồn trong kế hoạch. Không đưa số tự tính thêm (bản 2 từng có góc trượt, vệt lốp ở mu 0.5, T_r ở 0.1 g: đã bỏ). Muốn thêm số mới thì chạy lại trên mô hình và báo người dùng trước. Không dùng hình không có trong đề án đã nộp (ví dụ hình F_y, T_r theo góc trượt). Ngoại lệ (29/12): slide dự phòng 19 có dự trữ ổn định và đồ thị Bode tính thêm từ mô hình, ghi rõ "tính thêm từ mô hình"; slide 21, 22 là ảnh Simulink của đề án.
 - Kết luận chính là MapPID so với Map; so với PID thì nói thẳng chỗ MapPID kém (WEAVE: E_RMS kém 10.9 %), không nói quá (xem `QuyTac_LuanVan.md`).
 - **Chỉ dùng hình do Tân tự vẽ hoặc tự làm** (hình MATLAB, hình sơ đồ của đề án, sơ đồ hình khối dựng trong PPT). KHÔNG đưa ảnh/hình của người khác, trừ MỘT ngoại lệ: ảnh cụm cột lái Hình 1.1 (Wikimedia CC BY-SA, Tân đồng ý dùng; ghi nguồn dưới ảnh). KHÔNG vẽ đường cong "minh họa" không lấy từ dữ liệu.
 - **Mạch chuyện (thầy hướng dẫn, 25/12):** vấn đề, động lực, khảo sát và đặt đầu bài, phương pháp, các việc đã làm và kết quả tương ứng, kết quả tổng thể và ý nghĩa, hạn chế, tương lai. Có MỘT slide khảo sát (ba hướng, ghi tên tác giả và năm) và MỘT slide khoảng trống; bảng đầy đủ để trong quyển.
 - **Cô đọng, ít slide:** hình vừa phải, không chiếm cả slide; gộp các ý cùng mạch vào một slide, ít slide hơn kế hoạch cũng được (phần 00 từ 5 xuống 3, phần 01 từ 5 xuống 4).
 - **Không lặp giữa các phần và trong một phần:** phần 00 chỉ nêu ý tưởng (sơ đồ rút gọn, không số liệu kết quả); chi tiết MapPID ở phần Bộ điều khiển (slide 11 chỉ nói đặc tính xác lập, không nhắc lại ý tưởng đã nói ở slide 3); định nghĩa chỉ tiêu ε_w ở phần Đánh giá; một hình đã dùng ở phần này thì phần khác không dùng lại; công thức đã có ở slide trước thì chỉ trỏ lại (ví dụ `T_s = T_r − T_a` chỉ viết ở slide 2).
 - **Thứ tự trong một phần đi theo đường của tín hiệu hoặc của lập luận** để người nghe không bị lạc (ví dụ phần mô hình: toàn hệ → cột lái → lốp → mô-men mục tiêu).
-- Slide cảm ơn ghi bài JSTT là bản thảo chưa công bố. Logo trường lấy từ template chính thức, không tự vẽ.
+- Slide cảm ơn ghi bài JSTT là bản thảo đã nộp, đang phản biện (đổi 29/12). Logo trường lấy từ template chính thức, không tự vẽ.
 - Repo là PUBLIC: không đưa thông tin cá nhân (ngày sinh, nơi sinh, địa chỉ) vào slide hay file nào.
 - Câu hỏi hội đồng (13 câu) chép lại sau khi xong slide.
 
@@ -75,11 +75,11 @@ Sửa tay trên pptx sẽ MẤT khi dựng lại, nên mọi sửa đổi làm t
 
 - **Soát PDF bằng ẢNH, không bằng trích chữ (Tân chốt):** xuất từng trang ra PNG (khoảng 110 dpi, `pdftoppm -r 110 -png`) và NHÌN từng trang: chỉ số dưới đúng chưa, chữ tràn hay xuống dòng ngoài ý muốn không, hình lệch hay bị chú thích đè không, chữ sát hoặc chồng lên thanh tiến trình không. PDF phải giống slide. Mỗi lần sửa mã thì soát lại các trang bị ảnh hưởng, và sinh lại pptx, pdf của các phần đã có nếu sửa hàm dùng chung.
 - Cloud chỉ có LibreOffice (Carlito thay Calibri, cùng độ rộng chữ), nên PDF cloud dùng để xem bố cục; chưa so được với PowerPoint thật. Báo người dùng mở pptx bằng PowerPoint đối chiếu.
-- Trên PC khi soát bằng PowerPoint: không gọi `$app.Quit()` nếu người dùng đang mở file.
+- Trên PC, `build_main.py` xuất PDF bằng PowerPoint thật; không gọi `Quit()` nếu người dùng đang mở file (mã đã làm vậy). Đóng `PPT_main.pptx` trước khi dựng.
 
 ## 8. Làm việc ở chế độ CompanyMachine
 
-Người dùng chỉ pull repo để xem (máy công ty không chạy local): mỗi lượt xong việc commit và push nhánh `release/company-machine` (xem `Tracking/CLAUDE.md`, mục CompanyMachine); không push `main`. Cuối câu trả lời nêu thư mục phần vừa làm và hash commit. Commit chỉ gồm file mình đã đổi; thông điệp commit có tag `[cloud]`.
+Người dùng chỉ pull repo để xem (máy công ty không chạy local): mỗi lượt xong việc commit và push nhánh `release/company-machine` (xem `Tracking/CLAUDE.md`, mục CompanyMachine); không push `develop`. Cuối câu trả lời nêu thư mục phần vừa làm và hash commit. Commit chỉ gồm file mình đã đổi; thông điệp commit có tag `[cloud]`.
 
 ## 9. Số liệu đã kiểm khớp đề án (18/12)
 
@@ -110,3 +110,6 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (Tân): số nào chưa chắc chắn thì bỏ hẳn khỏi slide, chỉ đưa số đã chắc.
 - 25/12/2026 (thầy hướng dẫn góp ý, Tân bảo lên lại kế hoạch): bài nói 10 phút, 10-15 slide chính, còn lại xuống phụ lục; phải thấy rõ mạch chuyện và ý nghĩa; có slide khảo sát và khoảng trống (thay quy tắc 18/12 không đưa tổng quan nghiên cứu); dùng template của trường (sẽ thay theme 03 khi dựng lại). Kế hoạch ở `FLOW_BaoVe.md`, `PPT_main` chưa sửa.
 - 25/12/2026 (Tân): làm lại còn khoảng 20 slide theo template của trường: 15 slide nói, 5 slide dự phòng (thay 34 slide phụ lục trong kế hoạch); năm thư mục phần.
+- 29/12/2026 (Tân): dựng lại theo `FLOW_BaoVe.md` viết sau góp ý của thầy hướng dẫn: 23 slide (16 nói, 7 dự phòng), thêm bài toán điều khiển, vòng kín đầy đủ, luật điều khiển, ổn định và cài đặt số, hai slide Simulink; đưa lại bậc μ = 0.24.
+
+**Sơ đồ khối (Tân chốt 30/12/2026):** không tự vẽ lại sơ đồ khối điều khiển bằng hình khối PowerPoint; dùng đúng hình sơ đồ của quyển (`Documents/Thesis/viet/draft/ch3/`). Riêng sơ đồ mô hình đối tượng tự vẽ có kèm ảnh 3D được giữ. Cần nói điều quyển không vẽ (đường chống bão hòa, vòng hở) thì ghi bằng công thức hoặc một dòng chữ. Mục này thay mọi quy định khác ở trên nếu mâu thuẫn.

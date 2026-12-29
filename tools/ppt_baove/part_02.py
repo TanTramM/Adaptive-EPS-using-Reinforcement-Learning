@@ -1,88 +1,33 @@
-# Part 02 of the defence deck: work done and its results. Built by build_main.py.
+# Part 02 of the defence deck: work done and its results (slides 10-13). Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
-from common import (GREY, L, LEFT, MAP, MAPPID, NAVY, PALE, PID, R, RED, RIGHT, C, block, bullets, caption, head, label, line, page,
-                    picture, table, text, thesis_figure)
+from common import (C, GREY, L, LEFT, MAP, MAPPID, NAVY, PID, R, RIGHT, bullets, caption, head, label, page, picture, table, text,
+                    thesis_figure)
 
 STEP = "Thực hiện và kết quả"
 NOTES = [
-    ("Mô hình và cách so sánh",
-     "Việc thứ nhất, em dựng mô hình xe phi tuyến gồm ba cụm nối vòng: cột lái, lốp và thân xe. Đường màu đỏ cho thấy hệ số bám đi vào lốp, làm phản lực "
-     "thay đổi, rồi truyền lên tay lái. Trên cùng chiếc xe này em so ba bộ: Map chỉ có bản đồ, PID thay hẳn bản đồ, và MapPID là đề xuất. "
-     "Có bộ PID đứng riêng để biết giữ lại bản đồ thì được gì và mất gì."),
-    ("Chọn tham số công bằng",
-     "Việc thứ hai là chọn tham số. Cả ba bộ dùng chung một bài lái 140 giây và một quy tắc: loại các bộ dễ mất ổn định, rồi lấy bộ cân bằng nhất giữa "
-     "bám sát và êm, tức tích J nhỏ nhất. MapPID có J là 2.01, so với 2.51 của PID và 5.31 của Map. Riêng Map không có điểm nào giữ cua lệch dưới 10 % "
-     "trên bài này, nên em chọn theo điều kiện ổn định. Sau bước này tham số được khóa lại và đem sang các bài lái mới."),
-    ("Kết quả trên đường trơn",
-     "Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần. Tay lái của Map nhẹ dần so với mục tiêu: "
-     "1.5 %, rồi 6.4 %. PID và MapPID lệch không quá 0.16 %. Khi đi qua một vũng nước dài 2 giây, tính trung bình lúc quá độ, Map nhẹ hơn 12.6 %, "
-     "hai bộ kia dưới 1 %. Em xin nói rõ: ở hai bậc giữ cua, Map vẫn nằm trong mốc 10 %, nhưng đường càng trơn thì càng lệch và bản đồ không tự hết được. "
-     "Em cũng chỉ xét các bậc mà xe còn giữ được cua."),
+    ("Chọn tham số cho ba bộ",
+     "Trên cùng chiếc xe em so ba bộ: Map chỉ có bản đồ, PID thay hẳn bản đồ, và MapPID là đề xuất. Ba bộ dùng chung bài lái 140 giây "
+     "và chung quy tắc: loại bộ dễ mất ổn định, rồi lấy bộ cân bằng nhất giữa bám sát và êm, tức tích J nhỏ nhất. MapPID 2.01, PID 2.51, "
+     "Map 5.31. Riêng Map không có bộ nào vừa qua phép thử bền vững vừa lệch dưới 10 % trên bài này. Sau bước này tham số được khóa lại, "
+     "đem sang các bài lái mới."),
+    ("Kết quả khi đường trơn dần",
+     "Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần qua ba bậc. Trên hình, đường xanh "
+     "dương là Map, cam là PID, xanh lá là MapPID, nét đứt là mục tiêu. Tay lái của Map nhẹ dần so với mục tiêu: 1.5 %, rồi 6.4 %, rồi 13.9 %. Đến bậc cuối, hệ số bám 0.24, Map đã vượt mốc 10 %. PID và MapPID lệch trung bình "
+     "không quá 0.16 %, dù không biết hệ số bám. Lúc vừa chuyển bậc cả hai có dao động, PID nhiều hơn MapPID, rồi về sát mục tiêu. Đường càng trơn, Map càng lệch, đúng như công thức ở phần đầu: bản đồ chỉ bù được một phần. "
+     "Đi qua vũng nước dài 2 giây, tính trung bình lúc quá độ, Map nhẹ hơn 12.6 %, hai bộ kia dưới 1 %."),
     ("Kết quả khi giữ cua và đánh lái nhanh",
-     "Hai bài lái còn lại là giữ cua trên đường khô và đánh lái liên tục. So với Map, MapPID giảm sai số bám 4.2 lần và 6.5 lần. Khoảng một nửa sai số của Map "
-     "là do ma sát khô ở cột lái; khi bỏ ma sát ở cả ba bộ, MapPID vẫn giảm được khoảng 3.4 lần. Đổi lại trợ lực ồn hơn Map. "
-     "So với PID, MapPID êm hơn 8.9 % và 15.1 %. Sai số bám ngang nhau khi giữ cua, nhưng khi đánh lái nhanh thì MapPID kém 10.9 %, vì nhánh PID của nó "
-     "có độ lợi nhỏ hơn."),
+     "Hai bài còn lại là giữ cua trên đường khô và đánh lái liên tục. So với Map, MapPID giảm sai số bám 4.2 lần và 6.5 lần. Khoảng một nửa "
+     "sai số của Map do ma sát khô ở cột lái; bỏ ma sát ở cả ba bộ, MapPID vẫn giảm 3.5 và 3.4 lần. Đổi lại trợ lực ồn hơn Map. "
+     "So với PID, MapPID êm hơn 8.9 % và 15.1 %, bám ngang nhau khi giữ cua, nhưng kém 10.9 % khi đánh lái nhanh."),
     ("Kiểm tra độ tin cậy",
-     "Việc cuối là kiểm lại. Một, em đổi thông số lốp mà đề án phải tự chọn: cánh tay đòn tăng 25 % thì Map lệch từ 9.5 % lên hơn 54 %, còn MapPID vẫn 0.64 %. "
-     "Hai, em đối chiếu với số đo công khai của một xe Golf VII: có lốp thì sai 20.6 %, bỏ lốp thì sai 67.5 %, nên phần lốp là cần thiết. "
-     "Ba, em chạy mã C trên vi điều khiển STM32: hơn một triệu rưỡi nhịp không lỡ nhịp nào, tính lâu nhất 15 micrô giây trong chu kỳ 1 mili giây."),
+     "Em kiểm lại ba việc. Một, tăng cánh tay đòn của lốp, thông số đề án tự chọn, thêm 25 %: Map lệch từ 9.5 % lên hơn 54 %, MapPID vẫn "
+     "0.64 %. Hai, em thử mô hình với số đo công khai của xe Golf VII: có lốp sai 20.6 %, bỏ lốp sai 67.5 %, nên phần lốp là cần. "
+     "Ba, chạy mã C trên STM32: hơn một triệu rưỡi nhịp không lỡ nhịp nào, tính lâu nhất 15 micrô giây trong chu kỳ 1 mili giây."),
 ]
 
 
-def plant(prs):
-    s = page(prs, "Mô hình và cách so sánh", STEP)
-    top, mid, bottom, low = 1.8, 2.62, 3.44, 3.84
-    for x, w, name, png, pw, ratio in [(2.35, 2.3, "Cột lái", "cot_lai_3D.png", 1.2, 1),
-                                       (5.95, 2.5, "Lốp", "banh_xe_3D.png", 1.2, 1),
-                                       (9.75, 2.0, "Thân xe", "than_xe_3D.png", 1.85, 0.625)]:
-        block(s, x, top, w, bottom - top, "")
-        picture(s, png, x + (w - pw) / 2, top + 0.03 + (1.2 - pw * ratio) / 2, pw)
-        label(s, x, bottom - 0.4, w, 0.36, name, size=18, color=NAVY, bold=True)
-    # inputs of the column
-    label(s, LEFT, 2.1, 1.0, 0.36, "góc lái θ_{1}", size=16, align=L)
-    line(s, 1.8, 2.28, 2.35, 2.28, arrow=True)
-    label(s, LEFT, 2.78, 1.05, 0.36, "trợ lực T_{a}", size=16, align=L)
-    line(s, 1.8, 2.96, 2.35, 2.96, arrow=True)
-    # column -> tyre -> body
-    line(s, 4.65, mid, 5.95, mid, arrow=True)
-    label(s, 4.65, mid - 0.4, 1.25, 0.36, "góc bánh xe", size=16)
-    line(s, 8.45, mid, 9.75, mid, arrow=True)
-    label(s, 8.45, mid - 0.4, 1.25, 0.36, "lực ngang", size=16)
-    line(s, 11.75, mid, 12.2, mid, arrow=True)
-    label(s, 12.22, mid - 0.18, 0.36, 0.36, "a_{y}", size=16)
-    # speed to tyre and body
-    label(s, 8.0, 1.24, 1.6, 0.34, "vận tốc v", size=16, math=True, align=L)
-    line(s, 7.85, 1.3, 7.85, top, arrow=True)
-    line(s, 7.85, 1.6, 10.75, 1.6)
-    line(s, 10.75, 1.6, 10.75, top, arrow=True)
-    # body motion back to the tyre
-    line(s, 10.75, bottom, 10.75, low)
-    line(s, 10.75, low, 7.85, low)
-    line(s, 7.85, low, 7.85, bottom, arrow=True)
-    label(s, 8.0, low + 0.02, 2.6, 0.34, "chuyển động của xe", size=16)
-    # path of the friction coefficient up to the driver's hand
-    label(s, 4.45, 1.24, 1.93, 0.34, "hệ số bám μ", size=16, color=RED, bold=True, align=R, math=True)
-    line(s, 6.5, 1.3, 6.5, top, color=RED, width=2, arrow=True)
-    line(s, 6.5, bottom, 6.5, low, color=RED, width=2)
-    line(s, 6.5, low, 4.1, low, color=RED, width=2)
-    line(s, 4.1, low, 4.1, bottom, color=RED, width=2, arrow=True)
-    label(s, 4.1, low + 0.02, 2.4, 0.34, "phản lực T_{r}", size=16, color=RED, bold=True)
-    line(s, 2.85, bottom, 2.85, low + 0.3, color=RED, width=2, arrow=True)
-    label(s, LEFT, low - 0.06, 2.0, 0.36, "tay lái cảm nhận T_{s}", size=16, color=RED, bold=True, align=L)
-
-    y = table(s, 4.5, (1.9, 4.9, 5.03), [
-        ("Bộ điều khiển", "Gồm", "Để biết điều gì"),
-        ("Map", "bản đồ và khâu bù", "Mốc so sánh: chỉ có bản đồ thì lệch bao nhiêu"),
-        ("PID", "PID thay hẳn bản đồ", "Bỏ bản đồ thì được gì, mất gì"),
-        ("MapPID", "bản đồ, khâu bù và nhánh PID", "Đề xuất của đề án")], pitch=0.44, size=18)
-    text(s, LEFT, y + 0.08, RIGHT - LEFT, 0.3, "Ba bộ chạy trên cùng một xe mô phỏng, cùng góc vô-lăng, cùng nhiễu cảm biến. Bộ điều khiển không đo μ.",
-         size=14, color=GREY, math=True)
-    return s
-
-
 def tuning(prs):
-    s = page(prs, "Chọn tham số công bằng", STEP)
+    s = page(prs, "Chọn tham số cho ba bộ", STEP)
     w = 6.3
     h = thesis_figure(s, "ch4", "Hinh_4_3_Pareto.png", LEFT - 0.05, 1.4, w)
     caption(s, LEFT, 1.45 + h, w, "Mỗi điểm là một bộ tham số. Vòng tròn đen là thiết kế được chọn.")
@@ -99,12 +44,12 @@ def tuning(prs):
         ("J = R · S", "5.31", "2.51", "2.01")], pitch=0.42, x0=x, center=(1, 2, 3), size=17)
     bullets(s, x, y + 0.2, RIGHT - x, 1.2, [
         "MapPID giữ nguyên bản đồ của Map, chỉ chọn bốn tham số PID",
-        "Map: không có điểm nào giữ cua trong 10 %, nên chọn theo điều kiện ổn định"], size=16)
+        "Map: không bộ nào vừa qua phép thử bền vững vừa giữ cua trong 10 %, nên bỏ điều kiện này cho Map"], size=16)
     return s
 
 
 def slippery(prs):
-    s = page(prs, "Kết quả trên đường trơn", STEP)
+    s = page(prs, "Kết quả khi đường trơn dần", STEP)
     # stored run of the thesis figure, drawn by render_slip_zoom.py with a closer torque axis
     w = 5.75
     pic = picture(s, "slip_zoom.png", LEFT - 0.05, 1.35, w)
@@ -115,12 +60,13 @@ def slippery(prs):
         ("Mặt đường", "Map", "PID", "MapPID"),
         ("μ = 0.5", "−1.52", "−0.15", "−0.16"),
         ("μ = 0.33", "−6.42", "−0.02", "−0.05"),
-        ("Vũng nước, μ = 0.2", "−12.6", "−0.84", "−0.51")], pitch=0.5, x0=x, center=(1, 2, 3), size=18)
+        ("μ = 0.24", "−13.94", "+0.13", "+0.12"),
+        ("Giữ cua: đạt ≤ 10 %?", "Không", "Đạt", "Đạt"),
+        ("Vũng nước, μ = 0.2", "−12.6", "−0.84", "−0.51")], pitch=0.43, x0=x, center=(1, 2, 3), size=18)
     text(s, x, y + 0.08, RIGHT - x, 0.3, "Vũng nước dài 2 s ở 80 km/h: trung bình trong lúc quá độ.", size=14, color=GREY)
-    bullets(s, x, y + 0.6, RIGHT - x, 2.3, [
-        "Đường càng trơn, tay lái của Map càng nhẹ",
-        "PID và MapPID giữ sát mục tiêu mà không cần biết hệ số bám",
-        "Chỉ xét các bậc mà xe còn giữ được cua"], size=18)
+    bullets(s, x, y + 0.55, RIGHT - x, 1.5, [
+        "Đường càng trơn, tay lái của Map càng nhẹ, ở μ\u00a0=\u00a00.24 vượt mốc 10 %",
+        "PID và MapPID giữ sát mục tiêu mà không cần biết hệ số bám"], size=18)
     return s
 
 
@@ -145,7 +91,7 @@ def dry_and_fast(prs):
             size=17)
     # change of lane, column (b) of the figure
     x, w = 10.0, 2.55
-    h = thesis_figure(s, "ch4", "Hinh_4_8_WEAVE.png", x, 1.35, w, top=0.055, left=0.672)
+    h = thesis_figure(s, "ch4", "Hinh_4_8_WEAVE.png", x, 1.35, w, top=0.083, left=0.672)
     for k, (name, color) in enumerate((("Map", MAP), ("PID", PID), ("MapPID", MAPPID))):
         label(s, x + 1.45, 1.52 + k * h * 0.318, 0.95, 0.28, name, size=14, color=color, bold=True, align=R)
     text(s, x - 0.1, 1.4 + h, w + 0.1, 0.45, ["Mô-men tay lái (N·m) khi chuyển làn.", "Nét đứt: mục tiêu."], size=12, color=GREY, align=C, spacing=1.0)
@@ -158,7 +104,7 @@ def checks(prs):
         ("Kiểm gì", "Kết quả", "Cho biết"),
         (["Đổi thông số lốp", [("cánh tay đòn tăng 25 %", GREY, False)]],
          ["Map lệch từ 9.5 % lên hơn 54 %", "MapPID vẫn 0.64 %"], "MapPID ít phụ thuộc thông số lốp"),
-        (["Đối chiếu xe thật", [("số đo công khai, xe Golf VII", GREY, False)]],
+        (["Thử với số đo xe thật", [("số đo công khai, xe Golf VII", GREY, False)]],
          ["Sai số gia tốc ngang: có lốp 20.6 %,", "bỏ lốp 67.5 %"], "Phần lốp trong mô hình là cần thiết"),
         (["Chạy trên vi điều khiển", [("mã C, chip STM32F411", GREY, False)]],
          ["0 nhịp lỡ trong hơn 1.5 triệu nhịp", "Tính lâu nhất 15.1 µs, chu kỳ là 1000 µs"], "Chạy đúng và kịp thời gian")],
@@ -174,4 +120,4 @@ def checks(prs):
     return s
 
 
-SLIDES = (plant, tuning, slippery, dry_and_fast, checks)
+SLIDES = (tuning, slippery, dry_and_fast, checks)

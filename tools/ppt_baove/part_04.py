@@ -1,11 +1,11 @@
-# Part 04 of the defence deck: backup slides, shown only when asked. Built by build_main.py.
+# Part 04 of the defence deck: backup slides 17-23, shown only when asked. Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_MARK
 from pptx.util import Inches, Pt
 
-from common import (C, FONT, GREY, INK, L, LEFT, NAVY, PALE, RIGHT, bullets, caption, formulas, head, label, line, page, rgb, symbols,
-                    table, text, thesis_figure)
+from common import (C, FONT, GREY, INK, L, LEFT, MAP, MAPPID, NAVY, PALE, RIGHT, block, bullets, caption, formulas, head, label, line, page,
+                    picture, rgb, summing, symbols, table, text)
 
 BACKUP = "Dự phòng"
 NOTES = [
@@ -15,14 +15,24 @@ NOTES = [
     ("Phương trình và thông số mô hình",
      "Dùng khi hỏi về mô hình. Hệ số bám đi vào lốp ở hai chỗ: đỉnh lực ngang và vệt lốp. Đường trơn thì cánh tay đòn ngắn lại nên phản lực giảm. "
      "Mô hình thân xe chỉ đúng khi góc trượt nhỏ, không dùng khi xe đã trượt."),
-    ("Khâu bù và luật điều khiển PID",
-     "Dùng khi hỏi sâu về thuật toán. Khâu sớm pha đưa lệnh đi trước để hãm dao động cột lái nhưng phóng to nhiễu, khâu trễ pha kéo nhiễu xuống. Khi giữ yên "
-     "vô-lăng, khâu bù giữ đúng giá trị bản đồ. Vi phân chỉ trên mô-men đo: nếu lấy trên cả sai số, một nấc nhảy 0.2 N·m của mục tiêu sinh xung lệnh khoảng 6 N·m."),
-    ("Cách chọn và giá trị tham số",
-     "Dùng khi hỏi tham số chọn thế nào. Các ngưỡng là lựa chọn của đề án và áp dụng giống nhau cho cả ba bộ. T d của PID và MapPID nằm sát cận dưới của miền tìm."),
-    ("Kết quả chi tiết và vai trò của ma sát khô",
-     "Dùng khi hỏi vì sao Map lệch nhiều. Ma sát khô làm cột lái về cân bằng chậm: giữ cua 2 giây thì lệch 25.4 %, giữ 4 giây còn 5.9 %. Map trong đề án chưa có "
-     "khối bù ma sát như bộ điều khiển thương mại. Năm chuỗi nhiễu cho biết kết quả ổn định trước nhiễu, không phải giữa các xe."),
+    ("Vòng hở và dự trữ ổn định",
+     "Dùng khi hỏi hàm truyền và dự trữ ổn định. Đối tượng phi tuyến nên không có một hàm truyền duy nhất; tuyến tính hóa quanh từng điểm giữ cua. "
+     "Số trên bảng là nhỏ nhất trên 68 điểm, tính thêm từ mô hình. Kể cả đường gia tốc ngang vào mô-men mục tiêu thì dự trữ pha chỉ giảm "
+     "vài độ, hệ vẫn ổn định. Đây là kiểm tra tại các điểm đã chọn, không phải chứng minh ổn định toàn cục."),
+    ("Bộ điều khiển rời rạc và trễ",
+     "Dùng khi hỏi lấy mẫu và rời rạc hóa. Chu kỳ một mili giây nhanh hơn tần số cắt lớn nhất khoảng 37 lần. Bộ lọc vi phân 1.64 mili giây "
+     "gần bằng chu kỳ, nhưng sai phân lùi luôn ổn định, và mô phỏng cũng như mã trên chip đều chạy đúng bản rời rạc. Trên hệ thật cần thêm "
+     "lọc chống chồng phổ và tính trễ của nó vào vòng."),
+    ("Mô hình Simulink: vòng kín",
+     "Dùng khi hỏi Simulink. Đi một vòng: góc lái và hệ số bám vào khối Plant, qua khối Sensors, vào MapPID, ra lệnh, qua khối giới hạn và động cơ "
+     "rồi về Plant. Khối Delay_ctrl và Gain_act dùng cho phép thử thêm trễ và tăng độ lợi; bình thường không trễ, độ lợi bằng một."),
+    ("Mô hình Simulink: khối MapPID",
+     "Trong khối MapPID: nhánh bản đồ ở trên, khối Reference tính mục tiêu, Sum_eT ra sai số, rồi ba khâu P, I, D, phần chống bão hòa, "
+     "và Sum_Ta cộng hai nhánh. Trong model mục tiêu có tên T_d_ref, trên slide ghi T_ref."),
+    ("Tham số và kết quả chi tiết",
+     "Dùng khi hỏi tham số, sai số, hoặc vì sao Map lệch nhiều. Ma sát khô làm cột lái về cân bằng chậm: giữ cua 2 giây thì lệch 25.4 %, "
+     "giữ 4 giây còn 5.9 %. Giây thứ 9 đến 10 của bài đường khô lệnh chạm giới hạn, chiếm 81 % tổng bình phương sai số của PID và MapPID. "
+     "Cua gắt 45 km/h, 0.35 g, tay lái của Map nặng hơn mục tiêu 32 % vì bản đồ bị chặn độ dốc."),
 ]
 
 
@@ -111,39 +121,85 @@ def model(prs):
     return s
 
 
-def control_laws(prs):
-    s = page(prs, "Khâu bù và luật điều khiển PID", BACKUP)
-    w = 8.6
-    h = thesis_figure(s, "ch3", "Hinh_3_6_MapPID.png", (13.333 - w) / 2, 1.2, w)
-    caption(s, LEFT, 1.2 + h, RIGHT - LEFT, "Sơ đồ vòng kín của bộ MapPID")
-    y, x2 = 1.55 + h, 6.95
-    line(s, LEFT, y, RIGHT, y, color=PALE, width=0.75)
-    formulas(s, LEFT, y + 0.08, [
-        ("Khâu bù sớm – trễ pha", ["G_{i}(s) = (τ_{i,in} · s + 1) / (τ_{i,out} · s + 1)", "u_{map} = G_{1}(s) · G_{2}(s) · M(v, T_{s})"])], right=x2 - 0.2)
-    bullets(s, LEFT, y + 1.35, 5.9, 0.9, ["Sớm pha: 29.8 ms và 1.49 ms, hãm dao động, phóng nhiễu tối đa 20 lần",
-                                         "Trễ pha: 35.6 ms và 93.6 ms, làm nhỏ nhiễu nhanh còn 0.38 lần"])
-    formulas(s, x2, y + 0.08, [
-        ("Nhánh PID", ["u_{P} = K_{p} · e_{T},   u_{D} = K_{d} · dT_{s,f}/dt", "u_{I} = ∫(K_{i} · e_{T} + K_{aw} · ΔT_{a}) dt"])])
-    bullets(s, x2, y + 1.35, RIGHT - x2, 0.9, ["T_{s,f}: mô-men đo sau bộ lọc, τ_{f} = T_{d} / N",
-                                               "ΔT_{a}: phần lệnh bị giới hạn trợ lực chặn lại, K_{aw} = 1 / √(T_{i} · T_{d})"])
+def linear_loop(prs):
+    s = page(prs, "Vòng hở và dự trữ ổn định", BACKUP)
+    head(s, LEFT, 1.35, 5.5, "Vòng hở tuyến tính hóa")
+    label(s, LEFT, 1.8, 5.55, 0.5, "L(s) = [s_{m}·G_{1}·G_{2} + C_{PID}] · G_{m} · e^{−sΔt} · (−G)", size=20, color=NAVY, align=L, math=True)
+    symbols(s, LEFT, 2.5, [
+        ("C_{PID}(s)", "K_{p} + K_{i}/s + K_{d}·s / (τ_{f}·s + 1)"),
+        ("G_{1}, G_{2}", "khâu sớm pha và trễ pha của bản đồ"),
+        ("s_{m}", "độ dốc của bản đồ tại điểm làm việc"),
+        ("G_{m}(s)", "động cơ, 1 / (τ_{m}·s + 1), τ_{m} = 1.592 ms"),
+        ("G(s)", "từ T_{a} đến T_{s}: cột lái và xe")], col=1.2, pitch=0.34, rule=False)
+    y = table(s, 4.3, (1.3, 1.35, 1.35, 1.5), [
+        ("Bộ", "Dự trữ pha", "Dự trữ độ lợi", "Tần số cắt"),
+        ("Map", "45.5°", "5.2", "18.5 Hz"),
+        ("PID", "50.8°", "6.2", "16.4 Hz"),
+        ("MapPID", "39.0°", "3.1", "26.6 Hz")], pitch=0.4, center=(1, 2, 3), size=16)
+    text(s, LEFT, y + 0.06, 5.5, 0.55, "Nhỏ nhất trên 68 điểm (tần số cắt: lớn nhất). Kể thêm đường a_{y} → T_{ref}: dự trữ pha "
+         "45.5°, 47.3°, 38.4°. Tính thêm từ mô hình.", size=13, color=GREY, math=True)
+    w = 5.95
+    pic = picture(s, "bode_vong_ho.png", RIGHT - w, 1.5, w)
+    caption(s, RIGHT - w, 1.58 + pic.height / 914400, w, "Vòng hở tại điểm khó nhất của MapPID: 100 km/h, đường khô, gần đi thẳng.")
     return s
 
 
-def parameters(prs):
-    s = page(prs, "Cách chọn và giá trị tham số", BACKUP)
-    x = 7.3
-    head(s, LEFT, 1.35, 6.1, "Loại dần, rồi lấy bộ có J = R · S nhỏ nhất")
-    y = table(s, 1.75, (1.95, 4.2), [
-        ("Bước", "Điều kiện"),
-        ("Cấu trúc", "T_{d} < T_{i}; khâu lọc giữ được thao tác lái nhanh"),
-        ("Ổn định", "68 điểm làm việc: dự trữ pha ≥ 30°, dự trữ độ lợi ≥ 2"),
-        ("Phép thử phi tuyến", "Gấp đôi độ lợi động cơ, thêm 1 ms trễ: R không tăng quá 2 lần"),
-        ("Giữ cua", "Lệch lớn nhất ≤ 10 % (Map không đạt, bỏ điều kiện này)")], pitch=0.6, head_pitch=0.42)
-    formulas(s, LEFT, y + 0.15, [
-        ("Hai chỉ tiêu", ["R_{g} = 100 · RMS(e_{T}) / mean(|T_{ref}|)", "S = RMS(T_{a} − T_{a,LP}),  T_{a,LP}: T_{a} qua bộ lọc 5 Hz"])], right=x - 0.3)
-    text(s, LEFT, y + 1.4, 6.1, 0.3, "R: trung bình nhân của R_{g} ở ba nhóm giữ cua, đánh lái, đổi μ.", size=14, color=GREY, math=True)
-    table(s, 1.4, (2.0, 1.1, 1.05, 1.13), [
-        ("", "Map", "PID", "MapPID"),
+def discrete(prs):
+    s = page(prs, "Bộ điều khiển rời rạc và trễ", BACKUP)
+    head(s, LEFT, 1.35, 7.0, "Phương trình sai phân, Δt = 1 ms")
+    y = formulas(s, LEFT, 1.8, [
+        ("Tích phân, Euler tiến, có chống bão hòa",
+         ["u_{I}[k+1] = u_{I}[k] + Δt·(K_{i}·e_{T}[k] + K_{aw}·(T_{a,lim}[k] − T_{a,cmd}[k]))"]),
+        ("Vi phân có lọc, sai phân lùi trên mô-men đo",
+         ["u_{D}[k] = a·u_{D}[k−1] + b·(T_{s,m}[k] − T_{s,m}[k−1])", "a = τ_{f} / (τ_{f} + Δt),   b = K_{d} / (τ_{f} + Δt)"]),
+        ("Lệnh trợ lực", ["T_{a,cmd}[k] = u_{map}[k] + K_{p}·e_{T}[k] + u_{I}[k] + u_{D}[k]"])], right=7.55)
+    text(s, LEFT, y + 0.05, 6.8, 0.3, "Khâu sớm và trễ pha rời rạc hóa theo Tustin.", size=16)
+    x = 7.85
+    head(s, x, 1.35, RIGHT - x, "Chu kỳ và trễ")
+    y = table(s, 1.8, (2.75, 1.98), [
+        ("Tín hiệu", "Giá trị"),
+        ("Bộ điều khiển, T_{s,m}", "1 ms"),
+        ("v_{m}, a_{y,m}", "10 ms, giữ giá trị"),
+        ("Trễ khi sàng lọc", "1 ms"),
+        ("Trễ đo, trung bình", "2.1-2.8 ms"),
+        ("Trễ đo, lớn nhất", "6 ms")], pitch=0.42, x0=x, size=17)
+    bullets(s, x, y + 0.2, RIGHT - x, 2.3, [
+        "τ_{f} = 1.64 ms gần chu kỳ 1 ms: sai phân lùi vẫn ổn định, mô phỏng và mã C đều chạy bản rời rạc",
+        "T_{i} ≥ 10 ms và Δt·K_{aw} < 2 đều đạt (MapPID: 24 ms và 0.04)",
+        "Trên hệ thật cần thêm lọc chống chồng phổ"], size=16)
+    return s
+
+
+def simulink_loop(prs):
+    s = page(prs, "Mô hình Simulink: vòng kín", BACKUP)
+    w = 9.9
+    picture(s, "simulink_vong_kin.png", (13.333 - w) / 2, 1.3, w)
+    text(s, LEFT, 6.45, RIGHT - LEFT, 0.3, "Model_MapPID, khối sắp lại cho dễ đọc, dây giữ nguyên. Delay_ctrl, Gain_act: cho phép thử bền vững (bình thường 0 s, 1).",
+         size=13, color=GREY, align=C)
+    return s
+
+
+def simulink_mappid(prs):
+    s = page(prs, "Mô hình Simulink: khối MapPID", BACKUP)
+    w = 8.55
+    picture(s, "simulink_mappid.png", LEFT - 0.1, 1.3, w)
+    x = 9.55
+    head(s, x, 1.4, RIGHT - x, "Tương ứng với sơ đồ vòng kín")
+    y = 1.95
+    for blocks, meaning in [("Cal T_a_map, Cal u_map", "bản đồ và khâu bù"), ("Reference", "mô-men mục tiêu T_d_ref"),
+                            ("Sum_eT", "sai số e_T"), ("Prod_P, Int_uI, Sum_d", "ba khâu P, I, D"),
+                            ("Sum_aw, Prod_Kaw", "chống bão hòa tích phân"), ("Sum_Ta", "cộng hai nhánh")]:
+        label(s, x, y, RIGHT - x, 0.3, blocks, size=15, color=NAVY, bold=True, align=L)
+        label(s, x, y + 0.3, RIGHT - x, 0.3, meaning, size=15, align=L)
+        line(s, x, y + 0.68, RIGHT, y + 0.68, color=PALE, width=0.75)
+        y += 0.76
+    return s
+
+
+def params_results(prs):
+    s = page(prs, "Tham số và kết quả chi tiết", BACKUP)
+    y = table(s, 1.35, (2.2, 1.0, 0.9, 1.0), [
+        ("Tham số", "Map", "PID", "MapPID"),
         ("K_{max}", "6.77", "–", "6.77"),
         ("Vùng chết (N·m)", "0.300", "–", "0.300"),
         ("τ_{1,in}, τ_{1,out} (ms)", "29.8, 1.49", "–", "29.8, 1.49"),
@@ -152,32 +208,25 @@ def parameters(prs):
         ("T_{i} (ms)", "–", "34.2", "24.0"),
         ("T_{d} (ms)", "–", "23.3", "23.3"),
         ("N", "–", "19.3", "14.2"),
-        ("Lệch giữ cua (%)", "26.2", "2.09", "1.81")], pitch=0.46, x0=x, center=(1, 2, 3))
-    text(s, x, 6.08, RIGHT - x, 0.5, "26.2 % của Map phần lớn do ma sát khô: bỏ ma sát thì còn 6.0 %.", size=14, color=GREY)
-    return s
-
-
-def details(prs):
-    s = page(prs, "Kết quả chi tiết và vai trò của ma sát khô", BACKUP)
-    y = table(s, 1.4, (2.3, 1.15, 1.75, 1.6), [
+        ("Lệch giữ cua (%)", "26.2", "2.09", "1.81")], pitch=0.45, center=(1, 2, 3), size=15)
+    text(s, LEFT, y + 0.08, 5.1, 0.5, "26.2 % của Map phần lớn do ma sát khô: bỏ ma sát còn 6.0 %. Tính từ bài hiệu chỉnh.", size=13, color=GREY)
+    x = 6.35
+    y = table(s, 1.35, (2.1, 0.9, 1.6, 1.63), [
         ("Bài lái", "Bộ", "E_{RMS} (N·m)", "S (N·m)"),
-        ("Giữ cua đường khô", "Map", "1.0585 ± 0.0007", "0.1982 ± 0.0009"), ("(STEADY)", "PID", "0.2496 ± 0.0039", "0.565 ± 0.004"),
+        ("Giữ cua đường khô", "Map", "1.0585 ± 0.0007", "0.198 ± 0.001"), ("", "PID", "0.2496 ± 0.0039", "0.565 ± 0.004"),
         ("", "MapPID", "0.2498 ± 0.0049", "0.515 ± 0.006"),
-        ("Đánh lái liên tục", "Map", "1.4510 ± 0.0001", "0.2896 ± 0.0006"), ("(WEAVE)", "PID", "0.200 ± 0.004", "0.890 ± 0.004"),
-        ("", "MapPID", "0.222 ± 0.006", "0.756 ± 0.007")], pitch=0.44, center=(2, 3))
-    text(s, LEFT, y + 0.08, 6.8, 0.3, "Trung bình ± độ lệch chuẩn trên năm chuỗi nhiễu.", size=14, color=GREY)
-    bullets(s, LEFT, y + 0.55, 6.6, 1.6, [
-        "Giữ cua đường khô: riêng giây thứ 9 đến 10 lệnh chạm giới hạn, chiếm 81 % tổng bình phương sai số của PID và MapPID",
-        "Cua gắt 45 km/h, 0.35 g: tay lái của Map nặng hơn mục tiêu 32 %, phần lớn do bản đồ bị chặn độ dốc"])
-    x = 8.0
-    head(s, x, 1.35, RIGHT - x, "Map lệch khi giữ cua (30 km/h, 0.30 g)")
-    y = table(s, 1.75, (3.2, 1.38), [
-        ("Trường hợp", "Lệch (%)"), ("Có ma sát, giữ 2 s", "25.4"), ("Có ma sát, giữ 3 s", "11.1"), ("Có ma sát, giữ 4 s", "5.9"),
-        ("Bỏ ma sát, giữ 2 s", "6.0")], pitch=0.42, x0=x, center=(1,))
-    head(s, x, y + 0.2, RIGHT - x, "MapPID giảm sai số bám của Map")
-    table(s, y + 0.6, (1.8, 1.39, 1.39), [("Bài lái", "Có ma sát", "Bỏ ma sát"), ("Giữ cua", "4.24 lần", "3.46 lần"),
-                                          ("Đánh lái", "6.54 lần", "3.38 lần")], pitch=0.42, x0=x, center=(1, 2))
+        ("Đánh lái liên tục", "Map", "1.4510 ± 0.0001", "0.290 ± 0.001"), ("", "PID", "0.200 ± 0.004", "0.890 ± 0.004"),
+        ("", "MapPID", "0.222 ± 0.006", "0.756 ± 0.007")], pitch=0.4, x0=x, center=(2, 3), size=15)
+    text(s, x, y + 0.04, 6.2, 0.28, "Trung bình ± độ lệch chuẩn trên năm chuỗi nhiễu.", size=13, color=GREY)
+    y += 0.45
+    head(s, x, y, 3.0, "Map lệch, 30 km/h, 0.30 g")
+    head(s, x + 3.2, y, 3.0, "MapPID giảm sai số Map")
+    table(s, y + 0.38, (2.15, 0.9), [
+        ("Trường hợp", "Lệch (%)"), ("Ma sát, giữ 2 s", "25.4"), ("Ma sát, giữ 4 s", "5.9"),
+        ("Bỏ ma sát, giữ 2 s", "6.0")], pitch=0.36, x0=x, center=(1,), size=15)
+    table(s, y + 0.38, (0.9, 1.06, 1.06), [("Bài lái", "Có ma sát", "Bỏ ma sát"), ("Giữ cua", "4.24 lần", "3.46 lần"),
+                                          ("Đánh lái", "6.54 lần", "3.38 lần")], pitch=0.36, x0=x + 3.2, center=(1, 2), size=15)
     return s
 
 
-SLIDES = (target_torque, model, control_laws, parameters, details)
+SLIDES = (target_torque, model, linear_loop, discrete, simulink_loop, simulink_mappid, params_results)

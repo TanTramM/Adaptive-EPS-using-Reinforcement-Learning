@@ -4,9 +4,9 @@ import re
 
 SUB_SCALE = 1.15          # PowerPoint tự thu chỉ số còn ~2/3; nhân 1.15 để chỉ số ~0.77 cỡ chữ chính
 LETTER = "A-Za-zÀ-ỹα-ωΑ-Ω"
-_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ωΑ-Ω])(?![%s])|(?<=d)[exyα-ω](?=/)" % (LETTER, LETTER))
+_SINGLE = re.compile(r"(?<![%s])([A-Za-zα-ηι-ωΑ-Ω])(?![%s])|(?<=d)[exyα-ω](?=/)" % (LETTER, LETTER))
 # đơn vị, d của đạo hàm và chữ cái trong tên riêng: giữ đứng
-_KEEP = ("N·m·s", "N·m", "kg·m", "N/rad", "1/s", " (s)", "km/h", "µs", "d²", "F411", "Mã C", "C\u2011EPS")
+_KEEP = ("N·m·s", "N·m", "kg·m", "N/rad", "1/s", " (s)", "km/h", "µs", "d²", "F411", "Mã C", "mã C", "C\u2011EPS")
 _UNIT = re.compile(r"\d[ \u00a0][gsm](?![%s])" % LETTER)    # "0.3 g", "2 s", "1.1 m": g, s, m là đơn vị
 _GLUE = re.compile(r"(?<=\d) (?=(?:g|s|m|ms|km/h|N·m|%%|lần)(?![%s]))" % LETTER)    # không xuống dòng giữa số và đơn vị
 
@@ -45,11 +45,11 @@ def add_runs(p, s, size, color, bold, italic, style_run, math=False):
         for text, it in _italic_pieces(pre, math):
             _run(p, text, size, color, bold, italic or it, style_run)
         if base:
-            if len(base) == 1:
-                _run(p, base, size, color, bold, True, style_run)
+            if len(base) == 1:                                  # Calibri italic draws theta as the other letter shape
+                _run(p, base, size, color, bold, base != "θ", style_run)
             elif len(base) == 2 and base[0] in "dΔ":     # dθ, dt, ΔT: d và Δ đứng, chữ sau nghiêng khi là biến
                 _run(p, base[0], size, color, bold, italic, style_run)
-                _run(p, base[1], size, color, bold, True if base[1] != "t" else italic, style_run)
+                _run(p, base[1], size, color, bold, True if base[1] not in "tθ" else italic, style_run)
             else:                                        # RMS, mean, max...: đứng
                 _run(p, base, size, color, bold, italic, style_run)
         if has_script:
