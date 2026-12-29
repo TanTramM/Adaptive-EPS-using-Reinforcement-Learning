@@ -1,20 +1,83 @@
 # Lịch sử repo: máy nào làm gì
 
-File này do `tools/update_repo_history.py` cập nhật (phần tự động đọc từ git log; phần ghi chú tay ở cuối). Laptop và PC dùng chung một file qua main.
+File này do `tools/update_repo_history.py` cập nhật (phần tự động đọc từ git log; phần ghi chú tay ở cuối). Laptop và PC dùng chung một file qua develop.
 
 <!-- AUTO-BEGIN (tools/update_repo_history.py rewrites everything up to AUTO-END) -->
 
 ## Máy
 
-- PC (máy bàn chính, tên máy DESKTOP-G6T192V): chạy phần lớn mô phỏng và viết bài; nhánh làm việc cuối cùng đã gộp vào main.
+- PC (máy bàn chính, tên máy DESKTOP-G6T192V): chạy phần lớn mô phỏng và viết bài; nhánh làm việc cuối cùng đã gộp vào develop (trước là main).
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 189 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 240 commit)
 
 
-### 2026-12-18 (PC 1)
+### 2026-12-30 (PC 1)
 
+- 01:04 07f401cc [PC] PPT: slide bao ve 23 trang theo flow moi, so do khoi lay tu de an, ly do giu ban do, loi noi kem giai thich tung slide
+
+### 2026-12-28 (PC 2)
+
+- 23:20 ce9a1232 [PC] Merge release/company-machine vao develop (giu nhanh release cho may cty)
+- 23:20 a035cf8f [PC] MAIL: ban de an tot nghiep gui thay phan bien (22/12, ban repo khong co ngay sinh, dia chi) va nhat ky khung MAIL
+
+### 2026-12-25 (? 15)
+
+- 10:59 98677fc0 [?] [cloud] Slide bao ve ban 10 phut: 20 slide theo template cua truong
+- 10:44 514d42c4 [?] [cloud] Ke hoach slide: ghi cach dung template 16:9 cua truong
+- 10:37 63932274 [?] [cloud] Ke hoach slide bao ve ban 10 phut: 15 slide chinh, mach chuyen moi
+- 10:03 b513d607 [?] [cloud] Slide bao ve: chi giu cac so chac chan o kich ban SLIP
+- 09:58 ca1968f8 [?] [cloud] Slide bao ve: bo so hinh, so bang, so phuong trinh, chi de ten
+- 09:55 2f752b0b [?] [cloud] Slide bao ve: rut gon phan noi con 33 slide, doi hinh phan vi dieu khien
+- 08:59 5bcbe32f [?] [cloud] Slide bao ve: them cach lap bang ban dau cua Map
+- 08:03 e1e0fd03 [?] [cloud] Slide bao ve: them cac phan hieu chinh, danh gia, thu nghiem, ket luan va phu luc
+- 07:32 eff10ed3 [?] [cloud] Ke hoach slide 17-37: muc noi ky, gon, luot va cac cho ly le yeu
+- 06:46 dcabdbbf [?] [cloud] Them slide khau bu som - tre pha va ba cai tien cua PID
+- 06:36 dae30a27 [?] [cloud] Doi nhanh chinh main thanh develop trong script va quy tac
+- 06:33 9daae725 [?] [cloud] Gom ve mot ban PPT_main, xoa cac ban cu va ban nhap
+- 06:29 0dbe5778 [?] [cloud] Ban ghep chi gom cac phan da lam (slide 1-14)
+- 04:41 76c0d466 [?] [cloud] Phan bo dieu khien: slide 11-14 theo kieu moi
+- 04:35 c12b4a1f [?] [cloud] Slide 8-10: chi con hinh, phuong trinh va giai thich ky hieu
+
+### 2026-12-24 (? 10)
+
+- 10:56 22d0ab5f [?] [cloud] PPT 01: slide 10 giữ hình xe nhìn từ trên với mô hình xe đạp
+- 10:51 b2c0c28c [?] [cloud] PPT 01: slide 8-10 dùng hình trong quyển đề án, chỉ slide 7 giữ hình 3D
+- 10:47 9afec003 [?] [cloud] PPT 01: tách phần mô hình thành 4 slide (7-10), thêm hình 3D cột lái, bánh xe, thân xe
+- 10:36 9e900863 [?] [cloud] PPT 01: dựng lại phần mô hình thành slide 7-8 theo bố cục mới
+- 10:30 8024cd16 [?] [cloud] Gọi là "đề án tốt nghiệp" trong toàn repo; phần 00: hình 3D slide 2, chữ nhỏ hơn, thêm nội dung
+- 10:05 94612f96 [?] [cloud] PPT 00: them slide 2 gioi thieu he thong lai, phan 00 gom 6 slide; FLOW 23 slide
+- 09:37 3b835f82 [?] [cloud] PPT 00: dung lai 5 slide (bia, van de, de xuat) theo FLOW, bo cuc moi, part_00.py
+- 09:33 c0a390a5 [?] [cloud] PPT: FLOW_BaoVe.md ghi moi slide noi gi, bo cot lay tu va thoi gian
+- 09:32 140a3c4b [?] [cloud] PPT: rut FLOW_BaoVe.md con 22 slide chinh, khoang 17 phut, it so
+- 09:30 ab559fe9 [?] [cloud] PPT: them FLOW_BaoVe.md, de xuat thu tu trinh bay (cho duyet, chua sua slide)
+
+### 2026-12-18 (? 22, PC 2)
+
+- 10:43 0747b571 [?] [cloud] PPT: doi Chay them thanh Thu nghiem (05_ThuNghiem), them ban ghep 99_BaoVe_Full va merge_parts.py
+- 10:41 aef3ebce [?] [cloud] PPT: cong thuc kieu 4 (chu nghieng, chi so dung to hon) cho ca 7 phan, mathtext.py dung chung
+- 10:34 bddb284d [?] [cloud] PPT: thu muc test/ cho thu nghiem, quy tac ten theo luan van, slide thu chi so duoi
+- 10:21 b61a948d [?] [cloud] PPT 03_HieuChinh: 4 slide (12-15) kem pdf va loi noi
+- 10:20 5ee24eea [?] Merge remote-tracking branch 'origin/release/company-machine' into release/company-machine
+- 10:20 7a1b0f7d [?] [cloud] PPT 05_ChayThem: 3 slide (20-22) kem pdf va loi noi
+- 10:19 a3febe78 [?] [cloud] PPT 06_KetLuan: slide 23-24 va 8 slide du phong (25-32), 13 cau hoi hoi dong, loi noi, nhat ky
+- 10:19 2ebc0627 [?] [cloud] PPT 02_BoDieuKhien: dung lai bang part_02.py (bo chu dam lam nhan), pdf soat bang anh
+- 10:18 f75ad8ce [?] [cloud] PPT phần 04 Đánh giá (slide 16-19)
+- 10:13 501856bb [?] [cloud] QuyTac_PPT: viet lai gon, cap nhat toan bo quy tac lam ppt
+- 10:12 18561825 [?] [cloud] PPT 02_BoDieuKhien: 4 slide (8-11) kem pdf va loi noi
+- 10:09 966db161 [?] [cloud] PPT 00, 01: soat PDF bang anh, sua cong thuc slide 5-7, quy tac soat anh
+- 10:02 f21ea467 [?] [cloud] PPT: cong thuc la chu co chi so duoi that, bo Equation goc; dung lai phan 00 va 01
+- 09:20 e1a67a2f [?] [cloud] PPT 01_MoHinh: 4 slide mo hinh (slide 4-7) kem pdf va loi noi; build theo phan
+- 09:09 e945f9cd [?] [cloud] PPT 00: co dong con 3 slide, them lai anh cot lai
+- 08:59 1b25188f [?] [cloud] PPT 00: bo anh/hinh khong phai cua Tan va bang tong quan, quy tac khong lap
+- 08:00 d40f4bee [?] [cloud] PPT: thu muc 00_DatVanDe_DeXuat (pptx+pdf+loinoi), cap nhat QuyTac_PPT
+- 07:55 be677740 [?] [cloud] PPT phan 00: Dat van de + De xuat giai phap (slide 1-5) kem loi noi
+- 07:53 d2a68a28 [?] [cloud] QuyTac_PPT: sua loi chinh ta
+- 07:53 124630b2 [?] [cloud] QuyTac_PPT.md: gop quy tac lam slide bao ve vao mot file, tro tu CLAUDE.md va ke hoach
+- 07:49 3bb6ee02 [?] [cloud] CompanyMachine: dung nhanh release/company-machine, merge qua lai voi main
+- 07:43 e9f5973e [?] [cloud] CLAUDE.md: them che do CompanyMachine (commit+push moi luot de xem tren may cty)
+- 01:04 682cba08 [PC] repo_history updated
 - 01:04 bea5145b [PC] Khung PPT: kế hoạch thuyết trình bản 3, 15 phương án theme, đợt 1 slide 1-5 (theme 03) trong BaoVe_LuanVan_v3.pptx, mã build_v3.py và make_themes.py, nhật ký Lượt 8-10 và nén
 
 ### 2026-12-16 (? 4)
@@ -378,3 +441,4 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 - 2026-12-15 15:13 [laptop] Khung THESIS Luot 79; xem KeHoach_SuaLuanVan_11.12.md
 - 2026-12-16 22:40 [cloud] Khung PPT (Claude cloud): thêm Documents/Thesis/viet/thuyet_trinh/ (KeHoach_ThuyetTrinh_BaoVe.md, BaoVe_LuanVan_TramMinhTan.pptx 28 slide + 6 dự phòng, bản PDF xem trước) và tools/ppt_baove/ (build.js pptxgenjs, eqs.py matplotlib; đường dẫn đang là /tmp/ppt của máy cloud). Phần tự động chưa dựng lại vì bản clone cloud là shallow (51 commit); lần sync_repo.sh kế tiếp trên PC/laptop sẽ dựng lại.
 - 2026-12-18 01:04 [PC] Khung PPT: dựng đợt 1 slide 1-5 bằng tools/ppt_baove/build_v3.py ra Documents/Thesis/viet/thuyet_trinh/BaoVe_LuanVan_v3.pptx (chờ duyệt); 15 phương án theme trong thuyet_trinh/tt/Theme_15_phuong_an.pptx
+- 2026-12-30 01:04 [PC] Slide bao ve 23 trang (Documents/Thesis/viet/thuyet_trinh/PPT_main), loi noi PPT_main_loinoi.md
