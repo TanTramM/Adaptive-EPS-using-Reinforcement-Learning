@@ -5,7 +5,7 @@ Việc của khung: lên kế hoạch thuyết trình 20-25 phút và dựng fil
 ## TRẠNG THÁI HIỆN TẠI (29/12/2026)
 
 - Quy tắc làm PPT: `Documents/Shared/quytac/QuyTac_PPT.md`. Đọc file đó đầu phiên.
-- Bản hiện hành (Lượt 41): `Documents/Thesis/viet/thuyet_trinh/PPT_main` 23 slide (1-16 nói, 17-23 dự phòng), template của trường; kế hoạch và câu hỏi ở `FLOW_BaoVe.md`, lời nói ở `PPT_main_loinoi.md`. Đã xuất PDF bằng PowerPoint và soát ảnh.
+- Bản hiện hành (Lượt 41): `Documents/Thesis/viet/thuyet_trinh/PPT_main` 25 slide (1-16 nói, 17-25 dự phòng), template của trường; kế hoạch và câu hỏi ở `FLOW_BaoVe.md`, lời nói ở `PPT_main_loinoi.md`. Đã xuất PDF bằng PowerPoint và soát ảnh.
 - Dựng: `python tools/ppt_baove/build_main.py` (đóng pptx trước khi dựng). Sửa tay trên pptx sẽ mất khi dựng lại.
 - CHỜ Tân: đọc bấm giờ (ước lượng 7,5-8,7 phút đọc liền); chạy `Model_MapPID` trên laptop mang đi; duyệt slide; gửi thầy; kiểm trang bài JSTT xem có vòng 2 chưa (Lượt 43).
 - Chưa commit: mã `tools/ppt_baove/`, `thuyet_trinh/`, `QuyTac_PPT.md`, nhật ký này.
@@ -79,3 +79,9 @@ Tân: slide 10 nhìn như Map tốt hơn, giải thích sao. Trả lời: Map ch
 
 ### Lượt 53 (30/12/2026, PC)
 Tân bảo commit, push hết và merge develop vào release/company-machine. Commit từng file (không dùng sync_repo.sh vì nó git add -A); KHÔNG đưa 3 ảnh jpg ở Documents/Thesis/ và PDF DeAn_TotNghiep_TramMinhTan.pdf.
+
+### Lượt 54 (30/12/2026, PC)
+Tân hỏi có cần thêm phần xe Golf và STM32 phòng thầy mở quyển hỏi: khuyên thêm hai slide dự phòng (phụ lục quyển đã nộp, không sửa).
+
+### Lượt 55 (30/12/2026, PC)
+Tân: "thêm, cập nhật lời nói luôn, push luôn". Thêm slide 24 (Golf VII) và 25 (STM32F411) trong `part_04.py`, hình và số lấy từ chương 5; giải thích ở `explain.py`; FLOW, QuyTac_PPT thành 25 slide. Commit từng file, push develop và release/company-machine; không đưa 3 ảnh jpg và PDF lý lịch.

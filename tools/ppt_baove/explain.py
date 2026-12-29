@@ -129,4 +129,20 @@ EXPLAIN = {
     23: """
 - Map lệch 25.4 % khi giữ cua 2 s nhưng 5.9 % khi giữ 4 s: là do ma sát khô làm về cân bằng chậm.
 """,
+    24: """
+- **Số đo lấy ở đâu?** Bộ số đo công khai của trung tâm JKK, Đại học Széchenyi István: xe Golf VII Variant 1.4 TSI, không kèm thông số xe và mặt đường.
+- **Vì sao chỉ kiểm lốp và thân xe?** Bộ số đo không có mô-men cột lái và phản lực theo cách đề án cần, cũng không có đường trơn.
+- **Thông số xe lấy đâu?** Chiều dài cơ sở 2.63 m theo tài liệu; khối lượng 1380 kg, vị trí trọng tâm và quán tính là giả định; độ cứng lốp nhận dạng bằng bình phương tối thiểu.
+- **Giả định sai thì sao?** Đổi khối lượng ±10 %, trọng tâm, quán tính ±20 % rồi nhận dạng lại: NRMSE dải gộp đổi không quá 0.15 điểm.
+- **Vì sao bỏ dải dưới 0.1 g?** Tín hiệu đo quá nhỏ nên NRMSE cao ở mọi mô hình.
+- **Sai số 20.6 % có lớn không?** Đề án không đặt ngưỡng đạt; ý nghĩa là so với 67.5 % khi bỏ mô hình lốp.
+""",
+    25: """
+- **PIL khác HIL chỗ nào?** PIL: chỉ bộ xử lý là phần cứng thật, trao đổi số liệu qua cổng nối tiếp. HIL còn có cảm biến, cơ cấu chấp hành hoặc tín hiệu điện thật.
+- **Chip:** STM32F411VET6, ARM Cortex-M4, 100 MHz, số thực đơn 32 bit; ngắt định thời 1 kHz.
+- **Mã C:** viết tay theo phương trình sai phân; bảng tra và hệ số xuất tự động từ tệp tham số.
+- **Vì sao lệnh trên chip khác máy tính một chút?** Chip dùng số thực đơn, máy tính dùng số thực kép.
+- **Sao sai số tăng khi chạy thời gian thực?** Do trễ đường truyền; so với mô phỏng có cùng trễ thì gần như trùng.
+- Không nói "đã thử nghiệm thực tế" hay "đã chạy trên xe".
+""",
 }

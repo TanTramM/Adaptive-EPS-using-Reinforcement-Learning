@@ -1,11 +1,11 @@
-# Part 04 of the defence deck: backup slides 17-23, shown only when asked. Built by build_main.py.
+# Part 04 of the defence deck: backup slides 17-25, shown only when asked. Built by build_main.py.
 # Speaker notes are in NOTES below. Order follows FLOW_BaoVe.md.
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_MARK
 from pptx.util import Inches, Pt
 
 from common import (C, FONT, GREY, INK, L, LEFT, MAP, MAPPID, NAVY, PALE, RIGHT, block, bullets, caption, formulas, head, label, line, page,
-                    picture, rgb, summing, symbols, table, text)
+                    picture, rgb, summing, symbols, table, text, thesis_figure)
 
 BACKUP = "Dự phòng"
 NOTES = [
@@ -33,6 +33,14 @@ NOTES = [
      "Dùng khi hỏi tham số, sai số, hoặc vì sao Map lệch nhiều. Ma sát khô làm cột lái về cân bằng chậm: giữ cua 2 giây thì lệch 25.4 %, "
      "giữ 4 giây còn 5.9 %. Giây thứ 9 đến 10 của bài đường khô lệnh chạm giới hạn, chiếm 81 % tổng bình phương sai số của PID và MapPID. "
      "Cua gắt 45 km/h, 0.35 g, tay lái của Map nặng hơn mục tiêu 32 % vì bản đồ bị chặn độ dốc."),
+    ("Thử mô hình với số đo xe Golf VII",
+     "Dùng khi hỏi phần thử với số đo thật. Số đo công khai của một xe Golf VII. Em đưa đúng góc bánh trước và vận tốc xe đã chạy vào mô hình "
+     "lốp và thân xe, rồi so gia tốc ngang tính được với số đo. Độ cứng lốp nhận dạng trên ba tệp, chấm trên hai tệp khác. Ở dải 0.1 đến 0.4 g "
+     "sai số là 20.6 % với thông số của xe, 35.2 % với thông số đề án, và 67.5 % nếu bỏ mô hình lốp."),
+    ("Chạy trên vi điều khiển STM32F411",
+     "Dùng khi hỏi phần STM32. Chip chạy mã C của bộ điều khiển theo ngắt một mili giây, máy tính mô phỏng xe, cảm biến và động cơ. Tính lâu nhất "
+     "15 micrô giây, không lỡ nhịp nào. Lệnh trên chip lệch rất nhỏ so với bản tính trên máy. Đường truyền có trễ nên sai số tăng vài phần trăm, "
+     "thứ hạng ba bộ vẫn giữ. Đây là bộ xử lý trong vòng mô phỏng, chưa phải thử trên xe."),
 ]
 
 
@@ -229,4 +237,48 @@ def params_results(prs):
     return s
 
 
-SLIDES = (target_torque, model, linear_loop, discrete, simulink_loop, simulink_mappid, params_results)
+def golf_test(prs):
+    s = page(prs, "Thử mô hình với số đo xe Golf VII", BACKUP)
+    w = 6.3
+    h = thesis_figure(s, "ch5", "Hinh_XacThuc_Golf.png", LEFT, 1.4, w)
+    caption(s, LEFT, 1.45 + h, w, "Đoạn 30 s của tệp kiểm tra: góc bánh trước đưa vào, gia tốc ngang đo và mô hình.")
+    x = 7.25
+    head(s, x, 1.4, RIGHT - x, "Cách thử")
+    bullets(s, x, 1.8, RIGHT - x, 1.9, [
+        "Đưa δ_{f} và v đo được vào mô hình lốp và thân xe, so a_{y} và tốc độ quay γ",
+        "Nhận dạng độ cứng lốp trên 3 tệp, chấm trên 2 tệp khác, giả thiết đường khô",
+        "NRMSE: sai số hiệu dụng chia giá trị hiệu dụng của số đo"], size=15)
+    y = table(s, 3.85, (2.1, 1.61, 1.62), [
+        ("a_{y}, 0.1-0.4 g", "NRMSE a_{y}", "NRMSE γ"),
+        ("Thông số của xe", "20.6 %", "11.9 %"),
+        ("Thông số đề án", "35.2 %", "8.3 %"),
+        ("Không có mô hình lốp", "67.5 %", "22.5 %")], pitch=0.4, x0=x, center=(1, 2), size=16)
+    text(s, x, y + 0.15, RIGHT - x, 0.9, "Độ cứng lốp của xe chỉ bằng 40 % và 47 % thông số đề án: số đo ủng hộ cấu trúc mô hình, "
+         "không ủng hộ bộ số. Chưa kiểm được cột lái, phản lực và đường trơn.", size=15)
+    return s
+
+
+def pil_test(prs):
+    s = page(prs, "Chạy trên vi điều khiển STM32F411", BACKUP)
+    w = 7.2
+    h = thesis_figure(s, "ch5", "Hinh_PIL_CauTrucECU.png", LEFT, 1.4, w)
+    y = table(s, 1.6 + h, (3.6, 1.2, 1.2, 1.2), [
+        ("Trên chip (chín lần chạy)", "Map", "PID", "MapPID"),
+        ("Số nhịp lỡ", "0", "0", "0"),
+        ("Tính lâu nhất (µs)", "10.6", "6.9", "15.1"),
+        ("Đến khi có lệnh, lâu nhất (µs)", "12.9", "9.4", "17.4"),
+        ("Tải vi xử lý (%)", "3.6", "3.3", "4.1")], pitch=0.34, center=(1, 2, 3), size=15)
+    x = 8.15
+    head(s, x, 1.4, RIGHT - x, "Kết quả")
+    bullets(s, x, 1.85, RIGHT - x, 4.6, [
+        "PIL: chip chạy bộ điều khiển thật, xe, cảm biến, động cơ mô phỏng trên máy tính",
+        "1 501 408 nhịp của 15 lần chạy, không lỡ nhịp nào",
+        "Lệnh trên chip so với số thực kép: lệch lớn nhất 1.4·10^{-3} N·m",
+        "Trễ đường truyền trung bình 2.1-2.8 ms, lớn nhất 6 ms",
+        "So với mô phỏng không trễ: E_{RMS} tăng 0.09 đến 5.5 %",
+        "Đưa đúng trễ đã đo vào mô phỏng: E_{RMS} lệch không quá 1.7 %",
+        "Thứ tự sai số bám của ba bộ giữ nguyên"], size=16)
+    return s
+
+
+SLIDES = (target_torque, model, linear_loop, discrete, simulink_loop, simulink_mappid, params_results, golf_test, pil_test)

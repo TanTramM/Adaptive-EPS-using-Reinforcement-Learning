@@ -2,7 +2,7 @@
 
 Viết lại ngày 29/12/2026 theo góp ý của thầy hướng dẫn (25/12 và 28/12).
 
-**Trạng thái: ĐÃ DỰNG ngày 29/12/2026.** `PPT_main` là bản 23 slide theo kế hoạch này (16 nói, 7 dự phòng), đã xuất PDF bằng PowerPoint và soát ảnh từng slide. Chưa đọc bấm giờ, chưa chạy Simulink trên laptop mang đi. Bản 20 slide ngày 25/12 xem trong git tại commit `ce9a123`.
+**Trạng thái: ĐÃ DỰNG ngày 29/12/2026.** `PPT_main` là bản 25 slide theo kế hoạch này (16 nói, 9 dự phòng), đã xuất PDF bằng PowerPoint và soát ảnh từng slide. Chưa đọc bấm giờ, chưa chạy Simulink trên laptop mang đi. Bản 20 slide ngày 25/12 xem trong git tại commit `ce9a123`.
 
 ## 1. Góp ý của thầy và cách xử lý
 
@@ -153,6 +153,8 @@ Dấu **[ngoài quyển]** là số tính từ mã và dữ liệu thiết kế,
 | 21. Mô hình Simulink: vòng kín | Ảnh `Model_MapPID` cấp ngoài cùng | Nhóm A |
 | 22. Mô hình Simulink: khối MapPID | Ảnh bên trong khối, bảng tên khối ứng với sơ đồ vòng kín | Nhóm A |
 | 23. Tham số và kết quả chi tiết | Bảng tham số, bảng kết quả, trường hợp bỏ ma sát | Nhóm B |
+| 24. Thử mô hình với số đo xe Golf VII | Hình đo và mô hình, cách thử, bảng NRMSE dải 0.1-0.4 g (chương 5) | Nhóm B |
+| 25. Chạy trên STM32F411 | Cấu trúc hệ thử, bảng thời gian trên chip, lệnh chip so số thực kép, trễ (chương 5) | Nhóm B |
 
 Phương trình cho slide 20, đúng như trong Simulink và mã C:
 
