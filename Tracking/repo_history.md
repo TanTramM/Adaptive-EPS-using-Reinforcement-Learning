@@ -10,11 +10,13 @@ File này do `tools/update_repo_history.py` cập nhật (phần tự động đ
 - laptop: chạy song song phần việc chia cho nó (MapPID, một nửa Map và PID khi so mặt Pareto chung), thường đẩy lên nhánh phụ rồi gộp.
 - Commit trước 2026-10-22 chưa ghi máy (hiện "?"): lúc đó làm trên một máy; từ nay mọi commit có tag [PC] hoặc [laptop] ở đầu (tools/sync_repo.sh tự thêm).
 
-## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 240 commit)
+## Lịch sử commit theo ngày (mới nhất trước; sinh tự động từ git log, 242 commit)
 
 
-### 2026-12-30 (PC 1)
+### 2026-12-30 (PC 3)
 
+- 01:10 ce504141 [PC] PPT: them slide du phong 24 (so do xe Golf VII) va 25 (STM32F411), loi noi va giai thich
+- 01:04 8062c5ec [PC] repo_history updated
 - 01:04 07f401cc [PC] PPT: slide bao ve 23 trang theo flow moi, so do khoi lay tu de an, ly do giu ban do, loi noi kem giai thich tung slide
 
 ### 2026-12-28 (PC 2)
@@ -442,3 +444,4 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 - 2026-12-16 22:40 [cloud] Khung PPT (Claude cloud): thêm Documents/Thesis/viet/thuyet_trinh/ (KeHoach_ThuyetTrinh_BaoVe.md, BaoVe_LuanVan_TramMinhTan.pptx 28 slide + 6 dự phòng, bản PDF xem trước) và tools/ppt_baove/ (build.js pptxgenjs, eqs.py matplotlib; đường dẫn đang là /tmp/ppt của máy cloud). Phần tự động chưa dựng lại vì bản clone cloud là shallow (51 commit); lần sync_repo.sh kế tiếp trên PC/laptop sẽ dựng lại.
 - 2026-12-18 01:04 [PC] Khung PPT: dựng đợt 1 slide 1-5 bằng tools/ppt_baove/build_v3.py ra Documents/Thesis/viet/thuyet_trinh/BaoVe_LuanVan_v3.pptx (chờ duyệt); 15 phương án theme trong thuyet_trinh/tt/Theme_15_phuong_an.pptx
 - 2026-12-30 01:04 [PC] Slide bao ve 23 trang (Documents/Thesis/viet/thuyet_trinh/PPT_main), loi noi PPT_main_loinoi.md
+- 2026-12-30 01:10 [PC] Them slide du phong 24-25 (Golf VII, STM32F411) vao PPT_main
