@@ -94,3 +94,6 @@ Tân hỏi về ghi chú "trung bình trong lúc quá độ" và lo thầy bắt
 
 ### Lượt 58 (30/12/2026, cloud, CompanyMachine)
 Tân hỏi mức lệch lớn nhất mà xe chưa trượt và bảo thêm vào dạng lệch so với mục tiêu. Trên đường trơn là vũng nước: Map −12.6 %, PID −0.84 %, MapPID −0.51 % (góc trượt thân xe tới khoảng 3°); trên đường khô là cua gắt +32.3 %, đã có. Slide 11 thêm hàng lệch trung bình vào bảng vũng nước, vẫn không chấm đạt/không đạt.
+
+### Lượt 59 (30/12/2026, cloud, CompanyMachine)
+Tân: phải vượt mốc 10 % mới nói được Map không đạt, lấy cùng cách như μ = 0.5 và 0.33, không lấy quá độ. Soát theo thời gian bậc μ = 0.24: góc trượt thân xe vượt 10° từ 65.1 s, còn cửa sổ 63-65 s Map đã lệch −14.1 %, gần bằng −13.94 % của quyển. Vậy lời khuyên bỏ bậc này ở Lượt 56 là thiếu căn cứ (chỉ xét góc trượt lớn nhất). Slide 11 trở lại ba bậc, bỏ vũng nước và cua gắt đường khô.

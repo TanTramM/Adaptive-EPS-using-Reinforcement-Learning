@@ -83,11 +83,8 @@ EXPLAIN = {
     11: """
 - Số trên slide là độ lệch có dấu của tay lái so với mục tiêu, tính ở 2 s cuối mỗi bậc; âm nghĩa là nhẹ hơn mục tiêu.
 - PID và MapPID không dùng hệ số bám; khâu tích phân tự bù.
-- **−12.6 % ở vũng nước có phải vượt mốc 10 % không?** Đó là trung bình cả đoạn quá độ 2 s. Mốc 10 % chỉ chấm lúc giữ cua đã ổn định, nên em dùng số này để so ba bộ, không chấm đạt hay không đạt.
-- **Ở vũng nước xe có trượt không?** Góc trượt thân xe chỉ tới khoảng 3° [ngoài quyển], còn trong miền áp dụng 10° của mô hình.
-- **Quyển còn bậc μ = 0.24 (−13.94 %), sao không đưa lên slide?** Quyển ghi mô hình chỉ áp dụng khi góc trượt thân xe không quá 10°. Ở bậc đó góc này tới khoảng 16° [ngoài quyển], tức xe đã gần mất ổn định, nên em không dùng làm bằng chứng.
-- **Vậy Map có đạt mốc 10 % trên đường trơn không?** Ở hai bậc 0.5 và 0.33 thì đạt. Không nói "Map không đạt"; nói Map lệch tăng theo độ trơn, còn hai bộ có PID lệch nhỏ hơn nhiều lần.
-- **Vì sao cua gắt Map lại nặng hơn?** Bản đồ bị chặn độ dốc nên cấp thiếu; đây không phải trợ lực thừa. Không chấm đạt hay không đạt, vì mốc 10 % đặt cho đường trơn.
+- **Ở μ = 0.24 xe có trượt không, số −13.94 % còn tin được không?** Ở bậc này xe mất dần độ bám, góc trượt thân xe vượt 10° (miền áp dụng của mô hình) từ khoảng giây 65. Nhưng trước đó, từ giây 63 đến 65, góc còn dưới 10° mà Map đã lệch 14.1 %, gần bằng số trên slide. Vậy kết luận không phụ thuộc phần ngoài miền [ngoài quyển, một chuỗi nhiễu].
+- **Còn vũng nước thì sao?** Map −12.6 %, PID −0.84 %, MapPID −0.51 %, là trung bình đoạn quá độ 2 s nên không chấm đạt hay không đạt.
 """,
     12: """
 - **MapPID có tốt hơn PID không?** Không hơn mọi mặt: ít giật hơn, bám ngang khi giữ cua, hơn 4.6 % khi đổi hệ số bám, kém 10.9 % khi lái nhanh.

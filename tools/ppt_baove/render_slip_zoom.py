@@ -14,7 +14,7 @@ from common import ASSETS, BUILD, INK, ROOT
 
 plt.rcParams.update({"font.family": ["Carlito", "DejaVu Sans"], "font.size": 15, "mathtext.fontset": "custom",
                      "mathtext.it": "Carlito:italic", "mathtext.rm": "Carlito"})
-T0, T1 = 48.0, 61.45    # hai bậc 0.5, 0.33; bậc 0.24 không đưa lên slide vì góc trượt thân xe vượt 10 độ
+T0, T1 = 48.0, 66.45    # ba bậc 0.5, 0.33, 0.24; dừng ngay trước khi mu trở về 0.8
 
 
 def read(name):
@@ -36,7 +36,7 @@ def main():
     low.set_ylabel("Hệ số bám")
     low.set_ylim(0, 1)
     low.set_yticks([0, 0.8], ["0", "0.8"], fontsize=13)
-    for t, mu in ((53.9, "0.5"), (58.9, "0.33")):    # value written above each step
+    for t, mu in ((53.9, "0.5"), (58.9, "0.33"), (63.9, "0.24")):    # value written above each step
         low.text(t, float(mu) + 0.08, mu, ha="center", va="bottom", fontsize=13, color="#" + INK)
     low.set_xlabel("Thời gian (s)")
     low.set_xlim(T0, T1)
