@@ -14,8 +14,8 @@ NOTES = [
      "Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần qua hai bậc. Trên hình, đường xanh "
      "dương là Map, cam là PID, xanh lá là MapPID, nét đứt là mục tiêu. Tay lái của Map nhẹ dần so với mục tiêu: 1.5 %, rồi 6.4 %, càng "
      "trơn càng lệch, đúng như công thức ở phần đầu. Thêm nhánh PID thì tay lái bám lại mục tiêu: lệch không quá 0.16 %, dù không biết "
-     "hệ số bám. Đi qua vũng nước dài 2 giây là đoạn quá độ nên em so bằng sai số hiệu dụng: Map 0.38, PID 0.09, MapPID 0.05 N·m, tức "
-     "MapPID sai ít hơn Map khoảng 8 lần. Trên đường khô khi cua gắt, bản đồ bị chặn độ dốc nên Map nặng hơn mục tiêu 32.3 %, còn hai bộ "
+     "hệ số bám. Đi qua vũng nước dài 2 giây, tay lái của Map nhẹ hơn mục tiêu trung bình 12.6 %, "
+     "còn MapPID chỉ 0.51 %; sai số hiệu dụng cũng nhỏ hơn khoảng 8 lần. Trên đường khô khi cua gắt, bản đồ bị chặn độ dốc nên Map nặng hơn mục tiêu 32.3 %, còn hai bộ "
      "có PID lệch dưới 0.05 %."),
     ("Kết quả khi giữ cua và đánh lái nhanh",
      "Hai bài còn lại là giữ cua trên đường khô và đánh lái liên tục. So với Map, MapPID giảm sai số bám 4.2 lần và 6.5 lần. Khoảng một nửa "
@@ -64,13 +64,14 @@ def slippery(prs):
         ("μ = 0.33", "−6.42", "−0.02", "−0.05"),
         ("Đường khô, cua gắt", "+32.3", "< 0.05", "< 0.05")], pitch=0.41, x0=x, center=(1, 2, 3), size=17)
     text(s, x, y + 0.05, RIGHT - x, 0.3, "Âm là nhẹ hơn mục tiêu. Cua gắt: 45 km/h, 0.35 g.", size=13, color=GREY)
-    head(s, x, y + 0.45, RIGHT - x, "Qua vũng nước (quá độ): sai số RMS (N·m)")
+    head(s, x, y + 0.45, RIGHT - x, "Qua vũng nước 2 s ở 80 km/h (quá độ)")
     y = table(s, y + 0.87, (2.43, 1.05, 1.05, 1.1), [
         ("μ từ 0.8 xuống 0.2", "Map", "PID", "MapPID"),
-        ("2 s ở 80 km/h", "0.38", "0.09", "0.05")], pitch=0.41, x0=x, center=(1, 2, 3), size=17)
+        ("Lệch trung bình (%)", "−12.6", "−0.84", "−0.51"),
+        ("Sai số RMS (N·m)", "0.38", "0.09", "0.05")], pitch=0.41, x0=x, center=(1, 2, 3), size=17)
     bullets(s, x, y + 0.2, RIGHT - x, 1.4, [
         "Có nhánh PID, tay lái giữ sát mục tiêu mà không cần biết hệ số bám",
-        "Qua vũng nước, MapPID sai ít hơn Map khoảng 8 lần"], size=17)
+        "Qua vũng nước, Map nhẹ đi 12.6 %, MapPID chỉ 0.51 %"], size=17)
     return s
 
 

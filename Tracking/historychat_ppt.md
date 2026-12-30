@@ -91,3 +91,6 @@ Tân hỏi nếu bỏ bậc μ = 0.24 thì còn mức nào trên 10 %, rồi b�
 
 ### Lượt 57 (30/12/2026, cloud, CompanyMachine)
 Tân hỏi về ghi chú "trung bình trong lúc quá độ" và lo thầy bắt bẻ, rồi bảo sắp lại cho hợp lý nhưng vẫn thấy được ưu thế của bộ PID. Mục 1.7 của quyển chỉ chấm mốc 10 % ở cửa sổ giữ cua, đoạn quá độ so bằng RMS, nên câu "vượt 10 % ở vũng nước" ở Lượt 56 là sai. Slide 11: bảng giữ cua ổn định (μ 0.5, 0.33, đường khô cua gắt), bảng riêng vũng nước theo RMS (0.38, 0.09, 0.05 N·m), bỏ mọi câu đạt/không đạt trên slide. Sửa lời nói, `explain.py`, FLOW, QuyTac_PPT.
+
+### Lượt 58 (30/12/2026, cloud, CompanyMachine)
+Tân hỏi mức lệch lớn nhất mà xe chưa trượt và bảo thêm vào dạng lệch so với mục tiêu. Trên đường trơn là vũng nước: Map −12.6 %, PID −0.84 %, MapPID −0.51 % (góc trượt thân xe tới khoảng 3°); trên đường khô là cua gắt +32.3 %, đã có. Slide 11 thêm hàng lệch trung bình vào bảng vũng nước, vẫn không chấm đạt/không đạt.
