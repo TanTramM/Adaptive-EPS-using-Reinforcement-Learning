@@ -85,3 +85,6 @@ Tân hỏi có cần thêm phần xe Golf và STM32 phòng thầy mở quyển h
 
 ### Lượt 55 (30/12/2026, PC)
 Tân: "thêm, cập nhật lời nói luôn, push luôn". Thêm slide 24 (Golf VII) và 25 (STM32F411) trong `part_04.py`, hình và số lấy từ chương 5; giải thích ở `explain.py`; FLOW, QuyTac_PPT thành 25 slide. Commit từng file, push develop và release/company-machine; không đưa 3 ảnh jpg và PDF lý lịch.
+
+### Lượt 56 (30/12/2026, cloud, CompanyMachine)
+Tân hỏi nếu bỏ bậc μ = 0.24 thì còn mức nào trên 10 %, rồi bảo sửa và push. Lý do bỏ: dữ liệu Simulink đã lưu cho góc trượt thân xe tới khoảng 16° ở bậc đó (0.2-0.3° ở hai bậc trước), vượt giới hạn 10° của mô hình. Slide 11 nay gồm μ = 0.5, 0.33, vũng nước và cua gắt đường khô (Map +32.3 %, PID và MapPID dưới 0.05 %, mục 4.4); hình cắt ở 61.45 s; sửa lời nói, `explain.py`, FLOW, QuyTac_PPT. Dựng lại bằng LibreOffice nên `PPT_main.pdf` lần này không xuất từ PowerPoint.

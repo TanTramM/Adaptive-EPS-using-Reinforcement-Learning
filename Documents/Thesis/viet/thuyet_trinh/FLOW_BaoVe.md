@@ -61,7 +61,7 @@ Tổng khoảng 9 phút 40 giây, là ước lượng, phải đọc bấm giờ
 | Slide | Giây | Trên slide | Nói gì |
 |---|---|---|---|
 | 10. Chọn tham số cho ba bộ | 35 | Hình mặt Pareto; bảng R, S, J | Ba bộ Map, PID, MapPID: cùng xe, cùng bài lái 140 s, cùng quy tắc, chọn `J = R·S` nhỏ nhất. MapPID 2.01, PID 2.51, Map 5.31. Nói luôn: Map không có bộ nào vừa bền vững vừa lệch dưới 10 % trên bài này. *Khóa tham số, đem sang bài lái mới.* |
-| 11. Kết quả khi đường trơn dần | 65 | Như cũ; đề nghị thêm hàng μ = 0.24 (mục 8) | **Slide quan trọng nhất, nói chậm.** Map lệch −1.5 %, −6.4 %, −13.9 %: vượt mốc 10 %. PID và MapPID không quá 0.16 %. Càng trơn càng lệch, đúng như công thức slide 3. |
+| 11. Kết quả khi đường trơn dần | 65 | Hai bậc μ = 0.5, 0.33; vũng nước; đường khô cua gắt | **Slide quan trọng nhất, nói chậm.** Map lệch −1.5 %, −6.4 %, càng trơn càng lệch, đúng công thức slide 3. Vượt mốc 10 % ở vũng nước (−12.6 %) và cua gắt đường khô (+32.3 %). PID và MapPID không quá 1 %. |
 | 12. Giữ cua và đánh lái nhanh | 45 | Bảng sai số và độ ồn; hình chuyển làn | So với Map: sai số giảm 4.2 và 6.5 lần; khoảng một nửa sai số của Map do ma sát khô, bỏ ma sát vẫn giảm khoảng 3.4 lần. So với PID: êm hơn 8.9 % và 15.1 %, nhưng kém 10.9 % khi đánh lái nhanh. |
 | 13. Kiểm tra độ tin cậy | 35 | Ba dòng: đổi thông số lốp, thử với số đo xe Golf VII, chạy trên STM32F411 | Mỗi dòng một câu. Nêu đúng mức: số đo xe ủng hộ cấu trúc lốp và thân xe; chip chạy kịp 15.1 µs trong 1 ms, xe vẫn là mô phỏng. |
 
@@ -173,7 +173,7 @@ Phương trình cho slide 20, đúng như trong Simulink và mã C:
 
 Tân bảo "làm lại slide hoàn chỉnh theo flow này" (29/12), nên ba đề nghị của kế hoạch được áp dụng. Muốn đổi thì nói:
 
-1. Bậc μ = 0.24 đã đưa lại vào slide 11. Số Bảng 4.7 tính lại từ dữ liệu lưu cả năm seed, khớp: Map −1.52, −6.42, −13.94 %; PID và MapPID không quá 0.16 %.
+1. Bậc μ = 0.24 đã bỏ khỏi slide 11 (Tân chốt 30/12): ở bậc đó góc trượt thân xe tới khoảng 16°, vượt giới hạn 10° của mô hình (dữ liệu Simulink đã lưu, chuỗi nhiễu 99999). Quyển đã nộp vẫn in −13.94 %; nếu bị hỏi thì trả lời như ở lời nói slide 11.
 2. Tổng 23 slide, hơn kế hoạch một slide: ảnh Simulink tách hai slide (21, 22) cho đọc được.
 3. Slide 19 có số và đồ thị ngoài quyển (dự trữ ổn định, Bode), ghi "tính thêm từ mô hình". Mã tính: `tools/ppt_baove/matlab_assets.m`.
 

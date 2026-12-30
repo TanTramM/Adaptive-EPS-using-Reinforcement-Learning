@@ -82,6 +82,9 @@ EXPLAIN = {
 """,
     11: """
 - Số trên slide là độ lệch có dấu của tay lái so với mục tiêu, tính ở 2 s cuối mỗi bậc; âm nghĩa là nhẹ hơn mục tiêu.
+- **Quyển còn bậc μ = 0.24 (−13.94 %), sao không đưa lên slide?** Ở bậc đó xe đã bắt đầu trượt, góc trượt thân xe tới khoảng 16°, vượt giới hạn 10° của mô hình, nên em không dùng làm bằng chứng.
+- **Vậy ở hai bậc 0.5 và 0.33, Map vẫn đạt mốc 10 %?** Đúng. Không nói "Map không đạt trên thang đường trơn"; nói Map lệch tăng theo độ trơn, và vượt mốc ở vũng nước.
+- **Vì sao cua gắt Map lại nặng hơn?** Bản đồ bị chặn độ dốc nên cấp thiếu; đây không phải trợ lực thừa.
 - PID và MapPID không dùng hệ số bám; khâu tích phân tự bù.
 """,
     12: """

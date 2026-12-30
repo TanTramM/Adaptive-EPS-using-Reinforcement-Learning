@@ -11,10 +11,12 @@ NOTES = [
      "Map 5.31. Riêng Map không có bộ nào vừa qua phép thử bền vững vừa lệch dưới 10 % trên bài này. Sau bước này tham số được khóa lại, "
      "đem sang các bài lái mới."),
     ("Kết quả khi đường trơn dần",
-     "Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần qua ba bậc. Trên hình, đường xanh "
-     "dương là Map, cam là PID, xanh lá là MapPID, nét đứt là mục tiêu. Tay lái của Map nhẹ dần so với mục tiêu: 1.5 %, rồi 6.4 %, rồi 13.9 %. Đến bậc cuối, hệ số bám 0.24, Map đã vượt mốc 10 %. PID và MapPID lệch trung bình "
-     "không quá 0.16 %, dù không biết hệ số bám. Lúc vừa chuyển bậc cả hai có dao động, PID nhiều hơn MapPID, rồi về sát mục tiêu. Đường càng trơn, Map càng lệch, đúng như công thức ở phần đầu: bản đồ chỉ bù được một phần. "
-     "Đi qua vũng nước dài 2 giây, tính trung bình lúc quá độ, Map nhẹ hơn 12.6 %, hai bộ kia dưới 1 %."),
+     "Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần qua hai bậc. Trên hình, đường xanh "
+     "dương là Map, cam là PID, xanh lá là MapPID, nét đứt là mục tiêu. Tay lái của Map nhẹ dần so với mục tiêu: 1.5 %, rồi 6.4 %. "
+     "PID và MapPID lệch trung bình không quá 0.16 %, dù không biết hệ số bám. Lúc vừa chuyển bậc cả hai có dao động, PID nhiều hơn "
+     "MapPID, rồi về sát mục tiêu. Đường càng trơn, Map càng lệch, đúng như công thức ở phần đầu: bản đồ chỉ bù được một phần. "
+     "Đi qua vũng nước dài 2 giây, hệ số bám còn 0.2, tính trung bình lúc quá độ, Map nhẹ hơn 12.6 %, vượt mốc 10 %, hai bộ kia dưới 1 %. "
+     "Còn trên đường khô khi cua gắt, bản đồ bị chặn độ dốc nên Map nặng hơn mục tiêu 32.3 %, hai bộ kia dưới 0.05 %."),
     ("Kết quả khi giữ cua và đánh lái nhanh",
      "Hai bài còn lại là giữ cua trên đường khô và đánh lái liên tục. So với Map, MapPID giảm sai số bám 4.2 lần và 6.5 lần. Khoảng một nửa "
      "sai số của Map do ma sát khô ở cột lái; bỏ ma sát ở cả ba bộ, MapPID vẫn giảm 3.5 và 3.4 lần. Đổi lại trợ lực ồn hơn Map. "
@@ -60,12 +62,13 @@ def slippery(prs):
         ("Mặt đường", "Map", "PID", "MapPID"),
         ("μ = 0.5", "−1.52", "−0.15", "−0.16"),
         ("μ = 0.33", "−6.42", "−0.02", "−0.05"),
-        ("μ = 0.24", "−13.94", "+0.13", "+0.12"),
-        ("Giữ cua: đạt ≤ 10 %?", "Không", "Đạt", "Đạt"),
-        ("Vũng nước, μ = 0.2", "−12.6", "−0.84", "−0.51")], pitch=0.43, x0=x, center=(1, 2, 3), size=18)
-    text(s, x, y + 0.08, RIGHT - x, 0.3, "Vũng nước dài 2 s ở 80 km/h: trung bình trong lúc quá độ.", size=14, color=GREY)
-    bullets(s, x, y + 0.55, RIGHT - x, 1.5, [
-        "Đường càng trơn, tay lái của Map càng nhẹ, ở μ\u00a0=\u00a00.24 vượt mốc 10 %",
+        ("Vũng nước, μ = 0.2", "−12.6", "−0.84", "−0.51"),
+        ("Đường khô, cua gắt", "+32.3", "< 0.05", "< 0.05")], pitch=0.43, x0=x, center=(1, 2, 3), size=18)
+    text(s, x, y + 0.08, RIGHT - x, 0.55, ["Vũng nước: 2 s ở 80 km/h, trung bình trong lúc quá độ.",
+                                           "Cua gắt: 45 km/h, 0.35 g, giây cuối của đoạn giữ cua."], size=14, color=GREY)
+    bullets(s, x, y + 0.85, RIGHT - x, 1.7, [
+        "Đường càng trơn, tay lái của Map càng nhẹ",
+        "Map vượt mốc 10 % ở vũng nước và cua gắt, PID và MapPID thì không",
         "PID và MapPID giữ sát mục tiêu mà không cần biết hệ số bám"], size=18)
     return s
 
