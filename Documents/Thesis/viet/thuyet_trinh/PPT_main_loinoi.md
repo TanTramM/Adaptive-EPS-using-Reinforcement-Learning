@@ -136,15 +136,16 @@ File slide: `PPT_main.pptx`. Lời nói cũng nằm trong Notes của từng sli
 
 ## Slide 11. Kết quả khi đường trơn dần
 
-"Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần qua hai bậc. Trên hình, đường xanh dương là Map, cam là PID, xanh lá là MapPID, nét đứt là mục tiêu. Tay lái của Map nhẹ dần so với mục tiêu: 1.5 %, rồi 6.4 %. PID và MapPID lệch trung bình không quá 0.16 %, dù không biết hệ số bám. Lúc vừa chuyển bậc cả hai có dao động, PID nhiều hơn MapPID, rồi về sát mục tiêu. Đường càng trơn, Map càng lệch, đúng như công thức ở phần đầu: bản đồ chỉ bù được một phần. Đi qua vũng nước dài 2 giây, hệ số bám còn 0.2, tính trung bình lúc quá độ, Map nhẹ hơn 12.6 %, vượt mốc 10 %, hai bộ kia dưới 1 %. Còn trên đường khô khi cua gắt, bản đồ bị chặn độ dốc nên Map nặng hơn mục tiêu 32.3 %, hai bộ kia dưới 0.05 %."
+"Đây là kết quả quan trọng nhất. Xe giữ cua ở 60 km/h, góc vô-lăng không đổi, mặt đường trơn dần qua hai bậc. Trên hình, đường xanh dương là Map, cam là PID, xanh lá là MapPID, nét đứt là mục tiêu. Tay lái của Map nhẹ dần so với mục tiêu: 1.5 %, rồi 6.4 %, càng trơn càng lệch, đúng như công thức ở phần đầu. Thêm nhánh PID thì tay lái bám lại mục tiêu: lệch không quá 0.16 %, dù không biết hệ số bám. Đi qua vũng nước dài 2 giây là đoạn quá độ nên em so bằng sai số hiệu dụng: Map 0.38, PID 0.09, MapPID 0.05 N·m, tức MapPID sai ít hơn Map khoảng 8 lần. Trên đường khô khi cua gắt, bản đồ bị chặn độ dốc nên Map nặng hơn mục tiêu 32.3 %, còn hai bộ có PID lệch dưới 0.05 %."
 
 **Giải thích, nếu bị hỏi**
 
 - Số trên slide là độ lệch có dấu của tay lái so với mục tiêu, tính ở 2 s cuối mỗi bậc; âm nghĩa là nhẹ hơn mục tiêu.
-- **Quyển còn bậc μ = 0.24 (−13.94 %), sao không đưa lên slide?** Ở bậc đó xe đã bắt đầu trượt, góc trượt thân xe tới khoảng 16°, vượt giới hạn 10° của mô hình, nên em không dùng làm bằng chứng.
-- **Vậy ở hai bậc 0.5 và 0.33, Map vẫn đạt mốc 10 %?** Đúng. Không nói "Map không đạt trên thang đường trơn"; nói Map lệch tăng theo độ trơn, và vượt mốc ở vũng nước.
-- **Vì sao cua gắt Map lại nặng hơn?** Bản đồ bị chặn độ dốc nên cấp thiếu; đây không phải trợ lực thừa.
 - PID và MapPID không dùng hệ số bám; khâu tích phân tự bù.
+- **Vì sao vũng nước dùng RMS mà không dùng %?** Mốc 10 % chỉ chấm lúc giữ cua đã ổn định; đoạn quá độ như vũng nước thì quyển so bằng sai số hiệu dụng (RMS). Không nói "vượt mốc 10 %" ở vũng nước.
+- **Quyển còn bậc μ = 0.24 (−13.94 %), sao không đưa lên slide?** Quyển ghi mô hình chỉ áp dụng khi góc trượt thân xe không quá 10°. Ở bậc đó góc này tới khoảng 16° [ngoài quyển], tức xe đã gần mất ổn định, nên em không dùng làm bằng chứng.
+- **Vậy Map có đạt mốc 10 % trên đường trơn không?** Ở hai bậc 0.5 và 0.33 thì đạt. Không nói "Map không đạt"; nói Map lệch tăng theo độ trơn, còn hai bộ có PID lệch nhỏ hơn nhiều lần.
+- **Vì sao cua gắt Map lại nặng hơn?** Bản đồ bị chặn độ dốc nên cấp thiếu; đây không phải trợ lực thừa. Không chấm đạt hay không đạt, vì mốc 10 % đặt cho đường trơn.
 
 ## Slide 12. Kết quả khi giữ cua và đánh lái nhanh
 

@@ -111,6 +111,6 @@ K = 143.24; T_f = 2 N·m; m = 1573 kg; τ_m = 1.592 ms; chu kỳ riêng 0.174 s,
 - 25/12/2026 (thầy hướng dẫn góp ý, Tân bảo lên lại kế hoạch): bài nói 10 phút, 10-15 slide chính, còn lại xuống phụ lục; phải thấy rõ mạch chuyện và ý nghĩa; có slide khảo sát và khoảng trống (thay quy tắc 18/12 không đưa tổng quan nghiên cứu); dùng template của trường (sẽ thay theme 03 khi dựng lại). Kế hoạch ở `FLOW_BaoVe.md`, `PPT_main` chưa sửa.
 - 25/12/2026 (Tân): làm lại còn khoảng 20 slide theo template của trường: 15 slide nói, 5 slide dự phòng (thay 34 slide phụ lục trong kế hoạch); năm thư mục phần.
 - 29/12/2026 (Tân): dựng lại theo `FLOW_BaoVe.md` viết sau góp ý của thầy hướng dẫn: 25 slide (16 nói, 7 dự phòng), thêm bài toán điều khiển, vòng kín đầy đủ, luật điều khiển, ổn định và cài đặt số, hai slide Simulink; đưa lại bậc μ = 0.24.
-- 30/12/2026 (Tân): bỏ bậc μ = 0.24 khỏi slide 11 vì xe đã trượt; thay bằng vũng nước và cua gắt đường khô làm mức vượt 10 %.
+- 30/12/2026 (Tân): bỏ bậc μ = 0.24 khỏi slide 11 vì ngoài miền áp dụng của mô hình; mốc 10 % chỉ dùng cho giữ cua ổn định trên đường trơn, vũng nước so bằng RMS; slide vẫn phải cho thấy ưu thế của hai bộ có PID.
 
 **Sơ đồ khối (Tân chốt 30/12/2026):** không tự vẽ lại sơ đồ khối điều khiển bằng hình khối PowerPoint; dùng đúng hình sơ đồ của quyển (`Documents/Thesis/viet/draft/ch3/`). Riêng sơ đồ mô hình đối tượng tự vẽ có kèm ảnh 3D được giữ. Cần nói điều quyển không vẽ (đường chống bão hòa, vòng hở) thì ghi bằng công thức hoặc một dòng chữ. Mục này thay mọi quy định khác ở trên nếu mâu thuẫn.

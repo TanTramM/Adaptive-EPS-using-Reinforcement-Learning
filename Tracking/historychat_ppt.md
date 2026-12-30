@@ -88,3 +88,6 @@ Tân: "thêm, cập nhật lời nói luôn, push luôn". Thêm slide 24 (Golf V
 
 ### Lượt 56 (30/12/2026, cloud, CompanyMachine)
 Tân hỏi nếu bỏ bậc μ = 0.24 thì còn mức nào trên 10 %, rồi bảo sửa và push. Lý do bỏ: dữ liệu Simulink đã lưu cho góc trượt thân xe tới khoảng 16° ở bậc đó (0.2-0.3° ở hai bậc trước), vượt giới hạn 10° của mô hình. Slide 11 nay gồm μ = 0.5, 0.33, vũng nước và cua gắt đường khô (Map +32.3 %, PID và MapPID dưới 0.05 %, mục 4.4); hình cắt ở 61.45 s; sửa lời nói, `explain.py`, FLOW, QuyTac_PPT. Dựng lại bằng LibreOffice nên `PPT_main.pdf` lần này không xuất từ PowerPoint.
+
+### Lượt 57 (30/12/2026, cloud, CompanyMachine)
+Tân hỏi về ghi chú "trung bình trong lúc quá độ" và lo thầy bắt bẻ, rồi bảo sắp lại cho hợp lý nhưng vẫn thấy được ưu thế của bộ PID. Mục 1.7 của quyển chỉ chấm mốc 10 % ở cửa sổ giữ cua, đoạn quá độ so bằng RMS, nên câu "vượt 10 % ở vũng nước" ở Lượt 56 là sai. Slide 11: bảng giữ cua ổn định (μ 0.5, 0.33, đường khô cua gắt), bảng riêng vũng nước theo RMS (0.38, 0.09, 0.05 N·m), bỏ mọi câu đạt/không đạt trên slide. Sửa lời nói, `explain.py`, FLOW, QuyTac_PPT.
